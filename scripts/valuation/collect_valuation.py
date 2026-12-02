@@ -93,7 +93,7 @@ def collect():
                 rows.append({
                     "date": now.strftime("%Y-%m-%d"), "type": kind, "category": label,
                     "name": name, "constituents": int(len(df)),
-                    "pe_ttm_median": round(float(pd.Series(pe_vals).median()), 2) if pe_vals else None,
+                    "pe_dynamic_median": round(float(pd.Series(pe_vals).median()), 2) if pe_vals else None,
                     "pb_median": round(float(pd.Series(pb_vals).median()), 2) if pb_vals else None,
                     "profit_yoy_median_pct": round(float(pd.Series(profit_vals).median()), 2) if profit_vals else None,
                     "revenue_yoy_median_pct": round(float(pd.Series(revenue_vals).median()), 2) if revenue_vals else None,
@@ -118,10 +118,10 @@ def main():
         key = f'{row["type"]}:{row["name"]}'
         points = history.setdefault(key, [])
         if not any(p.get("date") == today for p in points):
-            points.append({k: row.get(k) for k in ("date", "pe_ttm_median", "pb_median", "profit_yoy_median_pct", "revenue_yoy_median_pct")})
+            points.append({k: row.get(k) for k in ("date", "pe_dynamic_median", "pb_median", "profit_yoy_median_pct", "revenue_yoy_median_pct")})
         points[:] = [p for p in points if p.get("date", "") >= (datetime.now().replace(year=datetime.now().year-10).strftime("%Y-%m-%d"))]
-        row["pe_percentile_5y"] = percentile(row["pe_ttm_median"], [p.get("pe_ttm_median") for p in points if p.get("date", "") >= f"{int(today[:4])-5}{today[4:]}"])
-        row["pe_percentile_10y"] = percentile(row["pe_ttm_median"], [p.get("pe_ttm_median") for p in points])
+        row["pe_percentile_5y"] = percentile(row["pe_dynamic_median"], [p.get("pe_dynamic_median") for p in points if p.get("date", "") >= f"{int(today[:4])-5}{today[4:]}"])
+        row["pe_percentile_10y"] = percentile(row["pe_dynamic_median"], [p.get("pe_dynamic_median") for p in points])
         row["pb_percentile_5y"] = percentile(row["pb_median"], [p.get("pb_median") for p in points if p.get("date", "") >= f"{int(today[:4])-5}{today[4:]}"])
         row["pb_percentile_10y"] = percentile(row["pb_median"], [p.get("pb_median") for p in points])
         # Signal requires both valuation and earnings observations; it is a screening flag, not an investment recommendation.
@@ -155,7 +155,7 @@ def build_html(meta, rows):
     data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
     esc = lambda s: str(s or "—").replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
     body = "".join(
-        "<tr><td>"+esc(r["category"])+"</td><td>"+esc(r["name"])+"</td><td>"+esc(r["pe_ttm_median"])+"</td><td>"+esc(r["pe_percentile_5y"])+"</td><td>"+esc(r["pe_percentile_10y"])+"</td><td>"+esc(r["pb_median"])+"</td><td>"+esc(r["pb_percentile_5y"])+"</td><td>"+esc(r["profit_yoy_median_pct"])+"</td><td>"+esc(r["revenue_yoy_median_pct"])+"</td><td>"+esc(r["divergence"])+"</td></tr>"
+        "<tr><td>"+esc(r["category"])+"</td><td>"+esc(r["name"])+"</td><td>"+esc(r["pe_dynamic_median"])+"</td><td>"+esc(r["pe_percentile_5y"])+"</td><td>"+esc(r["pe_percentile_10y"])+"</td><td>"+esc(r["pb_median"])+"</td><td>"+esc(r["pb_percentile_5y"])+"</td><td>"+esc(r["profit_yoy_median_pct"])+"</td><td>"+esc(r["revenue_yoy_median_pct"])+"</td><td>"+esc(r["divergence"])+"</td></tr>"
         for r in rows)
     html = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A股全行业估值监控</title>
 <style>
@@ -167,10 +167,10 @@ main{max-width:1500px;margin:auto;padding:28px 20px}h1{font-size:28px;margin:0}p
 </style></head><body><main><h1>A股全行业估值监控</h1><p>每日收盘后更新 · 行业板块 + 概念板块 · 估值与盈利背离筛查</p>
 <div class="cards"><div class="card"><div class="muted">有效板块记录</div><div class="num">""" + str(len(rows)) + """</div></div><div class="card"><div class="muted">采集日期</div><div class="num">""" + esc(meta["data_date"]) + """</div></div><div class="card"><div class="muted">财报期</div><div class="num">""" + esc(meta["earnings_report_period"]) + """</div></div><div class="card"><div class="muted">采集异常</div><div class="num">""" + str(meta["errors_count"]) + """</div></div></div>
 <div class="warning"><b>数据口径说明：</b>PE/PB为成分股中位数，不等于严格的行业整体加权估值；当前分类来自东方财富行业/概念板块，不冒称申万一级/二级。5年/10年分位来自本工作流每日留存的真实估值快照，首次部署没有历史快照，样本不足时显示“—”，不会拿指数涨跌幅冒充估值历史。盈利同比为可匹配成分股财报数据的中位数。</div>
-<div class="controls"><input id="q" placeholder="搜索行业/概念"><select id="type"><option value="">全部板块</option><option value="行业板块">行业板块</option><option value="概念板块">概念板块</option></select><select id="sort"><option value="pe_percentile_5y">按5年PE分位</option><option value="pb_percentile_5y">按5年PB分位</option><option value="pe_ttm_median">按PE</option><option value="profit_yoy_median_pct">按盈利同比</option></select></div>
-<div class="wrap"><table><thead><tr><th>分类</th><th>板块</th><th>PE中位数</th><th>PE 5年分位</th><th>PE 10年分位</th><th>PB中位数</th><th>PB 5年分位</th><th>净利润同比中位数%</th><th>营收同比中位数%</th><th>估值/盈利信号</th></tr></thead><tbody id="rows">""" + body + """</tbody></table></div>
+<div class="controls"><input id="q" placeholder="搜索行业/概念"><select id="type"><option value="">全部板块</option><option value="行业板块">行业板块</option><option value="概念板块">概念板块</option></select><select id="sort"><option value="pe_percentile_5y">按5年PE分位</option><option value="pb_percentile_5y">按5年PB分位</option><option value="pe_dynamic_median">按PE</option><option value="profit_yoy_median_pct">按盈利同比</option></select></div>
+<div class="wrap"><table><thead><tr><th>分类</th><th>板块</th><th>动态PE中位数</th><th>PE 5年分位</th><th>PE 10年分位</th><th>PB中位数</th><th>PB 5年分位</th><th>净利润同比中位数%</th><th>营收同比中位数%</th><th>估值/盈利信号</th></tr></thead><tbody id="rows">""" + body + """</tbody></table></div>
 <p class="muted">数据生成时间：""" + esc(meta["generated_at"]) + """ · 数据来源：""" + esc(meta["source"]) + """</p><p><a href="valuation.csv">下载CSV</a> · <a href="valuation.json">查看JSON</a></p></main>
-<script>const all=""" + data + """;const q=document.getElementById('q'),t=document.getElementById('type'),s=document.getElementById('sort'),tb=document.getElementById('rows');function render(){let a=all.filter(x=>(!q.value||(x.name||'').includes(q.value))&&(!t.value||x.category===t.value));a.sort((x,y)=>(x[s.value]??1e99)-(y[s.value]??1e99));tb.innerHTML=a.map(x=>'<tr><td>'+x.category+'</td><td>'+x.name+'</td><td>'+(x.pe_ttm_median??'—')+'</td><td>'+(x.pe_percentile_5y??'—')+'</td><td>'+(x.pe_percentile_10y??'—')+'</td><td>'+(x.pb_median??'—')+'</td><td>'+(x.pb_percentile_5y??'—')+'</td><td>'+(x.profit_yoy_median_pct??'—')+'</td><td>'+(x.revenue_yoy_median_pct??'—')+'</td><td>'+x.divergence+'</td></tr>').join('')}[q,t,s].forEach(x=>x.addEventListener('input',render));</script></body></html>"""
+<script>const all=""" + data + """;const q=document.getElementById('q'),t=document.getElementById('type'),s=document.getElementById('sort'),tb=document.getElementById('rows');function render(){let a=all.filter(x=>(!q.value||(x.name||'').includes(q.value))&&(!t.value||x.category===t.value));a.sort((x,y)=>(x[s.value]??1e99)-(y[s.value]??1e99));tb.innerHTML=a.map(x=>'<tr><td>'+x.category+'</td><td>'+x.name+'</td><td>'+(x.pe_dynamic_median??'—')+'</td><td>'+(x.pe_percentile_5y??'—')+'</td><td>'+(x.pe_percentile_10y??'—')+'</td><td>'+(x.pb_median??'—')+'</td><td>'+(x.pb_percentile_5y??'—')+'</td><td>'+(x.profit_yoy_median_pct??'—')+'</td><td>'+(x.revenue_yoy_median_pct??'—')+'</td><td>'+x.divergence+'</td></tr>').join('')}[q,t,s].forEach(x=>x.addEventListener('input',render));</script></body></html>"""
     (OUT / "index.html").write_text(html, "utf-8")
 
 if __name__ == "__main__":
