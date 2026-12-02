@@ -1,0 +1,54 @@
+name: A股全行业估值监控
+
+on:
+  schedule:
+    - cron: "30 8 * * 1-5" # 北京时间 16:30，收盘后
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: valuation-pages
+  cancel-in-progress: false
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install "akshare>=1.16,<2" "pandas>=2.2,<3"
+      - name: 采集行业估值并生成 HTML
+        run: python scripts/valuation/collect_valuation.py
+      - name: 保存每日历史快照
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/valuation_history.json site/valuation/
+          if ! git diff --cached --quiet; then
+            git commit -m "data: update A-share sector valuation snapshot"
+            git push
+          fi
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: 上传完整站点
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: 发布 GitHub Pages
+        uses: actions/deploy-pages@v4
