@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A-share sector valuation monitor. Missing vendor fields stay null; never fabricate valuation history."""
 from __future__ import annotations
-import json, os, time, warnings
+import json, os, sys, time, warnings
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -111,6 +111,15 @@ def percentile(value, samples):
 
 def main():
     rows, errors, report_date, earnings_error = collect()
+    # Never replace a previously published report with an empty snapshot when a vendor is down/rate-limited.
+    if not rows:
+        print(json.dumps({
+            "status": "aborted_no_data",
+            "reason": "行业/概念板块估值均未采集成功；保留仓库中上一份有效报告，不发布空表。",
+            "errors_count": len(errors),
+            "errors": errors[:20],
+        }, ensure_ascii=False))
+        sys.exit(2)
     today = datetime.now().astimezone().strftime("%Y-%m-%d")
     history = json.loads(HISTORY.read_text("utf-8")) if HISTORY.exists() else {}
     # One point per board per trading day. Persist raw daily observations for future rolling percentiles.

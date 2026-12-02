@@ -1,6 +1,11 @@
 name: A股全行业估值监控
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/sector-valuation.yml"
+      - "scripts/valuation/**"
   schedule:
     - cron: "30 8 * * 1-5" # 北京时间 16:30，收盘后
   workflow_dispatch:
