@@ -43,10 +43,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/valuation_history.json site/valuation/
-          if ! git diff --cached --quiet; then
-            git commit -m "data: update A-share sector valuation snapshot"
-            git push
+
+          if git diff --cached --quiet; then
+            echo "估值数据没有变化，无需提交。"
+            exit 0
           fi
+
+          git commit -m "data: update A-share sector valuation snapshot"
+
+          # 先同步远程最新提交，再以 rebase 方式叠加本次快照提交。
+          # 不使用 force push，避免覆盖用户或其他工作流的提交。
+          git fetch origin master
+          git rebase origin/master
+          git push origin HEAD:master
       - name: 配置 GitHub Pages
         uses: actions/configure-pages@v5
         with:
