@@ -260,6 +260,36 @@ def percentile(value, samples):
     if value is None or len(vals) < 20: return None
     return round(100 * sum(x <= value for x in vals) / len(vals), 1)
 
+def monthly_history_percentile(board_name, metric, current_value, years, today):
+    """Compare today's board valuation with the same board's monthly history."""
+    path = OUT / "monthly_history.json"
+    if current_value is None or not path.exists():
+        return None
+    try:
+        payload = json.loads(path.read_text("utf-8"))
+        boards = payload.get("boards", {})
+        # The live industry list is the Shenwan primary-industry list in fallback mode.
+        points = boards.get(f"一级行业:{board_name}")
+        if not points:
+            points = boards.get(f"二级行业:{board_name}")
+        if not points:
+            return None
+        cutoff_year = int(today[:4]) - years
+        cutoff = f"{cutoff_year:04d}{today[4:]}"
+        values = []
+        for point in points:
+            date = str(point.get("date", "")).replace("-", "")
+            value = num(point.get(metric))
+            if len(date) == 8 and date >= cutoff and value is not None and value > 0:
+                values.append(value)
+        # Require at least half of the expected monthly observations.
+        if len(values) < years * 6:
+            return None
+        return round(100 * sum(x <= current_value for x in values) / len(values), 1)
+    except Exception as exc:
+        warnings.warn(f"monthly percentile unavailable for {board_name}/{metric}/{years}y: {exc}")
+        return None
+
 def main():
     rows, errors, report_date, earnings_error = collect()
     # Never replace a previously published report with an empty snapshot when a vendor is down/rate-limited.
@@ -280,10 +310,12 @@ def main():
         if not any(p.get("date") == today for p in points):
             points.append({k: row.get(k) for k in ("date", "pe_dynamic_median", "pb_median", "profit_yoy_median_pct", "revenue_yoy_median_pct")})
         points[:] = [p for p in points if p.get("date", "") >= (datetime.now().replace(year=datetime.now().year-10).strftime("%Y-%m-%d"))]
-        row["pe_percentile_5y"] = percentile(row["pe_dynamic_median"], [p.get("pe_dynamic_median") for p in points if p.get("date", "") >= f"{int(today[:4])-5}{today[4:]}"])
-        row["pe_percentile_10y"] = percentile(row["pe_dynamic_median"], [p.get("pe_dynamic_median") for p in points])
-        row["pb_percentile_5y"] = percentile(row["pb_median"], [p.get("pb_median") for p in points if p.get("date", "") >= f"{int(today[:4])-5}{today[4:]}"])
-        row["pb_percentile_10y"] = percentile(row["pb_median"], [p.get("pb_median") for p in points])
+        # Use the separately collected monthly Shenwan history, not the newly-created daily
+        # snapshot series. Otherwise these percentiles remain blank for years after deployment.
+        row["pe_percentile_5y"] = monthly_history_percentile(row["name"], "pe_ttm", row["pe_dynamic_median"], 5, today)
+        row["pe_percentile_10y"] = monthly_history_percentile(row["name"], "pe_ttm", row["pe_dynamic_median"], 10, today)
+        row["pb_percentile_5y"] = monthly_history_percentile(row["name"], "pb", row["pb_median"], 5, today)
+        row["pb_percentile_10y"] = monthly_history_percentile(row["name"], "pb", row["pb_median"], 10, today)
         # Signal requires both valuation and earnings observations; it is a screening flag, not an investment recommendation.
         p5 = row["pe_percentile_5y"] if row["pe_percentile_5y"] is not None else row["pb_percentile_5y"]
         profit = row["profit_yoy_median_pct"]
