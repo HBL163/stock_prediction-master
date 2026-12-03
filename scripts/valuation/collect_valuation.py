@@ -191,16 +191,6 @@ def collect():
                 if code_col is None:
                     raise RuntimeError(f"成分股代码字段缺失: {list(df.columns)}")
                 pe_vals, pb_vals, profit_vals, revenue_vals = [], [], [], []
-                def find_col(candidates):
-                    return next((col for col in df.columns if any(key in str(col) for key in candidates)), None)
-                name_col = find_col(["名称"])
-                price_col = find_col(["最新价", "现价"])
-                change_col = find_col(["涨跌幅"])
-                amount_col = find_col(["成交额"])
-                turnover_col = find_col(["换手率"])
-                market_cap_col = find_col(["总市值"])
-                volume_col = find_col(["成交量"])
-                stock_details = []
                 for _, r in df.iterrows():
                     code = str(r[code_col]).split(".")[0].zfill(6)
                     pe = num(r[pe_col]) if pe_col else None
@@ -210,20 +200,6 @@ def collect():
                     f = earnings.get(code, {})
                     if f.get("profit_yoy_pct") is not None: profit_vals.append(f["profit_yoy_pct"])
                     if f.get("revenue_yoy_pct") is not None: revenue_vals.append(f["revenue_yoy_pct"])
-                    if not code.startswith("__SW_"):
-                        stock_details.append({
-                            "code": code,
-                            "name": str(r[name_col]) if name_col and pd.notna(r[name_col]) else "",
-                            "price": num(r[price_col]) if price_col else None,
-                            "change_pct": num(r[change_col]) if change_col else None,
-                            "amount": num(r[amount_col]) if amount_col else None,
-                            "turnover_pct": num(r[turnover_col]) if turnover_col else None,
-                            "market_cap": num(r[market_cap_col]) if market_cap_col else None,
-                            "volume": num(r[volume_col]) if volume_col else None,
-                            "pe": pe, "pb": pb,
-                            "profit_yoy_pct": f.get("profit_yoy_pct"),
-                            "revenue_yoy_pct": f.get("revenue_yoy_pct"),
-                        })
                 rows.append({
                     "date": now.strftime("%Y-%m-%d"), "type": kind, "category": label,
                     "name": name, "constituents": int(num(df.iloc[0].get("成份个数")) or len(df)),
@@ -234,7 +210,6 @@ def collect():
                     "profit_yoy_median_pct": round(float(pd.Series(profit_vals).median()), 2) if profit_vals else None,
                     "revenue_yoy_median_pct": round(float(pd.Series(revenue_vals).median()), 2) if revenue_vals else None,
                     "earnings_coverage": len(profit_vals), "pe_coverage": len(pe_vals), "pb_coverage": len(pb_vals),
-                    "stocks": stock_details,
                 })
             except Exception as e:
                 errors.append(f"{label}/{name}: {type(e).__name__}: {e}")
@@ -293,7 +268,7 @@ def main():
         "source": "多源：东方财富板块成分股（主源）；东方财富不可用时，行业板块降级为申万/乐咕乐股直接披露估值。概念板块暂无口径一致的备用估值源，失败时明确记为缺口。"
     }
     (OUT / "valuation.json").write_text(json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False, indent=2), "utf-8")
-    (OUT / "valuation.csv").write_text(pd.DataFrame([{k: v for k, v in row.items() if k != "stocks"} for row in rows]).to_csv(index=False), "utf-8-sig")
+    (OUT / "valuation.csv").write_text(pd.DataFrame(rows).to_csv(index=False), "utf-8-sig")
     build_html(meta, rows)
     print(json.dumps(meta, ensure_ascii=False))
 
@@ -301,22 +276,22 @@ def build_html(meta, rows):
     data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
     esc = lambda s: str(s or "—").replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
     body = "".join(
-        "<tr><td>"+esc(r["category"])+"</td><td>"+esc(r["name"])+"</td><td>"+esc(r["source"])+"</td><td>"+esc(r["valuation_method"])+"</td><td>"+esc(r["pe_dynamic_median"])+"</td><td>"+esc(r["pe_percentile_5y"])+"</td><td>"+esc(r["pe_percentile_10y"])+"</td><td>"+esc(r["pb_median"])+"</td><td>"+esc(r["pb_percentile_5y"])+"</td><td>"+esc(r["profit_yoy_median_pct"])+"</td><td>"+esc(r["revenue_yoy_median_pct"])+"</td><td>"+esc(r["divergence"])+"</td><td><button onclick=\"showStocks("+str(i)+")\">查看成分股（"+str(len(r.get("stocks", [])))+"）</button></td></tr>"
-        for i, r in enumerate(rows))
+        "<tr><td>"+esc(r["category"])+"</td><td>"+esc(r["name"])+"</td><td>"+esc(r["source"])+"</td><td>"+esc(r["valuation_method"])+"</td><td>"+esc(r["pe_dynamic_median"])+"</td><td>"+esc(r["pe_percentile_5y"])+"</td><td>"+esc(r["pe_percentile_10y"])+"</td><td>"+esc(r["pb_median"])+"</td><td>"+esc(r["pb_percentile_5y"])+"</td><td>"+esc(r["profit_yoy_median_pct"])+"</td><td>"+esc(r["revenue_yoy_median_pct"])+"</td><td>"+esc(r["divergence"])+"</td></tr>"
+        for r in rows)
     html = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A股全行业估值监控</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--line:#26354b;--muted:#9aabc1;--txt:#e8eef7;--green:#49c99a;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}
 main{max-width:1500px;margin:auto;padding:28px 20px}h1{font-size:28px;margin:0}p,.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.num{font-size:25px;font-weight:700}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}input,select,button{background:var(--panel);color:var(--txt);border:1px solid var(--line);padding:10px;border-radius:8px;cursor:pointer}button:hover{border-color:var(--green)}.detail{display:none;margin:12px 0 22px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.detail h2{font-size:18px}.detail table{min-width:1100px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}input,select,button{background:var(--panel);color:var(--txt);border:1px solid var(--line);padding:10px;border-radius:8px;cursor:pointer}button:hover{border-color:var(--green)}
 .wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:1200px;background:var(--panel)}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#1a2940}tr:hover{background:#1a2940}.warning{border-left:3px solid #e0a84f;padding:12px;background:#211e19;border-radius:6px;margin:14px 0}
 </style></head><body><main><h1>A股全行业估值监控</h1><p>每日收盘后更新 · 行业板块 + 概念板块 · 估值与盈利背离筛查</p>
 <div class="cards"><div class="card"><div class="muted">有效板块记录</div><div class="num">""" + str(len(rows)) + """</div></div><div class="card"><div class="muted">采集日期</div><div class="num">""" + esc(meta["data_date"]) + """</div></div><div class="card"><div class="muted">财报期</div><div class="num">""" + esc(meta["earnings_report_period"]) + """</div></div><div class="card"><div class="muted">采集异常</div><div class="num">""" + str(meta["errors_count"]) + """</div></div></div>
 <div class="warning"><b>数据口径说明：</b>东方财富主源的PE/PB为成分股中位数，不等于严格的行业整体加权估值；东方财富行业接口故障时，行业数据降级为申万/乐咕乐股直接披露的行业TTM PE/PB，分类与估值口径不同，页面会标明来源和方法；不与东方财富成分股中位数混为一谈。5年/10年分位来自本工作流每日留存的真实估值快照，首次部署没有历史快照，样本不足时显示“—”，不会拿指数涨跌幅冒充估值历史。盈利同比为可匹配成分股财报数据的中位数。</div>
 <div class="controls"><input id="q" placeholder="搜索行业/概念"><select id="type"><option value="">全部板块</option><option value="行业板块">行业板块</option><option value="概念板块">概念板块</option></select><select id="sort"><option value="pe_percentile_5y">按5年PE分位</option><option value="pb_percentile_5y">按5年PB分位</option><option value="pe_dynamic_median">按PE</option><option value="profit_yoy_median_pct">按盈利同比</option></select></div>
-<div class="wrap"><table><thead><tr><th>分类</th><th>板块</th><th>数据来源</th><th>估值口径</th><th>动态PE/TTM PE</th><th>PE 5年分位</th><th>PE 10年分位</th><th>PB中位数</th><th>PB 5年分位</th><th>净利润同比中位数%</th><th>营收同比中位数%</th><th>估值/盈利信号</th><th>成分股明细</th></tr></thead><tbody id="rows">""" + body + """</tbody></table></div>
+<div class="wrap"><table><thead><tr><th>分类</th><th>板块</th><th>数据来源</th><th>估值口径</th><th>动态PE/TTM PE</th><th>PE 5年分位</th><th>PE 10年分位</th><th>PB中位数</th><th>PB 5年分位</th><th>净利润同比中位数%</th><th>营收同比中位数%</th><th>估值/盈利信号</th></tr></thead><tbody id="rows">""" + body + """</tbody></table></div>
 <p class="muted">数据生成时间：""" + esc(meta["generated_at"]) + """ · 数据来源：""" + esc(meta["source"]) + """</p><p><a href="valuation.csv">下载CSV</a> · <a href="valuation.json">查看JSON</a></p></main>
-<script>const all=""" + data + """;const q=document.getElementById('q'),t=document.getElementById('type'),s=document.getElementById('sort'),tb=document.getElementById('rows');function esc(v){return String(v??'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}function render(){let a=all.map((x,i)=>({...x,_i:i})).filter(x=>(!q.value||(x.name||'').includes(q.value))&&(!t.value||x.category===t.value));a.sort((x,y)=>(x[s.value]??1e99)-(y[s.value]??1e99));tb.innerHTML=a.map(x=>'<tr><td>'+esc(x.category)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.source)+'</td><td>'+esc(x.valuation_method)+'</td><td>'+esc(x.pe_dynamic_median)+'</td><td>'+esc(x.pe_percentile_5y)+'</td><td>'+esc(x.pe_percentile_10y)+'</td><td>'+esc(x.pb_median)+'</td><td>'+esc(x.pb_percentile_5y)+'</td><td>'+esc(x.profit_yoy_median_pct)+'</td><td>'+esc(x.revenue_yoy_median_pct)+'</td><td>'+esc(x.divergence)+'</td><td><button onclick="showStocks('+x._i+')">查看成分股（'+((x.stocks||[]).length)+'）</button></td></tr>').join('')}function showStocks(i){const x=all[i],d=document.getElementById('stockDetail');const stocks=x.stocks||[];d.style.display='block';d.innerHTML='<h2>'+esc(x.name)+' — 成分股明细（'+stocks.length+'只）</h2><div class="wrap"><table><thead><tr><th>代码</th><th>名称</th><th>最新价</th><th>涨跌幅%</th><th>成交额</th><th>换手率%</th><th>总市值</th><th>PE</th><th>PB</th><th>净利润同比%</th><th>营收同比%</th></tr></thead><tbody>'+stocks.map(z=>'<tr><td>'+esc(z.code)+'</td><td>'+esc(z.name)+'</td><td>'+esc(z.price)+'</td><td>'+esc(z.change_pct)+'</td><td>'+esc(z.amount)+'</td><td>'+esc(z.turnover_pct)+'</td><td>'+esc(z.market_cap)+'</td><td>'+esc(z.pe)+'</td><td>'+esc(z.pb)+'</td><td>'+esc(z.profit_yoy_pct)+'</td><td>'+esc(z.revenue_yoy_pct)+'</td></tr>').join('')+'</tbody></table></div>';d.scrollIntoView({behavior:'smooth',block:'start'})}[q,t,s].forEach(x=>x.addEventListener('input',render));</script></body></html>"""
+<script>const all=""" + data + """;const q=document.getElementById('q'),t=document.getElementById('type'),s=document.getElementById('sort'),tb=document.getElementById('rows');function esc(v){return String(v??'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}function render(){let a=all.filter(x=>(!q.value||(x.name||'').includes(q.value))&&(!t.value||x.category===t.value));a.sort((x,y)=>(x[s.value]??1e99)-(y[s.value]??1e99));tb.innerHTML=a.map(x=>'<tr><td>'+esc(x.category)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.source)+'</td><td>'+esc(x.valuation_method)+'</td><td>'+esc(x.pe_dynamic_median)+'</td><td>'+esc(x.pe_percentile_5y)+'</td><td>'+esc(x.pe_percentile_10y)+'</td><td>'+esc(x.pb_median)+'</td><td>'+esc(x.pb_percentile_5y)+'</td><td>'+esc(x.profit_yoy_median_pct)+'</td><td>'+esc(x.revenue_yoy_median_pct)+'</td><td>'+esc(x.divergence)+'</td></tr>').join('')}[q,t,s].forEach(x=>x.addEventListener('input',render));</script></body></html>"""
     (OUT / "index.html").write_text(html, "utf-8")
 
 if __name__ == "__main__":
