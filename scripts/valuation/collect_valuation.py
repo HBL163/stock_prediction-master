@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A-share sector valuation monitor. Missing vendor fields stay null; never fabricate valuation history."""
 from __future__ import annotations
-import json, os, sys, time, warnings
+import json, os, sys, time, warnings, random
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -34,7 +34,7 @@ def latest_report_date(now=None):
 def get_earnings():
     date = latest_report_date()
     try:
-        df = ak.stock_yjbb_em(date=date)
+        df = eastmoney_call(ak.stock_yjbb_em, date=date)
         code_col = next((c for c in df.columns if "代码" in str(c)), None)
         growth_col = next((c for c in df.columns if "净利润同比增长" in str(c)), None)
         revenue_col = next((c for c in df.columns if "营业总收入同比增长" in str(c) or "营业收入同比增长" in str(c)), None)
@@ -54,6 +54,42 @@ def get_earnings():
 # Shenwan industry valuation snapshot; never pretend the two classifications are identical.
 SW_INDUSTRY = None
 EASTMONEY_BLOCKED = False
+LAST_EASTMONEY_REQUEST = 0.0
+
+def eastmoney_call(fn, *args, **kwargs):
+    """Polite sequential requests with bounded exponential backoff; never bypass access controls."""
+    global LAST_EASTMONEY_REQUEST, EASTMONEY_BLOCKED
+    if EASTMONEY_BLOCKED:
+        raise RuntimeError("东方财富接口已触发熔断，本轮停止继续请求")
+    last_error = None
+    for attempt in range(4):
+        # Keep request volume low; add small jitter so scheduled runs do not hammer the endpoint.
+        wait = 2.0 + random.uniform(0.3, 1.2) - (time.monotonic() - LAST_EASTMONEY_REQUEST)
+        if wait > 0:
+            time.sleep(wait)
+        LAST_EASTMONEY_REQUEST = time.monotonic()
+        try:
+            result = fn(*args, **kwargs)
+            return result
+        except Exception as e:
+            last_error = e
+            msg = f"{type(e).__name__}: {e}".lower()
+            limited = any(k in msg for k in ("429", "too many requests", "频率", "访问频繁", "rate limit"))
+            transient = limited or any(k in msg for k in (
+                "502", "503", "504", "connection reset", "remote end closed",
+                "timed out", "timeout", "temporarily unavailable"
+            ))
+            if not transient:
+                raise
+            # 429 gets a longer cooldown; do not immediately retry a server refusal.
+            delay = (30, 60, 120)[attempt] if limited and attempt < 3 else (8, 20, 45)[attempt] if attempt < 3 else 0
+            if attempt == 3:
+                if limited:
+                    EASTMONEY_BLOCKED = True
+                break
+            print(f"[重试保护] {fn.__name__} 第{attempt + 1}次失败，{delay}秒后重试：{e}", file=sys.stderr)
+            time.sleep(delay)
+    raise RuntimeError(f"东方财富请求重试耗尽：{last_error}") from last_error
 
 def load_sw_industry():
     global SW_INDUSTRY
@@ -98,7 +134,7 @@ def get_board_names(kind):
     if not EASTMONEY_BLOCKED:
         try:
             fn = ak.stock_board_industry_name_em if kind == "industry" else ak.stock_board_concept_name_em
-            df = fn()
+            df = eastmoney_call(fn)
             col = next((c for c in df.columns if "板块名称" in str(c) or "名称" == str(c)), None)
             if col is None:
                 raise RuntimeError(f"{kind}板块名称字段缺失: {list(df.columns)}")
@@ -121,7 +157,7 @@ def get_constituents(kind, name):
     if not EASTMONEY_BLOCKED:
         try:
             fn = ak.stock_board_industry_cons_em if kind == "industry" else ak.stock_board_concept_cons_em
-            return fn(symbol=name)
+            return eastmoney_call(fn, symbol=name)
         except Exception as e:
             msg = f"{type(e).__name__}: {e}"
             if any(k in msg.lower() for k in ("rate", "429", "502", "connection reset", "remote end closed", "timed out")):
@@ -177,7 +213,7 @@ def collect():
                 })
             except Exception as e:
                 errors.append(f"{label}/{name}: {type(e).__name__}: {e}")
-            if i % 20 == 0: time.sleep(1)
+            # eastmoney_call() 已统一限速；此处不再额外批量突发请求。
     return rows, errors, report_date, earnings_error
 
 def percentile(value, samples):
