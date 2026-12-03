@@ -137,6 +137,19 @@ def sw_industry_row(name):
         "_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数"
     }])
 
+def ths_call(fn, **kwargs):
+    """Use Tonghuashun as an independent, sequential fallback; do not bypass rate limits."""
+    last_error = None
+    for attempt in range(2):
+        try:
+            time.sleep(1.5 + random.uniform(0.2, 0.8))
+            return fn(**kwargs)
+        except Exception as exc:
+            last_error = exc
+            if attempt == 0:
+                time.sleep(4)
+    raise RuntimeError(f"同花顺备用接口失败：{last_error}") from last_error
+
 def get_board_names(kind):
     global EASTMONEY_BLOCKED
     if not EASTMONEY_BLOCKED:
@@ -151,33 +164,75 @@ def get_board_names(kind):
             msg = f"{type(e).__name__}: {e}"
             if any(k in msg.lower() for k in ("rate", "429", "502", "connection reset", "remote end closed", "timed out")):
                 EASTMONEY_BLOCKED = True
-            if kind != "industry":
-                raise RuntimeError(f"东方财富概念板块列表不可用，且暂无口径一致的概念估值备用源: {msg}") from e
-            warnings.warn(f"东方财富行业列表不可用，切换申万行业估值: {msg}")
+            warnings.warn(f"东方财富{kind}板块列表不可用，尝试同花顺备用源: {msg}")
+    ths_name_fn = getattr(ak, "stock_board_industry_name_ths" if kind == "industry" else "stock_board_concept_name_ths", None)
+    if ths_name_fn is not None:
+        try:
+            df = ths_call(ths_name_fn)
+            col = next((c for c in df.columns if any(k in str(c) for k in ("行业名称", "概念名称", "板块名称", "名称"))), None)
+            if col is not None:
+                names = df[col].dropna().astype(str).drop_duplicates().tolist()
+                if names:
+                    return names
+        except Exception as e:
+            warnings.warn(f"同花顺{kind}板块列表不可用: {type(e).__name__}: {e}")
     if kind == "industry":
         sw = load_sw_industry()
         if not sw.empty and "行业名称" in sw.columns:
             return sw["行业名称"].dropna().astype(str).drop_duplicates().tolist()
-    raise RuntimeError(f"{kind}板块主数据源不可用，备用数据源也未返回有效数据")
+    raise RuntimeError(f"{kind}板块列表主源及备用源均不可用")
 
 def get_constituents(kind, name):
     global EASTMONEY_BLOCKED
     if not EASTMONEY_BLOCKED:
         try:
             fn = ak.stock_board_industry_cons_em if kind == "industry" else ak.stock_board_concept_cons_em
-            return eastmoney_call(fn, symbol=name)
+            df = eastmoney_call(fn, symbol=name)
+            if df is not None and not df.empty and any("代码" in str(col) for col in df.columns):
+                df = df.copy()
+                df["_source"] = "东方财富/AKShare"
+                df["_method"] = "东方财富板块成分股财务匹配；PE/PB取成分股中位数"
+                return df
+            raise RuntimeError("东方财富成分股接口返回空数据或缺少股票代码")
         except Exception as e:
             msg = f"{type(e).__name__}: {e}"
             if any(k in msg.lower() for k in ("rate", "429", "502", "connection reset", "remote end closed", "timed out")):
                 EASTMONEY_BLOCKED = True
-            if kind != "industry":
-                raise
-            warnings.warn(f"东方财富行业成分接口不可用，尝试申万行业估值: {name}: {msg}")
+            warnings.warn(f"东方财富{kind}成分接口不可用，切换同花顺: {name}: {msg}")
+    # Tonghuashun has independent constituent endpoints. Names/classification may differ
+    # from Eastmoney; the source is retained on every row so the page never mixes taxonomies silently.
+    ths_fn = getattr(ak, "stock_board_industry_cons_ths" if kind == "industry" else "stock_board_concept_cons_ths", None)
+    if ths_fn is not None:
+        try:
+            if kind == "industry":
+                df = ths_call(ths_fn, symbol=name)
+            else:
+                try:
+                    df = ths_call(ths_fn, symbol_code=name)
+                except TypeError:
+                    df = ths_call(ths_fn, symbol=name)
+            if df is not None and not df.empty:
+                df = df.copy()
+                rename = {}
+                for col in df.columns:
+                    s = str(col)
+                    if s in ("股票代码", "证券代码"): rename[col] = "代码"
+                    elif s in ("股票简称", "证券简称"): rename[col] = "名称"
+                    elif s in ("市盈率-动态", "市盈率(动态)", "动态市盈率"): rename[col] = "市盈率"
+                    elif s in ("市净率-动态", "市净率(动态)"): rename[col] = "市净率"
+                df.rename(columns=rename, inplace=True)
+                if any("代码" in str(col) for col in df.columns):
+                    df["_source"] = "同花顺/AKShare"
+                    df["_method"] = "同花顺板块成分股；按当前可获取成分匹配财报；PE/PB取成分股中位数（分类口径为同花顺）"
+                    return df
+        except Exception as e:
+            warnings.warn(f"同花顺{kind}成分接口失败 {name}: {type(e).__name__}: {e}")
     if kind == "industry":
+        # Board-level SW valuation rows are valuation-only and must never masquerade as constituents.
         fallback = sw_industry_row(name)
         if fallback is not None:
             return fallback
-    raise RuntimeError(f"{name}: 无可用备用估值数据")
+    raise RuntimeError(f"{name}: 东方财富与同花顺均未取得真实成分股明细")
 
 def collect():
     now = datetime.now().astimezone()
