@@ -39,6 +39,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install "akshare>=1.16,<2" "pandas>=2.2,<3"
       - name: 采集行业估值并生成 HTML
+        continue-on-error: true # 东方财富被限流时仍继续回补申万月度历史并发布已有页面
         run: python scripts/valuation/collect_valuation.py
       - name: 回补20年月度行业估值并生成历史图表
         run: python scripts/valuation/collect_monthly_history.py
