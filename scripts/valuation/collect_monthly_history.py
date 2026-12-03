@@ -89,6 +89,52 @@ def fetch_month(level, yyyymmdd):
     print(f"[申万月报失败] {level} {yyyymmdd}: {last}", file=sys.stderr)
     return None
 
+def fetch_concepts(history):
+    """Fetch monthly history for all current Eastmoney concept boards."""
+    names = ak.stock_board_concept_name_em()
+    if names is None or names.empty:
+        raise RuntimeError("东方财富概念板块列表为空")
+    name_col = next((x for x in ["板块名称", "概念名称", "名称"] if x in names.columns), None)
+    code_col = next((x for x in ["板块代码", "代码"] if x in names.columns), None)
+    if name_col is None:
+        raise RuntimeError(f"无法识别概念名称字段：{list(names.columns)}")
+    records = names[[name_col] + ([code_col] if code_col else [])].dropna(subset=[name_col])
+    boards = history.setdefault("boards", {})
+    failures = []
+    today = date.today().strftime("%Y%m%d")
+    for idx, row in records.iterrows():
+        name = str(row[name_col]).strip()
+        if not name or name == "nan": continue
+        key = f"概念板块:{name}"
+        latest = max((str(x.get("date", ""))[:7] for x in boards.get(key, [])), default="")
+        if latest == date.today().strftime("%Y-%m"): continue
+        last_error = None
+        for attempt in range(3):
+            try:
+                df = ak.stock_board_concept_hist_em(symbol=name, period="monthly", start_date="20000101", end_date=today, adjust="")
+                if df is None or df.empty: raise RuntimeError("概念历史行情为空")
+                dc = next((x for x in ["日期", "date", "交易日期"] if x in df.columns), None)
+                vc = next((x for x in ["收盘", "收盘价", "close"] if x in df.columns), None)
+                if dc is None or vc is None: raise RuntimeError(f"概念行情字段不完整：{list(df.columns)}")
+                points = []
+                for _, item in df.iterrows():
+                    dt = pd.to_datetime(item[dc], errors="coerce")
+                    close = pd.to_numeric(item[vc], errors="coerce")
+                    if pd.isna(dt) or pd.isna(close): continue
+                    points.append({"date": dt.strftime("%Y-%m-%d"), "name": name, "index_code": str(row[code_col]) if code_col else "", "pe_ttm": None, "pb": None, "index_close": round(float(close), 4), "level": "概念板块", "source": "东方财富概念板块月K历史行情"})
+                if not points: raise RuntimeError("概念历史行情没有有效月线")
+                boards[key] = sorted(points, key=lambda x: x["date"])
+                print(f"[概念月线] {name}: {len(points)}期")
+                break
+            except Exception as exc:
+                last_error = exc
+                if attempt < 2: time.sleep((3, 8)[attempt] + random.uniform(0.2, 1.2))
+        else:
+            failures.append(f"{name}: {type(last_error).__name__}: {last_error}")
+            print(f"[概念月线失败] {failures[-1]}", file=sys.stderr)
+        if (idx + 1) % 10 == 0: CACHE.write_text(json.dumps(history, ensure_ascii=False), "utf-8")
+        time.sleep(0.45 + random.uniform(0.1, 0.35))
+    return len(records), failures
 def main():
     history = load_history()
     dates = month_dates(history)
@@ -117,6 +163,9 @@ def main():
                 print(f"{level}: {idx}/{len(todo)} 已处理")
             time.sleep(1.1 + random.uniform(0.2, 0.7))
     CACHE.write_text(json.dumps(history, ensure_ascii=False), "utf-8")
+    concept_count, concept_failures = fetch_concepts(history)
+    failures.extend([f"概念/{x}" for x in concept_failures])
+    CACHE.write_text(json.dumps(history, ensure_ascii=False), "utf-8")
     # Expose compact monthly chart data as a Pages asset.
     years = [p.get("date", "")[:4] for points in history["boards"].values() for p in points if p.get("date")]
     history["meta"].update({
@@ -124,6 +173,8 @@ def main():
         "actual_first_year": min(years) if years else None,
         "actual_last_date": max((p.get("date", "") for pts in history["boards"].values() for p in pts), default=None),
         "boards_count": len(history["boards"]),
+        "concept_boards_seen": concept_count,
+        "concept_boards_collected": sum(1 for k in history["boards"] if k.startswith("概念板块:")),
         "failures": failures,
         "note": "申万一级/二级行业月报原始估值；概念板块不具备统一、可核验的20年历史估值序列，不以其他指数或当前成分股回填。空值代表源数据未披露。",
     })
@@ -138,7 +189,7 @@ def main():
     html = html.replace("</main>", """
 <section id="monthly-history" style="margin-top:32px;padding:18px;background:#131e30;border:1px solid #26354b;border-radius:12px">
 <h2 style="margin-top:0">申万行业历史曲线</h2>
-<p style="color:#9aabc1">选择申万一级或二级行业，查看月度 PE-TTM、PB 或指数收盘点位。只展示原始月报数据，不补造缺失月份。</p>
+<p style="color:#9aabc1">选择申万一级、二级行业或全部东方财富概念板块，查看月度 PE-TTM、PB 或指数收盘点位。概念板块只展示真实可得的月度指数点位；没有统一可靠历史估值的 PE/PB 留空。</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
 <select id="history-board" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px;min-width:240px"></select>
 <select id="history-metric" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px">
@@ -147,7 +198,7 @@ def main():
 </div>
 <div id="history-summary" style="color:#9aabc1;margin:8px 0"></div>
 <div id="history-chart" style="width:100%;overflow-x:auto"></div>
-<div style="color:#9aabc1;font-size:12px;margin-top:8px">每个点代表一个月度报告；数据来源：申万宏源研究月度指数分析。</div>
+<div style="color:#9aabc1;font-size:12px;margin-top:8px">每个点代表一个月度报告；数据来源：申万宏源研究月度指数分析；概念板块月线来自东方财富。概念 PE/PB 不作虚构补齐。</div>
 <div style="margin-top:28px;padding-top:18px;border-top:1px solid #26354b">
 <h2>行业龙头股财务曲线</h2>
 <p style="color:#9aabc1">按申万指数当前成分股权重选取前5只龙头股。选择股票及指标查看季度变化；应收账款为期末余额，扣非净利润和毛利率优先使用单季度财务指标。缺失值不补齐。</p>
@@ -215,7 +266,7 @@ def main():
   if(!hr.ok)throw new Error('申万月度历史数据文件加载失败');
   history=await hr.json(); if(fr.ok)financial=await fr.json();
   const boards=history.boards||{},names=Object.keys(boards).sort((a,b)=>a.localeCompare(b,'zh-CN'));
-  names.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k.replace(/^一级行业:/,'申万一级 · ').replace(/^二级行业:/,'申万二级 · ');board.appendChild(o)});
+  names.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k.replace(/^一级行业:/,'申万一级 · ').replace(/^二级行业:/,'申万二级 · ').replace(/^概念板块:/,'概念 · ');board.appendChild(o)});
   board.addEventListener('change',()=>{drawHistory();drawLeaders()});
   metric.addEventListener('change',drawHistory);
   stockSelect.addEventListener('change',drawLeaders);leaderMetric.addEventListener('change',drawLeaders);
