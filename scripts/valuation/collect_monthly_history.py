@@ -224,7 +224,7 @@ def main():
 })();
 </script>
 """
-    html = html.replace("</body>", js + "\\n</body>")
+    html = html.replace("</body>", js + "\n</body>")
     html_path.write_text(html, "utf-8")
 if __name__ == "__main__":
     main()
