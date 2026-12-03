@@ -52,10 +52,6 @@ def fetch_month(level, yyyymmdd):
                     "pe_ttm": val("市盈率"),
                     "pb": val("市净率"),
                     "index_close": val("收盘指数"),
-                    "change_pct": val("涨跌幅"),
-                    "turnover_pct": val("换手率"),
-                    "amount": val("成交量"),
-                    "dividend_yield": val("股息率"),
                     "level": level,
                 })
             return out
@@ -117,16 +113,23 @@ def main():
     html = html.replace("</main>", """
 <section id="monthly-history" style="margin-top:32px;padding:18px;background:#131e30;border:1px solid #26354b;border-radius:12px">
 <h2 style="margin-top:0">行业20年历史估值（月度）</h2>
-<p style="color:#9aabc1">申万一级/二级行业月报。选择板块查看 PE、PB、指数点位和月涨跌幅；概念板块没有可靠的统一20年估值历史，不做虚构补齐。</p>
+<p style="color:#9aabc1">申万一级/二级行业月报。选择板块查看 PE-TTM、PB 和指数收盘点位；下方单独筛选历史估值低于50分位的行业。概念板块没有可靠的统一20年估值历史，不做虚构补齐。</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
 <select id="history-board" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px;min-width:240px"></select>
 <select id="history-metric" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px">
-<option value="pe_ttm">PE-TTM</option><option value="pb">PB</option><option value="index_close">指数收盘点位</option><option value="change_pct">月涨跌幅%</option><option value="turnover_pct">换手率%</option>
+<option value="pe_ttm">PE-TTM</option><option value="pb">PB</option><option value="index_close">指数收盘点位</option>
 </select>
 </div>
 <div id="history-summary" style="color:#9aabc1;margin:8px 0"></div>
 <div id="history-chart" style="width:100%;overflow-x:auto"></div>
 <div style="color:#9aabc1;font-size:12px;margin-top:8px">每个点代表一个月度报告；横轴按月份排列。数据来源：申万宏源研究月度指数分析，实际可用起始年份以各板块数据为准。</div>
+<div style="margin-top:28px;padding-top:18px;border-top:1px solid #26354b">
+<h2>历史估值低于50分位的板块</h2>
+<p style="color:#9aabc1">按各板块可获得的月度历史 PE-TTM / PB 分别计算当前值在历史分布中的百分位；只列出低于50分位的板块。历史样本不足36个月的不参与排名，实际历史长度会显示。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+<div><h3>PE-TTM低于50分位</h3><div id="pe-cheap-list"></div></div>
+<div><h3>PB低于50分位</h3><div id="pb-cheap-list"></div></div>
+</div></div>
 </section>
 """, 1)
     js = r"""
@@ -139,6 +142,21 @@ def main():
   const data=await resp.json(), boards=data.boards||{};
   const names=Object.keys(boards).sort((a,b)=>a.localeCompare(b,'zh-CN'));
   names.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k.replace(/^一级行业:/,'申万一级 · ').replace(/^二级行业:/,'申万二级 · ');board.appendChild(o)});
+  function percentile(values,current){return values.filter(v=>v<=current).length/values.length*100}
+  function renderCheap(metricId,targetId){
+   const rows=[];
+   Object.entries(boards).forEach(([name,raw])=>{
+    const pts=raw.filter(p=>p[metricId]!==null&&p[metricId]!==undefined).map(p=>Number(p[metricId])).filter(v=>Number.isFinite(v)&&v>0);
+    if(pts.length<36)return;
+    const current=pts[pts.length-1],pct=percentile(pts,current);
+    if(pct<50)rows.push({name,current,pct,n:pts.length,first:raw.find(p=>p[metricId]!==null&&p[metricId]!==undefined)?.date});
+   });
+   rows.sort((a,b)=>a.pct-b.pct);
+   const el=document.getElementById(targetId);
+   if(!rows.length){el.textContent='暂无满足条件且历史样本足够的板块';return}
+   el.innerHTML='<div style="overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:7px">板块</th><th style="text-align:right;padding:7px">当前值</th><th style="text-align:right;padding:7px">历史分位</th><th style="text-align:right;padding:7px">有效月数</th></tr></thead><tbody>'+rows.map(r=>'<tr><td style="padding:7px;border-top:1px solid #26354b">'+r.name.replace(/^一级行业:/,'申万一级 · ').replace(/^二级行业:/,'申万二级 · ')+'</td><td style="text-align:right;padding:7px;border-top:1px solid #26354b">'+r.current.toFixed(2)+'</td><td style="text-align:right;padding:7px;border-top:1px solid #26354b">'+r.pct.toFixed(1)+'%</td><td style="text-align:right;padding:7px;border-top:1px solid #26354b">'+r.n+'</td></tr>').join('')+'</tbody></table></div>';
+  }
+  renderCheap('pe_ttm','pe-cheap-list');renderCheap('pb','pb-cheap-list');
   function draw(){
    const points=(boards[board.value]||[]).filter(p=>p[metric.value]!==null&&p[metric.value]!==undefined);
    if(!points.length){host.textContent='该板块该指标暂无可用月度数据';summary.textContent='';return}
