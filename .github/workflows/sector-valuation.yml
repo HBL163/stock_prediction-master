@@ -56,11 +56,31 @@ jobs:
 
           git commit -m "data: update A-share sector valuation snapshot"
 
-          # 先同步远程最新提交，再以 rebase 方式叠加本次快照提交。
-          # 不使用 force push，避免覆盖用户或其他工作流的提交。
-          git fetch origin master
-          git rebase origin/master
-          git push origin HEAD:master
+          # 采集期间用户或其他工作流可能更新了 master，导致生成文件冲突。
+          # 本提交只包含自动生成的数据/页面文件；rebase 时优先保留本次新采集结果，
+          # 同时保留远程新增的代码和工作流修改。禁止 force push。
+          for attempt in 1 2 3 4 5; do
+            echo "同步并发布快照，第 ${attempt}/5 次尝试"
+            git fetch origin master
+
+            if ! git rebase -X theirs origin/master; then
+              echo "Rebase 失败，终止本次快照发布，避免错误覆盖远程内容。"
+              git rebase --abort || true
+              exit 1
+            fi
+
+            if git push origin HEAD:master; then
+              echo "快照已成功推送到 master。"
+              exit 0
+            fi
+
+            echo "远程 master 又有新提交，稍后重新同步。"
+            git rebase --abort || true
+            sleep $((attempt * 5))
+          done
+
+          echo "重试 5 次后仍无法推送快照。"
+          exit 1
       - name: 配置 GitHub Pages
         uses: actions/configure-pages@v5
         with:
