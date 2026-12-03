@@ -42,7 +42,10 @@ jobs:
         continue-on-error: true # 东方财富被限流时仍继续回补申万月度历史并发布已有页面
         run: python scripts/valuation/collect_valuation.py
       - name: 回补20年月度行业估值并生成历史图表
-        run: python scripts/valuation/collect_monthly_history.py
+        id: monthly_history
+        continue-on-error: true # 申万接口超时/限流时，不阻断当日估值页面发布
+        run: |
+          python scripts/valuation/collect_monthly_history.py
       - name: 保存每日历史快照
         run: |
           git config user.name "github-actions[bot]"
