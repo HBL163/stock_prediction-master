@@ -137,8 +137,8 @@ def main():
     html = html_path.read_text("utf-8")
     html = html.replace("</main>", """
 <section id="monthly-history" style="margin-top:32px;padding:18px;background:#131e30;border:1px solid #26354b;border-radius:12px">
-<h2 style="margin-top:0">行业20年历史估值（月度）</h2>
-<p style="color:#9aabc1">申万一级/二级行业月报。选择板块查看 PE-TTM、PB 和指数收盘点位；下方单独筛选历史估值低于50分位的行业。概念板块没有可靠的统一20年估值历史，不做虚构补齐。</p>
+<h2 style="margin-top:0">申万行业历史曲线</h2>
+<p style="color:#9aabc1">选择申万一级或二级行业，查看月度 PE-TTM、PB 或指数收盘点位。只展示原始月报数据，不补造缺失月份。</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
 <select id="history-board" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px;min-width:240px"></select>
 <select id="history-metric" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px">
@@ -147,14 +147,20 @@ def main():
 </div>
 <div id="history-summary" style="color:#9aabc1;margin:8px 0"></div>
 <div id="history-chart" style="width:100%;overflow-x:auto"></div>
-<div style="color:#9aabc1;font-size:12px;margin-top:8px">每个点代表一个月度报告；横轴按月份排列。数据来源：申万宏源研究月度指数分析，实际可用起始年份以各板块数据为准。</div>
+<div style="color:#9aabc1;font-size:12px;margin-top:8px">每个点代表一个月度报告；数据来源：申万宏源研究月度指数分析。</div>
 <div style="margin-top:28px;padding-top:18px;border-top:1px solid #26354b">
-<h2>历史估值低于50分位的板块</h2>
-<p style="color:#9aabc1">按各板块可获得的月度历史 PE-TTM / PB 分别计算当前值在历史分布中的百分位；只列出低于50分位的板块。历史样本不足36个月的不参与排名，实际历史长度会显示。</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
-<div><h3>PE-TTM低于50分位</h3><div id="pe-cheap-list"></div></div>
-<div><h3>PB低于50分位</h3><div id="pb-cheap-list"></div></div>
-</div></div>
+<h2>行业龙头股财务曲线</h2>
+<p style="color:#9aabc1">按申万指数当前成分股权重选取前5只龙头股。选择股票及指标查看季度变化；应收账款为期末余额，扣非净利润和毛利率优先使用单季度财务指标。缺失值不补齐。</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+<select id="leader-stock" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px;min-width:220px"></select>
+<select id="leader-metric" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px">
+<option value="accounts_receivable">应收账款</option><option value="adjusted_net_profit">扣非归母净利润</option><option value="gross_margin">毛利率</option>
+</select>
+</div>
+<div id="leader-summary" style="color:#9aabc1;margin:8px 0"></div>
+<div id="leader-chart" style="width:100%;overflow-x:auto"></div>
+<div style="color:#9aabc1;font-size:12px;margin-top:8px">数据来源：申万宏源研究指数成分股、东方财富财务指标及资产负债表（AKShare）。</div>
+</div>
 </section>
 """, 1)
     js = r"""
@@ -162,46 +168,63 @@ def main():
 (async function(){
  const board=document.getElementById('history-board'), metric=document.getElementById('history-metric');
  const host=document.getElementById('history-chart'), summary=document.getElementById('history-summary');
+ const stockSelect=document.getElementById('leader-stock'), leaderMetric=document.getElementById('leader-metric');
+ const leaderHost=document.getElementById('leader-chart'), leaderSummary=document.getElementById('leader-summary');
+ let history={}, financial={boards:{}};
+ function drawLine(target, rows, field, suffix, decimals){
+  const pts=rows.map(p=>({date:p.date,value:Number(p[field])})).filter(p=>Number.isFinite(p.value));
+  if(!pts.length){target.textContent='该指标暂无可用数据';return null}
+  const vals=pts.map(p=>p.value), min=Math.min(...vals),max=Math.max(...vals);
+  const w=Math.max(900,pts.length*7),h=280,L=72,R=18,T=18,B=42,iw=w-L-R,ih=h-T-B;
+  const x=i=>L+(pts.length===1?iw/2:i*iw/(pts.length-1)), y=v=>T+(max===min?0.5:(max-v)/(max-min))*ih;
+  const coords=pts.map((p,i)=>x(i).toFixed(1)+','+y(p.value).toFixed(1)).join(' ');
+  const grid=Array.from({length:6},(_,i)=>{const v=min+(max-min)*i/5,yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(w-R)+'" y2="'+yy+'" stroke="#26354b"/><text x="'+(L-8)+'" y="'+(yy+4)+'" fill="#9aabc1" text-anchor="end" font-size="11">'+v.toFixed(decimals)+suffix+'</text>'}).join('');
+  const step=Math.max(1,Math.floor(pts.length/8));
+  const labels=pts.filter((p,i)=>i%step===0||i===pts.length-1).map(p=>{const i=pts.indexOf(p);return '<text x="'+x(i)+'" y="'+(h-12)+'" fill="#9aabc1" text-anchor="middle" font-size="11">'+String(p.date).slice(0,7)+'</text>'}).join('');
+  target.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'" role="img">'+grid+'<polyline fill="none" stroke="#49c99a" stroke-width="2" points="'+coords+'"/>'+pts.map((p,i)=>'<circle cx="'+x(i)+'" cy="'+y(p.value)+'" r="2.5" fill="#49c99a"><title>'+p.date+' · '+p.value.toFixed(decimals)+suffix+'</title></circle>').join('')+labels+'</svg>';
+  return {pts,min,max};
+ }
+ function drawHistory(){
+  const rows=(history.boards||{})[board.value]||[];
+  const metricId=metric.value, points=rows.filter(p=>p[metricId]!==null&&p[metricId]!==undefined);
+  const result=drawLine(host,points,metricId,'',2);
+  if(!result){summary.textContent='';return}
+  const first=result.pts[0],last=result.pts[result.pts.length-1];
+  summary.textContent='有效月份：'+result.pts.length+' · 起始：'+first.date+' · 最新：'+last.date+' · 最新值：'+last.value.toFixed(2)+' · 历史区间：'+result.min.toFixed(2)+' — '+result.max.toFixed(2);
+ }
+ function drawLeaders(){
+  const entry=(financial.boards||{})[board.value];
+  const leaders=entry&&entry.leaders||[];
+  stockSelect.innerHTML='';
+  leaders.forEach(x=>{const o=document.createElement('option');o.value=x.code;o.textContent=x.name+'（'+x.code+'）';stockSelect.appendChild(o)});
+  if(!leaders.length){leaderHost.textContent='该行业暂无可核验的龙头股财务数据';leaderSummary.textContent='';return}
+  const item=(entry.stocks||{})[stockSelect.value];
+  if(!item||!item.points){leaderHost.textContent='该股票暂无可用财报历史';leaderSummary.textContent='';return}
+  const key=leaderMetric.value, rows=item.points.filter(p=>p[key]!==null&&p[key]!==undefined);
+  const suffix=key==='gross_margin'?'%':'';
+  const decimals=key==='gross_margin'?2:2;
+  const result=drawLine(leaderHost,rows,key,suffix,decimals);
+  if(!result){leaderSummary.textContent='';return}
+  const last=result.pts[result.pts.length-1];
+  const label=key==='accounts_receivable'?'应收账款期末余额':key==='adjusted_net_profit'?'扣非归母净利润（单季度）':'毛利率（单季度）';
+  const unit=key==='gross_margin'?'%':'元';
+  leaderSummary.textContent='股票：'+item.name+'（'+item.code+'） · 指标：'+label+' · 有效季度：'+result.pts.length+' · 最新报告期：'+last.date+' · 最新值：'+last.value.toLocaleString('zh-CN',{maximumFractionDigits:2})+unit;
+ }
  try{
-  const resp=await fetch('monthly_history.json'); if(!resp.ok) throw new Error('历史数据文件加载失败');
-  const data=await resp.json(), boards=data.boards||{};
-  const names=Object.keys(boards).sort((a,b)=>a.localeCompare(b,'zh-CN'));
+  const [hr,fr]=await Promise.all([fetch('monthly_history.json'),fetch('leader_financial_history.json')]);
+  if(!hr.ok)throw new Error('申万月度历史数据文件加载失败');
+  history=await hr.json(); if(fr.ok)financial=await fr.json();
+  const boards=history.boards||{},names=Object.keys(boards).sort((a,b)=>a.localeCompare(b,'zh-CN'));
   names.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k.replace(/^一级行业:/,'申万一级 · ').replace(/^二级行业:/,'申万二级 · ');board.appendChild(o)});
-  function percentile(values,current){return values.filter(v=>v<=current).length/values.length*100}
-  function renderCheap(metricId,targetId){
-   const rows=[];
-   Object.entries(boards).forEach(([name,raw])=>{
-    const pts=raw.filter(p=>p[metricId]!==null&&p[metricId]!==undefined).map(p=>Number(p[metricId])).filter(v=>Number.isFinite(v)&&v>0);
-    if(pts.length<36)return;
-    const current=pts[pts.length-1],pct=percentile(pts,current);
-    if(pct<50)rows.push({name,current,pct,n:pts.length,first:raw.find(p=>p[metricId]!==null&&p[metricId]!==undefined)?.date});
-   });
-   rows.sort((a,b)=>a.pct-b.pct);
-   const el=document.getElementById(targetId);
-   if(!rows.length){el.textContent='暂无满足条件且历史样本足够的板块';return}
-   el.innerHTML='<div style="overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:7px">板块</th><th style="text-align:right;padding:7px">当前值</th><th style="text-align:right;padding:7px">历史分位</th><th style="text-align:right;padding:7px">有效月数</th></tr></thead><tbody>'+rows.map(r=>'<tr><td style="padding:7px;border-top:1px solid #26354b">'+r.name.replace(/^一级行业:/,'申万一级 · ').replace(/^二级行业:/,'申万二级 · ')+'</td><td style="text-align:right;padding:7px;border-top:1px solid #26354b">'+r.current.toFixed(2)+'</td><td style="text-align:right;padding:7px;border-top:1px solid #26354b">'+r.pct.toFixed(1)+'%</td><td style="text-align:right;padding:7px;border-top:1px solid #26354b">'+r.n+'</td></tr>').join('')+'</tbody></table></div>';
-  }
-  renderCheap('pe_ttm','pe-cheap-list');renderCheap('pb','pb-cheap-list');
-  function draw(){
-   const points=(boards[board.value]||[]).filter(p=>p[metric.value]!==null&&p[metric.value]!==undefined);
-   if(!points.length){host.textContent='该板块该指标暂无可用月度数据';summary.textContent='';return}
-   const vals=points.map(p=>Number(p[metric.value])).filter(Number.isFinite), min=Math.min(...vals),max=Math.max(...vals);
-   const w=Math.max(900,points.length*5),h=280,L=58,R=18,T=18,B=42,iw=w-L-R,ih=h-T-B;
-   const y=v=>T+(max===min?0.5:(max-v)/(max-min))*ih, x=i=>L+(points.length===1?iw/2:i*iw/(points.length-1));
-   const coords=points.map((p,i)=>x(i).toFixed(1)+','+y(Number(p[metric.value])).toFixed(1)).join(' ');
-   const ticks=5, grid=Array.from({length:ticks+1},(_,i)=>{const v=min+(max-min)*i/ticks, yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(w-R)+'" y2="'+yy+'" stroke="#26354b"/><text x="'+(L-8)+'" y="'+(yy+4)+'" fill="#9aabc1" text-anchor="end" font-size="11">'+v.toFixed(2)+'</text>'}).join('');
-   const step=Math.max(1,Math.floor(points.length/8)), labels=points.filter((p,i)=>i%step===0||i===points.length-1).map(p=>{const i=points.indexOf(p);return '<text x="'+x(i)+'" y="'+(h-12)+'" fill="#9aabc1" text-anchor="middle" font-size="11">'+String(p.date).slice(0,7)+'</text>'}).join('');
-   host.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'" role="img">'+grid+'<polyline fill="none" stroke="#49c99a" stroke-width="2" points="'+coords+'"/>'+points.map((p,i)=>'<circle cx="'+x(i)+'" cy="'+y(Number(p[metric.value]))+'" r="2" fill="#49c99a"><title>'+p.date+' · '+Number(p[metric.value]).toFixed(2)+'</title></circle>').join('')+labels+'</svg>';
-   const latest=points[points.length-1], first=points[0];
-   summary.textContent='有效月份：'+points.length+' · 起始：'+first.date+' · 最新：'+latest.date+' · 最新值：'+Number(latest[metric.value]).toFixed(2)+' · 历史区间：'+min.toFixed(2)+' — '+max.toFixed(2);
-  }
-  board.addEventListener('change',draw);metric.addEventListener('change',draw); if(names.length)draw();
-  if(!names.length)host.textContent='暂无申万月度历史数据';
+  board.addEventListener('change',()=>{drawHistory();drawLeaders()});
+  metric.addEventListener('change',drawHistory);
+  stockSelect.addEventListener('change',drawLeaders);leaderMetric.addEventListener('change',drawLeaders);
+  if(names.length){drawHistory();drawLeaders()}else host.textContent='暂无申万月度历史数据';
  }catch(e){host.textContent='历史数据加载失败：'+e.message}
 })();
 </script>
 """
-    html = html.replace("</body>", js + "\n</body>")
+    html = html.replace("</body>", js + "\\n</body>")
     html_path.write_text(html, "utf-8")
 if __name__ == "__main__":
     main()
