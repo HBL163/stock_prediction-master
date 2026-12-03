@@ -23,12 +23,37 @@ def load_history():
             pass
     return {"meta": {}, "boards": {}}
 
-def month_dates():
-    df = ak.index_analysis_week_month_sw(symbol="month")
-    if df is None or df.empty or "date" not in df.columns:
-        raise RuntimeError("申万月报日期列表为空")
-    dates = pd.to_datetime(df["date"], errors="coerce").dropna()
-    return sorted({x.strftime("%Y%m%d") for x in dates if x.year >= START_YEAR})
+def month_dates(history):
+    # 申万接口偶发超时：有限重试，失败时优先使用已缓存月份，避免整条工作流中断。
+    last = None
+    for attempt in range(4):
+        try:
+            df = ak.index_analysis_week_month_sw(symbol="month")
+            if df is None or df.empty or "date" not in df.columns:
+                raise RuntimeError("申万月报日期列表为空")
+            dates = pd.to_datetime(df["date"], errors="coerce").dropna()
+            result = sorted({x.strftime("%Y%m%d") for x in dates if x.year >= START_YEAR})
+            if result:
+                return result
+            raise RuntimeError("申万月报日期列表没有有效日期")
+        except Exception as e:
+            last = e
+            if attempt < 3:
+                delay = (8, 20, 40)[attempt] + random.uniform(0.5, 2)
+                print(f"[申万日期列表重试] {e}; {delay:.1f}s", file=sys.stderr)
+                time.sleep(delay)
+    cached = set()
+    for months in history.get("meta", {}).get("completed_months", {}).values():
+        cached.update(str(x) for x in months)
+    for points in history.get("boards", {}).values():
+        for point in points:
+            raw = str(point.get("date", "")).replace("-", "")
+            if len(raw) >= 8 and raw[:4].isdigit() and int(raw[:4]) >= START_YEAR:
+                cached.add(raw[:8])
+    if cached:
+        print(f"[申万日期列表不可用] {last}; 使用缓存月份 {len(cached)} 个，本次跳过新增月份", file=sys.stderr)
+        return sorted(cached)
+    raise RuntimeError(f"申万日期列表连续失败且无可用缓存：{last}")
 
 def fetch_month(level, yyyymmdd):
     last = None
@@ -66,7 +91,7 @@ def fetch_month(level, yyyymmdd):
 
 def main():
     history = load_history()
-    dates = month_dates()
+    dates = month_dates(history)
     # Batch monthly reports return all sector rows in one call per classification/month.
     # Persist after each month so an interrupted first backfill can resume safely.
     failures = []
