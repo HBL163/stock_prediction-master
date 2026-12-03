@@ -102,12 +102,12 @@ def fetch_concepts(history):
     boards = history.setdefault("boards", {})
     failures = []
     today = date.today().strftime("%Y%m%d")
+    fetched_today = history.setdefault("meta", {}).setdefault("concept_updated", {})
     for idx, row in records.iterrows():
         name = str(row[name_col]).strip()
         if not name or name == "nan": continue
         key = f"概念板块:{name}"
-        latest = max((str(x.get("date", ""))[:7] for x in boards.get(key, [])), default="")
-        if latest == date.today().strftime("%Y-%m"): continue
+        if fetched_today.get(name) == date.today().isoformat(): continue
         last_error = None
         for attempt in range(3):
             try:
@@ -124,6 +124,7 @@ def fetch_concepts(history):
                     points.append({"date": dt.strftime("%Y-%m-%d"), "name": name, "index_code": str(row[code_col]) if code_col else "", "pe_ttm": None, "pb": None, "index_close": round(float(close), 4), "level": "概念板块", "source": "东方财富概念板块月K历史行情"})
                 if not points: raise RuntimeError("概念历史行情没有有效月线")
                 boards[key] = sorted(points, key=lambda x: x["date"])
+                fetched_today[name] = date.today().isoformat()
                 print(f"[概念月线] {name}: {len(points)}期")
                 break
             except Exception as exc:
