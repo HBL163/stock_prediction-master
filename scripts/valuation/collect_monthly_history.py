@@ -200,14 +200,14 @@ def main():
   if(!leaders.length){leaderHost.textContent='该行业暂无可核验的龙头股财务数据';leaderSummary.textContent='';return}
   const item=(entry.stocks||{})[stockSelect.value];
   if(!item||!item.points){leaderHost.textContent='该股票暂无可用财报历史';leaderSummary.textContent='';return}
-  const key=leaderMetric.value, rows=item.points.filter(p=>p[key]!==null&&p[key]!==undefined);
-  const suffix=key==='gross_margin'?'%':'';
-  const decimals=key==='gross_margin'?2:2;
-  const result=drawLine(leaderHost,rows,key,suffix,decimals);
+  const key=leaderMetric.value, scale=key==='gross_margin'?1:1e8;
+  const rows=item.points.filter(p=>p[key]!==null&&p[key]!==undefined).map(p=>({...p,chart_value:Number(p[key])/scale}));
+  const suffix=key==='gross_margin'?'%':'亿元';
+  const result=drawLine(leaderHost,rows,'chart_value',suffix,2);
   if(!result){leaderSummary.textContent='';return}
   const last=result.pts[result.pts.length-1];
   const label=key==='accounts_receivable'?'应收账款期末余额':key==='adjusted_net_profit'?'扣非归母净利润（单季度）':'毛利率（单季度）';
-  const unit=key==='gross_margin'?'%':'元';
+  const unit=key==='gross_margin'?'%':'亿元';
   leaderSummary.textContent='股票：'+item.name+'（'+item.code+'） · 指标：'+label+' · 有效季度：'+result.pts.length+' · 最新报告期：'+last.date+' · 最新值：'+last.value.toLocaleString('zh-CN',{maximumFractionDigits:2})+unit;
  }
  try{
