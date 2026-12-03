@@ -5,6 +5,7 @@ on:
     branches: [master]
     paths:
       - ".github/workflows/sector-valuation.yml"
+      - "scripts/valuation/collect_monthly_history.py"
       - "scripts/valuation/**"
   schedule:
     - cron: "30 8 * * 1-5" # 北京时间 16:30，收盘后
@@ -22,6 +23,7 @@ concurrency:
 jobs:
   collect-and-publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -38,11 +40,13 @@ jobs:
           pip install "akshare>=1.16,<2" "pandas>=2.2,<3"
       - name: 采集行业估值并生成 HTML
         run: python scripts/valuation/collect_valuation.py
+      - name: 回补20年月度行业估值并生成历史图表
+        run: python scripts/valuation/collect_monthly_history.py
       - name: 保存每日历史快照
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/valuation_history.json site/valuation/
+          git add data/valuation_history.json data/sw_monthly_history.json site/valuation/
 
           if git diff --cached --quiet; then
             echo "估值数据没有变化，无需提交。"
