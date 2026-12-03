@@ -143,6 +143,50 @@ def main():
                 print(f"[成分股失败] {level}:{name}: {type(exc).__name__}: {exc}")
             time.sleep(0.35)
 
+    # Include all Eastmoney concept boards. For concepts, define the five leaders as
+    # the largest current constituents by market capitalization when that field exists;
+    # otherwise retain the source ranking and disclose that it is not a historical ranking.
+    concept_fn = getattr(ak, "stock_board_concept_name_em", None)
+    if concept_fn:
+        try:
+            concepts = concept_fn()
+            concept_name_col = find_col(concepts, ["板块名称", "概念名称", "名称"])
+            if concept_name_col:
+                for _, row in concepts.iterrows():
+                    concept_name = str(row[concept_name_col]).strip()
+                    if not concept_name or concept_name == "nan": continue
+                    try:
+                        members = ak.stock_board_concept_cons_em(symbol=concept_name)
+                        if members is None or members.empty: continue
+                        ccol = find_col(members, ["代码", "证券代码", "股票代码"])
+                        ncol = find_col(members, ["名称", "证券名称", "股票简称"])
+                        capcol = find_col(members, ["总市值", "总市值(元)", "市值"])
+                        rankcol = find_col(members, ["序号", "排名"])
+                        if ccol is None: continue
+                        members = members.copy()
+                        members["_code"] = members[ccol].map(clean_code)
+                        if capcol:
+                            members["_rank"] = members[capcol].map(to_num)
+                            members = members.sort_values("_rank", ascending=False, na_position="last")
+                            basis = "当前成分股总市值前5名"
+                        elif rankcol:
+                            members["_rank"] = members[rankcol].map(to_num)
+                            members = members.sort_values("_rank", ascending=True, na_position="last")
+                            basis = "数据源当前排序前5名（非市值排名）"
+                        else:
+                            basis = "数据源返回顺序前5名（非市值排名）"
+                        members = members[members["_code"] != ""].drop_duplicates("_code").head(5)
+                        leaders = []
+                        for _, m in members.iterrows():
+                            code = m["_code"]
+                            stock_name = str(m[ncol]) if ncol and pd.notna(m[ncol]) else code
+                            leaders.append({"code": code, "name": stock_name, "selection_basis": basis})
+                        if leaders: boards[f"概念板块:{concept_name}"] = leaders
+                    except Exception as exc:
+                        print(f"[概念成分股失败] {concept_name}: {type(exc).__name__}: {exc}")
+                    time.sleep(0.35)
+        except Exception as exc:
+            print(f"[概念列表失败] {type(exc).__name__}: {exc}")
     unique = {}
     for leaders in boards.values():
         for item in leaders: unique[item["code"]] = item["name"]
@@ -164,8 +208,8 @@ def main():
 
     result = {"meta": {
         "generated_at": now.isoformat(), "boards": len(boards), "stocks": len(unique),
-        "selection": "申万行业指数当前成分股中按申万官方最新权重排序前5名；权重缺失时按源返回顺序",
-        "source": "申万宏源研究指数成分股；东方财富财务指标及资产负债表（AKShare）",
+        "selection": "申万行业按申万官方最新权重前5名；概念板块按当前成分股总市值前5名，市值字段缺失时按数据源排名/返回顺序。概念成分股为当前快照，不代表历史时点成分。",
+        "source": "申万宏源研究行业成分股、东方财富概念成分股；东方财富财务指标及资产负债表（AKShare）",
         "note": "季度指标只取真实披露字段；缺失值留空。应收账款为报告期末余额，扣非净利润和毛利率优先取单季度指标。"
     }, "boards": {}}
     for key, leaders in boards.items():
