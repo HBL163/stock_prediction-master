@@ -210,19 +210,20 @@ def collect():
                     f = earnings.get(code, {})
                     if f.get("profit_yoy_pct") is not None: profit_vals.append(f["profit_yoy_pct"])
                     if f.get("revenue_yoy_pct") is not None: revenue_vals.append(f["revenue_yoy_pct"])
-                    stock_details.append({
-                        "code": code,
-                        "name": str(r[name_col]) if name_col and pd.notna(r[name_col]) else "",
-                        "price": num(r[price_col]) if price_col else None,
-                        "change_pct": num(r[change_col]) if change_col else None,
-                        "amount": num(r[amount_col]) if amount_col else None,
-                        "turnover_pct": num(r[turnover_col]) if turnover_col else None,
-                        "market_cap": num(r[market_cap_col]) if market_cap_col else None,
-                        "volume": num(r[volume_col]) if volume_col else None,
-                        "pe": pe, "pb": pb,
-                        "profit_yoy_pct": f.get("profit_yoy_pct"),
-                        "revenue_yoy_pct": f.get("revenue_yoy_pct"),
-                    })
+                    if not code.startswith("__SW_"):
+                        stock_details.append({
+                            "code": code,
+                            "name": str(r[name_col]) if name_col and pd.notna(r[name_col]) else "",
+                            "price": num(r[price_col]) if price_col else None,
+                            "change_pct": num(r[change_col]) if change_col else None,
+                            "amount": num(r[amount_col]) if amount_col else None,
+                            "turnover_pct": num(r[turnover_col]) if turnover_col else None,
+                            "market_cap": num(r[market_cap_col]) if market_cap_col else None,
+                            "volume": num(r[volume_col]) if volume_col else None,
+                            "pe": pe, "pb": pb,
+                            "profit_yoy_pct": f.get("profit_yoy_pct"),
+                            "revenue_yoy_pct": f.get("revenue_yoy_pct"),
+                        })
                 rows.append({
                     "date": now.strftime("%Y-%m-%d"), "type": kind, "category": label,
                     "name": name, "constituents": int(num(df.iloc[0].get("成份个数")) or len(df)),
