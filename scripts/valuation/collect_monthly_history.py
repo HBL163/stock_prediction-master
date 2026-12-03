@@ -188,7 +188,7 @@ def main():
     html = html_path.read_text("utf-8")
     html = html.replace("</main>", """
 <section id="monthly-history" style="margin-top:32px;padding:18px;background:#131e30;border:1px solid #26354b;border-radius:12px">
-<h2 style="margin-top:0">申万行业历史曲线</h2>
+<h2 style="margin-top:0">申万行业与概念板块历史曲线</h2>
 <p style="color:#9aabc1">选择申万一级、二级行业或全部东方财富概念板块，查看月度 PE-TTM、PB 或指数收盘点位。概念板块只展示真实可得的月度指数点位；没有统一可靠历史估值的 PE/PB 留空。</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
 <select id="history-board" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px;min-width:240px"></select>
@@ -201,7 +201,7 @@ def main():
 <div style="color:#9aabc1;font-size:12px;margin-top:8px">每个点代表一个月度报告；数据来源：申万宏源研究月度指数分析；概念板块月线来自东方财富。概念 PE/PB 不作虚构补齐。</div>
 <div style="margin-top:28px;padding-top:18px;border-top:1px solid #26354b">
 <h2>行业龙头股财务曲线</h2>
-<p style="color:#9aabc1">按申万指数当前成分股权重选取前5只龙头股。选择股票及指标查看季度变化；应收账款为期末余额，扣非净利润和毛利率优先使用单季度财务指标。缺失值不补齐。</p>
+<p style="color:#9aabc1">申万行业按官方权重选前5只；概念板块按当前成分股总市值选前5只（市值缺失时标注数据源排序）。选择股票及指标查看季度变化；应收账款为期末余额，扣非净利润和毛利率优先使用单季度财务指标。缺失值不补齐。</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
 <select id="leader-stock" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px;min-width:220px"></select>
 <select id="leader-metric" style="background:#0b1220;color:#e8eef7;padding:9px;border:1px solid #26354b;border-radius:7px">
@@ -237,7 +237,13 @@ def main():
  }
  function drawHistory(){
   const rows=(history.boards||{})[board.value]||[];
-  const metricId=metric.value, points=rows.filter(p=>p[metricId]!==null&&p[metricId]!==undefined);
+  const metricId=metric.value;
+  if(board.value.startsWith('概念板块:') && metricId!=='index_close'){
+   host.textContent='概念板块没有统一、可核验的历史 PE-TTM / PB 序列；这里只展示真实可得的指数收盘点位，不用其他口径补齐。';
+   summary.textContent='概念板块历史估值：暂无统一可靠数据';
+   return;
+  }
+  const points=rows.filter(p=>p[metricId]!==null&&p[metricId]!==undefined);
   const result=drawLine(host,points,metricId,'',2);
   if(!result){summary.textContent='';return}
   const first=result.pts[0],last=result.pts[result.pts.length-1];
