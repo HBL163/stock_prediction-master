@@ -20,7 +20,10 @@ def load_json(path, default):
     except Exception: return default
 
 def clean_code(v):
-    raw = str(v or "").strip()\n    if raw.endswith(".0"): raw = raw[:-2]\n    s = re.sub(r"\D", "", raw)
+    raw = str(v or "").strip()
+    if raw.endswith(".0"):
+        raw = raw[:-2]
+    s = re.sub(r"\D", "", raw)
     return s.zfill(6) if s else ""
 
 def date_col(df):
