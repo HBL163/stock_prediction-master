@@ -50,16 +50,90 @@ def get_earnings():
     except Exception as e:
         return {}, date, f"{type(e).__name__}: {e}"
 
+# Eastmoney is the primary source. When it is unavailable, use a separately-labelled
+# Shenwan industry valuation snapshot; never pretend the two classifications are identical.
+SW_INDUSTRY = None
+EASTMONEY_BLOCKED = False
+
+def load_sw_industry():
+    global SW_INDUSTRY
+    if SW_INDUSTRY is not None:
+        return SW_INDUSTRY
+    frames = []
+    for fn_name in ("index_first_info_sw", "index_second_info_sw"):
+        fn = getattr(ak, fn_name, None)
+        if fn is None:
+            continue
+        try:
+            part = fn()
+            if part is not None and not part.empty:
+                part = part.copy()
+                part["SW层级"] = "申万一级" if fn_name == "index_first_info_sw" else "申万二级"
+                frames.append(part)
+        except Exception as e:
+            warnings.warn(f"{fn_name} fallback unavailable: {type(e).__name__}: {e}")
+    SW_INDUSTRY = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+    return SW_INDUSTRY
+
+def sw_industry_row(name):
+    df = load_sw_industry()
+    if df.empty or "行业名称" not in df.columns:
+        return None
+    hit = df[df["行业名称"].astype(str) == str(name)]
+    if hit.empty:
+        return None
+    r = hit.iloc[0]
+    # One synthetic observation carries official board-level values, not a constituent-level sample.
+    return pd.DataFrame([{
+        "代码": "__SW_BOARD_LEVEL__",
+        "市盈率": num(r.get("TTM(滚动)市盈率")),
+        "市净率": num(r.get("市净率")),
+        "成份个数": num(r.get("成份个数")),
+        "_source": "申万宏源研究/乐咕乐股（申万行业估值）",
+        "_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数"
+    }])
+
 def get_board_names(kind):
-    fn = ak.stock_board_industry_name_em if kind == "industry" else ak.stock_board_concept_name_em
-    df = fn()
-    col = next((c for c in df.columns if "板块名称" in str(c) or "名称" == str(c)), None)
-    if col is None: raise RuntimeError(f"{kind}板块名称字段缺失: {list(df.columns)}")
-    return [str(x) for x in df[col].dropna().tolist()]
+    global EASTMONEY_BLOCKED
+    if not EASTMONEY_BLOCKED:
+        try:
+            fn = ak.stock_board_industry_name_em if kind == "industry" else ak.stock_board_concept_name_em
+            df = fn()
+            col = next((c for c in df.columns if "板块名称" in str(c) or "名称" == str(c)), None)
+            if col is None:
+                raise RuntimeError(f"{kind}板块名称字段缺失: {list(df.columns)}")
+            return [str(x) for x in df[col].dropna().tolist()]
+        except Exception as e:
+            msg = f"{type(e).__name__}: {e}"
+            if any(k in msg.lower() for k in ("rate", "429", "502", "connection reset", "remote end closed", "timed out")):
+                EASTMONEY_BLOCKED = True
+            if kind != "industry":
+                raise RuntimeError(f"东方财富概念板块列表不可用，且暂无口径一致的概念估值备用源: {msg}") from e
+            warnings.warn(f"东方财富行业列表不可用，切换申万行业估值: {msg}")
+    if kind == "industry":
+        sw = load_sw_industry()
+        if not sw.empty and "行业名称" in sw.columns:
+            return sw["行业名称"].dropna().astype(str).drop_duplicates().tolist()
+    raise RuntimeError(f"{kind}板块主数据源不可用，备用数据源也未返回有效数据")
 
 def get_constituents(kind, name):
-    fn = ak.stock_board_industry_cons_em if kind == "industry" else ak.stock_board_concept_cons_em
-    return fn(symbol=name)
+    global EASTMONEY_BLOCKED
+    if not EASTMONEY_BLOCKED:
+        try:
+            fn = ak.stock_board_industry_cons_em if kind == "industry" else ak.stock_board_concept_cons_em
+            return fn(symbol=name)
+        except Exception as e:
+            msg = f"{type(e).__name__}: {e}"
+            if any(k in msg.lower() for k in ("rate", "429", "502", "connection reset", "remote end closed", "timed out")):
+                EASTMONEY_BLOCKED = True
+            if kind != "industry":
+                raise
+            warnings.warn(f"东方财富行业成分接口不可用，尝试申万行业估值: {name}: {msg}")
+    if kind == "industry":
+        fallback = sw_industry_row(name)
+        if fallback is not None:
+            return fallback
+    raise RuntimeError(f"{name}: 无可用备用估值数据")
 
 def collect():
     now = datetime.now().astimezone()
@@ -92,7 +166,9 @@ def collect():
                     if f.get("revenue_yoy_pct") is not None: revenue_vals.append(f["revenue_yoy_pct"])
                 rows.append({
                     "date": now.strftime("%Y-%m-%d"), "type": kind, "category": label,
-                    "name": name, "constituents": int(len(df)),
+                    "name": name, "constituents": int(num(df.iloc[0].get("成份个数")) or len(df)),
+                    "source": str(df.iloc[0].get("_source", "东方财富/AKShare")),
+                    "valuation_method": str(df.iloc[0].get("_method", "成分股PE/PB中位数；不等同行业加权估值")),
                     "pe_dynamic_median": round(float(pd.Series(pe_vals).median()), 2) if pe_vals else None,
                     "pb_median": round(float(pd.Series(pb_vals).median()), 2) if pb_vals else None,
                     "profit_yoy_median_pct": round(float(pd.Series(profit_vals).median()), 2) if profit_vals else None,
@@ -153,7 +229,7 @@ def main():
         "rows": len(rows), "errors_count": len(errors),
         "history_note": "5年/10年分位仅在本工作流积累到足够历史观测后计算；首次运行不会伪造历史分位。当前本地采样不足20期时显示为空。",
         "earnings_error": earnings_error, "errors": errors[:80],
-        "source": "AKShare / 东方财富公开板块成分股及财报数据；不同接口字段和可用性可能变化。"
+        "source": "多源：东方财富板块成分股（主源）；东方财富不可用时，行业板块降级为申万/乐咕乐股直接披露估值。概念板块暂无口径一致的备用估值源，失败时明确记为缺口。"
     }
     (OUT / "valuation.json").write_text(json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False, indent=2), "utf-8")
     (OUT / "valuation.csv").write_text(pd.DataFrame(rows).to_csv(index=False), "utf-8-sig")
@@ -164,7 +240,7 @@ def build_html(meta, rows):
     data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
     esc = lambda s: str(s or "—").replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
     body = "".join(
-        "<tr><td>"+esc(r["category"])+"</td><td>"+esc(r["name"])+"</td><td>"+esc(r["pe_dynamic_median"])+"</td><td>"+esc(r["pe_percentile_5y"])+"</td><td>"+esc(r["pe_percentile_10y"])+"</td><td>"+esc(r["pb_median"])+"</td><td>"+esc(r["pb_percentile_5y"])+"</td><td>"+esc(r["profit_yoy_median_pct"])+"</td><td>"+esc(r["revenue_yoy_median_pct"])+"</td><td>"+esc(r["divergence"])+"</td></tr>"
+        "<tr><td>"+esc(r["category"])+"</td><td>"+esc(r["name"])+"</td><td>"+esc(r["source"])+"</td><td>"+esc(r["valuation_method"])+"</td><td>"+esc(r["pe_dynamic_median"])+"</td><td>"+esc(r["pe_percentile_5y"])+"</td><td>"+esc(r["pe_percentile_10y"])+"</td><td>"+esc(r["pb_median"])+"</td><td>"+esc(r["pb_percentile_5y"])+"</td><td>"+esc(r["profit_yoy_median_pct"])+"</td><td>"+esc(r["revenue_yoy_median_pct"])+"</td><td>"+esc(r["divergence"])+"</td></tr>"
         for r in rows)
     html = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A股全行业估值监控</title>
 <style>
@@ -175,11 +251,11 @@ main{max-width:1500px;margin:auto;padding:28px 20px}h1{font-size:28px;margin:0}p
 .wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:1200px;background:var(--panel)}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#1a2940}tr:hover{background:#1a2940}.warning{border-left:3px solid #e0a84f;padding:12px;background:#211e19;border-radius:6px;margin:14px 0}
 </style></head><body><main><h1>A股全行业估值监控</h1><p>每日收盘后更新 · 行业板块 + 概念板块 · 估值与盈利背离筛查</p>
 <div class="cards"><div class="card"><div class="muted">有效板块记录</div><div class="num">""" + str(len(rows)) + """</div></div><div class="card"><div class="muted">采集日期</div><div class="num">""" + esc(meta["data_date"]) + """</div></div><div class="card"><div class="muted">财报期</div><div class="num">""" + esc(meta["earnings_report_period"]) + """</div></div><div class="card"><div class="muted">采集异常</div><div class="num">""" + str(meta["errors_count"]) + """</div></div></div>
-<div class="warning"><b>数据口径说明：</b>PE/PB为成分股中位数，不等于严格的行业整体加权估值；当前分类来自东方财富行业/概念板块，不冒称申万一级/二级。5年/10年分位来自本工作流每日留存的真实估值快照，首次部署没有历史快照，样本不足时显示“—”，不会拿指数涨跌幅冒充估值历史。盈利同比为可匹配成分股财报数据的中位数。</div>
+<div class="warning"><b>数据口径说明：</b>东方财富主源的PE/PB为成分股中位数，不等于严格的行业整体加权估值；东方财富行业接口故障时，行业数据降级为申万/乐咕乐股直接披露的行业TTM PE/PB，分类与估值口径不同，页面会标明来源和方法；不与东方财富成分股中位数混为一谈。5年/10年分位来自本工作流每日留存的真实估值快照，首次部署没有历史快照，样本不足时显示“—”，不会拿指数涨跌幅冒充估值历史。盈利同比为可匹配成分股财报数据的中位数。</div>
 <div class="controls"><input id="q" placeholder="搜索行业/概念"><select id="type"><option value="">全部板块</option><option value="行业板块">行业板块</option><option value="概念板块">概念板块</option></select><select id="sort"><option value="pe_percentile_5y">按5年PE分位</option><option value="pb_percentile_5y">按5年PB分位</option><option value="pe_dynamic_median">按PE</option><option value="profit_yoy_median_pct">按盈利同比</option></select></div>
-<div class="wrap"><table><thead><tr><th>分类</th><th>板块</th><th>动态PE中位数</th><th>PE 5年分位</th><th>PE 10年分位</th><th>PB中位数</th><th>PB 5年分位</th><th>净利润同比中位数%</th><th>营收同比中位数%</th><th>估值/盈利信号</th></tr></thead><tbody id="rows">""" + body + """</tbody></table></div>
+<div class="wrap"><table><thead><tr><th>分类</th><th>板块</th><th>数据来源</th><th>估值口径</th><th>动态PE/TTM PE</th><th>PE 5年分位</th><th>PE 10年分位</th><th>PB中位数</th><th>PB 5年分位</th><th>净利润同比中位数%</th><th>营收同比中位数%</th><th>估值/盈利信号</th></tr></thead><tbody id="rows">""" + body + """</tbody></table></div>
 <p class="muted">数据生成时间：""" + esc(meta["generated_at"]) + """ · 数据来源：""" + esc(meta["source"]) + """</p><p><a href="valuation.csv">下载CSV</a> · <a href="valuation.json">查看JSON</a></p></main>
-<script>const all=""" + data + """;const q=document.getElementById('q'),t=document.getElementById('type'),s=document.getElementById('sort'),tb=document.getElementById('rows');function render(){let a=all.filter(x=>(!q.value||(x.name||'').includes(q.value))&&(!t.value||x.category===t.value));a.sort((x,y)=>(x[s.value]??1e99)-(y[s.value]??1e99));tb.innerHTML=a.map(x=>'<tr><td>'+x.category+'</td><td>'+x.name+'</td><td>'+(x.pe_dynamic_median??'—')+'</td><td>'+(x.pe_percentile_5y??'—')+'</td><td>'+(x.pe_percentile_10y??'—')+'</td><td>'+(x.pb_median??'—')+'</td><td>'+(x.pb_percentile_5y??'—')+'</td><td>'+(x.profit_yoy_median_pct??'—')+'</td><td>'+(x.revenue_yoy_median_pct??'—')+'</td><td>'+x.divergence+'</td></tr>').join('')}[q,t,s].forEach(x=>x.addEventListener('input',render));</script></body></html>"""
+<script>const all=""" + data + """;const q=document.getElementById('q'),t=document.getElementById('type'),s=document.getElementById('sort'),tb=document.getElementById('rows');function render(){let a=all.filter(x=>(!q.value||(x.name||'').includes(q.value))&&(!t.value||x.category===t.value));a.sort((x,y)=>(x[s.value]??1e99)-(y[s.value]??1e99));tb.innerHTML=a.map(x=>'<tr><td>'+x.category+'</td><td>'+x.name+'</td><td>'+(x.source??'—')+'</td><td>'+(x.valuation_method??'—')+'</td><td>'+(x.pe_dynamic_median??'—')+'</td><td>'+(x.pe_percentile_5y??'—')+'</td><td>'+(x.pe_percentile_10y??'—')+'</td><td>'+(x.pb_median??'—')+'</td><td>'+(x.pb_percentile_5y??'—')+'</td><td>'+(x.profit_yoy_median_pct??'—')+'</td><td>'+(x.revenue_yoy_median_pct??'—')+'</td><td>'+x.divergence+'</td></tr>').join('')}[q,t,s].forEach(x=>x.addEventListener('input',render));</script></body></html>"""
     (OUT / "index.html").write_text(html, "utf-8")
 
 if __name__ == "__main__":
