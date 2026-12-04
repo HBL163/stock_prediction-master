@@ -82,9 +82,13 @@ def fetch_month(level, yyyymmdd):
             return out
         except Exception as e:
             last = e
+            # 申万接口对部分早期月份会稳定抛出 KeyError('发布日期')，无需重复请求。
+            if isinstance(e, KeyError) and "发布日期" in str(e):
+                print(f"[申万月报跳过] {level} {yyyymmdd}: 源端缺少发布日期字段，保留为未完成月份", file=sys.stderr)
+                return None
             if attempt < 3:
                 delay = (5, 15, 30)[attempt] + random.uniform(0.5, 2)
-                print(f"[申万月报重试] {level} {yyyymmdd}: {e}; {delay:.1f}s", file=sys.stderr)
+                print(f"[申万月报重试] {level} {yyyymmdd}: {type(e).__name__}: {e}; {delay:.1f}s", file=sys.stderr)
                 time.sleep(delay)
     print(f"[申万月报失败] {level} {yyyymmdd}: {last}", file=sys.stderr)
     return None
@@ -108,14 +112,30 @@ def fetch_concepts(history):
                 print(f"[概念列表重试 {attempt + 1}/5] {type(exc).__name__}: {exc}; {delay:.1f}s", file=sys.stderr)
                 time.sleep(delay)
     if names is None or names.empty:
+        # 同花顺作为独立备用清单源；行情数据仍明确标注东方财富来源，不混淆口径。
+        ths_fn = getattr(ak, "stock_board_concept_name_ths", None)
+        if ths_fn is not None:
+            try:
+                ths_names = ths_fn()
+                ths_col = next((x for x in ["概念名称", "板块名称", "名称"] if x in ths_names.columns), None) if ths_names is not None else None
+                if ths_col:
+                    values = ths_names[ths_col].dropna().astype(str).str.strip().drop_duplicates().tolist()
+                    if values:
+                        print(f"[概念列表备用] 使用同花顺清单 {len(values)} 个", file=sys.stderr)
+                        names = pd.DataFrame({"板块名称": values})
+            except Exception as exc:
+                print(f"[概念列表备用失败] {type(exc).__name__}: {exc}", file=sys.stderr)
+    if names is None or names.empty:
         cached_names = sorted({
             key.split(":", 1)[1] for key in history.get("boards", {})
             if key.startswith("概念板块:") and ":" in key
         })
-        if not cached_names:
-            raise RuntimeError(f"东方财富概念列表连续失败且无历史缓存：{list_error}")
-        print(f"[概念列表降级] 接口不可用，使用缓存中的 {len(cached_names)} 个概念板块继续更新；本次无法发现新增概念。", file=sys.stderr)
-        names = pd.DataFrame({"板块名称": cached_names})
+        if cached_names:
+            print(f"[概念列表降级] 使用缓存中的 {len(cached_names)} 个概念板块", file=sys.stderr)
+            names = pd.DataFrame({"板块名称": cached_names})
+        else:
+            print(f"[概念列表不可用] 东方财富、同花顺及缓存均不可用，跳过概念更新：{list_error}", file=sys.stderr)
+            return 0, [f"概念板块清单不可用：{list_error}"]
     name_col = next((x for x in ["板块名称", "概念名称", "名称"] if x in names.columns), None)
     code_col = next((x for x in ["板块代码", "代码"] if x in names.columns), None)
     if name_col is None:
@@ -145,7 +165,10 @@ def fetch_concepts(history):
                     if pd.isna(dt) or pd.isna(close): continue
                     points.append({"date": dt.strftime("%Y-%m-%d"), "name": name, "index_code": str(row[code_col]) if code_col else "", "pe_ttm": None, "pb": None, "index_close": round(float(close), 4), "level": "概念板块", "source": "东方财富概念板块月K历史行情"})
                 if not points: raise RuntimeError("概念历史行情没有有效月线")
-                boards[key] = sorted(points, key=lambda x: x["date"])
+                # 合并增量，避免不完整响应覆盖已有历史。
+                existing = {p.get("date"): p for p in boards.get(key, []) if p.get("date")}
+                existing.update({p["date"]: p for p in points})
+                boards[key] = sorted(existing.values(), key=lambda x: x.get("date", ""))
                 fetched_today[name] = date.today().isoformat()
                 print(f"[概念月线] {name}: {len(points)}期")
                 break
