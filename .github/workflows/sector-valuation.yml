@@ -8,6 +8,7 @@ on:
       - "scripts/valuation/collect_monthly_history.py"
       - "scripts/valuation/**"
       - "site/valuation/index.html"
+      - "site/index.html"
       - "dashboard/valuation/index.html"
   schedule:
     - cron: "30 8 * * 1-5" # 北京时间 16:30，收盘后
