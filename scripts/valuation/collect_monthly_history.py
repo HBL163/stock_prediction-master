@@ -91,9 +91,31 @@ def fetch_month(level, yyyymmdd):
 
 def fetch_concepts(history):
     """Fetch monthly history for all current Eastmoney concept boards."""
-    names = ak.stock_board_concept_name_em()
+    # 东方财富概念列表接口经常出现 502/限流。重试后优先用本地历史缓存续跑，
+    # 不允许列表接口一次失败就让整段概念历史采集直接退出。
+    names = None
+    list_error = None
+    for attempt in range(5):
+        try:
+            names = ak.stock_board_concept_name_em()
+            if names is None or names.empty:
+                raise RuntimeError("东方财富概念板块列表为空")
+            break
+        except Exception as exc:
+            list_error = exc
+            if attempt < 4:
+                delay = (5, 15, 30, 60)[attempt] + random.uniform(0.5, 2)
+                print(f"[概念列表重试 {attempt + 1}/5] {type(exc).__name__}: {exc}; {delay:.1f}s", file=sys.stderr)
+                time.sleep(delay)
     if names is None or names.empty:
-        raise RuntimeError("东方财富概念板块列表为空")
+        cached_names = sorted({
+            key.split(":", 1)[1] for key in history.get("boards", {})
+            if key.startswith("概念板块:") and ":" in key
+        })
+        if not cached_names:
+            raise RuntimeError(f"东方财富概念列表连续失败且无历史缓存：{list_error}")
+        print(f"[概念列表降级] 接口不可用，使用缓存中的 {len(cached_names)} 个概念板块继续更新；本次无法发现新增概念。", file=sys.stderr)
+        names = pd.DataFrame({"板块名称": cached_names})
     name_col = next((x for x in ["板块名称", "概念名称", "名称"] if x in names.columns), None)
     code_col = next((x for x in ["板块代码", "代码"] if x in names.columns), None)
     if name_col is None:
