@@ -6,6 +6,13 @@
       "pb_median": 1.81,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 33.2,
+      "pb_median": 1.82,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:基础化工": [
@@ -13,6 +20,13 @@
       "date": "2026-12-03",
       "pe_dynamic_median": 18.07,
       "pb_median": 1.95,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 18.32,
+      "pb_median": 1.98,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
     }
@@ -24,6 +38,13 @@
       "pb_median": 0.91,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 20.0,
+      "pb_median": 0.9,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:有色金属": [
@@ -31,6 +52,13 @@
       "date": "2026-12-03",
       "pe_dynamic_median": 12.0,
       "pb_median": 2.37,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 12.1,
+      "pb_median": 2.4,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
     }
@@ -42,6 +70,13 @@
       "pb_median": 5.5,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 32.81,
+      "pb_median": 5.44,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:汽车": [
@@ -49,6 +84,13 @@
       "date": "2026-12-03",
       "pe_dynamic_median": 21.16,
       "pb_median": 1.78,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 21.07,
+      "pb_median": 1.77,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
     }
@@ -60,12 +102,26 @@
       "pb_median": 2.38,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 16.08,
+      "pb_median": 2.36,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:食品饮料": [
     {
       "date": "2026-12-03",
       "pe_dynamic_median": 22.44,
+      "pb_median": 3.82,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 22.47,
       "pb_median": 3.82,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
@@ -78,12 +134,26 @@
       "pb_median": 1.65,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 19.72,
+      "pb_median": 1.67,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:轻工制造": [
     {
       "date": "2026-12-03",
       "pe_dynamic_median": 21.08,
+      "pb_median": 1.8,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 21.16,
       "pb_median": 1.8,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
@@ -96,12 +166,26 @@
       "pb_median": 2.53,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 25.52,
+      "pb_median": 2.54,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:公用事业": [
     {
       "date": "2026-12-03",
       "pe_dynamic_median": 22.75,
+      "pb_median": 1.68,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 22.77,
       "pb_median": 1.68,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
@@ -114,6 +198,13 @@
       "pb_median": 1.19,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 13.25,
+      "pb_median": 1.18,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:房地产": [
@@ -121,6 +212,13 @@
       "date": "2026-12-03",
       "pe_dynamic_median": 6.66,
       "pb_median": 0.73,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 6.78,
+      "pb_median": 0.74,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
     }
@@ -132,12 +230,26 @@
       "pb_median": 1.63,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 19.37,
+      "pb_median": 1.62,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:社会服务": [
     {
       "date": "2026-12-03",
       "pe_dynamic_median": 27.86,
+      "pb_median": 2.19,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 27.82,
       "pb_median": 2.19,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
@@ -150,12 +262,26 @@
       "pb_median": 0.75,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 7.88,
+      "pb_median": 0.74,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:非银金融": [
     {
       "date": "2026-12-03",
       "pe_dynamic_median": 11.31,
+      "pb_median": 1.13,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 11.28,
       "pb_median": 1.13,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
@@ -168,6 +294,13 @@
       "pb_median": 2.66,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 51.84,
+      "pb_median": 2.73,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:建筑材料": [
@@ -177,11 +310,25 @@
       "pb_median": 1.58,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 23.53,
+      "pb_median": 1.6,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:建筑装饰": [
     {
       "date": "2026-12-03",
+      "pe_dynamic_median": 10.6,
+      "pb_median": 0.57,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
       "pe_dynamic_median": 10.6,
       "pb_median": 0.57,
       "profit_yoy_median_pct": null,
@@ -195,12 +342,26 @@
       "pb_median": 2.33,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 20.17,
+      "pb_median": 2.33,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:机械设备": [
     {
       "date": "2026-12-03",
       "pe_dynamic_median": 31.62,
+      "pb_median": 2.71,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 31.63,
       "pb_median": 2.71,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
@@ -213,6 +374,13 @@
       "pb_median": 3.13,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 43.72,
+      "pb_median": 3.12,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:计算机": [
@@ -220,6 +388,13 @@
       "date": "2026-12-03",
       "pe_dynamic_median": 36.62,
       "pb_median": 3.57,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 37.02,
+      "pb_median": 3.61,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
     }
@@ -231,12 +406,26 @@
       "pb_median": 1.89,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 23.04,
+      "pb_median": 1.87,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:通信": [
     {
       "date": "2026-12-03",
       "pe_dynamic_median": 23.16,
+      "pb_median": 2.26,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 23.14,
       "pb_median": 2.26,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
@@ -249,6 +438,13 @@
       "pb_median": 1.77,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 15.7,
+      "pb_median": 1.77,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:石油石化": [
@@ -256,6 +452,13 @@
       "date": "2026-12-03",
       "pe_dynamic_median": 12.21,
       "pb_median": 1.36,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 12.14,
+      "pb_median": 1.35,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
     }
@@ -267,6 +470,13 @@
       "pb_median": 1.2,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 16.04,
+      "pb_median": 1.21,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
     }
   ],
   "industry:美容护理": [
@@ -274,6 +484,13 @@
       "date": "2026-12-03",
       "pe_dynamic_median": 23.99,
       "pb_median": 2.14,
+      "profit_yoy_median_pct": null,
+      "revenue_yoy_median_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "pe_dynamic_median": 23.87,
+      "pb_median": 2.13,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null
     }
