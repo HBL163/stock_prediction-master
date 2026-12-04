@@ -145,7 +145,10 @@ def fetch_concepts(history):
     failures = []
     today = date.today().strftime("%Y%m%d")
     fetched_today = history.setdefault("meta", {}).setdefault("concept_updated", {})
+    history_source_blocked = False
     for idx, row in records.iterrows():
+        if history_source_blocked:
+            break
         name = str(row[name_col]).strip()
         if not name or name == "nan": continue
         key = f"概念板块:{name}"
@@ -174,10 +177,18 @@ def fetch_concepts(history):
                 break
             except Exception as exc:
                 last_error = exc
+                message = str(exc).lower()
+                if any(token in message for token in ("502", "503", "504", "429", "timed out", "timeout", "connection reset")):
+                    history_source_blocked = True
+                    break
                 if attempt < 2: time.sleep((3, 8)[attempt] + random.uniform(0.2, 1.2))
         else:
             failures.append(f"{name}: {type(last_error).__name__}: {last_error}")
             print(f"[概念月线失败] {failures[-1]}", file=sys.stderr)
+        if history_source_blocked:
+            failures.append(f"{name}: 东方财富历史行情接口触发熔断，停止本轮后续请求并保留缓存")
+            print("[概念行情熔断] 检测到服务端错误/限流，停止继续请求，避免长时间重复失败。", file=sys.stderr)
+            break
         if (idx + 1) % 10 == 0: CACHE.write_text(json.dumps(history, ensure_ascii=False), "utf-8")
         time.sleep(0.45 + random.uniform(0.1, 0.35))
     return len(records), failures
