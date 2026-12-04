@@ -8,6 +8,7 @@ on:
       - "scripts/valuation/collect_monthly_history.py"
       - "scripts/valuation/**"
       - "site/valuation/index.html"
+      - "dashboard/valuation/index.html"
   schedule:
     - cron: "30 8 * * 1-5" # 北京时间 16:30，收盘后
   workflow_dispatch:
@@ -50,6 +51,10 @@ jobs:
         continue-on-error: true # 申万接口超时/限流时，不阻断当日估值页面发布
         run: |
           python scripts/valuation/collect_monthly_history.py
+      - name: 安装最终估值监控前端
+        run: |
+          mkdir -p site/valuation
+          cp dashboard/valuation/index.html site/valuation/index.html
       - name: 保存每日历史快照
         run: |
           git config user.name "github-actions[bot]"
