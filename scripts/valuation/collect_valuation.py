@@ -292,7 +292,8 @@ def collect():
                     })
                 rows.append({
                     "date": now.strftime("%Y-%m-%d"), "type": kind, "category": label,
-                    "name": name, "constituents": int(num(df.iloc[0].get("成份个数")) or len(df)),
+                    "name": name, "collection_status": "success",
+                    "constituents": int(num(df.iloc[0].get("成份个数")) or len(df)),
                     "source": str(df.iloc[0].get("_source", "东方财富/AKShare")),
                     "valuation_method": str(df.iloc[0].get("_method", "成分股PE/PB中位数；不等同行业加权估值")),
                     "pe_dynamic_median": round(float(pd.Series(pe_vals).median()), 2) if pe_vals else None,
@@ -306,7 +307,23 @@ def collect():
                     "leader_stocks": sorted(leader_stocks, key=lambda x: (x["revenue_100m"] is not None, x["revenue_100m"] or 0), reverse=True)
                 })
             except Exception as e:
-                errors.append(f"{label}/{name}: {type(e).__name__}: {e}")
+                message = f"{type(e).__name__}: {e}"
+                errors.append(f"{label}/{name}: {message}")
+                # Preserve every discovered board in the published universe, even when
+                # its valuation/constituent endpoint fails. Nulls are intentional, not zero.
+                rows.append({
+                    "date": now.strftime("%Y-%m-%d"), "type": kind, "category": label,
+                    "name": name, "constituents": None,
+                    "source": "待补采/接口失败",
+                    "valuation_method": "本轮未取得可核验成分股或估值数据；不填充虚假值",
+                    "pe_dynamic_median": None, "pb_median": None,
+                    "profit_yoy_median_pct": None, "revenue_yoy_median_pct": None,
+                    "earnings_coverage": 0, "pe_coverage": 0, "pb_coverage": 0,
+                    "sector_revenue_100m": None, "sector_net_profit_100m": None,
+                    "revenue_financial_coverage": 0, "profit_financial_coverage": 0,
+                    "leader_stocks": [], "collection_status": "failed",
+                    "collection_error": message
+                })
             # eastmoney_call() 已统一限速；此处不再额外批量突发请求。
     return rows, errors, report_date, earnings_error
 
@@ -389,6 +406,13 @@ def main():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "data_date": today, "earnings_report_period": report_date,
         "rows": len(rows), "errors_count": len(errors),
+        "universe": {
+            "industry_discovered": sum(1 for x in rows if x.get("type") == "industry"),
+            "concept_discovered": sum(1 for x in rows if x.get("type") == "concept"),
+            "success": sum(1 for x in rows if x.get("collection_status") == "success"),
+            "failed_or_pending": sum(1 for x in rows if x.get("collection_status") != "success"),
+            "coverage_pct": round(100 * sum(1 for x in rows if x.get("collection_status") == "success") / len(rows), 1) if rows else 0
+        },
         "history_note": "5年/10年分位仅在本工作流积累到足够历史观测后计算；首次运行不会伪造历史分位。当前本地采样不足20期时显示为空。",
         "earnings_error": earnings_error, "errors": errors[:80],
         "source": "多源：东方财富板块成分股（主源）；东方财富不可用时，行业板块降级为申万/乐咕乐股直接披露估值。概念板块暂无口径一致的备用估值源，失败时明确记为缺口。"
