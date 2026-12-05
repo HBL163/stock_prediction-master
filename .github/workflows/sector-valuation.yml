@@ -47,6 +47,9 @@ jobs:
       - name: 建立行业、概念、指数三大板块目录
         continue-on-error: true
         run: python scripts/valuation/collect_board_universe.py
+      - name: 增量采集同花顺行业和概念最近45天日线
+        continue-on-error: true
+        run: python scripts/valuation/collect_ths_board_history.py
       - name: 增量采集指数板块最近45天日线
         continue-on-error: true
         run: python scripts/valuation/collect_index_history.py
@@ -66,7 +69,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/valuation_history.json data/sw_monthly_history.json data/leader_financial_cache.json data/index_daily_history.json site/valuation/
+          git add data/valuation_history.json data/sw_monthly_history.json data/leader_financial_cache.json data/index_daily_history.json data/ths_board_history.json site/valuation/
 
           if git diff --cached --quiet; then
             echo "估值数据没有变化，无需提交。"
