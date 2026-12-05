@@ -160,6 +160,24 @@ def ths_call(fn, **kwargs):
 
 def get_board_names(kind):
     global EASTMONEY_BLOCKED
+    # Use the just-built Tonghuashun catalog first. This avoids a second, independent
+    # board-list request failing after the catalog step succeeded (a major cause of
+    # concept boards disappearing from valuation.json).
+    category = "行业板块" if kind == "industry" else "概念板块"
+    catalog_path = OUT / "board_universe.json"
+    try:
+        if catalog_path.exists():
+            catalog = json.loads(catalog_path.read_text("utf-8"))
+            catalog_names = list(dict.fromkeys(
+                str(item.get("name", "")).strip()
+                for item in catalog.get("boards", [])
+                if item.get("category") == category and str(item.get("name", "")).strip()
+            ))
+            if catalog_names:
+                print(f"[板块目录] 使用本轮同花顺目录：{category} {len(catalog_names)}个")
+                return catalog_names
+    except Exception as exc:
+        warnings.warn(f"读取同花顺板块目录失败，回退实时接口：{type(exc).__name__}: {exc}")
     if not EASTMONEY_BLOCKED:
         try:
             fn = ak.stock_board_industry_name_em if kind == "industry" else ak.stock_board_concept_name_em
