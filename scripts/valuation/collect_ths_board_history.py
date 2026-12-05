@@ -19,7 +19,7 @@ def load(p,d):
 
 def main():
     cat=load(CATALOG,{"boards":[]}); state=load(CACHE,{"boards":{},"meta":{"cursor":0}})
-    all_boards=[b for b in cat.get("boards",[]) if b.get("source") in ("同花顺行业","同花顺概念")]
+    all_boards=[b for b in cat.get("boards",[]) if b.get("source") == "同花顺"]
     # De-duplicate provider rows, preserving the exact THS taxonomy.
     unique={}
     for b in all_boards:
