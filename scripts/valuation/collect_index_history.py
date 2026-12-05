@@ -36,14 +36,32 @@ def main():
     end=date.today(); start=end-timedelta(days=45)
     start_s=start.strftime("%Y%m%d"); end_s=end.strftime("%Y%m%d")
     hist_fn=getattr(ak,"index_zh_a_hist",None)
-    if hist_fn is None:raise RuntimeError("当前 AKShare 缺少 index_zh_a_hist 接口")
+    em_fn=getattr(ak,"stock_zh_index_daily_em",None)
     boards=state.setdefault("boards",{}); failures=[]
+    if hist_fn is None and em_fn is None:
+        state["meta"]={"generated_at":pd.Timestamp.now(tz="Asia/Shanghai").isoformat(),
+                       "universe":len(candidates),"processed_this_run":0,
+                       "cursor":int(state.get("meta",{}).get("cursor",0)),
+                       "collected":sum(1 for x in boards.values() if x.get("status")=="ok"),
+                       "failures":["当前AKShare未提供可用的指数历史行情接口"],
+                       "note":"目录保留；指数历史行情接口不可用，本轮跳过采集。"}
+        CACHE.write_text(json.dumps(state,ensure_ascii=False),"utf-8")
+        OUT.write_text(json.dumps(state,ensure_ascii=False),"utf-8")
+        print(json.dumps(state["meta"],ensure_ascii=False))
+        return
     for i,(key,b,code) in enumerate(batch,1):
         try:
-            df=hist_fn(symbol=code,period="daily",start_date=start_s,end_date=end_s)
+            if hist_fn is not None:
+                df=hist_fn(symbol=code,period="daily",start_date=start_s,end_date=end_s)
+            else:
+                prefix="sh" if code.startswith(("5","6","9")) else ("bj" if code.startswith(("4","8")) else "sz")
+                df=em_fn(symbol=prefix+code)
             if df is None or df.empty:raise RuntimeError("日线返回空")
             dc=next((x for x in ["日期","date"] if x in df.columns),None)
             cc=next((x for x in ["收盘","close","收盘价"] if x in df.columns),None)
+            if dc and em_fn is not None and hist_fn is None:
+                dates=pd.to_datetime(df[dc],errors="coerce")
+                df=df.loc[(dates>=pd.Timestamp(start))&(dates<=pd.Timestamp(end))].copy()
             if not dc or not cc:raise RuntimeError(f"字段不完整: {list(df.columns)}")
             pts=[]
             for _,r in df.iterrows():
