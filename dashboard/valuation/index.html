@@ -71,7 +71,7 @@ function select(name,category,source,code){
  }
  if(category==='指数板块'){
   let ib=indexHistory?.boards||{};
-  let ik=Object.keys(ib).find(x=>x.includes('|'+String(code||'')+'|')&&x.endsWith('|'+name));
+  let ik=Object.keys(ib).find(x=>x.includes('|'+String(code||'').replace(/\\D/g,'').padStart(6,'0')+'|')&&x.endsWith('|'+name));
   p=ik?(ib[ik].points||[]):[];
   $('chartSub').textContent=p.length?(p[0].date+' 至 '+p[p.length-1].date+' · 指数日线 · '+source):'已纳入指数目录；该指数尚未轮转采集到日线，正在分批补齐。';
  }else{
