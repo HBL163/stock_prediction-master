@@ -68,7 +68,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/valuation_history.json data/sw_monthly_history.json data/leader_financial_cache.json data/index_daily_history.json data/ths_board_history.json site/valuation/
+          git add -A -- data/ site/valuation/
 
           if git diff --cached --quiet; then
             echo "估值数据没有变化，无需提交。"
