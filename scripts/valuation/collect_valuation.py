@@ -104,7 +104,7 @@ def load_sw_industry():
     if SW_INDUSTRY is not None:
         return SW_INDUSTRY
     frames = []
-    for fn_name in ("index_first_info_sw", "index_second_info_sw"):
+    for fn_name in ("index_first_info_sw", "index_second_info_sw", "index_third_info_sw"):
         fn = getattr(ak, fn_name, None)
         if fn is None:
             continue
@@ -112,12 +112,20 @@ def load_sw_industry():
             part = fn()
             if part is not None and not part.empty:
                 part = part.copy()
-                part["SW层级"] = "申万一级" if fn_name == "index_first_info_sw" else "申万二级"
+                part["SW层级"] = {"index_first_info_sw": "申万一级", "index_second_info_sw": "申万二级", "index_third_info_sw": "申万三级"}[fn_name]
                 frames.append(part)
         except Exception as e:
             warnings.warn(f"{fn_name} fallback unavailable: {type(e).__name__}: {e}")
     SW_INDUSTRY = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     return SW_INDUSTRY
+
+def merge_sw_industry_names(names):
+    """Union Eastmoney/THS industry names with available SW level-1/2/3 universe."""
+    values = list(dict.fromkeys(str(x).strip() for x in names if str(x).strip() and str(x) != "nan"))
+    sw = load_sw_industry()
+    if not sw.empty and "行业名称" in sw.columns:
+        values = list(dict.fromkeys(values + sw["行业名称"].dropna().astype(str).str.strip().tolist()))
+    return values
 
 def sw_industry_row(name):
     df = load_sw_industry()
@@ -159,7 +167,8 @@ def get_board_names(kind):
             col = next((c for c in df.columns if "板块名称" in str(c) or "名称" == str(c)), None)
             if col is None:
                 raise RuntimeError(f"{kind}板块名称字段缺失: {list(df.columns)}")
-            return [str(x) for x in df[col].dropna().tolist()]
+            names = [str(x) for x in df[col].dropna().tolist()]
+            return merge_sw_industry_names(names) if kind == "industry" else names
         except Exception as e:
             msg = f"{type(e).__name__}: {e}"
             if any(k in msg.lower() for k in ("rate", "429", "502", "connection reset", "remote end closed", "timed out")):
@@ -173,7 +182,7 @@ def get_board_names(kind):
             if col is not None:
                 names = df[col].dropna().astype(str).drop_duplicates().tolist()
                 if names:
-                    return names
+                    return merge_sw_industry_names(names) if kind == "industry" else names
         except Exception as e:
             warnings.warn(f"同花顺{kind}板块列表不可用: {type(e).__name__}: {e}")
     if kind == "industry":
