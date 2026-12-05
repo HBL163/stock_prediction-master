@@ -44,6 +44,9 @@ jobs:
       - name: 采集行业估值并生成 HTML
         continue-on-error: true # 东方财富被限流时仍继续回补申万月度历史并发布已有页面
         run: python scripts/valuation/collect_valuation.py
+      - name: 建立行业、概念、指数三大板块目录
+        continue-on-error: true
+        run: python scripts/valuation/collect_board_universe.py
       - name: 采集申万行业前5大权重龙头股季度财务曲线
         continue-on-error: true # 个别财报接口失败时保留已有数据，曲线缺失处留空
         run: python scripts/valuation/collect_leader_financial_history.py
