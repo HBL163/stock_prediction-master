@@ -1,10 +1,17 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T17:15:31.891163+00:00",
-    "data_date": "2026-12-04",
+    "generated_at": "2026-12-05T05:39:59.521040+00:00",
+    "data_date": "2026-12-05",
     "earnings_report_period": "20260930",
     "rows": 31,
     "errors_count": 1,
+    "universe": {
+      "industry_discovered": 31,
+      "concept_discovered": 0,
+      "success": 31,
+      "failed_or_pending": 0,
+      "coverage_pct": 100.0
+    },
     "history_note": "5年/10年分位仅在本工作流积累到足够历史观测后计算；首次运行不会伪造历史分位。当前本地采样不足20期时显示为空。",
     "earnings_error": null,
     "errors": [
@@ -14,10 +21,11 @@
   },
   "rows": [
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "农林牧渔",
+      "collection_status": "success",
       "constituents": 104,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -40,10 +48,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "基础化工",
+      "collection_status": "success",
       "constituents": 413,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -66,10 +75,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "钢铁",
+      "collection_status": "success",
       "constituents": 44,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -92,10 +102,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "有色金属",
+      "collection_status": "success",
       "constituents": 141,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -118,10 +129,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "电子",
+      "collection_status": "success",
       "constituents": 496,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -144,10 +156,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "汽车",
+      "collection_status": "success",
       "constituents": 291,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -170,10 +183,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "家用电器",
+      "collection_status": "success",
       "constituents": 92,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -196,10 +210,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "食品饮料",
+      "collection_status": "success",
       "constituents": 122,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -222,10 +237,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "纺织服饰",
+      "collection_status": "success",
       "constituents": 105,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -248,10 +264,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "轻工制造",
+      "collection_status": "success",
       "constituents": 156,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -274,10 +291,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "医药生物",
+      "collection_status": "success",
       "constituents": 480,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -300,10 +318,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "公用事业",
+      "collection_status": "success",
       "constituents": 137,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -326,10 +345,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "交通运输",
+      "collection_status": "success",
       "constituents": 126,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -352,10 +372,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "房地产",
+      "collection_status": "success",
       "constituents": 95,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -378,10 +399,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "商贸零售",
+      "collection_status": "success",
       "constituents": 99,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -404,10 +426,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "社会服务",
+      "collection_status": "success",
       "constituents": 82,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -430,10 +453,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "银行",
+      "collection_status": "success",
       "constituents": 42,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -456,10 +480,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "非银金融",
+      "collection_status": "success",
       "constituents": 77,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -482,10 +507,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "综合",
+      "collection_status": "success",
       "constituents": 20,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -508,10 +534,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "建筑材料",
+      "collection_status": "success",
       "constituents": 72,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -534,10 +561,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "建筑装饰",
+      "collection_status": "success",
       "constituents": 147,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -560,10 +588,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "电力设备",
+      "collection_status": "success",
       "constituents": 379,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -586,10 +615,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "机械设备",
+      "collection_status": "success",
       "constituents": 545,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -612,10 +642,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "国防军工",
+      "collection_status": "success",
       "constituents": 137,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -638,10 +669,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "计算机",
+      "collection_status": "success",
       "constituents": 334,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -664,10 +696,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "传媒",
+      "collection_status": "success",
       "constituents": 130,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -690,10 +723,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "通信",
+      "collection_status": "success",
       "constituents": 122,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -716,10 +750,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "煤炭",
+      "collection_status": "success",
       "constituents": 33,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -742,10 +777,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "石油石化",
+      "collection_status": "success",
       "constituents": 47,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -768,10 +804,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "环保",
+      "collection_status": "success",
       "constituents": 130,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
@@ -794,10 +831,11 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "type": "industry",
       "category": "行业板块",
       "name": "美容护理",
+      "collection_status": "success",
       "constituents": 28,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",

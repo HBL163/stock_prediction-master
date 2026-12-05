@@ -1,0 +1,3279 @@
+{
+  "meta": {
+    "generated_at": "2026-12-05T13:40:37.036881+08:00",
+    "source": "同花顺",
+    "source_policy": "仅同花顺分类；禁止跨平台补数或同名合并",
+    "total": 465,
+    "counts_by_category": {
+      "行业板块": 90,
+      "概念板块": 375
+    },
+    "coverage": {
+      "industry": true,
+      "concept": true,
+      "market_index_catalog": false
+    },
+    "limitations": [
+      "当前仅纳入已验证的同花顺行业、概念目录。",
+      "市场指数目录暂不混入新浪、申万或中证数据，待找到可验证的同花顺免费来源后接入。",
+      "目录成功不代表历史行情、估值或资金流字段均可免费获取。"
+    ]
+  },
+  "boards": [
+    {
+      "category": "行业板块",
+      "name": "半导体",
+      "code": "881121",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "白酒",
+      "code": "881273",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "白色家电",
+      "code": "881131",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "保险",
+      "code": "881156",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "包装印刷",
+      "code": "881138",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "厨卫电器",
+      "code": "881174",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "电池",
+      "code": "881281",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "电机",
+      "code": "881277",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "电力",
+      "code": "881145",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "电网设备",
+      "code": "881278",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "多元金融",
+      "code": "881283",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "电子化学品",
+      "code": "881172",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "房地产",
+      "code": "881153",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "风电设备",
+      "code": "881280",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "非金属材料",
+      "code": "881167",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "服装家纺",
+      "code": "881136",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "纺织制造",
+      "code": "881135",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "工程机械",
+      "code": "881268",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "光伏设备",
+      "code": "881279",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "贵金属",
+      "code": "881169",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "轨交设备",
+      "code": "881269",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "港口航运",
+      "code": "881148",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "公路铁路运输",
+      "code": "881149",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "钢铁",
+      "code": "881112",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "光学光电子",
+      "code": "881122",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "工业金属",
+      "code": "881168",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "环保设备",
+      "code": "881284",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "环境治理",
+      "code": "881181",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "互联网电商",
+      "code": "881177",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "黑色家电",
+      "code": "881132",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "化学纤维",
+      "code": "881264",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "化学原料",
+      "code": "881108",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "化学制品",
+      "code": "881109",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "化学制药",
+      "code": "881140",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "IT服务",
+      "code": "881271",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "机场航运",
+      "code": "881151",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "军工电子",
+      "code": "881276",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "军工装备",
+      "code": "881166",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "家居用品",
+      "code": "881139",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "计算机设备",
+      "code": "881130",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "金属新材料",
+      "code": "881114",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "教育",
+      "code": "881178",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "建筑材料",
+      "code": "881115",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "建筑装饰",
+      "code": "881116",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "零售",
+      "code": "881158",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "旅游及酒店",
+      "code": "881160",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "美容护理",
+      "code": "881182",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "煤炭开采加工",
+      "code": "881105",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "贸易",
+      "code": "881159",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "农产品加工",
+      "code": "881103",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "农化制品",
+      "code": "881263",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "能源金属",
+      "code": "881267",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "汽车服务及其他",
+      "code": "881128",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "汽车零部件",
+      "code": "881126",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "汽车整车",
+      "code": "881125",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "其他电源设备",
+      "code": "881282",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "其他电子",
+      "code": "881123",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "其他社会服务",
+      "code": "881179",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "软件开发",
+      "code": "881272",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "燃气",
+      "code": "881146",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "塑料制品",
+      "code": "881265",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "食品加工制造",
+      "code": "881134",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "生物制品",
+      "code": "881142",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "石油加工贸易",
+      "code": "881180",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "通信服务",
+      "code": "881162",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "通信设备",
+      "code": "881129",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "通用设备",
+      "code": "881117",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "文化传媒",
+      "code": "881164",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "物流",
+      "code": "881152",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "消费电子",
+      "code": "881124",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "小家电",
+      "code": "881173",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "小金属",
+      "code": "881170",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "橡胶制品",
+      "code": "881266",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "元件",
+      "code": "881270",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "医疗服务",
+      "code": "881175",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "医疗器械",
+      "code": "881144",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "饮料制造",
+      "code": "881133",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "油气开采及服务",
+      "code": "881107",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "影视院线",
+      "code": "881274",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "游戏",
+      "code": "881275",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "银行",
+      "code": "881155",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "医药商业",
+      "code": "881143",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "养殖业",
+      "code": "881102",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "自动化设备",
+      "code": "881171",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "综合",
+      "code": "881165",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "证券",
+      "code": "881157",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "中药",
+      "code": "881141",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "专用设备",
+      "code": "881118",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "造纸",
+      "code": "881137",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "行业板块",
+      "name": "种植业与林业",
+      "code": "881101",
+      "source": "同花顺",
+      "source_function": "stock_board_industry_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "阿尔茨海默概念",
+      "code": "308614",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "AI PC",
+      "code": "309121",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "AI手机",
+      "code": "309120",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "AI语料",
+      "code": "309126",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "阿里巴巴概念",
+      "code": "301558",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "安防",
+      "code": "300800",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "白酒概念",
+      "code": "301496",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "BC电池",
+      "code": "309084",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "百度概念",
+      "code": "301259",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "丙烯酸",
+      "code": "305376",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "冰雪产业",
+      "code": "307550",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "比亚迪概念",
+      "code": "308972",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "参股保险",
+      "code": "300018",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "宁德时代概念",
+      "code": "306912",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "参股券商",
+      "code": "300100",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "草甘膦",
+      "code": "300157",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "参股银行",
+      "code": "301270",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "长安汽车概念",
+      "code": "309094",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "长三角一体化",
+      "code": "308432",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "超超临界发电",
+      "code": "308969",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "超导概念",
+      "code": "309056",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "超级电容",
+      "code": "300926",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "超级品牌",
+      "code": "306750",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "车联网(车路协同)",
+      "code": "300163",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "成飞概念",
+      "code": "309045",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "充电桩",
+      "code": "300786",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "宠物经济",
+      "code": "308588",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "重组蛋白",
+      "code": "308822",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "抽水蓄能",
+      "code": "308753",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "传感器",
+      "code": "301016",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "创投",
+      "code": "300168",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "创新药",
+      "code": "308014",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "储能",
+      "code": "306380",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "存储芯片",
+      "code": "307940",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "大豆",
+      "code": "301123",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "大飞机",
+      "code": "300013",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "代糖概念",
+      "code": "308696",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "国家大基金持股",
+      "code": "307816",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "锂电池概念",
+      "code": "300733",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "电子竞技",
+      "code": "302027",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "电子身份证",
+      "code": "308869",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "低空经济",
+      "code": "309115",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "第三代半导体",
+      "code": "308700",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "地下管网",
+      "code": "301623",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "电力物联网",
+      "code": "308477",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "动力电池回收",
+      "code": "307822",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "东数西算(算力)",
+      "code": "308828",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "动物疫苗",
+      "code": "308537",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "抖音概念(字节概念)",
+      "code": "308366",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "短剧游戏",
+      "code": "309093",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "独角兽概念",
+      "code": "308002",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "多模态AI",
+      "code": "309104",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "电子纸",
+      "code": "301135",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "EDR概念",
+      "code": "308803",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "ERP概念",
+      "code": "309058",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "三胎概念",
+      "code": "300891",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "ETC",
+      "code": "308555",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "俄乌冲突概念",
+      "code": "308850",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "F5G概念",
+      "code": "308977",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "仿制药一致性评价",
+      "code": "308572",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "钒电池",
+      "code": "301174",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "飞行汽车(eVTOL)",
+      "code": "309113",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "风电",
+      "code": "300200",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "芬太尼",
+      "code": "308438",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "氟化工概念",
+      "code": "300085",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "福建自贸区",
+      "code": "301236",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "富士康概念",
+      "code": "307954",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "辅助生殖",
+      "code": "308708",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "钙钛矿电池",
+      "code": "308991",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "肝炎概念",
+      "code": "308915",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "高端装备",
+      "code": "300890",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "高股息精选",
+      "code": "309124",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "高铁",
+      "code": "301518",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "高压快充",
+      "code": "308806",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "高压氧舱",
+      "code": "309023",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "共封装光学(CPO)",
+      "code": "309049",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "共同富裕示范区",
+      "code": "308732",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "工业大麻",
+      "code": "301477",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "工业互联网",
+      "code": "301780",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "工业母机",
+      "code": "300941",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "股权转让(并购重组)",
+      "code": "302154",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "广东自贸区",
+      "code": "301630",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "光伏概念",
+      "code": "301079",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "光刻机",
+      "code": "309085",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "光刻胶",
+      "code": "308582",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "光热发电",
+      "code": "300223",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "固废处理",
+      "code": "300221",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "硅能源",
+      "code": "308829",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "国产操作系统",
+      "code": "308531",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "军工",
+      "code": "300082",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "国企改革",
+      "code": "309034",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "国资云",
+      "code": "308874",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "固态电池",
+      "code": "308294",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "金属钴",
+      "code": "302174",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "共享单车",
+      "code": "302166",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "供销社",
+      "code": "301669",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "海工装备",
+      "code": "300105",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "海南自贸区",
+      "code": "308428",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "海峡两岸",
+      "code": "300066",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "航空发动机",
+      "code": "301470",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "国产航母",
+      "code": "300236",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "航运概念",
+      "code": "300973",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "毫米波雷达",
+      "code": "309051",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "合成生物",
+      "code": "309129",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "核电",
+      "code": "300238",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "黑龙江自贸区",
+      "code": "308547",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "横琴新区",
+      "code": "300087",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "核污染防治",
+      "code": "301424",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "互联网金融",
+      "code": "301209",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "鸿蒙概念",
+      "code": "308731",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "猴痘概念",
+      "code": "308941",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "化肥",
+      "code": "301104",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "换电概念",
+      "code": "308775",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "黄金概念",
+      "code": "300248",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "环氧丙烷",
+      "code": "308202",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "华为概念",
+      "code": "301459",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "华为海思概念股",
+      "code": "308527",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "华为鲲鹏",
+      "code": "308883",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "华为欧拉",
+      "code": "308887",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "华为汽车",
+      "code": "308507",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "华为昇腾",
+      "code": "309090",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "沪股通",
+      "code": "301490",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "互联网保险",
+      "code": "301628",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "减肥药",
+      "code": "309081",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "减速器",
+      "code": "309000",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "建筑节能",
+      "code": "300261",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "家庭医生",
+      "code": "308885",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "家用电器",
+      "code": "300814",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "京津冀一体化",
+      "code": "300061",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "净水概念",
+      "code": "301032",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "金属回收",
+      "code": "301107",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "金属铅",
+      "code": "308864",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "金属锌",
+      "code": "301582",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "机器人概念",
+      "code": "300816",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "机器视觉",
+      "code": "301258",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "基因测序",
+      "code": "301146",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "军工信息化",
+      "code": "309128",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "军民融合",
+      "code": "301786",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "举牌",
+      "code": "300269",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "科创次新股",
+      "code": "308699",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "可降解塑料",
+      "code": "301117",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "可控核聚变",
+      "code": "309108",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "可燃冰",
+      "code": "300277",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "空间计算",
+      "code": "309066",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "空气能热泵",
+      "code": "309007",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "快手概念",
+      "code": "308659",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "跨境电商",
+      "code": "301564",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "垃圾分类",
+      "code": "308566",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "冷链物流",
+      "code": "301179",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "两轮车",
+      "code": "301248",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "粮食概念",
+      "code": "308956",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "量子科技",
+      "code": "300830",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "磷化工",
+      "code": "300098",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "流感",
+      "code": "300038",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "露营经济",
+      "code": "308926",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "绿色电力",
+      "code": "308760",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "生态农业",
+      "code": "300923",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "旅游概念",
+      "code": "301223",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "毛发医疗",
+      "code": "308893",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "蚂蚁集团概念",
+      "code": "302150",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "煤化工概念",
+      "code": "300084",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "煤炭概念",
+      "code": "308716",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "免税店",
+      "code": "308657",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "民爆概念",
+      "code": "308834",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "MiniLED",
+      "code": "308628",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "民营医院",
+      "code": "301346",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "钠离子电池",
+      "code": "301096",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "脑机接口",
+      "code": "308535",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "NFT概念",
+      "code": "308748",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "金属镍",
+      "code": "301511",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "农村电商",
+      "code": "301632",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "农机",
+      "code": "301306",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "农业种植",
+      "code": "308016",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "OLED",
+      "code": "301154",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "PCB概念",
+      "code": "308832",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "PEEK材料",
+      "code": "309105",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "培育钻石",
+      "code": "308774",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "PET铜箔",
+      "code": "309030",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "啤酒概念",
+      "code": "301497",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "拼多多概念",
+      "code": "308709",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "苹果概念",
+      "code": "300309",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "PM2.5",
+      "code": "300134",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "POE胶膜",
+      "code": "309040",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "PPP概念",
+      "code": "301624",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "汽车拆解概念",
+      "code": "308694",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "汽车电子",
+      "code": "301471",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "汽车热管理",
+      "code": "308805",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "汽车芯片",
+      "code": "308725",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "期货概念",
+      "code": "300220",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "青蒿素",
+      "code": "301794",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "氢能源",
+      "code": "308491",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "禽流感",
+      "code": "300075",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "区块链",
+      "code": "302045",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "染料",
+      "code": "301292",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "燃料电池",
+      "code": "300316",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "人工智能",
+      "code": "302035",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "人形机器人",
+      "code": "309119",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "人造肉",
+      "code": "308517",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "人脸识别",
+      "code": "301166",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "融资融券",
+      "code": "300900",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "柔性屏(折叠屏)",
+      "code": "308467",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "柔性直流输电",
+      "code": "308810",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "乳业",
+      "code": "300983",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "赛马概念",
+      "code": "301602",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "上海国企改革",
+      "code": "301402",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "上海自贸区",
+      "code": "301128",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "商业航天",
+      "code": "309130",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "深股通",
+      "code": "301636",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "生物疫苗",
+      "code": "300106",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "生物质能发电",
+      "code": "308989",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "深圳国企改革",
+      "code": "301171",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "时空大数据",
+      "code": "300180",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "石墨电极",
+      "code": "307512",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "石墨烯",
+      "code": "300337",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "食品安全",
+      "code": "300023",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "手机游戏",
+      "code": "301050",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "水利",
+      "code": "300345",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "水泥概念",
+      "code": "307826",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "数据安全",
+      "code": "308801",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "数据确权",
+      "code": "309037",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "数据要素",
+      "code": "309060",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "数据中心(AIDC)",
+      "code": "308642",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "数字货币",
+      "code": "301997",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "数字经济",
+      "code": "308870",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "数字孪生",
+      "code": "308479",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "数字水印",
+      "code": "309050",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "数字乡村",
+      "code": "308525",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "AI视频",
+      "code": "309118",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "ST板块",
+      "code": "300862",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "算力租赁",
+      "code": "309068",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "钛白粉概念",
+      "code": "300351",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "太赫兹",
+      "code": "300795",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "碳交易",
+      "code": "300931",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "碳纤维",
+      "code": "300352",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "碳中和",
+      "code": "308728",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "特钢概念",
+      "code": "300845",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "特高压",
+      "code": "300353",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "腾讯概念",
+      "code": "302010",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "特色小镇",
+      "code": "302674",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "特斯拉概念",
+      "code": "301121",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "天津自贸区",
+      "code": "301229",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "天然气",
+      "code": "300358",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "体育产业",
+      "code": "301605",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "金属铜",
+      "code": "301577",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "同花顺出海50",
+      "code": "309127",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "同花顺漂亮100",
+      "code": "308718",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "同花顺中特估100",
+      "code": "309062",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "铜缆高速连接",
+      "code": "309125",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "统一大市场",
+      "code": "308901",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "TOPCON电池",
+      "code": "308992",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "土地流转",
+      "code": "300858",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "托育服务",
+      "code": "308862",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "土壤修复",
+      "code": "300925",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "网红经济",
+      "code": "308630",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "网络游戏",
+      "code": "300019",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "网约车",
+      "code": "302142",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "MCU芯片",
+      "code": "308300",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "卫星导航",
+      "code": "300722",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "文化传媒概念",
+      "code": "300806",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "WiFi 6",
+      "code": "308791",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "物联网",
+      "code": "300378",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "无人机",
+      "code": "300889",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "无人驾驶",
+      "code": "301286",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "无人零售",
+      "code": "304756",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "污水处理",
+      "code": "300374",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "无线充电",
+      "code": "300723",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "无线耳机",
+      "code": "308612",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "物业管理",
+      "code": "308717",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "雄安新区",
+      "code": "302182",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "乡村振兴",
+      "code": "300836",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "先进封装",
+      "code": "309004",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "消毒剂",
+      "code": "308636",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "消费电子概念",
+      "code": "308384",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "小金属概念",
+      "code": "300809",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "小米概念",
+      "code": "301278",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "小米汽车",
+      "code": "309106",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "细胞免疫治疗",
+      "code": "301543",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "信创",
+      "code": "309020",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "星闪概念",
+      "code": "309086",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "新股与次新股",
+      "code": "300870",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "新疆振兴",
+      "code": "300386",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "新能源汽车",
+      "code": "300008",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "芯片概念",
+      "code": "301085",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "信托概念",
+      "code": "301377",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "网络安全",
+      "code": "300756",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "新型城镇化",
+      "code": "300841",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "新型工业化",
+      "code": "309089",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "新型烟草(电子烟)",
+      "code": "301362",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "稀土永磁",
+      "code": "300382",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "血氧仪",
+      "code": "309042",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "虚拟电厂",
+      "code": "308761",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "虚拟数字人",
+      "code": "308794",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "虚拟现实",
+      "code": "301699",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "牙科医疗",
+      "code": "308733",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "烟草",
+      "code": "308560",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "养鸡",
+      "code": "301576",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "养老概念",
+      "code": "301494",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "央企国企改革",
+      "code": "301546",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "盐湖提锂",
+      "code": "307904",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "眼科医疗",
+      "code": "301252",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "液冷服务器",
+      "code": "309061",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "页岩气",
+      "code": "300402",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "一带一路",
+      "code": "301365",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "移动支付",
+      "code": "300188",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "医美概念",
+      "code": "308712",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "英伟达概念",
+      "code": "309065",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "一体化压铸",
+      "code": "308984",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "医疗器械概念",
+      "code": "301505",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "有机硅概念",
+      "code": "301279",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "幽门螺杆菌概念",
+      "code": "308818",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "元宇宙",
+      "code": "308752",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "粤港澳大湾区",
+      "code": "301491",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "玉米",
+      "code": "301572",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "云办公",
+      "code": "308634",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "云计算",
+      "code": "300419",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "云游戏",
+      "code": "308624",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "语音技术",
+      "code": "300917",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "预制菜",
+      "code": "308814",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "医药电商",
+      "code": "301565",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "在线教育",
+      "code": "301227",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "中船系",
+      "code": "301713",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "化债概念(AMC概念)",
+      "code": "302046",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智慧城市",
+      "code": "300642",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智慧灯杆",
+      "code": "308841",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智慧政务",
+      "code": "308606",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智能穿戴",
+      "code": "301175",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智能电网",
+      "code": "300037",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智能家居",
+      "code": "300920",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智能物流",
+      "code": "301797",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智能医疗",
+      "code": "300682",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智能音箱",
+      "code": "302131",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智能座舱",
+      "code": "309092",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "知识产权保护",
+      "code": "308172",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "职业教育",
+      "code": "301539",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "中俄贸易概念",
+      "code": "308854",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "中韩自贸区",
+      "code": "301541",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "中芯国际概念",
+      "code": "308690",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "中字头股票",
+      "code": "300704",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "专精特新",
+      "code": "308740",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "转基因",
+      "code": "300435",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "注册制次新股",
+      "code": "308697",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "猪肉",
+      "code": "300451",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "证金持股",
+      "code": "301715",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "摘帽",
+      "code": "301455",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "装配式建筑",
+      "code": "305794",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "足球概念",
+      "code": "301100",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "租售同权",
+      "code": "302034",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "自由贸易港",
+      "code": "306398",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "3D打印",
+      "code": "300127",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "5G",
+      "code": "300843",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "6G概念",
+      "code": "309055",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "2026三季报预增",
+      "code": "309274",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "MLCC概念",
+      "code": "309269",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "玻璃基板",
+      "code": "309268",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "2026中报预增",
+      "code": "309267",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "AI应用",
+      "code": "309264",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "雅下水电概念",
+      "code": "309261",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "中国AI 50",
+      "code": "309187",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "兵装重组概念",
+      "code": "309185",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "DeepSeek概念",
+      "code": "309184",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "AI智能体",
+      "code": "309183",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "小红书概念",
+      "code": "309182",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "同花顺新质50",
+      "code": "309177",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "IP经济(谷子经济)",
+      "code": "309174",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "华为盘古",
+      "code": "309170",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "华为数字能源",
+      "code": "309169",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "华为手机",
+      "code": "309167",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "智谱AI",
+      "code": "309164",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "房屋检测",
+      "code": "309155",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "西部大开发",
+      "code": "309154",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "AI眼镜",
+      "code": "309152",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "光纤概念",
+      "code": "309151",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "同花顺果指数",
+      "code": "309136",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "维生素",
+      "code": "309135",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    },
+    {
+      "category": "概念板块",
+      "name": "财税数字化",
+      "code": "309134",
+      "source": "同花顺",
+      "source_function": "stock_board_concept_name_ths"
+    }
+  ]
+}
