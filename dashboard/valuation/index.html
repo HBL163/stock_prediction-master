@@ -20,7 +20,7 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 </section>
 <div class="toolbar">
 <input id="search" placeholder="搜索行业 / 概念 / 龙头股代码或名称">
-<select id="category"><option value="">全部分类</option><option value="行业板块">行业板块</option><option value="概念板块">概念板块</option></select>
+<select id="category"><option value="">全部分类</option><option value="行业板块">行业板块</option><option value="概念板块">概念板块</option><option value="指数板块">指数板块</option></select>
 <select id="sort"><option value="pe_percentile_5y">按PE五年分位</option><option value="pb_percentile_5y">按PB五年分位</option><option value="pe_dynamic_median">按PE从低到高</option><option value="name">按板块名称</option></select>
 <select id="screen"><option value="">全部估值</option><option value="cheap">PE或PB五年分位低于30%</option><option value="under50">PE或PB五年分位低于50%</option></select>
 </div>
@@ -35,21 +35,43 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <div class="note" id="method">口径说明：申万行业龙头按最新官方成分权重排序；概念板块如有数据则按当前成分市值/数据源排序。权重是指数权重，不等于公司基本面排名。财务指标缺失时显示“暂无数据”，不以估值或股价推算。</div>
 </main>
 <script>
-const $=id=>document.getElementById(id);let valuation=null,leaders=null,history=null,selected=null,metric='index_close';
+const $=id=>document.getElementById(id);let valuation=null,leaders=null,history=null,catalog=null,selected=null,selectedCategory=null,metric='index_close';
 const fmt=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(n);
 const pct=v=>v==null?'—':fmt(v,1)+'%';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function boardKey(r){return (r.category==='概念板块'?'概念板块:':r.category==='行业板块'?'一级行业:':'')+r.name}
 function boardLeaders(r){let k=boardKey(r),b=leaders?.boards?.[k];if(!b&&r.category==='行业板块')b=leaders?.boards?.['二级行业:'+r.name];return b?.leaders||[]}
 function pctClass(v){return v!=null&&v<30?'low':v!=null&&v>80?'high':''}
-function render(){if(!valuation)return;let q=$('search').value.trim().toLowerCase(),cat=$('category').value,sc=$('screen').value,sort=$('sort').value;
-let a=(valuation.rows||[]).filter(r=>{let ls=boardLeaders(r),hay=[r.name,...ls.flatMap(x=>[x.name,x.code])].join(' ').toLowerCase();let p=[r.pe_percentile_5y,r.pb_percentile_5y];return(!q||hay.includes(q))&&(!cat||r.category===cat)&&(!sc||(sc==='cheap'?p.some(x=>x!=null&&x<30):p.some(x=>x!=null&&x<50)))});
-a.sort((x,y)=>sort==='name'?x.name.localeCompare(y.name,'zh'):(x[sort]??9999)-(y[sort]??9999));
-$('count').textContent=a.length+' 个板块';$('rows').innerHTML=a.map(r=>'<tr><td><span class="board" data-name="'+encodeURIComponent(r.name)+'" title="'+safe(r.category)+'">'+safe(r.name)+'</span></td></tr>').join('');
-document.querySelectorAll('.board').forEach(el=>el.onclick=()=>{document.querySelectorAll('.board').forEach(x=>x.style.color='');el.style.color='#f2bd68';select(decodeURIComponent(el.dataset.name))});
-$('dataStatus').textContent='估值数据日期：'+(valuation.meta?.data_date||'—')+' · 财报期：'+(valuation.meta?.earnings_report_period||'—')+' · 行业：'+(valuation.meta?.universe?.industry_discovered??'—')+' · 概念：'+(valuation.meta?.universe?.concept_discovered??'—')+' · 成功：'+(valuation.meta?.universe?.success??'—')+' · 待补采/失败：'+(valuation.meta?.universe?.failed_or_pending??valuation.meta?.errors_count??'—')+' · 覆盖率：'+(valuation.meta?.universe?.coverage_pct??'—')+'%';
+function render(){
+ if(!valuation)return;
+ let q=$('search').value.trim().toLowerCase(),cat=$('category').value;
+ let base=(catalog?.boards||[]).map(x=>({name:x.name,category:x.category,source:x.source,code:x.code||''}));
+ if(!base.length)base=(valuation.rows||[]).map(x=>({name:x.name,category:x.category,source:x.source||'估值数据',code:''}));
+ let seen=new Set();
+ let a=base.filter(x=>{let k=[x.category,x.source,x.code,x.name].join('|');if(seen.has(k))return false;seen.add(k);return(!q||[x.name,x.source,x.code].join(' ').toLowerCase().includes(q))&&(!cat||x.category===cat)});
+ a.sort((x,y)=>x.name.localeCompare(y.name,'zh')||x.source.localeCompare(y.source,'zh'));
+ $('count').textContent=a.length+' 个板块';
+ $('rows').innerHTML=a.map((r,i)=>'<tr><td><span class="board" data-i="'+i+'" title="'+safe(r.source)+'">'+safe(r.name)+'</span><div class="muted" style="font-size:10px">'+safe(r.source)+'</div></td></tr>').join('');
+ document.querySelectorAll('.board').forEach(el=>el.onclick=()=>{document.querySelectorAll('.board').forEach(x=>x.style.color='');el.style.color='#f2bd68';let r=a[Number(el.dataset.i)];select(r.name,r.category,r.source)});
+ let cm=catalog?.meta?.counts_by_source||{};
+ $('dataStatus').textContent='目录更新时间：'+(catalog?.meta?.generated_at||'—')+' · 行业 '+a.filter(x=>x.category==='行业板块').length+' · 概念 '+a.filter(x=>x.category==='概念板块').length+' · 指数 '+a.filter(x=>x.category==='指数板块').length+' · 数据源分类独立保留';
 }
-function select(name){selected=name;$('chartTitle').textContent=name+' · 月度历史';let b=history?.boards||{},k=Object.keys(b).find(x=>x.endsWith(':'+name)),p=k?b[k]:[];draw(p);$('chartSub').textContent=p.length?(p[0].date+' 至 '+p[p.length-1].date):'暂无连续可核验历史'}
+function select(name,category,source){
+ selected=name;selectedCategory=category;
+ $('chartTitle').textContent=name+' · '+category;
+ let b=history?.boards||{},p=[];
+ let candidates=category==='概念板块'?[Object.keys(b).find(x=>x==='概念板块:'+name)]:
+ category==='行业板块'?Object.keys(b).filter(x=>x.endsWith(':'+name)):
+ [];
+ let k=candidates.find(Boolean);
+ if(k)p=b[k]||[];
+ if(category==='指数板块'){
+  $('chartSub').textContent='已纳入指数目录；指数历史行情正在接入，当前不以其他指数替代。';
+ }else{
+  $('chartSub').textContent=p.length?(p[0].date+' 至 '+p[p.length-1].date+' · '+(p.some(x=>x.frequency==='daily')?'近期日频 + 远期月频':'历史数据')):'该来源/分类暂无已采集历史曲线';
+ }
+ draw(p);
+}
 function draw(points){
  let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
  let isPct=metric==='pe_percentile'||metric==='pb_percentile';
@@ -67,6 +89,6 @@ function draw(points){
 }
 document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;document.querySelectorAll('[data-metric]').forEach(x=>x.classList.toggle('active',x===b));if(selected){let k=Object.keys(history?.boards||{}).find(x=>x.endsWith(':'+selected));draw(k?history.boards[k]:[])}});
 ['search','category','sort','screen'].forEach(id=>$(id).addEventListener('input',render));
-async function load(){try{let [v,l,h]=await Promise.all(['valuation.json','leader_financial_history.json','monthly_history.json'].map(f=>fetch('./'+f).then(r=>{if(!r.ok)throw Error(f+' HTTP '+r.status);return r.json()})));valuation=v;leaders=l;history=h;let uniq=new Set();Object.values(l.boards||{}).forEach(b=>(b.leaders||[]).forEach(x=>uniq.add(x.code)));$('mBoards').textContent=(v.rows||[]).length;$('mLeaders').textContent=uniq.size;$('mCheap').textContent=(v.rows||[]).filter(r=>[r.pe_percentile_5y,r.pb_percentile_5y].some(x=>x!=null&&x<30)).length;$('mHistory').textContent=Object.keys(h.boards||{}).length;$('stamp').textContent='数据更新 '+(v.meta?.data_date||'—')+' · 龙头名单 '+(l.meta?.generated_at||'').slice(0,10);$('method').textContent='口径说明：'+(l.meta?.selection||'申万行业按最新权重排序。')+' 估值来源：'+(v.meta?.source||'')+'；财务指标缺失时留空，不作推算。';render()}catch(e){$('stamp').textContent='数据加载失败：'+e.message;$('rows').innerHTML='<tr><td colspan="7" class="empty">数据文件读取失败，请检查 Actions 是否已生成 valuation.json、leader_financial_history.json 和 monthly_history.json</td></tr>'}}
+async function load(){try{let [v,l,h,c]=await Promise.all(['valuation.json','leader_financial_history.json','monthly_history.json','board_universe.json'].map(f=>fetch('./'+f).then(r=>{if(!r.ok)throw Error(f+' HTTP '+r.status);return r.json()})));valuation=v;leaders=l;history=h;catalog=c;let uniq=new Set();Object.values(l.boards||{}).forEach(b=>(b.leaders||[]).forEach(x=>uniq.add(x.code)));$('mBoards').textContent=(c.boards||[]).length;$('mLeaders').textContent=uniq.size;$('mCheap').textContent=(v.rows||[]).filter(r=>[r.pe_percentile_5y,r.pb_percentile_5y].some(x=>x!=null&&x<30)).length;$('mHistory').textContent=Object.keys(h.boards||{}).length;$('stamp').textContent='数据更新 '+(v.meta?.data_date||'—')+' · 板块目录 '+(c.meta?.generated_at||'').slice(0,10);$('method').textContent='口径说明：'+(l.meta?.selection||'申万行业按最新权重排序。')+' 估值来源：'+(v.meta?.source||'')+'；财务指标缺失时留空，不作推算。';render()}catch(e){$('stamp').textContent='数据加载失败：'+e.message;$('rows').innerHTML='<tr><td colspan="7" class="empty">数据文件读取失败，请检查 Actions 是否已生成 valuation.json、leader_financial_history.json 和 monthly_history.json</td></tr>'}}
 load();
 </script></body></html>
