@@ -35,7 +35,7 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <div class="note" id="method">口径说明：申万行业龙头按最新官方成分权重排序；概念板块如有数据则按当前成分市值/数据源排序。权重是指数权重，不等于公司基本面排名。财务指标缺失时显示“暂无数据”，不以估值或股价推算。</div>
 </main>
 <script>
-const $=id=>document.getElementById(id);let valuation=null,leaders=null,history=null,catalog=null,indexHistory=null,selected=null,selectedCategory=null,metric='index_close';
+const $=id=>document.getElementById(id);let valuation=null,leaders=null,history=null,catalog=null,indexHistory=null,thsHistory=null,selected=null,selectedCategory=null,metric='index_close';
 const fmt=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(n);
 const pct=v=>v==null?'—':fmt(v,1)+'%';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -64,6 +64,11 @@ function select(name,category,source,code){
  category==='行业板块'?Object.keys(b).filter(x=>x.endsWith(':'+name)): [];
  let k=candidates.find(Boolean);
  if(k)p=b[k]||[];
+ if(category!=='指数板块'){
+  let tb=thsHistory?.boards||{};
+  let tk=Object.keys(tb).find(x=>x.startsWith(category+'|'+source+'|')&&x.endsWith('|'+name));
+  if(tk&&tb[tk]?.points?.length)p=tb[tk].points;
+ }
  if(category==='指数板块'){
   let ib=indexHistory?.boards||{};
   let ik=Object.keys(ib).find(x=>x.includes('|'+String(code||'')+'|')&&x.endsWith('|'+name));
@@ -91,6 +96,6 @@ function draw(points){
 }
 document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;document.querySelectorAll('[data-metric]').forEach(x=>x.classList.toggle('active',x===b));if(selected){let k=Object.keys(history?.boards||{}).find(x=>x.endsWith(':'+selected));draw(k?history.boards[k]:[])}});
 ['search','category','sort','screen'].forEach(id=>$(id).addEventListener('input',render));
-async function load(){try{let [v,l,h,c,ih]=await Promise.all(['valuation.json','leader_financial_history.json','monthly_history.json','board_universe.json','index_history.json'].map(f=>fetch('./'+f).then(r=>{if(!r.ok)throw Error(f+' HTTP '+r.status);return r.json()})));valuation=v;leaders=l;history=h;catalog=c;indexHistory=ih;let uniq=new Set();Object.values(l.boards||{}).forEach(b=>(b.leaders||[]).forEach(x=>uniq.add(x.code)));$('mBoards').textContent=(c.boards||[]).length;$('mLeaders').textContent=uniq.size;$('mCheap').textContent=(v.rows||[]).filter(r=>[r.pe_percentile_5y,r.pb_percentile_5y].some(x=>x!=null&&x<30)).length;$('mHistory').textContent=Object.keys(h.boards||{}).length;$('stamp').textContent='数据更新 '+(v.meta?.data_date||'—')+' · 板块目录 '+(c.meta?.generated_at||'').slice(0,10);$('method').textContent='口径说明：'+(l.meta?.selection||'申万行业按最新权重排序。')+' 估值来源：'+(v.meta?.source||'')+'；财务指标缺失时留空，不作推算。';render()}catch(e){$('stamp').textContent='数据加载失败：'+e.message;$('rows').innerHTML='<tr><td colspan="7" class="empty">数据文件读取失败，请检查 Actions 是否已生成 valuation.json、leader_financial_history.json 和 monthly_history.json</td></tr>'}}
+async function load(){try{let [v,l,h,c,ih,th]=await Promise.all(['valuation.json','leader_financial_history.json','monthly_history.json','board_universe.json','index_history.json','ths_board_history.json'].map(f=>fetch('./'+f).then(r=>{if(!r.ok)throw Error(f+' HTTP '+r.status);return r.json()})));valuation=v;leaders=l;history=h;catalog=c;indexHistory=ih;thsHistory=th;let uniq=new Set();Object.values(l.boards||{}).forEach(b=>(b.leaders||[]).forEach(x=>uniq.add(x.code)));$('mBoards').textContent=(c.boards||[]).length;$('mLeaders').textContent=uniq.size;$('mCheap').textContent=(v.rows||[]).filter(r=>[r.pe_percentile_5y,r.pb_percentile_5y].some(x=>x!=null&&x<30)).length;$('mHistory').textContent=Object.keys(h.boards||{}).length;$('stamp').textContent='数据更新 '+(v.meta?.data_date||'—')+' · 板块目录 '+(c.meta?.generated_at||'').slice(0,10);$('method').textContent='口径说明：'+(l.meta?.selection||'申万行业按最新权重排序。')+' 估值来源：'+(v.meta?.source||'')+'；财务指标缺失时留空，不作推算。';render()}catch(e){$('stamp').textContent='数据加载失败：'+e.message;$('rows').innerHTML='<tr><td colspan="7" class="empty">数据文件读取失败，请检查 Actions 是否已生成 valuation.json、leader_financial_history.json 和 monthly_history.json</td></tr>'}}
 load();
 </script></body></html>
