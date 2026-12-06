@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """A-share sector valuation monitor. Missing vendor fields stay null; never fabricate valuation history."""
 from __future__ import annotations
-import json, os, sys, time, warnings, random
+import json, os, re, sys, time, warnings, random
+import requests
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -158,6 +159,165 @@ def ths_call(fn, **kwargs):
                 time.sleep(4)
     raise RuntimeError(f"同花顺备用接口失败：{last_error}") from last_error
 
+# ---------------------------------------------------------------------------
+# 同花顺板块成分股（页面抓取）
+# akshare 1.18 已移除 stock_board_*_cons_ths；这里直接抓同花顺板块详情页：
+#   https://q.10jqka.com.cn/gn/detail/code/<code>/page/<n>/       概念
+#   https://q.10jqka.com.cn/thshy/detail/code/<code>/page/<n>/    行业
+# 页面服务端渲染成分股表格，含“市盈率”列；cookie 由 akshare 自带的 ths.js 生成。
+# 市净率不在该表格中，由腾讯行情 qt.gtimg.cn 批量补齐（字段 46）。
+# ---------------------------------------------------------------------------
+THS_BASE = "https://q.10jqka.com.cn"
+THS_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+_THS_SESSION = None
+_THS_CODE_MAP = None
+
+
+def _ths_new_cookie():
+    import py_mini_racer
+    from akshare.datasets import get_ths_js
+    js = py_mini_racer.MiniRacer()
+    js.eval(open(get_ths_js("ths.js"), encoding="utf-8").read())
+    return js.call("v")
+
+
+def _ths_session():
+    global _THS_SESSION
+    if _THS_SESSION is None:
+        _THS_SESSION = requests.Session()
+        _THS_SESSION.headers.update({"User-Agent": THS_UA,
+                                     "Cookie": f"v={_ths_new_cookie()}"})
+    return _THS_SESSION
+
+
+def _ths_board_code_map():
+    """name -> board code；优先用本轮生成的 board_universe.json。"""
+    global _THS_CODE_MAP
+    if _THS_CODE_MAP is not None:
+        return _THS_CODE_MAP
+    mapping = {}
+    try:
+        catalog = json.loads((OUT / "board_universe.json").read_text("utf-8"))
+        mapping = {str(b["name"]).strip(): str(b["code"]).strip()
+                   for b in catalog.get("boards", [])
+                   if b.get("name") and b.get("code")}
+    except Exception as exc:
+        warnings.warn(f"读取同花顺板块目录失败: {exc}")
+    if not mapping:
+        for fn in (getattr(ak, "stock_board_concept_name_ths", None),
+                   getattr(ak, "stock_board_industry_name_ths", None)):
+            if fn is None:
+                continue
+            try:
+                for _, r in fn().iterrows():
+                    mapping[str(r["name"]).strip()] = str(r["code"]).strip()
+            except Exception as exc:
+                warnings.warn(f"同花顺目录接口失败: {exc}")
+    _THS_CODE_MAP = mapping
+    return mapping
+
+
+def _ths_num(text):
+    """'52.94' / '251.89亿' / '--' -> float；亿/万 换算为 1e8/1e4。"""
+    m = re.match(r"^(-?\d+(?:\.\d+)?)\s*(亿|万)?$", str(text).strip().replace(",", ""))
+    if not m:
+        return None
+    value = float(m.group(1))
+    if m.group(2) == "亿":
+        value *= 1e8
+    elif m.group(2) == "万":
+        value *= 1e4
+    return value
+
+
+def _ths_board_page(kind, code, page, sleep=0.8):
+    """返回 (成分股行, 总页数)；403 时刷新 cookie 重试一次。"""
+    seg = "gn" if kind == "concept" else "thshy"
+    url = (f"{THS_BASE}/{seg}/detail/code/{code}/" if page <= 1
+           else f"{THS_BASE}/{seg}/detail/code/{code}/page/{page}/")
+    from bs4 import BeautifulSoup
+    for attempt in range(2):
+        time.sleep(sleep)
+        resp = _ths_session().get(
+            url, headers={"Referer": f"{THS_BASE}/{seg}/detail/code/{code}/"}, timeout=20)
+        if resp.status_code == 403 and attempt == 0:
+            _THS_SESSION.headers["Cookie"] = f"v={_ths_new_cookie()}"
+            continue
+        resp.raise_for_status()
+        break
+    soup = BeautifulSoup(resp.text, "lxml")
+    pages = 1
+    info = soup.find("span", class_="page_info")
+    if info:
+        m = re.search(r"\d+\s*/\s*(\d+)", info.get_text(strip=True))
+        if m:
+            pages = int(m.group(1))
+    rows = []
+    tbody = soup.find("tbody")
+    if tbody:
+        for tr in tbody.find_all("tr"):
+            tds = [td.get_text(strip=True) for td in tr.find_all("td")]
+            # 列: 序号 代码 名称 现价 涨跌幅 涨跌 涨速 换手 量比 振幅 成交额 流通股 流通市值 市盈率
+            if len(tds) < 14:
+                continue
+            rows.append({"代码": tds[1].zfill(6), "名称": tds[2],
+                         "市盈率": _ths_num(tds[13]), "流通市值": _ths_num(tds[12])})
+    return rows, pages
+
+
+def _tencent_pb(codes):
+    """腾讯行情批量取市净率（字段 46）。"""
+    def pref(c):
+        return ("sh" if c.startswith(("6", "9")) else
+                "bj" if c.startswith(("4", "8")) else "sz") + c
+    result = {}
+    for i in range(0, len(codes), 60):
+        chunk = codes[i:i + 60]
+        try:
+            resp = requests.get("https://qt.gtimg.cn/q=" + ",".join(pref(c) for c in chunk),
+                                headers={"User-Agent": THS_UA}, timeout=15)
+            text = resp.content.decode("gbk", errors="replace")
+        except Exception as exc:
+            warnings.warn(f"腾讯市净率批量接口失败: {exc}")
+            continue
+        for line in text.split(";"):
+            m = re.search(r'v_\w{2}(\d{6})="([^"]*)"', line)
+            if not m:
+                continue
+            fields = m.group(2).split("~")
+            pb = None
+            if len(fields) > 46 and fields[46]:
+                try:
+                    pb = float(fields[46])
+                except ValueError:
+                    pb = None
+            result[m.group(1)] = pb
+        time.sleep(0.5)
+    return result
+
+
+def ths_board_constituents(kind, name, sleep=0.8, max_pages=60):
+    """同花顺板块成分股 DataFrame（代码/名称/市盈率/市净率）。"""
+    code = _ths_board_code_map().get(str(name).strip())
+    if not code:
+        raise RuntimeError(f"同花顺板块目录中找不到：{name}")
+    rows, pages = _ths_board_page(kind, code, 1, sleep)
+    all_rows = list(rows)
+    for page in range(2, min(pages, max_pages) + 1):
+        more, _ = _ths_board_page(kind, code, page, sleep)
+        if not more:
+            break
+        all_rows.extend(more)
+    if not all_rows:
+        raise RuntimeError(f"同花顺 {name}({code}) 成分股为空")
+    df = pd.DataFrame(all_rows)
+    df["市净率"] = df["代码"].map(_tencent_pb(df["代码"].tolist()))
+    df["_source"] = "同花顺（页面）/AKShare"
+    df["_method"] = ("同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；"
+                     "PE/PB 取成分股中位数（分类口径为同花顺）")
+    return df
+
 def get_board_names(kind):
     global EASTMONEY_BLOCKED
     # Use the just-built Tonghuashun catalog first. This avoids a second, independent
@@ -228,32 +388,11 @@ def get_constituents(kind, name):
             warnings.warn(f"东方财富{kind}成分接口不可用，切换同花顺: {name}: {msg}")
     # Tonghuashun has independent constituent endpoints. Names/classification may differ
     # from Eastmoney; the source is retained on every row so the page never mixes taxonomies silently.
-    ths_fn = getattr(ak, "stock_board_industry_cons_ths" if kind == "industry" else "stock_board_concept_cons_ths", None)
-    if ths_fn is not None:
-        try:
-            if kind == "industry":
-                df = ths_call(ths_fn, symbol=name)
-            else:
-                try:
-                    df = ths_call(ths_fn, symbol_code=name)
-                except TypeError:
-                    df = ths_call(ths_fn, symbol=name)
-            if df is not None and not df.empty:
-                df = df.copy()
-                rename = {}
-                for col in df.columns:
-                    s = str(col)
-                    if s in ("股票代码", "证券代码"): rename[col] = "代码"
-                    elif s in ("股票简称", "证券简称"): rename[col] = "名称"
-                    elif s in ("市盈率-动态", "市盈率(动态)", "动态市盈率"): rename[col] = "市盈率"
-                    elif s in ("市净率-动态", "市净率(动态)"): rename[col] = "市净率"
-                df.rename(columns=rename, inplace=True)
-                if any("代码" in str(col) for col in df.columns):
-                    df["_source"] = "同花顺/AKShare"
-                    df["_method"] = "同花顺板块成分股；按当前可获取成分匹配财报；PE/PB取成分股中位数（分类口径为同花顺）"
-                    return df
-        except Exception as e:
-            warnings.warn(f"同花顺{kind}成分接口失败 {name}: {type(e).__name__}: {e}")
+    # 同花顺成分股：akshare 1.18 已移除 stock_board_*_cons_ths，改为直接抓板块详情页。
+    try:
+        return ths_board_constituents(kind, name)
+    except Exception as e:
+        warnings.warn(f"同花顺{kind}成分页失败 {name}: {type(e).__name__}: {e}")
     if kind == "industry":
         # Board-level SW valuation rows are valuation-only and must never masquerade as constituents.
         fallback = sw_industry_row(name)
@@ -442,7 +581,7 @@ def main():
         },
         "history_note": "5年/10年分位仅在本工作流积累到足够历史观测后计算；首次运行不会伪造历史分位。当前本地采样不足20期时显示为空。",
         "earnings_error": earnings_error, "errors": errors[:80],
-        "source": "多源：东方财富板块成分股（主源）；东方财富不可用时，行业板块降级为申万/乐咕乐股直接披露估值。概念板块暂无口径一致的备用估值源，失败时明确记为缺口。"
+        "source": "多源：东方财富板块成分股（主源）；东方财富不可用时，行业/概念板块依次降级为同花顺板块成分股页面（含市盈率，PB 由腾讯行情补齐），行业板块最后降级为申万/乐咕乐股直接披露估值。所有降级都会在 source/valuation_method 中标明口径。"
     }
     (OUT / "valuation.json").write_text(json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False, indent=2), "utf-8")
     (OUT / "valuation.csv").write_text(pd.DataFrame(rows).to_csv(index=False), "utf-8-sig")

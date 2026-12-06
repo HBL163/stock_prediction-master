@@ -40,7 +40,7 @@ jobs:
       - name: 安装依赖
         run: |
           python -m pip install --upgrade pip
-          pip install "akshare>=1.16,<2" "pandas>=2.2,<3"
+          pip install "akshare>=1.16,<2" "pandas>=2.2,<3" "py-mini-racer>=0.6" "beautifulsoup4>=4.12" "lxml>=5"
       - name: 建立同花顺行业、概念全量板块目录（失败则阻断，禁止静默发布空目录）
         run: python scripts/valuation/collect_board_universe.py
       - name: 采集行业与概念估值（使用本轮刚生成的同花顺目录）

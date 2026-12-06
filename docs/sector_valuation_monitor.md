@@ -15,6 +15,17 @@
 4. 盈利同比来自最新可用季度业绩报表，按板块成分股匹配后取中位数；匹配覆盖数在 JSON 中保留。报告期和接口失败情况会写入元数据。
 5. AKShare/东方财富公开接口可能限流、改字段或临时不可用。采集失败会保留错误日志，不能把缺失值补成0。
 
+## 备用数据源（同花顺页面）
+
+东方财富不可用时，行业/概念板块成分股改为直接抓同花顺板块详情页（akshare 1.18 已移除 `stock_board_*_cons_ths`）：
+
+- 目录与名称口径：`site/valuation/board_universe.json`（同花顺分类）。
+- 成分股与市盈率：`https://q.10jqka.com.cn/gn/detail/code/<code>/page/<n>/`（概念）与 `https://q.10jqka.com.cn/thshy/detail/code/<code>/page/<n>/`（行业），页面服务端渲染，含“市盈率”列；cookie 由 akshare 自带的 `ths.js` 生成（`py-mini-racer`）。
+- 市净率：同花顺表格不含 PB，由腾讯行情 `qt.gtimg.cn` 按成分股批量补齐（字段 46）。
+- 输出中 `source` 标记为“同花顺（页面）/AKShare”，`valuation_method` 注明 PE 来自同花顺列、PB 来自腾讯；不与东方财富口径混用，也不会静默合并分类。
+- 请求节流：翻页间隔约 0.8s，403 时刷新 cookie 重试一次；无绕行访问控制的额外手段。
+
+
 ## 页面
 发布后访问：
 `https://hbl163.github.io/stock_prediction-master/valuation/`
