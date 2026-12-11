@@ -1,20 +1,22 @@
 {
   "meta": {
-    "generated_at": "2026-12-09T23:57:03.564040+00:00",
-    "data_date": "2026-12-09",
+    "generated_at": "2026-12-11T02:07:02.327768+00:00",
+    "data_date": "2026-12-11",
     "earnings_report_period": "20260930",
     "rows": 465,
-    "errors_count": 412,
+    "errors_count": 415,
     "universe": {
       "industry_discovered": 90,
       "concept_discovered": 375,
-      "success": 53,
-      "failed_or_pending": 412,
-      "coverage_pct": 11.4
+      "success": 50,
+      "failed_or_pending": 415,
+      "coverage_pct": 10.8
     },
     "history_note": "5年/10年分位仅在本工作流积累到足够历史观测后计算；首次运行不会伪造历史分位。当前本地采样不足20期时显示为空。",
     "earnings_error": null,
     "errors": [
+      "行业板块/贸易: RuntimeError: 贸易: 东方财富与同花顺均未取得真实成分股明细",
+      "行业板块/农产品加工: RuntimeError: 农产品加工: 东方财富与同花顺均未取得真实成分股明细",
       "行业板块/农化制品: RuntimeError: 农化制品: 东方财富与同花顺均未取得真实成分股明细",
       "行业板块/能源金属: RuntimeError: 能源金属: 东方财富与同花顺均未取得真实成分股明细",
       "行业板块/汽车服务及其他: RuntimeError: 汽车服务及其他: 东方财富与同花顺均未取得真实成分股明细",
@@ -23,6 +25,7 @@
       "行业板块/其他电源设备: RuntimeError: 其他电源设备: 东方财富与同花顺均未取得真实成分股明细",
       "行业板块/其他电子: RuntimeError: 其他电子: 东方财富与同花顺均未取得真实成分股明细",
       "行业板块/其他社会服务: RuntimeError: 其他社会服务: 东方财富与同花顺均未取得真实成分股明细",
+      "行业板块/软件开发: RuntimeError: 软件开发: 东方财富与同花顺均未取得真实成分股明细",
       "行业板块/燃气: RuntimeError: 燃气: 东方财富与同花顺均未取得真实成分股明细",
       "行业板块/塑料制品: RuntimeError: 塑料制品: 东方财富与同花顺均未取得真实成分股明细",
       "行业板块/食品加工制造: RuntimeError: 食品加工制造: 东方财富与同花顺均未取得真实成分股明细",
@@ -91,16 +94,13 @@
       "概念板块/代糖概念: RuntimeError: 代糖概念: 东方财富与同花顺均未取得真实成分股明细",
       "概念板块/国家大基金持股: RuntimeError: 国家大基金持股: 东方财富与同花顺均未取得真实成分股明细",
       "概念板块/锂电池概念: RuntimeError: 锂电池概念: 东方财富与同花顺均未取得真实成分股明细",
-      "概念板块/电子竞技: RuntimeError: 电子竞技: 东方财富与同花顺均未取得真实成分股明细",
-      "概念板块/电子身份证: RuntimeError: 电子身份证: 东方财富与同花顺均未取得真实成分股明细",
-      "概念板块/低空经济: RuntimeError: 低空经济: 东方财富与同花顺均未取得真实成分股明细",
-      "概念板块/第三代半导体: RuntimeError: 第三代半导体: 东方财富与同花顺均未取得真实成分股明细"
+      "概念板块/电子竞技: RuntimeError: 电子竞技: 东方财富与同花顺均未取得真实成分股明细"
     ],
     "source": "多源：东方财富板块成分股（主源）；东方财富不可用时，行业/概念板块依次降级为同花顺板块成分股页面（含市盈率，PB 由腾讯行情补齐），行业板块最后降级为申万/乐咕乐股直接披露估值。所有降级都会在 source/valuation_method 中标明口径。"
   },
   "rows": [
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "半导体",
@@ -108,15 +108,15 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 68.16,
-      "pb_median": 5.43,
+      "pe_dynamic_median": 66.72,
+      "pb_median": 4.23,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 75,
-      "pb_coverage": 99,
-      "sector_revenue_100m": 6788.25,
-      "sector_net_profit_100m": 1980.53,
+      "pe_coverage": 78,
+      "pb_coverage": 97,
+      "sector_revenue_100m": 5682.08,
+      "sector_net_profit_100m": 1794.95,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
@@ -124,74 +124,74 @@
           "code": "688825",
           "name": "长鑫科技",
           "revenue_100m": 2690.24,
-          "revenue_share_pct": 39.63,
+          "revenue_share_pct": 47.35,
           "net_profit_100m": 1320.4,
-          "net_profit_share_pct": 66.67,
-          "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "688981",
-          "name": "中芯国际",
-          "revenue_100m": 606.18,
-          "revenue_share_pct": 8.93,
-          "net_profit_100m": 73.14,
-          "net_profit_share_pct": 3.69,
+          "net_profit_share_pct": 73.56,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "001309",
           "name": "德明利",
           "revenue_100m": 285.55,
-          "revenue_share_pct": 4.21,
+          "revenue_share_pct": 5.03,
           "net_profit_100m": 87.46,
-          "net_profit_share_pct": 4.42,
+          "net_profit_share_pct": 4.87,
           "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "002156",
-          "name": "通富微电",
-          "revenue_100m": 248.85,
-          "revenue_share_pct": 3.67,
-          "net_profit_100m": 30.61,
-          "net_profit_share_pct": 1.55,
-          "leader_reason": "营收前5"
         },
         {
           "code": "603501",
           "name": "豪威集团",
           "revenue_100m": 221.49,
-          "revenue_share_pct": 3.26,
+          "revenue_share_pct": 3.9,
           "net_profit_100m": 22.99,
-          "net_profit_share_pct": 1.16,
+          "net_profit_share_pct": 1.28,
           "leader_reason": "营收前5"
         },
         {
           "code": "688525",
           "name": "佰维存储",
           "revenue_100m": 217.17,
-          "revenue_share_pct": 3.2,
+          "revenue_share_pct": 3.82,
           "net_profit_100m": 87.68,
-          "net_profit_share_pct": 4.43,
+          "net_profit_share_pct": 4.88,
+          "leader_reason": "营收前5+净利润前5"
+        },
+        {
+          "code": "688347",
+          "name": "华虹宏力",
+          "revenue_100m": 186.11,
+          "revenue_share_pct": 3.28,
+          "net_profit_100m": 16.03,
+          "net_profit_share_pct": 0.89,
+          "leader_reason": "营收前5"
+        },
+        {
+          "code": "301666",
+          "name": "大普微",
+          "revenue_100m": 98.35,
+          "revenue_share_pct": 1.73,
+          "net_profit_100m": 25.43,
+          "net_profit_share_pct": 1.42,
           "leader_reason": "净利润前5"
         },
         {
           "code": "688256",
           "name": "寒武纪",
           "revenue_100m": 95.26,
-          "revenue_share_pct": 1.4,
+          "revenue_share_pct": 1.68,
           "net_profit_100m": 37.15,
-          "net_profit_share_pct": 1.88,
+          "net_profit_share_pct": 2.07,
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 40.8,
-      "pe_percentile_10y": 31.5,
-      "pb_percentile_5y": 57.7,
-      "pb_percentile_10y": 69.2,
+      "pe_percentile_5y": 39.4,
+      "pe_percentile_10y": 30.0,
+      "pb_percentile_5y": 23.9,
+      "pb_percentile_10y": 38.5,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "白酒",
@@ -199,8 +199,8 @@
       "constituents": 19,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 23.04,
-      "pb_median": 2.45,
+      "pe_dynamic_median": 23.3,
+      "pb_median": 2.5,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -273,7 +273,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "白色家电",
@@ -281,15 +281,15 @@
       "constituents": 44,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 27.68,
-      "pb_median": 2.24,
+      "pe_dynamic_median": 27.63,
+      "pb_median": 2.26,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
       "pe_coverage": 38,
       "pb_coverage": 38,
-      "sector_revenue_100m": 9485.82,
-      "sector_net_profit_100m": 839.76,
+      "sector_revenue_100m": 9482.09,
+      "sector_net_profit_100m": 839.54,
       "revenue_financial_coverage": 44,
       "profit_financial_coverage": 44,
       "leader_stocks": [
@@ -297,34 +297,34 @@
           "code": "000333",
           "name": "美的集团",
           "revenue_100m": 3690.87,
-          "revenue_share_pct": 38.91,
+          "revenue_share_pct": 38.92,
           "net_profit_100m": 413.93,
-          "net_profit_share_pct": 49.29,
+          "net_profit_share_pct": 49.3,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600690",
           "name": "海尔智家",
           "revenue_100m": 2218.19,
-          "revenue_share_pct": 23.38,
+          "revenue_share_pct": 23.39,
           "net_profit_100m": 149.99,
-          "net_profit_share_pct": 17.86,
+          "net_profit_share_pct": 17.87,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "000651",
           "name": "格力电器",
           "revenue_100m": 1265.44,
-          "revenue_share_pct": 13.34,
+          "revenue_share_pct": 13.35,
           "net_profit_100m": 172.74,
-          "net_profit_share_pct": 20.57,
+          "net_profit_share_pct": 20.58,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "000921",
           "name": "海信家电",
           "revenue_100m": 670.14,
-          "revenue_share_pct": 7.06,
+          "revenue_share_pct": 7.07,
           "net_profit_100m": 18.49,
           "net_profit_share_pct": 2.2,
           "leader_reason": "营收前5+净利润前5"
@@ -333,7 +333,7 @@
           "code": "002050",
           "name": "三花智控",
           "revenue_100m": 252.74,
-          "revenue_share_pct": 2.66,
+          "revenue_share_pct": 2.67,
           "net_profit_100m": 30.67,
           "net_profit_share_pct": 3.65,
           "leader_reason": "营收前5+净利润前5"
@@ -341,12 +341,12 @@
       ],
       "pe_percentile_5y": 100.0,
       "pe_percentile_10y": 99.2,
-      "pb_percentile_5y": 32.4,
-      "pb_percentile_10y": 17.7,
+      "pb_percentile_5y": 36.6,
+      "pb_percentile_10y": 20.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "保险",
@@ -354,8 +354,8 @@
       "constituents": 5,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 7.64,
-      "pb_median": 0.98,
+      "pe_dynamic_median": 7.5,
+      "pb_median": 0.96,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -419,7 +419,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "包装印刷",
@@ -427,8 +427,8 @@
       "constituents": 45,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 35.27,
-      "pb_median": 2.26,
+      "pe_dynamic_median": 35.21,
+      "pb_median": 2.33,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -503,14 +503,14 @@
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 69.0,
-      "pe_percentile_10y": 65.4,
-      "pb_percentile_5y": 66.2,
-      "pb_percentile_10y": 53.8,
+      "pe_percentile_5y": 66.2,
+      "pe_percentile_10y": 63.8,
+      "pb_percentile_5y": 77.5,
+      "pb_percentile_10y": 60.8,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "厨卫电器",
@@ -518,8 +518,8 @@
       "constituents": 9,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 17.46,
-      "pb_median": 1.52,
+      "pe_dynamic_median": 17.95,
+      "pb_median": 1.57,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -576,14 +576,14 @@
           "leader_reason": "营收前5+净利润前5"
         }
       ],
-      "pe_percentile_5y": 28.3,
-      "pe_percentile_10y": 28.3,
-      "pb_percentile_5y": 6.7,
-      "pb_percentile_10y": 6.7,
+      "pe_percentile_5y": 33.3,
+      "pe_percentile_10y": 33.3,
+      "pb_percentile_5y": 8.3,
+      "pb_percentile_10y": 8.3,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "电池",
@@ -591,15 +591,15 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 22.53,
+      "pe_dynamic_median": 21.28,
       "pb_median": 1.94,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 84,
-      "pb_coverage": 88,
-      "sector_revenue_100m": 13491.51,
-      "sector_net_profit_100m": 1106.53,
+      "pe_coverage": 80,
+      "pb_coverage": 87,
+      "sector_revenue_100m": 13174.24,
+      "sector_net_profit_100m": 1049.42,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
@@ -607,74 +607,74 @@
           "code": "300750",
           "name": "宁德时代",
           "revenue_100m": 4421.37,
-          "revenue_share_pct": 32.77,
+          "revenue_share_pct": 33.56,
           "net_profit_100m": 645.3,
-          "net_profit_share_pct": 58.32,
+          "net_profit_share_pct": 61.49,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "300014",
           "name": "亿纬锂能",
           "revenue_100m": 733.9,
-          "revenue_share_pct": 5.44,
+          "revenue_share_pct": 5.57,
           "net_profit_100m": 52.4,
-          "net_profit_share_pct": 4.74,
+          "net_profit_share_pct": 4.99,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "300207",
           "name": "欣旺达",
           "revenue_100m": 634.62,
-          "revenue_share_pct": 4.7,
+          "revenue_share_pct": 4.82,
           "net_profit_100m": 6.13,
-          "net_profit_share_pct": 0.55,
+          "net_profit_share_pct": 0.58,
           "leader_reason": "营收前5"
         },
         {
           "code": "301358",
           "name": "湖南裕能",
           "revenue_100m": 575.08,
-          "revenue_share_pct": 4.26,
+          "revenue_share_pct": 4.37,
           "net_profit_100m": 42.59,
-          "net_profit_share_pct": 3.85,
+          "net_profit_share_pct": 4.06,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "300919",
           "name": "中伟新材",
           "revenue_100m": 482.94,
-          "revenue_share_pct": 3.58,
+          "revenue_share_pct": 3.67,
           "net_profit_100m": 18.05,
-          "net_profit_share_pct": 1.63,
+          "net_profit_share_pct": 1.72,
           "leader_reason": "营收前5"
         },
         {
           "code": "002709",
           "name": "天赐材料",
           "revenue_100m": 235.42,
-          "revenue_share_pct": 1.74,
+          "revenue_share_pct": 1.79,
           "net_profit_100m": 39.02,
-          "net_profit_share_pct": 3.53,
+          "net_profit_share_pct": 3.72,
           "leader_reason": "净利润前5"
         },
         {
-          "code": "300390",
-          "name": "天华新能",
-          "revenue_100m": 113.2,
-          "revenue_share_pct": 0.84,
-          "net_profit_100m": 25.12,
-          "net_profit_share_pct": 2.27,
+          "code": "603659",
+          "name": "璞泰来",
+          "revenue_100m": 158.58,
+          "revenue_share_pct": 1.2,
+          "net_profit_100m": 22.76,
+          "net_profit_share_pct": 2.17,
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 21.7,
-      "pe_percentile_10y": 21.7,
+      "pe_percentile_5y": 18.3,
+      "pe_percentile_10y": 18.3,
       "pb_percentile_5y": 0.0,
       "pb_percentile_10y": 0.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "电机",
@@ -682,8 +682,8 @@
       "constituents": 26,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 48.55,
-      "pb_median": 2.92,
+      "pe_dynamic_median": 48.2,
+      "pb_median": 2.9,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -761,11 +761,11 @@
       "pe_percentile_5y": null,
       "pe_percentile_10y": 60.0,
       "pb_percentile_5y": null,
-      "pb_percentile_10y": 55.7,
+      "pb_percentile_10y": 54.3,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "电力",
@@ -773,15 +773,15 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 21.86,
-      "pb_median": 1.27,
+      "pe_dynamic_median": 21.62,
+      "pb_median": 1.33,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 89,
+      "pe_coverage": 88,
       "pb_coverage": 98,
-      "sector_revenue_100m": 14535.72,
-      "sector_net_profit_100m": 1398.26,
+      "sector_revenue_100m": 14199.64,
+      "sector_net_profit_100m": 1337.98,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
@@ -789,74 +789,74 @@
           "code": "600011",
           "name": "华能国际",
           "revenue_100m": 1658.49,
-          "revenue_share_pct": 11.41,
+          "revenue_share_pct": 11.68,
           "net_profit_100m": 78.22,
-          "net_profit_share_pct": 5.59,
+          "net_profit_share_pct": 5.85,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600795",
           "name": "国电电力",
           "revenue_100m": 1243.55,
-          "revenue_share_pct": 8.56,
+          "revenue_share_pct": 8.76,
           "net_profit_100m": 39.61,
-          "net_profit_share_pct": 2.83,
+          "net_profit_share_pct": 2.96,
           "leader_reason": "营收前5"
         },
         {
           "code": "601991",
           "name": "大唐发电",
           "revenue_100m": 899.35,
-          "revenue_share_pct": 6.19,
+          "revenue_share_pct": 6.33,
           "net_profit_100m": 63.88,
-          "net_profit_share_pct": 4.57,
+          "net_profit_share_pct": 4.77,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600027",
           "name": "华电国际",
           "revenue_100m": 856.9,
-          "revenue_share_pct": 5.9,
+          "revenue_share_pct": 6.03,
           "net_profit_100m": 39.08,
-          "net_profit_share_pct": 2.79,
+          "net_profit_share_pct": 2.92,
           "leader_reason": "营收前5"
         },
         {
           "code": "600900",
           "name": "长江电力",
           "revenue_100m": 630.56,
-          "revenue_share_pct": 4.34,
+          "revenue_share_pct": 4.44,
           "net_profit_100m": 263.44,
-          "net_profit_share_pct": 18.84,
+          "net_profit_share_pct": 19.69,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "003816",
           "name": "中国广核",
           "revenue_100m": 510.98,
-          "revenue_share_pct": 3.52,
+          "revenue_share_pct": 3.6,
           "net_profit_100m": 96.03,
-          "net_profit_share_pct": 6.87,
+          "net_profit_share_pct": 7.18,
           "leader_reason": "净利润前5"
         },
         {
           "code": "600025",
           "name": "华能水电",
           "revenue_100m": 211.06,
-          "revenue_share_pct": 1.45,
+          "revenue_share_pct": 1.49,
           "net_profit_100m": 75.54,
-          "net_profit_share_pct": 5.4,
+          "net_profit_share_pct": 5.65,
           "leader_reason": "净利润前5"
         }
       ],
       "pe_percentile_5y": 64.8,
       "pe_percentile_10y": 69.2,
-      "pb_percentile_5y": 0.0,
-      "pb_percentile_10y": 5.4,
+      "pb_percentile_5y": 2.8,
+      "pb_percentile_10y": 8.5,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "电网设备",
@@ -864,15 +864,15 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 33.43,
-      "pb_median": 2.21,
+      "pe_dynamic_median": 39.62,
+      "pb_median": 2.33,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 82,
-      "pb_coverage": 91,
-      "sector_revenue_100m": 4605.09,
-      "sector_net_profit_100m": 290.35,
+      "pe_coverage": 81,
+      "pb_coverage": 96,
+      "sector_revenue_100m": 4196.96,
+      "sector_net_profit_100m": 255.63,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
@@ -880,83 +880,65 @@
           "code": "601877",
           "name": "正泰电器",
           "revenue_100m": 543.67,
-          "revenue_share_pct": 11.81,
+          "revenue_share_pct": 12.95,
           "net_profit_100m": 42.25,
-          "net_profit_share_pct": 14.55,
+          "net_profit_share_pct": 16.53,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600406",
           "name": "国电南瑞",
           "revenue_100m": 438.8,
-          "revenue_share_pct": 9.53,
+          "revenue_share_pct": 10.46,
           "net_profit_100m": 49.12,
-          "net_profit_share_pct": 16.92,
+          "net_profit_share_pct": 19.21,
           "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "605222",
-          "name": "起帆电缆",
-          "revenue_100m": 199.35,
-          "revenue_share_pct": 4.33,
-          "net_profit_100m": 2.69,
-          "net_profit_share_pct": 0.93,
-          "leader_reason": "营收前5"
         },
         {
           "code": "601179",
           "name": "中国西电",
           "revenue_100m": 188.15,
-          "revenue_share_pct": 4.09,
+          "revenue_share_pct": 4.48,
           "net_profit_100m": 11.54,
-          "net_profit_share_pct": 3.97,
-          "leader_reason": "营收前5"
+          "net_profit_share_pct": 4.51,
+          "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "002533",
           "name": "金杯电工",
           "revenue_100m": 187.7,
-          "revenue_share_pct": 4.08,
+          "revenue_share_pct": 4.47,
           "net_profit_100m": 4.9,
-          "net_profit_share_pct": 1.69,
+          "net_profit_share_pct": 1.92,
           "leader_reason": "营收前5"
-        },
-        {
-          "code": "002028",
-          "name": "思源电气",
-          "revenue_100m": 177.62,
-          "revenue_share_pct": 3.86,
-          "net_profit_100m": 24.03,
-          "net_profit_share_pct": 8.28,
-          "leader_reason": "净利润前5"
         },
         {
           "code": "600885",
           "name": "宏发股份",
           "revenue_100m": 173.4,
-          "revenue_share_pct": 3.77,
+          "revenue_share_pct": 4.13,
           "net_profit_100m": 18.1,
-          "net_profit_share_pct": 6.23,
-          "leader_reason": "净利润前5"
+          "net_profit_share_pct": 7.08,
+          "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600312",
           "name": "平高电气",
           "revenue_100m": 81.53,
-          "revenue_share_pct": 1.77,
+          "revenue_share_pct": 1.94,
           "net_profit_100m": 12.31,
-          "net_profit_share_pct": 4.24,
+          "net_profit_share_pct": 4.82,
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 90.0,
-      "pe_percentile_10y": 90.0,
-      "pb_percentile_5y": 21.7,
-      "pb_percentile_10y": 21.7,
+      "pe_percentile_5y": 98.3,
+      "pe_percentile_10y": 98.3,
+      "pb_percentile_5y": 50.0,
+      "pb_percentile_10y": 50.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "多元金融",
@@ -964,8 +946,8 @@
       "constituents": 26,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 14.65,
-      "pb_median": 1.41,
+      "pe_dynamic_median": 14.69,
+      "pb_median": 1.39,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -1038,7 +1020,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "电子化学品",
@@ -1046,8 +1028,8 @@
       "constituents": 45,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 54.02,
-      "pb_median": 4.42,
+      "pe_dynamic_median": 52.93,
+      "pb_median": 4.32,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -1138,7 +1120,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "房地产",
@@ -1146,7 +1128,7 @@
       "constituents": 88,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 36.79,
+      "pe_dynamic_median": 37.27,
       "pb_median": 1.03,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
@@ -1238,7 +1220,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "风电设备",
@@ -1246,7 +1228,7 @@
       "constituents": 32,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 32.17,
+      "pe_dynamic_median": 32.41,
       "pb_median": 1.4,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
@@ -1340,14 +1322,14 @@
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 55.0,
-      "pe_percentile_10y": 55.0,
+      "pe_percentile_5y": 56.7,
+      "pe_percentile_10y": 56.7,
       "pb_percentile_5y": 30.0,
       "pb_percentile_10y": 30.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "非金属材料",
@@ -1355,8 +1337,8 @@
       "constituents": 17,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 42.27,
-      "pb_median": 2.55,
+      "pe_dynamic_median": 41.97,
+      "pb_median": 2.54,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -1429,7 +1411,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "服装家纺",
@@ -1437,8 +1419,8 @@
       "constituents": 74,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 31.35,
-      "pb_median": 1.94,
+      "pe_dynamic_median": 31.66,
+      "pb_median": 1.95,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -1524,12 +1506,12 @@
       ],
       "pe_percentile_5y": 87.3,
       "pe_percentile_10y": 76.9,
-      "pb_percentile_5y": 85.9,
-      "pb_percentile_10y": 55.4,
+      "pb_percentile_5y": 87.3,
+      "pb_percentile_10y": 56.9,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "纺织制造",
@@ -1537,8 +1519,8 @@
       "constituents": 33,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 20.77,
-      "pb_median": 1.53,
+      "pe_dynamic_median": 21.44,
+      "pb_median": 1.57,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -1613,14 +1595,14 @@
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 22.5,
-      "pe_percentile_10y": 26.9,
-      "pb_percentile_5y": 26.8,
-      "pb_percentile_10y": 26.2,
+      "pe_percentile_5y": 35.2,
+      "pe_percentile_10y": 33.8,
+      "pb_percentile_5y": 40.8,
+      "pb_percentile_10y": 37.7,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "工程机械",
@@ -1628,8 +1610,8 @@
       "constituents": 36,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 20.39,
-      "pb_median": 2.5,
+      "pe_dynamic_median": 20.64,
+      "pb_median": 2.52,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -1704,14 +1686,14 @@
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 41.7,
-      "pe_percentile_10y": 41.7,
+      "pe_percentile_5y": 46.7,
+      "pe_percentile_10y": 46.7,
       "pb_percentile_5y": 98.3,
       "pb_percentile_10y": 98.3,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "光伏设备",
@@ -1719,7 +1701,7 @@
       "constituents": 73,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 35.58,
+      "pe_dynamic_median": 35.73,
       "pb_median": 1.83,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
@@ -1813,14 +1795,14 @@
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 55.0,
-      "pe_percentile_10y": 55.0,
+      "pe_percentile_5y": 56.7,
+      "pe_percentile_10y": 56.7,
       "pb_percentile_5y": 3.3,
       "pb_percentile_10y": 3.3,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "贵金属",
@@ -1828,8 +1810,8 @@
       "constituents": 14,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 17.55,
-      "pb_median": 3.66,
+      "pe_dynamic_median": 16.88,
+      "pb_median": 3.58,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -1911,7 +1893,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "轨交设备",
@@ -1919,8 +1901,8 @@
       "constituents": 30,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 43.76,
-      "pb_median": 1.5,
+      "pe_dynamic_median": 43.66,
+      "pb_median": 1.52,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -1984,7 +1966,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "港口航运",
@@ -1992,7 +1974,7 @@
       "constituents": 36,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 15.06,
+      "pe_dynamic_median": 14.95,
       "pb_median": 1.18,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
@@ -2066,7 +2048,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "公路铁路运输",
@@ -2074,8 +2056,8 @@
       "constituents": 32,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 12.85,
-      "pb_median": 0.95,
+      "pe_dynamic_median": 12.99,
+      "pb_median": 0.97,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -2148,7 +2130,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "钢铁",
@@ -2156,7 +2138,7 @@
       "constituents": 44,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 24.43,
+      "pe_dynamic_median": 24.83,
       "pb_median": 0.99,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
@@ -2233,13 +2215,13 @@
         }
       ],
       "pe_percentile_5y": 57.7,
-      "pe_percentile_10y": 61.5,
+      "pe_percentile_10y": 62.3,
       "pb_percentile_5y": 49.3,
       "pb_percentile_10y": 40.8,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "光学光电子",
@@ -2247,15 +2229,15 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 67.53,
-      "pb_median": 2.8,
+      "pe_dynamic_median": 64.52,
+      "pb_median": 2.75,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 69,
-      "pb_coverage": 97,
-      "sector_revenue_100m": 6052.61,
-      "sector_net_profit_100m": 113.62,
+      "pe_coverage": 66,
+      "pb_coverage": 99,
+      "sector_revenue_100m": 6606.13,
+      "sector_net_profit_100m": 105.39,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
@@ -2263,74 +2245,65 @@
           "code": "000725",
           "name": "京东方A",
           "revenue_100m": 1518.09,
-          "revenue_share_pct": 25.08,
+          "revenue_share_pct": 22.98,
           "net_profit_100m": 42.51,
-          "net_profit_share_pct": 37.42,
+          "net_profit_share_pct": 40.34,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "000100",
           "name": "TCL科技",
           "revenue_100m": 1387.56,
-          "revenue_share_pct": 22.93,
+          "revenue_share_pct": 21.0,
           "net_profit_100m": 51.2,
-          "net_profit_share_pct": 45.07,
+          "net_profit_share_pct": 48.58,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "000727",
           "name": "冠捷科技",
           "revenue_100m": 413.2,
-          "revenue_share_pct": 6.83,
+          "revenue_share_pct": 6.25,
           "net_profit_100m": -5.96,
-          "net_profit_share_pct": -5.25,
+          "net_profit_share_pct": -5.66,
           "leader_reason": "营收前5"
         },
         {
           "code": "001399",
           "name": "惠科股份",
           "revenue_100m": 311.13,
-          "revenue_share_pct": 5.14,
+          "revenue_share_pct": 4.71,
           "net_profit_100m": 25.9,
-          "net_profit_share_pct": 22.79,
+          "net_profit_share_pct": 24.57,
           "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "000050",
-          "name": "深天马A",
-          "revenue_100m": 253.5,
-          "revenue_share_pct": 4.19,
-          "net_profit_100m": -12.65,
-          "net_profit_share_pct": -11.13,
-          "leader_reason": "营收前5"
         },
         {
           "code": "002745",
           "name": "木林森",
           "revenue_100m": 148.66,
-          "revenue_share_pct": 2.46,
+          "revenue_share_pct": 2.25,
           "net_profit_100m": 8.94,
-          "net_profit_share_pct": 7.87,
+          "net_profit_share_pct": 8.48,
           "leader_reason": "净利润前5"
         },
         {
           "code": "002273",
           "name": "水晶光电",
           "revenue_100m": 61.63,
-          "revenue_share_pct": 1.02,
+          "revenue_share_pct": 0.93,
           "net_profit_100m": 10.44,
-          "net_profit_share_pct": 9.19,
+          "net_profit_share_pct": 9.91,
           "leader_reason": "净利润前5"
         }
       ],
       "pe_percentile_5y": 87.3,
       "pe_percentile_10y": 83.8,
       "pb_percentile_5y": 98.6,
-      "pb_percentile_10y": 91.5,
+      "pb_percentile_10y": 88.5,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "工业金属",
@@ -2338,8 +2311,8 @@
       "constituents": 55,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 11.26,
-      "pb_median": 1.57,
+      "pe_dynamic_median": 11.16,
+      "pb_median": 1.55,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -2416,12 +2389,12 @@
       ],
       "pe_percentile_5y": 2.8,
       "pe_percentile_10y": 1.5,
-      "pb_percentile_5y": 1.4,
-      "pb_percentile_10y": 18.5,
+      "pb_percentile_5y": 0.0,
+      "pb_percentile_10y": 16.9,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "环保设备",
@@ -2429,8 +2402,8 @@
       "constituents": 30,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 30.76,
-      "pb_median": 1.77,
+      "pe_dynamic_median": 30.73,
+      "pb_median": 1.78,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -2503,7 +2476,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "环境治理",
@@ -2511,15 +2484,15 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 20.25,
-      "pb_median": 1.35,
+      "pe_dynamic_median": 18.72,
+      "pb_median": 1.36,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 71,
+      "pe_coverage": 65,
       "pb_coverage": 95,
-      "sector_revenue_100m": 2480.11,
-      "sector_net_profit_100m": 227.67,
+      "sector_revenue_100m": 2192.19,
+      "sector_net_profit_100m": 218.52,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
@@ -2527,83 +2500,83 @@
           "code": "002266",
           "name": "浙富控股",
           "revenue_100m": 206.29,
-          "revenue_share_pct": 8.32,
+          "revenue_share_pct": 9.41,
           "net_profit_100m": 16.62,
-          "net_profit_share_pct": 7.3,
+          "net_profit_share_pct": 7.6,
           "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "301500",
-          "name": "飞南资源",
-          "revenue_100m": 159.28,
-          "revenue_share_pct": 6.42,
-          "net_profit_100m": 7.45,
-          "net_profit_share_pct": 3.27,
-          "leader_reason": "营收前5"
         },
         {
           "code": "603588",
           "name": "高能时代",
           "revenue_100m": 152.39,
-          "revenue_share_pct": 6.14,
+          "revenue_share_pct": 6.95,
           "net_profit_100m": 12.03,
-          "net_profit_share_pct": 5.28,
+          "net_profit_share_pct": 5.5,
           "leader_reason": "营收前5"
         },
         {
           "code": "600008",
           "name": "首创环保",
           "revenue_100m": 125.7,
-          "revenue_share_pct": 5.07,
+          "revenue_share_pct": 5.73,
           "net_profit_100m": 12.22,
-          "net_profit_share_pct": 5.37,
+          "net_profit_share_pct": 5.59,
           "leader_reason": "营收前5"
         },
         {
           "code": "600323",
           "name": "瀚蓝环境",
           "revenue_100m": 117.66,
-          "revenue_share_pct": 4.74,
+          "revenue_share_pct": 5.37,
           "net_profit_100m": 18.46,
-          "net_profit_share_pct": 8.11,
+          "net_profit_share_pct": 8.45,
           "leader_reason": "营收前5+净利润前5"
+        },
+        {
+          "code": "000546",
+          "name": "金圆股份",
+          "revenue_100m": 93.42,
+          "revenue_share_pct": 4.26,
+          "net_profit_100m": -2.25,
+          "net_profit_share_pct": -1.03,
+          "leader_reason": "营收前5"
         },
         {
           "code": "000598",
           "name": "兴蓉环境",
           "revenue_100m": 69.16,
-          "revenue_share_pct": 2.79,
+          "revenue_share_pct": 3.15,
           "net_profit_100m": 18.06,
-          "net_profit_share_pct": 7.93,
+          "net_profit_share_pct": 8.26,
           "leader_reason": "净利润前5"
         },
         {
           "code": "603568",
           "name": "伟明环保",
           "revenue_100m": 48.94,
-          "revenue_share_pct": 1.97,
+          "revenue_share_pct": 2.23,
           "net_profit_100m": 14.03,
-          "net_profit_share_pct": 6.16,
+          "net_profit_share_pct": 6.42,
           "leader_reason": "净利润前5"
         },
         {
           "code": "000685",
           "name": "中山公用",
           "revenue_100m": 34.51,
-          "revenue_share_pct": 1.39,
+          "revenue_share_pct": 1.57,
           "net_profit_100m": 20.27,
-          "net_profit_share_pct": 8.9,
+          "net_profit_share_pct": 9.27,
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 48.3,
-      "pe_percentile_10y": 48.3,
-      "pb_percentile_5y": 35.0,
-      "pb_percentile_10y": 35.0,
+      "pe_percentile_5y": 23.3,
+      "pe_percentile_10y": 23.3,
+      "pb_percentile_5y": 38.3,
+      "pb_percentile_10y": 38.3,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "互联网电商",
@@ -2611,8 +2584,8 @@
       "constituents": 20,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 30.73,
-      "pb_median": 3.12,
+      "pe_dynamic_median": 31.78,
+      "pb_median": 3.19,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -2689,12 +2662,12 @@
       ],
       "pe_percentile_5y": 23.3,
       "pe_percentile_10y": 23.3,
-      "pb_percentile_5y": 98.3,
-      "pb_percentile_10y": 98.3,
+      "pb_percentile_5y": 100.0,
+      "pb_percentile_10y": 100.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "黑色家电",
@@ -2702,8 +2675,8 @@
       "constituents": 9,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 59.63,
-      "pb_median": 2.71,
+      "pe_dynamic_median": 60.44,
+      "pb_median": 2.84,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -2771,12 +2744,12 @@
       ],
       "pe_percentile_5y": 100.0,
       "pe_percentile_10y": 100.0,
-      "pb_percentile_5y": 91.7,
-      "pb_percentile_10y": 91.7,
+      "pb_percentile_5y": 96.7,
+      "pb_percentile_10y": 96.7,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "化学纤维",
@@ -2784,8 +2757,8 @@
       "constituents": 29,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 24.03,
-      "pb_median": 1.46,
+      "pe_dynamic_median": 24.35,
+      "pb_median": 1.48,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -2852,13 +2825,13 @@
         }
       ],
       "pe_percentile_5y": 39.4,
-      "pe_percentile_10y": 39.2,
-      "pb_percentile_5y": 16.9,
-      "pb_percentile_10y": 9.2,
+      "pe_percentile_10y": 40.0,
+      "pb_percentile_5y": 21.1,
+      "pb_percentile_10y": 11.5,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "化学原料",
@@ -2866,7 +2839,7 @@
       "constituents": 59,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 30.23,
+      "pe_dynamic_median": 30.11,
       "pb_median": 1.49,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
@@ -2949,7 +2922,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "化学制品",
@@ -2957,15 +2930,15 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 25.84,
-      "pb_median": 1.74,
+      "pe_dynamic_median": 30.5,
+      "pb_median": 1.59,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 89,
-      "pb_coverage": 95,
-      "sector_revenue_100m": 5415.09,
-      "sector_net_profit_100m": 479.2,
+      "pe_coverage": 81,
+      "pb_coverage": 96,
+      "sector_revenue_100m": 4913.93,
+      "sector_net_profit_100m": 367.37,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
@@ -2973,74 +2946,65 @@
           "code": "600309",
           "name": "万华化学",
           "revenue_100m": 1858.67,
-          "revenue_share_pct": 34.32,
+          "revenue_share_pct": 37.82,
           "net_profit_100m": 156.58,
-          "net_profit_share_pct": 32.68,
+          "net_profit_share_pct": 42.62,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "002648",
           "name": "卫星化学",
           "revenue_100m": 464.14,
-          "revenue_share_pct": 8.57,
+          "revenue_share_pct": 9.45,
           "net_profit_100m": 90.59,
-          "net_profit_share_pct": 18.9,
-          "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "600160",
-          "name": "巨化股份",
-          "revenue_100m": 190.86,
-          "revenue_share_pct": 3.52,
-          "net_profit_100m": 34.22,
-          "net_profit_share_pct": 7.14,
+          "net_profit_share_pct": 24.66,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600873",
           "name": "梅花生物",
           "revenue_100m": 179.58,
-          "revenue_share_pct": 3.32,
+          "revenue_share_pct": 3.65,
           "net_profit_100m": 7.12,
-          "net_profit_share_pct": 1.49,
-          "leader_reason": "营收前5"
+          "net_profit_share_pct": 1.94,
+          "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "002683",
           "name": "广东宏大",
           "revenue_100m": 159.11,
-          "revenue_share_pct": 2.94,
+          "revenue_share_pct": 3.24,
           "net_profit_100m": 6.95,
-          "net_profit_share_pct": 1.45,
+          "net_profit_share_pct": 1.89,
           "leader_reason": "营收前5"
         },
         {
           "code": "600299",
           "name": "安迪苏",
           "revenue_100m": 152.81,
-          "revenue_share_pct": 2.82,
+          "revenue_share_pct": 3.11,
           "net_profit_100m": 16.67,
-          "net_profit_share_pct": 3.48,
-          "leader_reason": "净利润前5"
+          "net_profit_share_pct": 4.54,
+          "leader_reason": "营收前5+净利润前5"
         },
         {
-          "code": "600352",
-          "name": "浙江龙盛",
-          "revenue_100m": 111.32,
-          "revenue_share_pct": 2.06,
-          "net_profit_100m": 16.5,
-          "net_profit_share_pct": 3.44,
+          "code": "603379",
+          "name": "三美股份",
+          "revenue_100m": 53.22,
+          "revenue_share_pct": 1.08,
+          "net_profit_100m": 16.29,
+          "net_profit_share_pct": 4.43,
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 63.4,
-      "pe_percentile_10y": 53.1,
+      "pe_percentile_5y": 81.7,
+      "pe_percentile_10y": 67.7,
       "pb_percentile_5y": 0.0,
       "pb_percentile_10y": 0.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "化学制药",
@@ -3048,81 +3012,81 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 22.17,
-      "pb_median": 2.32,
+      "pe_dynamic_median": 27.34,
+      "pb_median": 1.9,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 83,
-      "pb_coverage": 93,
-      "sector_revenue_100m": 3147.94,
-      "sector_net_profit_100m": 462.45,
+      "pe_coverage": 80,
+      "pb_coverage": 95,
+      "sector_revenue_100m": 2563.21,
+      "sector_net_profit_100m": 306.68,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
         {
-          "code": "000963",
-          "name": "华东医药",
-          "revenue_100m": 330.19,
-          "revenue_share_pct": 10.49,
-          "net_profit_100m": 27.72,
-          "net_profit_share_pct": 5.99,
-          "leader_reason": "营收前5+净利润前5"
-        },
-        {
           "code": "600196",
           "name": "复星医药",
           "revenue_100m": 304.63,
-          "revenue_share_pct": 9.68,
+          "revenue_share_pct": 11.88,
           "net_profit_100m": 26.67,
-          "net_profit_share_pct": 5.77,
+          "net_profit_share_pct": 8.7,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600276",
           "name": "恒瑞医药",
           "revenue_100m": 244.09,
-          "revenue_share_pct": 7.75,
+          "revenue_share_pct": 9.52,
           "net_profit_100m": 69.23,
-          "net_profit_share_pct": 14.97,
+          "net_profit_share_pct": 22.58,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "002001",
           "name": "新和成",
           "revenue_100m": 192.31,
-          "revenue_share_pct": 6.11,
+          "revenue_share_pct": 7.5,
           "net_profit_100m": 58.68,
-          "net_profit_share_pct": 12.69,
+          "net_profit_share_pct": 19.13,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600079",
           "name": "ST人福",
           "revenue_100m": 184.12,
-          "revenue_share_pct": 5.85,
+          "revenue_share_pct": 7.18,
           "net_profit_100m": 24.15,
-          "net_profit_share_pct": 5.22,
+          "net_profit_share_pct": 7.87,
+          "leader_reason": "营收前5+净利润前5"
+        },
+        {
+          "code": "600664",
+          "name": "哈药股份",
+          "revenue_100m": 123.52,
+          "revenue_share_pct": 4.82,
+          "net_profit_100m": 6.0,
+          "net_profit_share_pct": 1.96,
           "leader_reason": "营收前5"
         },
         {
-          "code": "688192",
-          "name": "迪哲医药",
-          "revenue_100m": 47.7,
-          "revenue_share_pct": 1.52,
-          "net_profit_100m": 36.39,
-          "net_profit_share_pct": 7.87,
+          "code": "002653",
+          "name": "海思科",
+          "revenue_100m": 49.7,
+          "revenue_share_pct": 1.94,
+          "net_profit_100m": 13.76,
+          "net_profit_share_pct": 4.49,
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 0.0,
-      "pe_percentile_10y": 0.0,
-      "pb_percentile_5y": 1.4,
-      "pb_percentile_10y": 0.8,
+      "pe_percentile_5y": 1.4,
+      "pe_percentile_10y": 3.1,
+      "pb_percentile_5y": 0.0,
+      "pb_percentile_10y": 0.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "IT服务",
@@ -3130,88 +3094,97 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 83.94,
-      "pb_median": 3.4,
+      "pe_dynamic_median": 85.03,
+      "pb_median": 3.15,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 47,
-      "pb_coverage": 91,
-      "sector_revenue_100m": 2436.07,
-      "sector_net_profit_100m": 9.48,
+      "pe_coverage": 48,
+      "pb_coverage": 88,
+      "sector_revenue_100m": 1499.27,
+      "sector_net_profit_100m": -11.62,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
         {
-          "code": "000938",
-          "name": "紫光股份",
-          "revenue_100m": 1021.55,
-          "revenue_share_pct": 41.93,
-          "net_profit_100m": 27.73,
-          "net_profit_share_pct": 292.55,
-          "leader_reason": "营收前5+净利润前5"
+          "code": "002065",
+          "name": "东华软件",
+          "revenue_100m": 86.07,
+          "revenue_share_pct": 5.74,
+          "net_profit_100m": 2.28,
+          "net_profit_share_pct": null,
+          "leader_reason": "营收前5"
         },
         {
           "code": "600728",
           "name": "佳都科技",
           "revenue_100m": 83.06,
-          "revenue_share_pct": 3.41,
+          "revenue_share_pct": 5.54,
           "net_profit_100m": 0.3,
-          "net_profit_share_pct": 3.13,
+          "net_profit_share_pct": null,
           "leader_reason": "营收前5"
         },
         {
           "code": "600845",
           "name": "宝信软件",
           "revenue_100m": 82.51,
-          "revenue_share_pct": 3.39,
+          "revenue_share_pct": 5.5,
           "net_profit_100m": 9.86,
-          "net_profit_share_pct": 104.04,
+          "net_profit_share_pct": null,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600850",
           "name": "电科数字",
           "revenue_100m": 78.95,
-          "revenue_share_pct": 3.24,
+          "revenue_share_pct": 5.27,
           "net_profit_100m": 1.24,
-          "net_profit_share_pct": 13.03,
+          "net_profit_share_pct": null,
           "leader_reason": "营收前5"
         },
         {
           "code": "600718",
           "name": "东软集团",
           "revenue_100m": 70.29,
-          "revenue_share_pct": 2.89,
+          "revenue_share_pct": 4.69,
           "net_profit_100m": -2.43,
-          "net_profit_share_pct": -25.65,
+          "net_profit_share_pct": null,
           "leader_reason": "营收前5"
         },
         {
           "code": "300496",
           "name": "中科创达",
           "revenue_100m": 69.68,
-          "revenue_share_pct": 2.86,
+          "revenue_share_pct": 4.65,
           "net_profit_100m": 3.35,
-          "net_profit_share_pct": 35.39,
+          "net_profit_share_pct": null,
           "leader_reason": "净利润前5"
         },
         {
           "code": "300017",
           "name": "网宿科技",
           "revenue_100m": 36.41,
-          "revenue_share_pct": 1.49,
+          "revenue_share_pct": 2.43,
           "net_profit_100m": 5.77,
-          "net_profit_share_pct": 60.9,
+          "net_profit_share_pct": null,
+          "leader_reason": "净利润前5"
+        },
+        {
+          "code": "301638",
+          "name": "南网数字",
+          "revenue_100m": 34.61,
+          "revenue_share_pct": 2.31,
+          "net_profit_100m": 2.8,
+          "net_profit_share_pct": null,
           "leader_reason": "净利润前5"
         },
         {
           "code": "300674",
           "name": "宇信科技",
           "revenue_100m": 19.42,
-          "revenue_share_pct": 0.8,
+          "revenue_share_pct": 1.3,
           "net_profit_100m": 3.79,
-          "net_profit_share_pct": 40.03,
+          "net_profit_share_pct": null,
           "leader_reason": "净利润前5"
         }
       ],
@@ -3222,7 +3195,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "机场航运",
@@ -3230,8 +3203,8 @@
       "constituents": 13,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 24.71,
-      "pb_median": 2.0,
+      "pe_dynamic_median": 24.85,
+      "pb_median": 2.09,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -3322,7 +3295,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "军工电子",
@@ -3330,8 +3303,8 @@
       "constituents": 62,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 78.0,
-      "pb_median": 3.15,
+      "pe_dynamic_median": 77.67,
+      "pb_median": 3.1,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -3413,7 +3386,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "军工装备",
@@ -3421,8 +3394,8 @@
       "constituents": 82,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 86.59,
-      "pb_median": 3.01,
+      "pe_dynamic_median": 85.18,
+      "pb_median": 2.99,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -3444,7 +3417,7 @@
         },
         {
           "code": "603268",
-          "name": "松发股份",
+          "name": "恒力重工",
           "revenue_100m": 377.74,
           "revenue_share_pct": 9.28,
           "net_profit_100m": 66.73,
@@ -3513,89 +3486,89 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "家居用品",
       "collection_status": "success",
-      "constituents": 98,
+      "constituents": 99,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 29.18,
-      "pb_median": 1.83,
+      "pe_dynamic_median": 29.5,
+      "pb_median": 1.9,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
       "pe_coverage": 61,
       "pb_coverage": 93,
-      "sector_revenue_100m": 2433.83,
-      "sector_net_profit_100m": 100.94,
-      "revenue_financial_coverage": 98,
-      "profit_financial_coverage": 98,
+      "sector_revenue_100m": 2447.2,
+      "sector_net_profit_100m": 102.28,
+      "revenue_financial_coverage": 99,
+      "profit_financial_coverage": 99,
       "leader_stocks": [
         {
           "code": "603899",
           "name": "晨光股份",
           "revenue_100m": 180.1,
-          "revenue_share_pct": 7.4,
+          "revenue_share_pct": 7.36,
           "net_profit_100m": 9.52,
-          "net_profit_share_pct": 9.43,
+          "net_profit_share_pct": 9.3,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "600499",
           "name": "科达制造",
           "revenue_100m": 158.27,
-          "revenue_share_pct": 6.5,
+          "revenue_share_pct": 6.47,
           "net_profit_100m": 19.11,
-          "net_profit_share_pct": 18.93,
+          "net_profit_share_pct": 18.68,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "603816",
           "name": "顾家家居",
           "revenue_100m": 147.28,
-          "revenue_share_pct": 6.05,
+          "revenue_share_pct": 6.02,
           "net_profit_100m": 13.87,
-          "net_profit_share_pct": 13.74,
+          "net_profit_share_pct": 13.56,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "603195",
           "name": "公牛集团",
           "revenue_100m": 122.09,
-          "revenue_share_pct": 5.02,
+          "revenue_share_pct": 4.99,
           "net_profit_100m": 28.31,
-          "net_profit_share_pct": 28.05,
+          "net_profit_share_pct": 27.68,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "603661",
           "name": "恒林股份",
           "revenue_100m": 99.83,
-          "revenue_share_pct": 4.1,
+          "revenue_share_pct": 4.08,
           "net_profit_100m": 1.59,
-          "net_profit_share_pct": 1.58,
+          "net_profit_share_pct": 1.56,
           "leader_reason": "营收前5"
         },
         {
           "code": "001386",
           "name": "马可波罗",
           "revenue_100m": 43.93,
-          "revenue_share_pct": 1.81,
+          "revenue_share_pct": 1.8,
           "net_profit_100m": 7.14,
-          "net_profit_share_pct": 7.08,
+          "net_profit_share_pct": 6.99,
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 78.3,
-      "pe_percentile_10y": 78.3,
-      "pb_percentile_5y": 18.3,
-      "pb_percentile_10y": 18.3,
+      "pe_percentile_5y": 80.0,
+      "pe_percentile_10y": 80.0,
+      "pb_percentile_5y": 30.0,
+      "pb_percentile_10y": 30.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "计算机设备",
@@ -3603,8 +3576,8 @@
       "constituents": 83,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 37.29,
-      "pb_median": 3.14,
+      "pe_dynamic_median": 35.76,
+      "pb_median": 3.11,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -3670,14 +3643,14 @@
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 39.4,
-      "pe_percentile_10y": 30.8,
-      "pb_percentile_5y": 45.1,
-      "pb_percentile_10y": 43.8,
+      "pe_percentile_5y": 36.6,
+      "pe_percentile_10y": 25.4,
+      "pb_percentile_5y": 39.4,
+      "pb_percentile_10y": 39.2,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "金属新材料",
@@ -3685,8 +3658,8 @@
       "constituents": 34,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 36.97,
-      "pb_median": 3.46,
+      "pe_dynamic_median": 37.25,
+      "pb_median": 3.38,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -3770,14 +3743,14 @@
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 41.7,
-      "pe_percentile_10y": 41.7,
-      "pb_percentile_5y": 66.7,
-      "pb_percentile_10y": 66.7,
+      "pe_percentile_5y": 43.3,
+      "pe_percentile_10y": 43.3,
+      "pb_percentile_5y": 63.3,
+      "pb_percentile_10y": 63.3,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "教育",
@@ -3785,8 +3758,8 @@
       "constituents": 15,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 33.29,
-      "pb_median": 4.73,
+      "pe_dynamic_median": 37.57,
+      "pb_median": 4.97,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -3872,12 +3845,12 @@
       ],
       "pe_percentile_5y": 0.0,
       "pe_percentile_10y": 0.0,
-      "pb_percentile_5y": 90.0,
-      "pb_percentile_10y": 90.0,
+      "pb_percentile_5y": 95.0,
+      "pb_percentile_10y": 95.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "建筑材料",
@@ -3885,8 +3858,8 @@
       "constituents": 73,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 29.47,
-      "pb_median": 1.53,
+      "pe_dynamic_median": 29.67,
+      "pb_median": 1.56,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -3963,12 +3936,12 @@
       ],
       "pe_percentile_5y": 81.7,
       "pe_percentile_10y": 73.8,
-      "pb_percentile_5y": 59.2,
-      "pb_percentile_10y": 32.3,
+      "pb_percentile_5y": 62.0,
+      "pb_percentile_10y": 33.8,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "建筑装饰",
@@ -3976,15 +3949,15 @@
       "constituents": 100,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 19.78,
-      "pb_median": 1.29,
+      "pe_dynamic_median": 25.29,
+      "pb_median": 1.31,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 63,
-      "pb_coverage": 89,
-      "sector_revenue_100m": 51432.14,
-      "sector_net_profit_100m": 882.06,
+      "pe_coverage": 61,
+      "pb_coverage": 93,
+      "sector_revenue_100m": 47705.06,
+      "sector_net_profit_100m": 829.51,
       "revenue_financial_coverage": 100,
       "profit_financial_coverage": 100,
       "leader_stocks": [
@@ -3992,65 +3965,65 @@
           "code": "601668",
           "name": "中国建筑",
           "revenue_100m": 13357.12,
-          "revenue_share_pct": 25.97,
+          "revenue_share_pct": 28.0,
           "net_profit_100m": 287.14,
-          "net_profit_share_pct": 32.55,
+          "net_profit_share_pct": 34.62,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "601390",
           "name": "中国中铁",
           "revenue_100m": 7170.88,
-          "revenue_share_pct": 13.94,
+          "revenue_share_pct": 15.03,
           "net_profit_100m": 124.24,
-          "net_profit_share_pct": 14.09,
+          "net_profit_share_pct": 14.98,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "601186",
           "name": "中国铁建",
           "revenue_100m": 6394.47,
-          "revenue_share_pct": 12.43,
+          "revenue_share_pct": 13.4,
           "net_profit_100m": 93.48,
-          "net_profit_share_pct": 10.6,
+          "net_profit_share_pct": 11.27,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "601800",
           "name": "中国交建",
           "revenue_100m": 5028.13,
-          "revenue_share_pct": 9.78,
+          "revenue_share_pct": 10.54,
           "net_profit_100m": 95.8,
-          "net_profit_share_pct": 10.86,
+          "net_profit_share_pct": 11.55,
           "leader_reason": "营收前5+净利润前5"
         },
         {
           "code": "601669",
           "name": "中国电建",
           "revenue_100m": 4295.7,
-          "revenue_share_pct": 8.35,
+          "revenue_share_pct": 9.0,
           "net_profit_100m": 46.54,
-          "net_profit_share_pct": 5.28,
+          "net_profit_share_pct": 5.61,
           "leader_reason": "营收前5"
         },
         {
           "code": "600039",
           "name": "四川路桥",
           "revenue_100m": 752.28,
-          "revenue_share_pct": 1.46,
+          "revenue_share_pct": 1.58,
           "net_profit_100m": 53.38,
-          "net_profit_share_pct": 6.05,
+          "net_profit_share_pct": 6.44,
           "leader_reason": "净利润前5"
         }
       ],
       "pe_percentile_5y": 100.0,
-      "pe_percentile_10y": 96.9,
+      "pe_percentile_10y": 100.0,
       "pb_percentile_5y": 100.0,
       "pb_percentile_10y": 76.2,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "零售",
@@ -4058,8 +4031,8 @@
       "constituents": 71,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 40.08,
-      "pb_median": 1.52,
+      "pe_dynamic_median": 42.21,
+      "pb_median": 1.56,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -4150,7 +4123,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "旅游及酒店",
@@ -4158,15 +4131,15 @@
       "constituents": 35,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 36.1,
-      "pb_median": 2.39,
+      "pe_dynamic_median": 37.66,
+      "pb_median": 2.79,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 25,
+      "pe_coverage": 26,
       "pb_coverage": 34,
-      "sector_revenue_100m": 695.82,
-      "sector_net_profit_100m": -4.82,
+      "sector_revenue_100m": 697.49,
+      "sector_net_profit_100m": -3.62,
       "revenue_financial_coverage": 35,
       "profit_financial_coverage": 35,
       "leader_stocks": [
@@ -4174,7 +4147,7 @@
           "code": "000069",
           "name": "华侨城A",
           "revenue_100m": 173.58,
-          "revenue_share_pct": 24.95,
+          "revenue_share_pct": 24.89,
           "net_profit_100m": -47.07,
           "net_profit_share_pct": null,
           "leader_reason": "营收前5"
@@ -4183,7 +4156,7 @@
           "code": "600754",
           "name": "锦江酒店",
           "revenue_100m": 106.79,
-          "revenue_share_pct": 15.35,
+          "revenue_share_pct": 15.31,
           "net_profit_100m": 10.55,
           "net_profit_share_pct": null,
           "leader_reason": "营收前5+净利润前5"
@@ -4192,7 +4165,7 @@
           "code": "600138",
           "name": "中青旅",
           "revenue_100m": 92.64,
-          "revenue_share_pct": 13.31,
+          "revenue_share_pct": 13.28,
           "net_profit_100m": 0.34,
           "net_profit_share_pct": null,
           "leader_reason": "营收前5"
@@ -4201,7 +4174,7 @@
           "code": "600258",
           "name": "首旅酒店",
           "revenue_100m": 55.73,
-          "revenue_share_pct": 8.01,
+          "revenue_share_pct": 7.99,
           "net_profit_100m": 8.22,
           "net_profit_share_pct": null,
           "leader_reason": "营收前5+净利润前5"
@@ -4210,7 +4183,7 @@
           "code": "002707",
           "name": "众信旅游",
           "revenue_100m": 47.29,
-          "revenue_share_pct": 6.8,
+          "revenue_share_pct": 6.78,
           "net_profit_100m": 0.68,
           "net_profit_share_pct": null,
           "leader_reason": "营收前5"
@@ -4228,7 +4201,7 @@
           "code": "002033",
           "name": "丽江股份",
           "revenue_100m": 6.79,
-          "revenue_share_pct": 0.98,
+          "revenue_share_pct": 0.97,
           "net_profit_100m": 2.27,
           "net_profit_share_pct": null,
           "leader_reason": "净利润前5"
@@ -4237,7 +4210,7 @@
           "code": "000430",
           "name": "张家界",
           "revenue_100m": 4.29,
-          "revenue_share_pct": 0.62,
+          "revenue_share_pct": 0.61,
           "net_profit_100m": 3.27,
           "net_profit_share_pct": null,
           "leader_reason": "净利润前5"
@@ -4250,7 +4223,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "美容护理",
@@ -4258,8 +4231,8 @@
       "constituents": 34,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 27.89,
-      "pb_median": 1.9,
+      "pe_dynamic_median": 29.07,
+      "pb_median": 1.96,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -4325,14 +4298,14 @@
           "leader_reason": "净利润前5"
         }
       ],
-      "pe_percentile_5y": 6.7,
-      "pe_percentile_10y": 6.7,
+      "pe_percentile_5y": 11.7,
+      "pe_percentile_10y": 11.7,
       "pb_percentile_5y": 0.0,
       "pb_percentile_10y": 0.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "煤炭开采加工",
@@ -4340,8 +4313,8 @@
       "constituents": 34,
       "source": "同花顺（页面）/AKShare",
       "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 14.34,
-      "pb_median": 1.14,
+      "pe_dynamic_median": 14.94,
+      "pb_median": 1.15,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -4405,198 +4378,63 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "贸易",
-      "collection_status": "success",
-      "constituents": 14,
-      "source": "同花顺（页面）/AKShare",
-      "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 16.39,
-      "pb_median": 1.36,
+      "constituents": null,
+      "source": "待补采/接口失败",
+      "valuation_method": "本轮未取得可核验成分股或估值数据；不填充虚假值",
+      "pe_dynamic_median": null,
+      "pb_median": null,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 10,
-      "pb_coverage": 13,
-      "sector_revenue_100m": 4997.63,
-      "sector_net_profit_100m": 64.61,
-      "revenue_financial_coverage": 14,
-      "profit_financial_coverage": 14,
-      "leader_stocks": [
-        {
-          "code": "601061",
-          "name": "中信金属",
-          "revenue_100m": 1263.85,
-          "revenue_share_pct": 25.29,
-          "net_profit_100m": 37.68,
-          "net_profit_share_pct": 58.32,
-          "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "600710",
-          "name": "苏美达",
-          "revenue_100m": 1037.01,
-          "revenue_share_pct": 20.75,
-          "net_profit_100m": 11.7,
-          "net_profit_share_pct": 18.11,
-          "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "000626",
-          "name": "远大控股",
-          "revenue_100m": 664.56,
-          "revenue_share_pct": 13.3,
-          "net_profit_100m": 3.44,
-          "net_profit_share_pct": 5.33,
-          "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "600981",
-          "name": "苏豪汇鸿",
-          "revenue_100m": 414.31,
-          "revenue_share_pct": 8.29,
-          "net_profit_100m": -2.93,
-          "net_profit_share_pct": -4.54,
-          "leader_reason": "营收前5"
-        },
-        {
-          "code": "002183",
-          "name": "怡亚通",
-          "revenue_100m": 377.47,
-          "revenue_share_pct": 7.55,
-          "net_profit_100m": -0.29,
-          "net_profit_share_pct": -0.44,
-          "leader_reason": "营收前5"
-        },
-        {
-          "code": "002091",
-          "name": "江苏国泰",
-          "revenue_100m": 324.82,
-          "revenue_share_pct": 6.5,
-          "net_profit_100m": 7.67,
-          "net_profit_share_pct": 11.87,
-          "leader_reason": "净利润前5"
-        },
-        {
-          "code": "000701",
-          "name": "厦门信达",
-          "revenue_100m": 228.87,
-          "revenue_share_pct": 4.58,
-          "net_profit_100m": 5.25,
-          "net_profit_share_pct": 8.12,
-          "leader_reason": "净利润前5"
-        }
-      ],
+      "pe_coverage": 0,
+      "pb_coverage": 0,
+      "sector_revenue_100m": null,
+      "sector_net_profit_100m": null,
+      "revenue_financial_coverage": 0,
+      "profit_financial_coverage": 0,
+      "leader_stocks": [],
+      "collection_status": "failed",
+      "collection_error": "RuntimeError: 贸易: 东方财富与同花顺均未取得真实成分股明细",
       "pe_percentile_5y": null,
-      "pe_percentile_10y": 31.4,
+      "pe_percentile_10y": null,
       "pb_percentile_5y": null,
-      "pb_percentile_10y": 38.6,
+      "pb_percentile_10y": null,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "农产品加工",
-      "collection_status": "success",
-      "constituents": 43,
-      "source": "同花顺（页面）/AKShare",
-      "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 35.68,
-      "pb_median": 1.77,
+      "constituents": null,
+      "source": "待补采/接口失败",
+      "valuation_method": "本轮未取得可核验成分股或估值数据；不填充虚假值",
+      "pe_dynamic_median": null,
+      "pb_median": null,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 21,
-      "pb_coverage": 36,
-      "sector_revenue_100m": 5730.06,
-      "sector_net_profit_100m": 11.06,
-      "revenue_financial_coverage": 43,
-      "profit_financial_coverage": 43,
-      "leader_stocks": [
-        {
-          "code": "300999",
-          "name": "金龙鱼",
-          "revenue_100m": 1918.09,
-          "revenue_share_pct": 33.47,
-          "net_profit_100m": 28.26,
-          "net_profit_share_pct": 255.58,
-          "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "002311",
-          "name": "海大集团",
-          "revenue_100m": 1033.49,
-          "revenue_share_pct": 18.04,
-          "net_profit_100m": 29.07,
-          "net_profit_share_pct": 262.86,
-          "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "000876",
-          "name": "新希望",
-          "revenue_100m": 876.98,
-          "revenue_share_pct": 15.3,
-          "net_profit_100m": -25.68,
-          "net_profit_share_pct": -232.21,
-          "leader_reason": "营收前5"
-        },
-        {
-          "code": "603609",
-          "name": "禾丰股份",
-          "revenue_100m": 298.32,
-          "revenue_share_pct": 5.21,
-          "net_profit_100m": 0.37,
-          "net_profit_share_pct": 3.35,
-          "leader_reason": "营收前5"
-        },
-        {
-          "code": "002385",
-          "name": "大北农",
-          "revenue_100m": 205.98,
-          "revenue_share_pct": 3.59,
-          "net_profit_100m": -8.02,
-          "net_profit_share_pct": -72.51,
-          "leader_reason": "营收前5"
-        },
-        {
-          "code": "600737",
-          "name": "中粮糖业",
-          "revenue_100m": 150.51,
-          "revenue_share_pct": 2.63,
-          "net_profit_100m": 9.33,
-          "net_profit_share_pct": 84.35,
-          "leader_reason": "净利润前5"
-        },
-        {
-          "code": "300138",
-          "name": "晨光生物",
-          "revenue_100m": 50.31,
-          "revenue_share_pct": 0.88,
-          "net_profit_100m": 2.7,
-          "net_profit_share_pct": 24.45,
-          "leader_reason": "净利润前5"
-        },
-        {
-          "code": "600251",
-          "name": "新疆冠农",
-          "revenue_100m": 17.58,
-          "revenue_share_pct": 0.31,
-          "net_profit_100m": 5.48,
-          "net_profit_share_pct": 49.58,
-          "leader_reason": "净利润前5"
-        }
-      ],
-      "pe_percentile_5y": 35.2,
-      "pe_percentile_10y": 43.8,
-      "pb_percentile_5y": 7.0,
-      "pb_percentile_10y": 3.8,
+      "pe_coverage": 0,
+      "pb_coverage": 0,
+      "sector_revenue_100m": null,
+      "sector_net_profit_100m": null,
+      "revenue_financial_coverage": 0,
+      "profit_financial_coverage": 0,
+      "leader_stocks": [],
+      "collection_status": "failed",
+      "collection_error": "RuntimeError: 农产品加工: 东方财富与同花顺均未取得真实成分股明细",
+      "pe_percentile_5y": null,
+      "pe_percentile_10y": null,
+      "pb_percentile_5y": null,
+      "pb_percentile_10y": null,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "农化制品",
@@ -4624,7 +4462,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "能源金属",
@@ -4652,7 +4490,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "汽车服务及其他",
@@ -4680,7 +4518,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "汽车零部件",
@@ -4708,7 +4546,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "汽车整车",
@@ -4736,7 +4574,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "其他电源设备",
@@ -4764,7 +4602,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "其他电子",
@@ -4792,7 +4630,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "其他社会服务",
@@ -4820,116 +4658,35 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "软件开发",
-      "collection_status": "success",
-      "constituents": 100,
-      "source": "同花顺（页面）/AKShare",
-      "valuation_method": "同花顺板块成分股页面（含市盈率列）；市净率由腾讯行情逐股补齐；PE/PB 取成分股中位数（分类口径为同花顺）",
-      "pe_dynamic_median": 75.92,
-      "pb_median": 3.24,
+      "constituents": null,
+      "source": "待补采/接口失败",
+      "valuation_method": "本轮未取得可核验成分股或估值数据；不填充虚假值",
+      "pe_dynamic_median": null,
+      "pb_median": null,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
-      "pe_coverage": 41,
-      "pb_coverage": 100,
-      "sector_revenue_100m": 1903.46,
-      "sector_net_profit_100m": 17.07,
-      "revenue_financial_coverage": 100,
-      "profit_financial_coverage": 100,
-      "leader_stocks": [
-        {
-          "code": "300226",
-          "name": "上海钢联",
-          "revenue_100m": 618.5,
-          "revenue_share_pct": 32.49,
-          "net_profit_100m": 1.72,
-          "net_profit_share_pct": 10.11,
-          "leader_reason": "营收前5"
-        },
-        {
-          "code": "002230",
-          "name": "科大讯飞",
-          "revenue_100m": 181.87,
-          "revenue_share_pct": 9.55,
-          "net_profit_100m": 0.22,
-          "net_profit_share_pct": 1.28,
-          "leader_reason": "营收前5"
-        },
-        {
-          "code": "000948",
-          "name": "南天信息",
-          "revenue_100m": 69.72,
-          "revenue_share_pct": 3.66,
-          "net_profit_100m": 0.41,
-          "net_profit_share_pct": 2.38,
-          "leader_reason": "营收前5"
-        },
-        {
-          "code": "300454",
-          "name": "深信服",
-          "revenue_100m": 67.79,
-          "revenue_share_pct": 3.56,
-          "net_profit_100m": 5.76,
-          "net_profit_share_pct": 33.74,
-          "leader_reason": "营收前5+净利润前5"
-        },
-        {
-          "code": "601360",
-          "name": "三六零",
-          "revenue_100m": 63.25,
-          "revenue_share_pct": 3.32,
-          "net_profit_100m": 3.24,
-          "net_profit_share_pct": 18.99,
-          "leader_reason": "营收前5"
-        },
-        {
-          "code": "688111",
-          "name": "金山办公",
-          "revenue_100m": 50.8,
-          "revenue_share_pct": 2.67,
-          "net_profit_100m": 26.37,
-          "net_profit_share_pct": 154.5,
-          "leader_reason": "净利润前5"
-        },
-        {
-          "code": "300033",
-          "name": "同花顺",
-          "revenue_100m": 47.94,
-          "revenue_share_pct": 2.52,
-          "net_profit_100m": 20.37,
-          "net_profit_share_pct": 119.33,
-          "leader_reason": "净利润前5"
-        },
-        {
-          "code": "600570",
-          "name": "恒生电子",
-          "revenue_100m": 32.92,
-          "revenue_share_pct": 1.73,
-          "net_profit_100m": 5.76,
-          "net_profit_share_pct": 33.73,
-          "leader_reason": "净利润前5"
-        },
-        {
-          "code": "688615",
-          "name": "合合信息",
-          "revenue_100m": 15.86,
-          "revenue_share_pct": 0.83,
-          "net_profit_100m": 4.06,
-          "net_profit_share_pct": 23.76,
-          "leader_reason": "净利润前5"
-        }
-      ],
-      "pe_percentile_5y": 20.0,
-      "pe_percentile_10y": 20.0,
-      "pb_percentile_5y": 8.3,
-      "pb_percentile_10y": 8.3,
+      "pe_coverage": 0,
+      "pb_coverage": 0,
+      "sector_revenue_100m": null,
+      "sector_net_profit_100m": null,
+      "revenue_financial_coverage": 0,
+      "profit_financial_coverage": 0,
+      "leader_stocks": [],
+      "collection_status": "failed",
+      "collection_error": "RuntimeError: 软件开发: 东方财富与同花顺均未取得真实成分股明细",
+      "pe_percentile_5y": null,
+      "pe_percentile_10y": null,
+      "pb_percentile_5y": null,
+      "pb_percentile_10y": null,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "燃气",
@@ -4957,7 +4714,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "塑料制品",
@@ -4985,7 +4742,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "食品加工制造",
@@ -5013,7 +4770,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "生物制品",
@@ -5041,7 +4798,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "石油加工贸易",
@@ -5069,7 +4826,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "通信服务",
@@ -5097,7 +4854,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "通信设备",
@@ -5125,7 +4882,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "通用设备",
@@ -5153,7 +4910,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "文化传媒",
@@ -5181,7 +4938,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "物流",
@@ -5209,7 +4966,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "消费电子",
@@ -5237,7 +4994,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "小家电",
@@ -5265,7 +5022,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "小金属",
@@ -5293,7 +5050,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "橡胶制品",
@@ -5321,7 +5078,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "元件",
@@ -5349,7 +5106,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "医疗服务",
@@ -5377,7 +5134,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "医疗器械",
@@ -5405,7 +5162,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "饮料制造",
@@ -5433,7 +5190,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "油气开采及服务",
@@ -5461,7 +5218,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "影视院线",
@@ -5489,7 +5246,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "游戏",
@@ -5517,7 +5274,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "银行",
@@ -5525,8 +5282,8 @@
       "constituents": 42,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
-      "pe_dynamic_median": 7.76,
-      "pb_median": 0.73,
+      "pe_dynamic_median": 7.81,
+      "pb_median": 0.74,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -5537,14 +5294,14 @@
       "revenue_financial_coverage": 0,
       "profit_financial_coverage": 0,
       "leader_stocks": [],
-      "pe_percentile_5y": 97.2,
-      "pe_percentile_10y": 96.9,
+      "pe_percentile_5y": 98.6,
+      "pe_percentile_10y": 97.7,
       "pb_percentile_5y": 94.4,
       "pb_percentile_10y": 60.0,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "医药商业",
@@ -5572,7 +5329,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "养殖业",
@@ -5600,7 +5357,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "自动化设备",
@@ -5628,7 +5385,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "综合",
@@ -5636,8 +5393,8 @@
       "constituents": 20,
       "source": "申万宏源研究/乐咕乐股（申万行业估值）",
       "valuation_method": "申万行业板块直接披露TTM PE/PB；非成分股中位数",
-      "pe_dynamic_median": 49.29,
-      "pb_median": 2.6,
+      "pe_dynamic_median": 49.73,
+      "pb_median": 2.62,
       "profit_yoy_median_pct": null,
       "revenue_yoy_median_pct": null,
       "earnings_coverage": 0,
@@ -5648,14 +5405,14 @@
       "revenue_financial_coverage": 0,
       "profit_financial_coverage": 0,
       "leader_stocks": [],
-      "pe_percentile_5y": 49.3,
-      "pe_percentile_10y": 53.8,
+      "pe_percentile_5y": 50.7,
+      "pe_percentile_10y": 55.4,
       "pb_percentile_5y": 85.9,
       "pb_percentile_10y": 74.6,
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "证券",
@@ -5683,7 +5440,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "中药",
@@ -5711,7 +5468,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "专用设备",
@@ -5739,7 +5496,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "造纸",
@@ -5767,7 +5524,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "industry",
       "category": "行业板块",
       "name": "种植业与林业",
@@ -5795,7 +5552,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "阿尔茨海默概念",
@@ -5823,7 +5580,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "AI PC",
@@ -5851,7 +5608,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "AI手机",
@@ -5879,7 +5636,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "AI语料",
@@ -5907,7 +5664,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "阿里巴巴概念",
@@ -5935,7 +5692,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "安防",
@@ -5963,7 +5720,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "白酒概念",
@@ -5991,7 +5748,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "BC电池",
@@ -6019,7 +5776,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "百度概念",
@@ -6047,7 +5804,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "丙烯酸",
@@ -6075,7 +5832,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "冰雪产业",
@@ -6103,7 +5860,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "比亚迪概念",
@@ -6131,7 +5888,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "参股保险",
@@ -6159,7 +5916,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "宁德时代概念",
@@ -6187,7 +5944,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "参股券商",
@@ -6215,7 +5972,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "草甘膦",
@@ -6243,7 +6000,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "参股银行",
@@ -6271,7 +6028,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "长安汽车概念",
@@ -6299,7 +6056,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "长三角一体化",
@@ -6327,7 +6084,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "超超临界发电",
@@ -6355,7 +6112,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "超导概念",
@@ -6383,7 +6140,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "超级电容",
@@ -6411,7 +6168,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "超级品牌",
@@ -6439,7 +6196,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "车联网(车路协同)",
@@ -6467,7 +6224,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "成飞概念",
@@ -6495,7 +6252,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "充电桩",
@@ -6523,7 +6280,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "宠物经济",
@@ -6551,7 +6308,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "重组蛋白",
@@ -6579,7 +6336,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "抽水蓄能",
@@ -6607,7 +6364,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "传感器",
@@ -6635,7 +6392,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "创投",
@@ -6663,7 +6420,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "创新药",
@@ -6691,7 +6448,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "储能",
@@ -6719,7 +6476,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "存储芯片",
@@ -6747,7 +6504,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "大豆",
@@ -6775,7 +6532,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "大飞机",
@@ -6803,7 +6560,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "代糖概念",
@@ -6831,7 +6588,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "国家大基金持股",
@@ -6859,7 +6616,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "锂电池概念",
@@ -6887,7 +6644,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "电子竞技",
@@ -6915,7 +6672,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "电子身份证",
@@ -6943,7 +6700,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "低空经济",
@@ -6971,7 +6728,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "第三代半导体",
@@ -6999,7 +6756,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "地下管网",
@@ -7027,7 +6784,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "电力物联网",
@@ -7055,7 +6812,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "动力电池回收",
@@ -7083,7 +6840,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "东数西算(算力)",
@@ -7111,7 +6868,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "动物疫苗",
@@ -7139,7 +6896,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "抖音概念(字节概念)",
@@ -7167,7 +6924,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "短剧游戏",
@@ -7195,7 +6952,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "独角兽概念",
@@ -7223,7 +6980,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "多模态AI",
@@ -7251,7 +7008,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "电子纸",
@@ -7279,7 +7036,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "EDR概念",
@@ -7307,7 +7064,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "ERP概念",
@@ -7335,7 +7092,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "三胎概念",
@@ -7363,7 +7120,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "ETC",
@@ -7391,7 +7148,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "俄乌冲突概念",
@@ -7419,7 +7176,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "F5G概念",
@@ -7447,7 +7204,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "仿制药一致性评价",
@@ -7475,7 +7232,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "钒电池",
@@ -7503,7 +7260,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "飞行汽车(eVTOL)",
@@ -7531,7 +7288,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "风电",
@@ -7559,7 +7316,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "芬太尼",
@@ -7587,7 +7344,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "氟化工概念",
@@ -7615,7 +7372,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "福建自贸区",
@@ -7643,7 +7400,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "富士康概念",
@@ -7671,7 +7428,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "辅助生殖",
@@ -7699,7 +7456,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "钙钛矿电池",
@@ -7727,7 +7484,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "肝炎概念",
@@ -7755,7 +7512,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "高端装备",
@@ -7783,7 +7540,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "高股息精选",
@@ -7811,7 +7568,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "高铁",
@@ -7839,7 +7596,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "高压快充",
@@ -7867,7 +7624,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "高压氧舱",
@@ -7895,7 +7652,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "共封装光学(CPO)",
@@ -7923,7 +7680,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "共同富裕示范区",
@@ -7951,7 +7708,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "工业大麻",
@@ -7979,7 +7736,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "工业互联网",
@@ -8007,7 +7764,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "工业母机",
@@ -8035,7 +7792,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "股权转让(并购重组)",
@@ -8063,7 +7820,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "广东自贸区",
@@ -8091,7 +7848,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "光伏概念",
@@ -8119,7 +7876,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "光刻机",
@@ -8147,7 +7904,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "光刻胶",
@@ -8175,7 +7932,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "光热发电",
@@ -8203,7 +7960,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "固废处理",
@@ -8231,7 +7988,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "硅能源",
@@ -8259,7 +8016,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "国产操作系统",
@@ -8287,7 +8044,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "军工",
@@ -8315,7 +8072,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "国企改革",
@@ -8343,7 +8100,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "国资云",
@@ -8371,7 +8128,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "固态电池",
@@ -8399,7 +8156,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "金属钴",
@@ -8427,7 +8184,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "共享单车",
@@ -8455,7 +8212,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "供销社",
@@ -8483,7 +8240,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "海工装备",
@@ -8511,7 +8268,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "海南自贸区",
@@ -8539,7 +8296,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "海峡两岸",
@@ -8567,7 +8324,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "航空发动机",
@@ -8595,7 +8352,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "国产航母",
@@ -8623,7 +8380,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "航运概念",
@@ -8651,7 +8408,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "毫米波雷达",
@@ -8679,7 +8436,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "合成生物",
@@ -8707,7 +8464,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "核电",
@@ -8735,7 +8492,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "黑龙江自贸区",
@@ -8763,7 +8520,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "横琴新区",
@@ -8791,7 +8548,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "核污染防治",
@@ -8819,7 +8576,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "互联网金融",
@@ -8847,7 +8604,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "鸿蒙概念",
@@ -8875,7 +8632,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "猴痘概念",
@@ -8903,7 +8660,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "化肥",
@@ -8931,7 +8688,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "换电概念",
@@ -8959,7 +8716,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "黄金概念",
@@ -8987,7 +8744,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "环氧丙烷",
@@ -9015,7 +8772,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "华为概念",
@@ -9043,7 +8800,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "华为海思概念股",
@@ -9071,7 +8828,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "华为鲲鹏",
@@ -9099,7 +8856,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "华为欧拉",
@@ -9127,7 +8884,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "华为汽车",
@@ -9155,7 +8912,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "华为昇腾",
@@ -9183,7 +8940,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "沪股通",
@@ -9211,7 +8968,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "互联网保险",
@@ -9239,7 +8996,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "减肥药",
@@ -9267,7 +9024,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "减速器",
@@ -9295,7 +9052,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "建筑节能",
@@ -9323,7 +9080,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "家庭医生",
@@ -9351,7 +9108,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "家用电器",
@@ -9379,7 +9136,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "京津冀一体化",
@@ -9407,7 +9164,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "净水概念",
@@ -9435,7 +9192,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "金属回收",
@@ -9463,7 +9220,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "金属铅",
@@ -9491,7 +9248,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "金属锌",
@@ -9519,7 +9276,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "机器人概念",
@@ -9547,7 +9304,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "机器视觉",
@@ -9575,7 +9332,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "基因测序",
@@ -9603,7 +9360,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "军工信息化",
@@ -9631,7 +9388,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "军民融合",
@@ -9659,7 +9416,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "举牌",
@@ -9687,7 +9444,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "科创次新股",
@@ -9715,7 +9472,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "可降解塑料",
@@ -9743,7 +9500,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "可控核聚变",
@@ -9771,7 +9528,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "可燃冰",
@@ -9799,7 +9556,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "空间计算",
@@ -9827,7 +9584,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "空气能热泵",
@@ -9855,7 +9612,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "快手概念",
@@ -9883,7 +9640,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "跨境电商",
@@ -9911,7 +9668,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "垃圾分类",
@@ -9939,7 +9696,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "冷链物流",
@@ -9967,7 +9724,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "两轮车",
@@ -9995,7 +9752,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "粮食概念",
@@ -10023,7 +9780,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "量子科技",
@@ -10051,7 +9808,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "磷化工",
@@ -10079,7 +9836,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "流感",
@@ -10107,7 +9864,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "露营经济",
@@ -10135,7 +9892,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "绿色电力",
@@ -10163,7 +9920,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "生态农业",
@@ -10191,7 +9948,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "旅游概念",
@@ -10219,7 +9976,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "毛发医疗",
@@ -10247,7 +10004,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "蚂蚁集团概念",
@@ -10275,7 +10032,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "煤化工概念",
@@ -10303,7 +10060,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "煤炭概念",
@@ -10331,7 +10088,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "免税店",
@@ -10359,7 +10116,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "民爆概念",
@@ -10387,7 +10144,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "MiniLED",
@@ -10415,7 +10172,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "民营医院",
@@ -10443,7 +10200,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "钠离子电池",
@@ -10471,7 +10228,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "脑机接口",
@@ -10499,7 +10256,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "NFT概念",
@@ -10527,7 +10284,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "金属镍",
@@ -10555,7 +10312,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "农村电商",
@@ -10583,7 +10340,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "农机",
@@ -10611,7 +10368,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "农业种植",
@@ -10639,7 +10396,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "OLED",
@@ -10667,7 +10424,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "PCB概念",
@@ -10695,7 +10452,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "PEEK材料",
@@ -10723,7 +10480,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "培育钻石",
@@ -10751,7 +10508,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "PET铜箔",
@@ -10779,7 +10536,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "啤酒概念",
@@ -10807,7 +10564,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "拼多多概念",
@@ -10835,7 +10592,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "苹果概念",
@@ -10863,7 +10620,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "PM2.5",
@@ -10891,7 +10648,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "POE胶膜",
@@ -10919,7 +10676,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "PPP概念",
@@ -10947,7 +10704,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "汽车拆解概念",
@@ -10975,7 +10732,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "汽车电子",
@@ -11003,7 +10760,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "汽车热管理",
@@ -11031,7 +10788,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "汽车芯片",
@@ -11059,7 +10816,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "期货概念",
@@ -11087,7 +10844,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "青蒿素",
@@ -11115,7 +10872,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "氢能源",
@@ -11143,7 +10900,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "禽流感",
@@ -11171,7 +10928,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "区块链",
@@ -11199,7 +10956,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "染料",
@@ -11227,7 +10984,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "燃料电池",
@@ -11255,7 +11012,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "人工智能",
@@ -11283,7 +11040,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "人形机器人",
@@ -11311,7 +11068,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "人造肉",
@@ -11339,7 +11096,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "人脸识别",
@@ -11367,7 +11124,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "融资融券",
@@ -11395,7 +11152,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "柔性屏(折叠屏)",
@@ -11423,7 +11180,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "柔性直流输电",
@@ -11451,7 +11208,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "乳业",
@@ -11479,7 +11236,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "赛马概念",
@@ -11507,7 +11264,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "上海国企改革",
@@ -11535,7 +11292,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "上海自贸区",
@@ -11563,7 +11320,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "商业航天",
@@ -11591,7 +11348,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "深股通",
@@ -11619,7 +11376,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "生物疫苗",
@@ -11647,7 +11404,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "生物质能发电",
@@ -11675,7 +11432,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "深圳国企改革",
@@ -11703,7 +11460,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "时空大数据",
@@ -11731,7 +11488,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "石墨电极",
@@ -11759,7 +11516,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "石墨烯",
@@ -11787,7 +11544,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "食品安全",
@@ -11815,7 +11572,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "手机游戏",
@@ -11843,7 +11600,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "水利",
@@ -11871,7 +11628,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "水泥概念",
@@ -11899,7 +11656,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "数据安全",
@@ -11927,7 +11684,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "数据确权",
@@ -11955,7 +11712,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "数据要素",
@@ -11983,7 +11740,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "数据中心(AIDC)",
@@ -12011,7 +11768,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "数字货币",
@@ -12039,7 +11796,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "数字经济",
@@ -12067,7 +11824,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "数字孪生",
@@ -12095,7 +11852,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "数字水印",
@@ -12123,7 +11880,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "数字乡村",
@@ -12151,7 +11908,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "AI视频",
@@ -12179,7 +11936,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "ST板块",
@@ -12207,7 +11964,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "算力租赁",
@@ -12235,7 +11992,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "钛白粉概念",
@@ -12263,7 +12020,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "太赫兹",
@@ -12291,7 +12048,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "碳交易",
@@ -12319,7 +12076,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "碳纤维",
@@ -12347,7 +12104,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "碳中和",
@@ -12375,7 +12132,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "特钢概念",
@@ -12403,7 +12160,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "特高压",
@@ -12431,7 +12188,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "腾讯概念",
@@ -12459,7 +12216,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "特色小镇",
@@ -12487,7 +12244,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "特斯拉概念",
@@ -12515,7 +12272,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "天津自贸区",
@@ -12543,7 +12300,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "天然气",
@@ -12571,7 +12328,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "体育产业",
@@ -12599,7 +12356,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "金属铜",
@@ -12627,7 +12384,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "同花顺出海50",
@@ -12655,7 +12412,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "同花顺漂亮100",
@@ -12683,7 +12440,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "同花顺中特估100",
@@ -12711,7 +12468,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "铜缆高速连接",
@@ -12739,7 +12496,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "统一大市场",
@@ -12767,7 +12524,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "TOPCON电池",
@@ -12795,7 +12552,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "土地流转",
@@ -12823,7 +12580,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "托育服务",
@@ -12851,7 +12608,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "土壤修复",
@@ -12879,7 +12636,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "网红经济",
@@ -12907,7 +12664,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "网络游戏",
@@ -12935,7 +12692,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "网约车",
@@ -12963,7 +12720,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "MCU芯片",
@@ -12991,7 +12748,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "卫星导航",
@@ -13019,7 +12776,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "文化传媒概念",
@@ -13047,7 +12804,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "WiFi 6",
@@ -13075,7 +12832,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "物联网",
@@ -13103,7 +12860,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "无人机",
@@ -13131,7 +12888,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "无人驾驶",
@@ -13159,7 +12916,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "无人零售",
@@ -13187,7 +12944,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "污水处理",
@@ -13215,7 +12972,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "无线充电",
@@ -13243,7 +13000,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "无线耳机",
@@ -13271,7 +13028,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "物业管理",
@@ -13299,7 +13056,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "雄安新区",
@@ -13327,7 +13084,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "乡村振兴",
@@ -13355,7 +13112,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "先进封装",
@@ -13383,7 +13140,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "消毒剂",
@@ -13411,7 +13168,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "消费电子概念",
@@ -13439,7 +13196,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "小金属概念",
@@ -13467,7 +13224,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "小米概念",
@@ -13495,7 +13252,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "小米汽车",
@@ -13523,7 +13280,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "细胞免疫治疗",
@@ -13551,7 +13308,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "信创",
@@ -13579,7 +13336,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "星闪概念",
@@ -13607,7 +13364,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "新股与次新股",
@@ -13635,7 +13392,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "新疆振兴",
@@ -13663,7 +13420,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "新能源汽车",
@@ -13691,7 +13448,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "芯片概念",
@@ -13719,7 +13476,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "信托概念",
@@ -13747,7 +13504,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "网络安全",
@@ -13775,7 +13532,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "新型城镇化",
@@ -13803,7 +13560,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "新型工业化",
@@ -13831,7 +13588,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "新型烟草(电子烟)",
@@ -13859,7 +13616,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "稀土永磁",
@@ -13887,7 +13644,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "血氧仪",
@@ -13915,7 +13672,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "虚拟电厂",
@@ -13943,7 +13700,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "虚拟数字人",
@@ -13971,7 +13728,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "虚拟现实",
@@ -13999,7 +13756,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "牙科医疗",
@@ -14027,7 +13784,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "烟草",
@@ -14055,7 +13812,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "养鸡",
@@ -14083,7 +13840,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "养老概念",
@@ -14111,7 +13868,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "央企国企改革",
@@ -14139,7 +13896,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "盐湖提锂",
@@ -14167,7 +13924,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "眼科医疗",
@@ -14195,7 +13952,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "液冷服务器",
@@ -14223,7 +13980,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "页岩气",
@@ -14251,7 +14008,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "一带一路",
@@ -14279,7 +14036,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "移动支付",
@@ -14307,7 +14064,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "医美概念",
@@ -14335,7 +14092,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "英伟达概念",
@@ -14363,7 +14120,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "一体化压铸",
@@ -14391,7 +14148,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "医疗器械概念",
@@ -14419,7 +14176,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "有机硅概念",
@@ -14447,7 +14204,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "幽门螺杆菌概念",
@@ -14475,7 +14232,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "元宇宙",
@@ -14503,7 +14260,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "粤港澳大湾区",
@@ -14531,7 +14288,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "玉米",
@@ -14559,7 +14316,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "云办公",
@@ -14587,7 +14344,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "云计算",
@@ -14615,7 +14372,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "云游戏",
@@ -14643,7 +14400,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "语音技术",
@@ -14671,7 +14428,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "预制菜",
@@ -14699,7 +14456,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "医药电商",
@@ -14727,7 +14484,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "在线教育",
@@ -14755,7 +14512,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "中船系",
@@ -14783,7 +14540,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "化债概念(AMC概念)",
@@ -14811,7 +14568,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智慧城市",
@@ -14839,7 +14596,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智慧灯杆",
@@ -14867,7 +14624,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智慧政务",
@@ -14895,7 +14652,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智能穿戴",
@@ -14923,7 +14680,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智能电网",
@@ -14951,7 +14708,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智能家居",
@@ -14979,7 +14736,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智能物流",
@@ -15007,7 +14764,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智能医疗",
@@ -15035,7 +14792,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智能音箱",
@@ -15063,7 +14820,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智能座舱",
@@ -15091,7 +14848,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "知识产权保护",
@@ -15119,7 +14876,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "职业教育",
@@ -15147,7 +14904,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "中俄贸易概念",
@@ -15175,7 +14932,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "中韩自贸区",
@@ -15203,7 +14960,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "中芯国际概念",
@@ -15231,7 +14988,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "中字头股票",
@@ -15259,7 +15016,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "专精特新",
@@ -15287,7 +15044,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "转基因",
@@ -15315,7 +15072,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "注册制次新股",
@@ -15343,7 +15100,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "猪肉",
@@ -15371,7 +15128,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "证金持股",
@@ -15399,7 +15156,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "摘帽",
@@ -15427,7 +15184,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "装配式建筑",
@@ -15455,7 +15212,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "足球概念",
@@ -15483,7 +15240,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "租售同权",
@@ -15511,7 +15268,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "自由贸易港",
@@ -15539,7 +15296,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "3D打印",
@@ -15567,7 +15324,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "5G",
@@ -15595,7 +15352,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "6G概念",
@@ -15623,7 +15380,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "2026三季报预增",
@@ -15651,7 +15408,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "MLCC概念",
@@ -15679,7 +15436,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "玻璃基板",
@@ -15707,7 +15464,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "2026中报预增",
@@ -15735,7 +15492,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "AI应用",
@@ -15763,7 +15520,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "雅下水电概念",
@@ -15791,7 +15548,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "中国AI 50",
@@ -15819,7 +15576,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "兵装重组概念",
@@ -15847,7 +15604,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "DeepSeek概念",
@@ -15875,7 +15632,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "AI智能体",
@@ -15903,7 +15660,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "小红书概念",
@@ -15931,7 +15688,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "同花顺新质50",
@@ -15959,7 +15716,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "IP经济(谷子经济)",
@@ -15987,7 +15744,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "华为盘古",
@@ -16015,7 +15772,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "华为数字能源",
@@ -16043,7 +15800,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "华为手机",
@@ -16071,7 +15828,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "智谱AI",
@@ -16099,7 +15856,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "房屋检测",
@@ -16127,7 +15884,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "西部大开发",
@@ -16155,7 +15912,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "AI眼镜",
@@ -16183,7 +15940,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "光纤概念",
@@ -16211,7 +15968,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "同花顺果指数",
@@ -16239,7 +15996,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "维生素",
@@ -16267,7 +16024,7 @@
       "divergence": "历史样本或盈利数据不足，暂不判断"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "type": "concept",
       "category": "概念板块",
       "name": "财税数字化",
