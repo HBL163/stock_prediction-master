@@ -106,6 +106,23 @@ def _fetch_board_line_year(code: str, year: int) -> list[dict]:
     return out
 
 
+def _fetch_index_close_map(code: str, start_year: int = 2016) -> dict[str, float]:
+    """获取板块指数多年日线收盘点位映射（用于估值通道图）。"""
+    import datetime as _dt
+    result: dict[str, float] = {}
+    end_year = datetime.now(TZ).year
+    for idx, year in enumerate(range(start_year, end_year + 1)):
+        if idx:
+            time.sleep(0.3)
+        try:
+            for item in _fetch_board_line_year(code, year):
+                if item.get("index_close") is not None:
+                    result[item["date"]] = item["index_close"]
+        except Exception as exc:
+            print(f"[证券板块] 获取 {year} 年指数日线失败: {type(exc).__name__}: {exc}", flush=True)
+    return result
+
+
 def _update_ths_board_history(board: dict, points: list[dict], now: datetime) -> None:
     today = now.strftime("%Y-%m-%d")
     key = f'{board["category"]}|同花顺|{board["code"]}|{board["name"]}'
@@ -337,12 +354,25 @@ def _fetch_ths_valuation_series(board_code: str = "881157") -> list[dict]:
         except Exception as exc:
             print(f"[证券板块] 获取历史估值序列失败 {query}: {type(exc).__name__}: {exc}", flush=True)
     points = [series[k] for k in sorted(series) if series[k].get("pe_ttm") is not None or series[k].get("pb") is not None]
+    if points:
+        close_map = _fetch_index_close_map(board_code, 2016)
+        for point in points:
+            if close_map:
+                point["index_close"] = close_map.get(point["date"])
+        print(f"[证券板块] 合并指数收盘点位 {sum(1 for p in points if p.get('index_close') is not None)} 个", flush=True)
     return points
 
 
 def main() -> int:
     now = datetime.now(TZ)
     board = load_board()
+    previous_payload = {}
+    previous_payload_path = ROOT / "site" / "valuation" / "securities_board.json"
+    try:
+        if previous_payload_path.exists():
+            previous_payload = json.loads(previous_payload_path.read_text("utf-8"))
+    except Exception:
+        previous_payload = {}
     print(f"[证券板块] 板块代码 {board['code']}，开始抓取同花顺成分股...", flush=True)
     constituents = ths.fetch_board_constituents("industry", board["name"], board["code"])
     print(f"[证券板块] 成分股 {len(constituents)} 只", flush=True)
@@ -552,6 +582,19 @@ def main() -> int:
         path.write_text(json.dumps(history, ensure_ascii=False, indent=2), "utf-8")
 
     valuation_series = _fetch_ths_valuation_series(board["code"])
+    if not valuation_series:
+        try:
+            prev_hist = json.loads((ROOT / "site" / "valuation" / "valuation_history.json").read_text("utf-8"))
+            prev_series = prev_hist.get("boards", {}).get(f'{board["category"]}:{board["name"]}', [])
+            if prev_series:
+                close_map = _fetch_index_close_map(board["code"], 2016)
+                for point in prev_series:
+                    if close_map and point.get("index_close") is None:
+                        point["index_close"] = close_map.get(point.get("date"))
+                valuation_series = prev_series
+                print(f"[证券板块] 问财序列本次不可用，沿用已保存的 {len(valuation_series)} 个交易日序列", flush=True)
+        except Exception as exc:
+            print(f"[证券板块] 读取历史序列缓存失败: {type(exc).__name__}: {exc}", flush=True)
     if valuation_series:
         print(
             f"[证券板块] 同花顺官方估值历史序列 {len(valuation_series)} 个交易日"
@@ -631,6 +674,8 @@ def main() -> int:
         }
         if valuation_series:
             site_hist["boards"][shared_key] = valuation_series
+        elif site_hist.get("boards", {}).get(shared_key):
+            pass
         else:
             site_hist["boards"][shared_key] = [
                 {
@@ -685,6 +730,10 @@ def main() -> int:
         )
 
     official_valuation = _fetch_ths_official_valuation(board["code"])
+    if not official_valuation and isinstance(previous_payload.get("ths_official_valuation"), dict):
+        official_valuation = previous_payload["ths_official_valuation"]
+        official_valuation["cached_fallback"] = True
+        print("[证券板块] 问财官方分位本次不可用，沿用上次已保存的官方分位", flush=True)
     if official_valuation:
         print(
             "[证券板块] 同花顺官方分位：PE 5年 %s%%，PE 10年 %s%%，PB 5年 %s%%，PB 10年 %s%%"
@@ -718,6 +767,8 @@ def main() -> int:
                 row["divergence"] = "估值与盈利信号暂未触发"
 
     reference_valuation = _fetch_reference_valuation()
+    if not reference_valuation and isinstance(previous_payload.get("reference_valuation"), dict):
+        reference_valuation = previous_payload["reference_valuation"]
     if reference_valuation:
         print(
             "[证券板块] 蛋卷参考分位：PE分位 %s%%，PB分位 %s%%（证券公司指数 SZ399975）"
