@@ -834,3 +834,5 @@ if __name__ == "__main__":
 # trigger: 部署拉高后的图表
 
 # trigger: 部署PE/PB与分位同图
+
+# trigger: 部署分位口径修复
