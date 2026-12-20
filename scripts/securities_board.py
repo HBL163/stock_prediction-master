@@ -832,3 +832,5 @@ if __name__ == "__main__":
 # trigger: 部署新版时间刻度图表
 
 # trigger: 部署拉高后的图表
+
+# trigger: 部署PE/PB与分位同图
