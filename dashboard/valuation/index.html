@@ -149,7 +149,16 @@ function draw(points){
  if(isPct){for(const n of [50,30,20]){let y=T+(h-T-B)*(hi-n)/(hi-lo);ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle=n===50?'#f2bd68':'#91a4bd';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=n===50?'#f2bd68':'#91a4bd';ctx.fillText(n+'分位',w-R-54,y-5);ctx.restore()}}
  ctx.strokeStyle='#67c7e8';ctx.lineWidth=2.5;ctx.beginPath();a.forEach((p,i)=>{let x=L+(w-L-R)*i/Math.max(1,a.length-1),y=T+(h-T-B)*(hi-p.v)/(hi-lo);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
  if(a.length<=60){ctx.fillStyle='#67c7e8';a.forEach((p,i)=>{let x=L+(w-L-R)*i/Math.max(1,a.length-1),y=T+(h-T-B)*(hi-p.v)/(hi-lo);ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill()})}
- ctx.fillStyle='#91a4bd';ctx.fillText(String(a[0].d),L,h-12);ctx.fillText(String(a[a.length-1].d),w-R-80,h-12);
+ // 时间刻度：按数据跨度生成多级日期刻度与纵向网格线
+ let n=a.length,tickCount=Math.min(8,n),ticks=[];
+ if(n<=8){for(let i=0;i<n;i++)ticks.push(i)}else{for(let i=0;i<tickCount;i++){let idx=Math.round(i*(n-1)/(tickCount-1));if(!ticks.includes(idx))ticks.push(idx)}}
+ const t0=new Date(a[0].d).getTime(),t1=new Date(a[n-1].d).getTime(),spanDays=(t1-t0)/86400000;
+ const tickLabel=d=>{d=String(d);if(spanDays>400)return d.slice(0,7);if(spanDays>60)return d.slice(5,10);return d.slice(5,10)};
+ ctx.save();ctx.strokeStyle='#1f3048';ctx.lineWidth=1;
+ ticks.forEach(idx=>{let x=L+(w-L-R)*idx/Math.max(1,n-1);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,h-B);ctx.stroke()});
+ ctx.fillStyle='#91a4bd';ctx.textAlign='center';
+ ticks.forEach(idx=>{let x=L+(w-L-R)*idx/Math.max(1,n-1),label=tickLabel(a[idx].d),tw=ctx.measureText(label).width/2,tx=Math.max(L+tw,Math.min(w-R-tw,x));ctx.fillText(label,tx,h-14)});
+ ctx.restore();
  $('chartInfo').textContent='有效历史点：'+a.length+' · 最新值：'+fmt(a[a.length-1].v)+(isPct?' · 最近最多60个有效观测值滚动计算':'');
 }
 document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;document.querySelectorAll('[data-metric]').forEach(x=>x.classList.toggle('active',x===b));if(selected){drawSelected()}});
