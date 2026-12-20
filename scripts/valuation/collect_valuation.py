@@ -376,6 +376,21 @@ def collect():
             if done % 50 == 0 or done == len(catalog):
                 print(f"[成分股] {done}/{len(catalog)} 个板块已抓取", flush=True)
 
+    # 第一轮失败的板块再做一次串行重试（例如 cookie 过期、偶发超时）。
+    retry_indices = [idx for idx, (_cons, err) in fetched_boards.items() if err is not None]
+    if retry_indices:
+        print(f"[成分股] 重试 {len(retry_indices)} 个失败板块", flush=True)
+        for idx in retry_indices:
+            board = catalog[idx]
+            kind = "industry" if board["category"] == "行业板块" else "concept"
+            try:
+                fetched_boards[idx] = (ths.fetch_board_constituents(kind, board["name"], board["code"]), None)
+                print(f"[成分股重试成功] {board['category']}/{board['name']}", flush=True)
+            except ths.ThsCircuitOpenError:
+                raise
+            except Exception as exc:
+                fetched_boards[idx] = (None, f"{type(exc).__name__}: {exc}")
+
     # 第二阶段：汇总全部成分股代码，并发刷新/读取同花顺 F10 财务快照。
     unique_codes: list[str] = []
     seen_codes: set[str] = set()

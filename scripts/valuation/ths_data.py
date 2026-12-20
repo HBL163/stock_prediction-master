@@ -104,9 +104,11 @@ def _cookie() -> str | None:
         return _COOKIE
 
 
-def _refresh_cookie() -> str | None:
+def _refresh_cookie(stale: str | None = None) -> str | None:
     global _COOKIE, _COOKIE_FAILED
     with _COOKIE_LOCK:
+        if stale is not None and _COOKIE != stale:
+            return _COOKIE
         _COOKIE = _make_cookie()
         _COOKIE_FAILED = _COOKIE is None
         return _COOKIE
@@ -175,18 +177,21 @@ def ths_get(
         req_headers = {"User-Agent": THS_UA}
         if headers:
             req_headers.update(headers)
+        cookie = None
         if use_cookie:
             cookie = _cookie()
             if cookie:
                 req_headers.setdefault("Cookie", f"v={cookie}")
         try:
             resp = requests.get(url, params=params, headers=req_headers, timeout=timeout)
-            if resp.status_code == 403 and attempt < retries - 1:
-                _refresh_cookie()
-                last_error = ThsTransientError("HTTP 403（已刷新 cookie 重试）")
-                time.sleep(2 + attempt * 2)
+            if resp.status_code in (401, 403) and attempt < retries - 1:
+                _refresh_cookie(cookie)
+                last_error = ThsTransientError(f"HTTP {resp.status_code}（已刷新 cookie 重试）")
+                time.sleep(1.5 + attempt * 1.5)
                 continue
             if resp.status_code == 429 or resp.status_code >= 500:
+                raise ThsTransientError(f"HTTP {resp.status_code}")
+            if resp.status_code in (401, 403):
                 raise ThsTransientError(f"HTTP {resp.status_code}")
             resp.raise_for_status()
             _record_success()
@@ -197,7 +202,7 @@ def ths_get(
             transient = isinstance(exc, ThsTransientError) or any(
                 k in msg
                 for k in (
-                    "429", "too many requests", "502", "503", "504",
+                    "429", "too many requests", "401", "403", "502", "503", "504",
                     "timeout", "timed out", "connection reset", "remote end closed",
                 )
             )
