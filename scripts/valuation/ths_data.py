@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import random
 import re
+import threading
 import time
 import warnings
 from typing import Any
@@ -25,13 +26,16 @@ THS_UA = (
 FINANCE_API = "https://basic.10jqka.com.cn/basicapi/finance/index/v1/app_data/"
 
 # 同花顺接口限速：所有请求共享最小间隔，避免高频访问触发风控。
-MIN_INTERVAL = float(os.environ.get("THS_MIN_INTERVAL", "0.18"))
+MIN_INTERVAL = float(os.environ.get("THS_MIN_INTERVAL", "0.25"))
 CIRCUIT_THRESHOLD = int(os.environ.get("THS_CIRCUIT_THRESHOLD", "15"))
 _LAST_REQUEST_TS = 0.0
 _COOKIE: str | None = None
 _COOKIE_FAILED = False
 _CONSECUTIVE_FAILURES = 0
 _CIRCUIT_OPEN = False
+_RATE_LOCK = threading.Lock()
+_STATE_LOCK = threading.Lock()
+_COOKIE_LOCK = threading.Lock()
 
 
 def ths_num(value: Any) -> float | None:
@@ -93,17 +97,19 @@ def _make_cookie() -> str | None:
 
 def _cookie() -> str | None:
     global _COOKIE, _COOKIE_FAILED
-    if _COOKIE is None and not _COOKIE_FAILED:
-        _COOKIE = _make_cookie()
-        _COOKIE_FAILED = _COOKIE is None
-    return _COOKIE
+    with _COOKIE_LOCK:
+        if _COOKIE is None and not _COOKIE_FAILED:
+            _COOKIE = _make_cookie()
+            _COOKIE_FAILED = _COOKIE is None
+        return _COOKIE
 
 
 def _refresh_cookie() -> str | None:
     global _COOKIE, _COOKIE_FAILED
-    _COOKIE = _make_cookie()
-    _COOKIE_FAILED = _COOKIE is None
-    return _COOKIE
+    with _COOKIE_LOCK:
+        _COOKIE = _make_cookie()
+        _COOKIE_FAILED = _COOKIE is None
+        return _COOKIE
 
 
 class ThsTransientError(RuntimeError):
@@ -117,8 +123,38 @@ class ThsCircuitOpenError(RuntimeError):
 def reset_circuit() -> None:
     """重置熔断状态（测试或手动重试时使用）。"""
     global _CONSECUTIVE_FAILURES, _CIRCUIT_OPEN
-    _CONSECUTIVE_FAILURES = 0
-    _CIRCUIT_OPEN = False
+    with _STATE_LOCK:
+        _CONSECUTIVE_FAILURES = 0
+        _CIRCUIT_OPEN = False
+
+
+def _circuit_open() -> bool:
+    with _STATE_LOCK:
+        return _CIRCUIT_OPEN
+
+
+def _record_success() -> None:
+    global _CONSECUTIVE_FAILURES
+    with _STATE_LOCK:
+        _CONSECUTIVE_FAILURES = 0
+
+
+def _record_transient_failure() -> None:
+    global _CONSECUTIVE_FAILURES, _CIRCUIT_OPEN
+    with _STATE_LOCK:
+        _CONSECUTIVE_FAILURES += 1
+        if _CONSECUTIVE_FAILURES >= CIRCUIT_THRESHOLD:
+            _CIRCUIT_OPEN = True
+
+
+def _throttle() -> None:
+    """线程安全的全局限速：控制请求启动间隔，允许多个请求并发等待响应。"""
+    global _LAST_REQUEST_TS
+    with _RATE_LOCK:
+        wait = MIN_INTERVAL - (time.monotonic() - _LAST_REQUEST_TS)
+        if wait > 0:
+            time.sleep(wait + random.uniform(0, 0.03))
+        _LAST_REQUEST_TS = time.monotonic()
 
 
 def ths_get(
@@ -130,16 +166,12 @@ def ths_get(
     retries: int = 4,
     use_cookie: bool = True,
 ) -> requests.Response:
-    """礼貌访问同花顺公开接口：统一限速、有限重试、403 刷新 cookie。"""
-    global _LAST_REQUEST_TS, _CONSECUTIVE_FAILURES, _CIRCUIT_OPEN
-    if _CIRCUIT_OPEN:
+    """礼貌访问同花顺公开接口：全局限速、有限重试、403 刷新 cookie、连续失败熔断。"""
+    if _circuit_open():
         raise ThsCircuitOpenError("同花顺接口连续失败次数过多，本轮已熔断")
     last_error: Exception | None = None
     for attempt in range(retries):
-        wait = MIN_INTERVAL - (time.monotonic() - _LAST_REQUEST_TS)
-        if wait > 0:
-            time.sleep(wait + random.uniform(0, 0.08))
-        _LAST_REQUEST_TS = time.monotonic()
+        _throttle()
         req_headers = {"User-Agent": THS_UA}
         if headers:
             req_headers.update(headers)
@@ -157,7 +189,7 @@ def ths_get(
             if resp.status_code == 429 or resp.status_code >= 500:
                 raise ThsTransientError(f"HTTP {resp.status_code}")
             resp.raise_for_status()
-            _CONSECUTIVE_FAILURES = 0
+            _record_success()
             return resp
         except Exception as exc:  # noqa: BLE001 - 统一分类后重试
             last_error = exc
@@ -171,18 +203,13 @@ def ths_get(
             )
             if not transient or attempt == retries - 1:
                 if transient:
-                    _CONSECUTIVE_FAILURES += 1
-                    if _CONSECUTIVE_FAILURES >= CIRCUIT_THRESHOLD:
-                        _CIRCUIT_OPEN = True
+                    _record_transient_failure()
                     raise ThsTransientError(str(last_error)) from exc
                 raise
             delay = (3, 8, 20)[min(attempt, 2)] + random.uniform(0.2, 1.0)
             time.sleep(delay)
-    _CONSECUTIVE_FAILURES += 1
-    if _CONSECUTIVE_FAILURES >= CIRCUIT_THRESHOLD:
-        _CIRCUIT_OPEN = True
+    _record_transient_failure()
     raise ThsTransientError(f"同花顺请求失败: {last_error}")
-
 
 def fetch_board_page(kind: str, code: str, page: int) -> tuple[list[dict[str, Any]], int]:
     """抓取同花顺板块详情页单页成分股。
@@ -307,14 +334,18 @@ def fetch_board_constituents(
     name: str,
     code: str,
     *,
-    sleep: float = 0.55,
+    sleep: float = 0.0,
     max_pages: int = 80,
 ) -> list[dict[str, Any]]:
-    """分页抓取同花顺板块全部成分股（含现价、市盈率、流通市值等页面字段）。"""
+    """分页抓取同花顺板块全部成分股（现价、市盈率、流通市值等页面字段）。
+
+    并发场景下 ``ths_get`` 已做全局限速，因此默认不再额外 sleep。
+    """
     first_rows, pages = fetch_board_page(kind, code, 1)
     all_rows = list(first_rows)
     for page in range(2, min(pages, max_pages) + 1):
-        time.sleep(sleep + random.uniform(0.05, 0.2))
+        if sleep > 0:
+            time.sleep(sleep)
         more, _ = fetch_board_page(kind, code, page)
         if not more:
             break
@@ -337,6 +368,25 @@ def _metric(index_list: dict[str, Any], key: str, field: str = "value") -> float
     if not isinstance(item, dict):
         return None
     return ths_num(item.get(field))
+
+
+def build_leader_points(reports: list[dict[str, Any]], max_periods: int = 12) -> list[dict[str, Any]]:
+    """把同花顺报告期指标转为龙头股季度曲线点（扣非净利润/毛利率优先取单季度值）。"""
+    points: list[dict[str, Any]] = []
+    for rep in reports[-max_periods:]:
+        points.append(
+            {
+                "date": rep.get("date"),
+                "accounts_receivable": None,
+                "adjusted_net_profit": rep.get("deducted_net_profit_single")
+                if rep.get("deducted_net_profit_single") is not None
+                else rep.get("deducted_net_profit"),
+                "gross_margin": rep.get("gross_margin_single_pct")
+                if rep.get("gross_margin_single_pct") is not None
+                else rep.get("gross_margin_pct"),
+            }
+        )
+    return points
 
 
 def parse_financial_reports(payload: dict[str, Any]) -> list[dict[str, Any]]:

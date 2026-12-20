@@ -7,9 +7,10 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
-import time
 import warnings
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -19,6 +20,7 @@ import ths_data as ths  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 LEADERS = ROOT / "data" / "ths_board_leaders.json"
 CACHE = ROOT / "data" / "ths_leader_financial_cache.json"
+VALUATION_CACHE = ROOT / "data" / "ths_financial_cache.json"
 TARGET = ROOT / "site" / "valuation" / "leader_financial_history.json"
 TARGET.parent.mkdir(parents=True, exist_ok=True)
 CACHE.parent.mkdir(parents=True, exist_ok=True)
@@ -26,6 +28,7 @@ warnings.filterwarnings("ignore")
 
 CACHE_TTL = timedelta(days=7)
 MAX_PERIODS = 12  # 每只龙头股保留最近 12 个报告期（约 3 年）
+MAX_WORKERS = max(1, int(os.environ.get("THS_MAX_WORKERS", "8")))
 
 
 def load_json(path: Path, default):
@@ -54,28 +57,8 @@ def _fresh(updated_at: str | None, now: datetime) -> bool:
 
 
 def build_points(reports: list[dict]) -> list[dict]:
-    """把同花顺报告期指标转为前端使用的季度曲线点。
-
-    - adjusted_net_profit：扣非净利润，优先取单季度值
-    - gross_margin：销售毛利率，优先取单季度值
-    - accounts_receivable：同花顺该轻量接口未提供，保留空值，不伪造
-    """
-    points = []
-    for rep in reports[-MAX_PERIODS:]:
-        points.append(
-            {
-                "date": rep.get("date"),
-                "accounts_receivable": None,
-                "adjusted_net_profit": rep.get("deducted_net_profit_single")
-                if rep.get("deducted_net_profit_single") is not None
-                else rep.get("deducted_net_profit"),
-                "gross_margin": rep.get("gross_margin_single_pct")
-                if rep.get("gross_margin_single_pct") is not None
-                else rep.get("gross_margin_pct"),
-            }
-        )
-    return points
-
+    """把同花顺报告期指标转为前端使用的季度曲线点。"""
+    return ths.build_leader_points(reports, MAX_PERIODS)
 
 def main() -> int:
     if not LEADERS.exists():
@@ -103,34 +86,67 @@ def main() -> int:
 
     failures: list[str] = []
     fetched = 0
-    for i, (code, name) in enumerate(unique.items(), 1):
+    used_valuation_cache = 0
+    missing: list[tuple[str, str]] = []
+    valuation_stocks = load_json(VALUATION_CACHE, {"stocks": {}}).get("stocks", {})
+    if not isinstance(valuation_stocks, dict):
+        valuation_stocks = {}
+
+    for code, name in unique.items():
         old = stocks.get(code, {})
         if _fresh(old.get("updated_at"), now) and old.get("points") is not None:
             continue
-        try:
-            reports = ths.fetch_financial_reports(code)
-            points = build_points(reports)
-            if not points:
-                raise RuntimeError("同花顺财务接口未返回有效报告期")
+        # 优先复用 collect_valuation.py 本轮抓取的同花顺财务报告，避免重复请求接口。
+        val_entry = valuation_stocks.get(code)
+        if isinstance(val_entry, dict) and val_entry.get("history"):
             stocks[code] = {
                 "code": code,
                 "name": name,
                 "source": "同花顺F10主要指标",
-                "points": points,
-                "updated_at": now.isoformat(),
+                "points": val_entry["history"][-MAX_PERIODS:],
+                "updated_at": val_entry.get("updated_at") or now.isoformat(),
             }
-            fetched += 1
-            print(f"[同花顺龙头股财务] {i}/{len(unique)} {code} {name}: {len(points)}期")
-        except ths.ThsCircuitOpenError as exc:
-            failures.append(f"{code} {name}: {exc}")
-            print(f"[同花顺龙头股财务熔断] {exc}", file=sys.stderr)
-            break
-        except Exception as exc:
-            failures.append(f"{code} {name}: {type(exc).__name__}: {exc}")
-            print(f"[同花顺龙头股财务失败] {failures[-1]}", file=sys.stderr)
-        if fetched and fetched % 20 == 0:
-            save_json(CACHE, cache)
-        time.sleep(0.02)
+            used_valuation_cache += 1
+            continue
+        missing.append((code, name))
+
+    if missing:
+        def _fetch(item: tuple[str, str]):
+            code, name = item
+            reports = ths.fetch_financial_reports(code)
+            points = build_points(reports)
+            if not points:
+                raise RuntimeError("同花顺财务接口未返回有效报告期")
+            return code, name, points
+
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+            future_map = {executor.submit(_fetch, item): item for item in missing}
+            done = 0
+            for future in as_completed(future_map):
+                done += 1
+                code, name = future_map[future]
+                try:
+                    code, name, points = future.result()
+                    stocks[code] = {
+                        "code": code,
+                        "name": name,
+                        "source": "同花顺F10主要指标",
+                        "points": points,
+                        "updated_at": now.isoformat(),
+                    }
+                    fetched += 1
+                    print(f"[同花顺龙头股财务] {done}/{len(missing)} {code} {name}: {len(points)}期", flush=True)
+                except ths.ThsCircuitOpenError as exc:
+                    failures.append(f"{code} {name}: {exc}")
+                    print(f"[同花顺龙头股财务熔断] {exc}", file=sys.stderr)
+                    for pending in future_map:
+                        pending.cancel()
+                    break
+                except Exception as exc:
+                    failures.append(f"{code} {name}: {type(exc).__name__}: {exc}")
+                    print(f"[同花顺龙头股财务失败] {failures[-1]}", file=sys.stderr)
+                if fetched and fetched % 20 == 0:
+                    save_json(CACHE, cache)
 
     save_json(CACHE, cache)
 
@@ -149,6 +165,8 @@ def main() -> int:
                 "同花顺轻量财务接口未提供应收账款，该字段保留为空，不作推算。"
             ),
             "failures": failures[:80],
+            "used_valuation_cache": used_valuation_cache,
+            "fallback_fetched": fetched,
         },
         "boards": {},
     }
