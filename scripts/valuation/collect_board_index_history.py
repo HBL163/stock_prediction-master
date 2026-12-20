@@ -67,6 +67,7 @@ def dump_board_file(path: Path, meta: dict, points: dict[str, float]) -> None:
     ordered = sorted(points.items())
     head_keys = [
         "code",
+        "index_code",
         "name",
         "category",
         "source",
@@ -134,6 +135,9 @@ def update_board(board: dict, now: datetime, force_full: bool = False) -> tuple[
         return "skip", 0, ["缺少板块代码"]
     out_path = OUT_DIR / f"{code}.json"
     meta, points = load_board_file(out_path)
+    index_code = ths.resolve_board_index_code(code)
+    if board.get("category") == "概念板块" and index_code == code:
+        return "skip", 0, ["缺少概念板块指数代码映射（需先运行 collect_board_code_map.py）"]
     end_year = now.year
     start_year = end_year - START_YEAR_OFFSET
     expected_years = list(range(start_year, end_year + 1))
@@ -150,7 +154,7 @@ def update_board(board: dict, now: datetime, force_full: bool = False) -> tuple[
     fetched_points = 0
     for year in fetch_years:
         try:
-            year_points = ths.fetch_index_line_year(code, year)
+            year_points = ths.fetch_index_line_year(index_code, year)
             for item in year_points:
                 d, c = item.get("date"), item.get("close")
                 if d and c:
@@ -169,6 +173,7 @@ def update_board(board: dict, now: datetime, force_full: bool = False) -> tuple[
     summary = _compute_summary(points)
     new_meta = {
         "code": code,
+        "index_code": index_code,
         "name": board.get("name") or meta.get("name") or code,
         "category": board.get("category") or meta.get("category") or "",
         "source": "同花顺",

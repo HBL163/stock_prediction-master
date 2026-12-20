@@ -14,6 +14,7 @@ import re
 import threading
 import time
 import warnings
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -335,6 +336,135 @@ def parse_board_page(html: str) -> tuple[list[dict[str, Any]], int]:
     return rows, pages
 
 
+BOARD_CODE_MAP_PATH = Path(__file__).resolve().parents[2] / "data" / "ths_board_code_map.json"
+_BOARD_CODE_MAP: dict[str, dict] | None = None
+
+
+def load_board_code_map() -> dict[str, dict]:
+    """读取同花顺板块目录代码 → 板块指数代码映射缓存。"""
+    global _BOARD_CODE_MAP
+    if _BOARD_CODE_MAP is None:
+        try:
+            payload = json.loads(BOARD_CODE_MAP_PATH.read_text("utf-8"))
+            boards = payload.get("boards") if isinstance(payload, dict) else None
+            _BOARD_CODE_MAP = boards if isinstance(boards, dict) else {}
+        except Exception:
+            _BOARD_CODE_MAP = {}
+    return _BOARD_CODE_MAP
+
+
+def resolve_board_index_code(code: str) -> str:
+    """将目录板块代码解析为同花顺指数接口使用的板块指数代码（概念 30xxxx → 885xxx/886xxx）。"""
+    code = str(code or "").strip()
+    entry = load_board_code_map().get(code)
+    if isinstance(entry, dict) and entry.get("index_code"):
+        return str(entry["index_code"])
+    return code
+
+
+def parse_blockrank_js(text: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """解析同花顺板块成分排行 JSONP，返回 (block 信息, items 列表)。"""
+    start = text.find("(")
+    end = text.rfind(")")
+    if start < 0 or end <= start:
+        return {}, []
+    payload = json.loads(text[start + 1 : end])
+    block = payload.get("block") if isinstance(payload, dict) else {}
+    items = payload.get("items") if isinstance(payload, dict) else []
+    return (block if isinstance(block, dict) else {}), (items if isinstance(items, list) else [])
+
+
+def _blockrank_to_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        raw_code = re.sub(r"\D", "", str(item.get("5") or ""))
+        if not raw_code:
+            continue
+        code = raw_code.zfill(6)
+        rows.append(
+            {
+                "code": code,
+                "name": str(item.get("55") or "").strip(),
+                "price": ths_num(item.get("10")),
+                "change_pct": ths_num(item.get("199112")),
+                "float_market_cap": ths_num(item.get("3475914")),
+                "total_market_cap": ths_num(item.get("3541450")),
+                "pe": ths_num(item.get("2034120")),
+                "pb_ths": None,
+            }
+        )
+    return rows
+
+
+def fetch_blockrank_constituents(index_code: str, *, max_sorts: int = 4) -> list[dict[str, Any]]:
+    """通过同花顺板块成分排行接口一次获取板块全部成分股（无需逐页抓取详情页）。
+
+    接口 ``/v2/blockrank/<index_code>/<sort_field>/d3000.js`` 单次最多返回 3000 只；
+    对超大概念板块（如融资融券）依次用不同排序字段合并去重，尽量取全成分。
+    """
+    code = str(index_code or "").strip()
+    if not code:
+        return []
+    sort_fields = ["199112", "3475914", "3541450", "264648"][: max(1, max_sorts)]
+    seen: dict[str, dict[str, Any]] = {}
+    subcode_count = 0
+    last_error: Exception | None = None
+    for field in sort_fields:
+        url = f"https://d.10jqka.com.cn/v2/blockrank/{code}/{field}/d3000.js"
+        payload = None
+        for attempt in range(4):
+            _quote_throttle()
+            try:
+                resp = requests.get(
+                    url,
+                    headers={"User-Agent": THS_UA, "Referer": "http://q.10jqka.com.cn/"},
+                    timeout=35,
+                )
+                if resp.status_code in (401, 403):
+                    raise ThsCaptchaError(f"同花顺板块成分接口返回 HTTP {resp.status_code}（访问验证）")
+                if resp.status_code == 404:
+                    return []
+                if resp.status_code == 429 or resp.status_code >= 500:
+                    raise ThsTransientError(f"HTTP {resp.status_code}")
+                resp.raise_for_status()
+                block, items = parse_blockrank_js(resp.text)
+                try:
+                    subcode_count = max(subcode_count, int(block.get("subcodeCount") or 0))
+                except Exception:
+                    pass
+                payload = items
+                break
+            except ThsCaptchaError:
+                raise
+            except Exception as exc:  # noqa: BLE001
+                last_error = exc
+                msg = f"{type(exc).__name__}: {exc}".lower()
+                transient = isinstance(exc, ThsTransientError) or any(
+                    k in msg for k in ("429", "502", "503", "504", "timeout", "timed out", "connection reset", "remote end closed")
+                )
+                if not transient or attempt == 3:
+                    break
+                time.sleep((0.6, 1.5, 3.0)[min(attempt, 2)] + random.uniform(0.0, 0.3))
+        if payload is None:
+            if last_error:
+                raise last_error
+            continue
+        added = 0
+        for row in _blockrank_to_rows(payload):
+            if row["code"] not in seen:
+                seen[row["code"]] = row
+                added += 1
+        if not seen:
+            return []
+        if subcode_count and len(seen) >= subcode_count:
+            break
+        if len(seen) >= 3000 and added == 0:
+            break
+    return list(seen.values())
+
+
 def fetch_board_constituents(
     kind: str,
     name: str,
@@ -342,11 +472,25 @@ def fetch_board_constituents(
     *,
     sleep: float = 0.0,
     max_pages: int = 80,
+    index_code: str | None = None,
 ) -> list[dict[str, Any]]:
-    """分页抓取同花顺板块全部成分股（现价、市盈率、流通市值等页面字段）。
+    """获取同花顺板块全部成分股。
 
-    并发场景下 ``ths_get`` 已做全局限速，因此默认不再额外 sleep。
+    优先调用 d.10jqka 板块成分排行接口（一次返回全部/前3000只，含量价与涨跌幅）；
+    接口不可用时回退到板块详情页分页抓取。概念板块需先通过代码映射解析出指数代码。
     """
+    resolved = str(index_code or resolve_board_index_code(code) or code)
+    try:
+        rows = fetch_blockrank_constituents(resolved)
+        if rows:
+            return rows
+    except ThsCaptchaError:
+        raise
+    except Exception as exc:  # noqa: BLE001 - 排行接口失败时回退详情页
+        warnings.warn(f"同花顺板块成分排行接口获取 {name}({code}/{resolved}) 失败，回退详情页: {exc}")
+    if kind == "concept" and resolved == str(code):
+        raise RuntimeError(f"概念板块 {name}({code}) 缺少板块指数代码映射，无法获取成分股；请先运行 collect_board_code_map.py")
+
     first_rows, pages = fetch_board_page(kind, code, 1)
     all_rows = list(first_rows)
     for page in range(2, min(pages, max_pages) + 1):

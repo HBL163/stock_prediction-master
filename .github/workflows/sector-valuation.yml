@@ -16,11 +16,13 @@ on:
 
 permissions:
   contents: write
+  actions: write
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  # 独立并发组：新版采集运行时可主动取消旧版长任务；Pages 部署仍由 github-pages 环境保护。
+  group: pages-all-boards
   cancel-in-progress: false
 
 jobs:
@@ -44,6 +46,17 @@ jobs:
       THS_BATCH_WAIT_SECONDS: "300"
       THS_MAX_WAIT_SECONDS: "7200"
     steps:
+      - name: 取消同工作流仍在运行的旧采集任务
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          OLD_IDS=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "sector-valuation.yml" --status in_progress --limit 20 --json databaseId,runNumber \
+            --jq ".[] | select(.runNumber < ${CURRENT_RUN_NUMBER}) | .databaseId" 2>/dev/null || true)
+          for old_id in $OLD_IDS; do
+            echo "取消旧运行：$old_id"
+            gh run cancel "$old_id" --repo "$GITHUB_REPOSITORY" || true
+          done
       - name: 检出仓库
         uses: actions/checkout@v4
         with:
@@ -60,6 +73,8 @@ jobs:
       - name: 刷新同花顺行业、概念板块目录（失败时沿用仓库已有目录）
         continue-on-error: true
         run: python -u scripts/valuation/collect_board_universe.py
+      - name: 建立同花顺概念板块指数代码映射（30xxxx → 885xxx/886xxx）
+        run: python -u scripts/valuation/collect_board_code_map.py
       - name: 采集全部板块指数近10年日线（每日刷新当年，缺失年份自动补齐）
         run: python -u scripts/valuation/collect_board_index_history.py
       - name: 采集同花顺问财官方估值分位与历史 PE/PB 序列（额度感知，自动缓存）
@@ -155,7 +170,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- data/ths_board_constituents.json data/ths_financial_cache.json data/ths_iwencai_valuation_cache.json data/ths_board_leaders.json site/valuation/board_index site/valuation/board_valuation 2>/dev/null || true
+          git add -A -- data/ths_board_constituents.json data/ths_financial_cache.json data/ths_iwencai_valuation_cache.json data/ths_board_leaders.json data/ths_board_code_map.json site/valuation/board_index site/valuation/board_valuation 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "无缓存进度需要保存。"
             exit 0

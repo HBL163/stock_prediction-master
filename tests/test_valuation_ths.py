@@ -370,3 +370,19 @@ def test_hot_sector_index_summary_and_trade_date(tmp_path, monkeypatch):
     assert by_code["881121"]["change_pct"] == 3.0
     assert by_code["885311"]["change_pct"] == 5.0
     assert by_code["881157"]["change_pct"] == -1.0
+
+
+def test_parse_blockrank_and_concept_code_map():
+    blockrank = (
+        'quotebridge_v2_blockrank_885806_199112_d1000({"block":{"name":"华为概念","subcodeCount":2},'
+        '"items":[{"5":"300730","55":"科创信息","10":"10.54","199112":"13.212","2034120":"",'
+        '"3475914":"2179201600.000","3541450":"2541604500.000"},'
+        '{"5":"600030","55":"中信证券","10":"25.15","199112":"-0.16"}]});'
+    )
+    block, items = ths_data.parse_blockrank_js(blockrank)
+    assert block["subcodeCount"] == 2 and len(items) == 2
+    rows = ths_data._blockrank_to_rows(items)
+    assert rows[0]["code"] == "300730" and rows[0]["name"] == "科创信息"
+    assert rows[0]["price"] == 10.54 and rows[0]["change_pct"] == 13.212
+    assert ths_data.resolve_board_index_code("301459") == "885806"
+    assert ths_data.resolve_board_index_code("881157") == "881157"
