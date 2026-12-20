@@ -99,12 +99,15 @@ class IwencaiClient:
             self.disabled_reason = f"达到本轮问财调用预算上限 {self.max_calls}"
             raise IwencaiError(self.disabled_reason)
         self.calls += 1
-        resp = requests.post(
-            url,
-            headers=self._headers(skill_id),
-            json=payload,
-            timeout=timeout,
-        )
+        try:
+            resp = requests.post(
+                url,
+                headers=self._headers(skill_id),
+                json=payload,
+                timeout=timeout,
+            )
+        except requests.RequestException as exc:
+            raise IwencaiError(f"问财请求失败: {type(exc).__name__}: {exc}") from exc
         body_text = resp.text or ""
         if resp.status_code in (401, 403) or "次数已用完" in body_text:
             if "次数已用完" in body_text or "额度" in body_text:

@@ -22,7 +22,7 @@ permissions:
 
 concurrency:
   # 独立并发组：新版采集运行时可主动取消旧版长任务；Pages 部署仍由 github-pages 环境保护。
-  group: pages-all-boards
+  group: pages-all-boards-v2
   cancel-in-progress: false
 
 jobs:
@@ -34,12 +34,12 @@ jobs:
       IWENCAI_API_KEY: ${{ secrets.IWENCAI_API_KEY }}
       IWENCAI_MAX_CALLS: "60"
       IWENCAI_NEWS_MAX_CALLS: "10"
-      THS_MAX_WORKERS: "4"
-      THS_MIN_INTERVAL: "0.4"
-      THS_QUOTE_WORKERS: "4"
-      THS_QUOTE_MIN_INTERVAL: "0.18"
-      THS_INDEX_MIN_INTERVAL: "0.15"
-      THS_INDEX_WORKERS: "3"
+      THS_MAX_WORKERS: "6"
+      THS_MIN_INTERVAL: "0.2"
+      THS_QUOTE_WORKERS: "6"
+      THS_QUOTE_MIN_INTERVAL: "0.12"
+      THS_INDEX_MIN_INTERVAL: "0.1"
+      THS_INDEX_WORKERS: "6"
       THS_BOARD_CACHE_TTL_DAYS: "14"
       THS_INDUSTRY_REFRESH_LIMIT: "10"
       THS_CONCEPT_REFRESH_LIMIT: "30"
@@ -51,12 +51,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CURRENT_RUN_NUMBER: ${{ github.run_number }}
         run: |
-          OLD_IDS=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "sector-valuation.yml" --status in_progress --limit 20 --json databaseId,runNumber \
-            --jq ".[] | select(.runNumber < ${CURRENT_RUN_NUMBER}) | .databaseId" 2>/dev/null || true)
-          for old_id in $OLD_IDS; do
-            echo "取消旧运行：$old_id"
-            gh run cancel "$old_id" --repo "$GITHUB_REPOSITORY" || true
-          done
+          python3 - <<'PY'
+          import json, os, urllib.request
+          token = os.environ.get("GH_TOKEN", "")
+          repo = os.environ.get("GITHUB_REPOSITORY", "")
+          current = int(os.environ.get("CURRENT_RUN_NUMBER", "0") or 0)
+          headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "actions"}
+          def api(url, method="GET"):
+              req = urllib.request.Request(url, method=method, headers=headers)
+              return json.load(urllib.request.urlopen(req, timeout=20))
+          try:
+              runs = api(f"https://api.github.com/repos/{repo}/actions/runs?status=in_progress&per_page=50")
+              for r in runs.get("workflow_runs", []):
+                  if r.get("name") == "A股全板块估值监控" and int(r.get("run_number") or 0) < current:
+                      try:
+                          api(f"https://api.github.com/repos/{repo}/actions/runs/{r['id']}/cancel", method="POST")
+                          print("已取消旧运行", r["id"], r.get("run_number"))
+                      except Exception as exc:
+                          print("取消失败", r["id"], exc)
+          except Exception as exc:
+              print("查询运行列表失败（不影响继续执行）", exc)
+          PY
       - name: 检出仓库
         uses: actions/checkout@v4
         with:

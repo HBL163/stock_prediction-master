@@ -781,7 +781,7 @@ def parse_index_line_js(text: str) -> list[dict[str, Any]]:
     return out
 
 
-def fetch_index_line_year(code: str, year: int, *, retries: int = 4, timeout: float = 20) -> list[dict[str, Any]]:
+def fetch_index_line_year(code: str, year: int, *, retries: int = 2, timeout: float = 20) -> list[dict[str, Any]]:
     """抓取单个板块指数某年的日线；502/504/超时做有限退避重试，401/403 抛访问验证异常。"""
     url = f"https://d.10jqka.com.cn/v4/line/bk_{code}/01/{year}.js"
     last_error: Exception | None = None
@@ -814,5 +814,5 @@ def fetch_index_line_year(code: str, year: int, *, retries: int = 4, timeout: fl
                 if transient:
                     raise ThsTransientError(f"同花顺板块日线获取失败 {code}/{year}: {last_error}") from exc
                 raise
-            time.sleep((0.8, 2.0, 4.0)[min(attempt, 2)] + random.uniform(0.0, 0.3))
+            time.sleep((0.2, 0.5)[min(attempt, 1)] + random.uniform(0.0, 0.15))
     raise ThsTransientError(f"同花顺板块日线获取失败 {code}/{year}: {last_error}")

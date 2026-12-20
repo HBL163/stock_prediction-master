@@ -81,6 +81,7 @@ def dump_board_file(path: Path, meta: dict, points: dict[str, float]) -> None:
         "prev_close",
         "change_pct",
         "points_count",
+        "failed_years",
         "note",
     ]
     lines = ["{"]
@@ -152,7 +153,13 @@ def update_board(board: dict, now: datetime, force_full: bool = False) -> tuple[
 
     errors: list[str] = []
     fetched_points = 0
+    failed_years = dict(meta.get("failed_years") or {}) if isinstance(meta.get("failed_years"), dict) else {}
+    today_str = now.strftime("%Y-%m-%d")
     for year in fetch_years:
+        # 往年失败年份 7 天内不每日重复重试（当年始终刷新）；跨年或强制全量时重试
+        failed_at = str(failed_years.get(str(year)) or "")
+        if not force_full and year != end_year and failed_at and failed_at[:10] > (now - __import__("datetime").timedelta(days=7)).strftime("%Y-%m-%d"):
+            continue
         try:
             year_points = ths.fetch_index_line_year(index_code, year)
             for item in year_points:
@@ -161,12 +168,15 @@ def update_board(board: dict, now: datetime, force_full: bool = False) -> tuple[
                     points[d] = round(float(c), 4)
                     fetched_points += 1
             done_years.add(year)
+            failed_years.pop(str(year), None)
         except ths.ThsCaptchaError as exc:
             errors.append(f"{year}: {exc}")
+            failed_years[str(year)] = today_str
             # 访问验证：停止该板块后续年份请求，保留已有数据
             break
         except Exception as exc:  # noqa: BLE001 - 单年失败不影响其它年份
             errors.append(f"{year}: {type(exc).__name__}: {exc}")
+            failed_years[str(year)] = today_str
 
     cutoff = f"{start_year}-01-01"
     points = {d: c for d, c in points.items() if d >= cutoff}
@@ -182,7 +192,8 @@ def update_board(board: dict, now: datetime, force_full: bool = False) -> tuple[
         "start_year": start_year,
         "end_year": end_year,
         **summary,
-        "note": "同花顺板块指数日线收盘点位；近10年，每日刷新当年数据，缺失年份自动补齐。",
+        "failed_years": failed_years,
+        "note": "同花顺板块指数日线收盘点位；近10年，每日刷新当年数据，缺失年份自动补齐（失败年份7天内不重复重试）。",
     }
     if points or out_path.exists():
         dump_board_file(out_path, new_meta, points)
