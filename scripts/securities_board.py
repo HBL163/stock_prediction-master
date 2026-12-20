@@ -61,7 +61,7 @@ def main() -> int:
     quote_errors: list[str] = []
 
     def _quote(code: str):
-        return code, ths.fetch_quote(code)
+        return code, ths.fetch_quote(code, retries=6)
 
     with ThreadPoolExecutor(max_workers=4) as executor:
         future_map = {executor.submit(_quote, item["code"]): item["code"] for item in constituents}
@@ -194,6 +194,36 @@ def main() -> int:
     for path in OUT_FILES:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), "utf-8")
+
+    # 同步更新主估值表中的证券板块行，便于主页面直接展示该板块详情。
+    main_valuation_path = ROOT / "site" / "valuation" / "valuation.json"
+    if main_valuation_path.exists():
+        try:
+            main_data = json.loads(main_valuation_path.read_text("utf-8"))
+            if isinstance(main_data, dict) and isinstance(main_data.get("rows"), list):
+                merged_row = dict(row)
+                merged_row["pe_percentile_5y"] = None
+                merged_row["pe_percentile_10y"] = None
+                merged_row["pb_percentile_5y"] = None
+                merged_row["pb_percentile_10y"] = None
+                replaced = False
+                for idx, existing in enumerate(main_data["rows"]):
+                    if (
+                        existing.get("category") == board["category"]
+                        and existing.get("name") == board["name"]
+                    ):
+                        main_data["rows"][idx] = merged_row
+                        replaced = True
+                        break
+                if not replaced:
+                    main_data["rows"].append(merged_row)
+                main_valuation_path.write_text(
+                    json.dumps(main_data, ensure_ascii=False, indent=2), "utf-8"
+                )
+                print(f"[证券板块] 已同步更新 {main_valuation_path}", flush=True)
+        except Exception as exc:
+            print(f"[证券板块] 同步主估值表失败（不影响独立输出）: {type(exc).__name__}: {exc}", flush=True)
+
     print(json.dumps(payload["summary"], ensure_ascii=False))
     return 0
 
