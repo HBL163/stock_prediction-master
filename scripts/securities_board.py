@@ -551,6 +551,14 @@ def main() -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(history, ensure_ascii=False, indent=2), "utf-8")
 
+    valuation_series = _fetch_ths_valuation_series(board["code"])
+    if valuation_series:
+        print(
+            f"[证券板块] 同花顺官方估值历史序列 {len(valuation_series)} 个交易日"
+            f"（{valuation_series[0]['date']} ~ {valuation_series[-1]['date']}）",
+            flush=True,
+        )
+
     # 与主估值流水线共用成分股缓存、历史快照和前端估值历史文件，保持数据口径联动。
     shared_key = f'{board["category"]}:{board["name"]}'
     history_type = "industry" if board["category"] == "行业板块" else "concept"
@@ -708,14 +716,6 @@ def main() -> int:
                 row["divergence"] = "估值偏低且盈利增长：重点观察"
             else:
                 row["divergence"] = "估值与盈利信号暂未触发"
-
-    valuation_series = _fetch_ths_valuation_series(board["code"])
-    if valuation_series:
-        print(
-            f"[证券板块] 同花顺官方估值历史序列 {len(valuation_series)} 个交易日"
-            f"（{valuation_series[0]['date']} ~ {valuation_series[-1]['date']}）",
-            flush=True,
-        )
 
     reference_valuation = _fetch_reference_valuation()
     if reference_valuation:
