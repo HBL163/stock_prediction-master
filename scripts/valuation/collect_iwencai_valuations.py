@@ -422,6 +422,16 @@ def _update_series_cache(cache: dict, board: dict, points: dict, now: datetime, 
             entry["derived_valuation"] = derived
 
 
+def board_term(board: dict) -> str:
+    """生成同花顺问财可识别的板块查询词（避免“华为概念概念”这类重复后缀）。"""
+    name = str(board.get("name") or "").strip()
+    if board.get("category") == "行业板块":
+        return name if name.endswith(("行业", "板块")) else f"{name}行业"
+    if name.endswith(("概念", "概念股", "板块", "指数")):
+        return name
+    return f"{name}概念"
+
+
 def _merge_series_data(
     merged: dict[str, dict[str, list[float | None]]],
     parsed: dict[str, list[tuple[str, float]]],
@@ -446,10 +456,7 @@ def _query_series_for_boards(
         return 0, 0, 0
     merged: dict[str, dict[str, list[float | None]]] = {}
     calls_before = client.calls
-    terms = []
-    for b in boards:
-        suffix = "行业" if b["category"] == "行业板块" else "概念"
-        terms.append(f'{b["name"]}{suffix}')
+    terms = [board_term(b) for b in boards]
     joined = "、".join(terms)
 
     def fetch(query: str) -> dict | None:
@@ -466,6 +473,9 @@ def _query_series_for_boards(
     if combined is not None:
         _merge_series_data(merged, _parse_series_response(combined, boards, "pe"), "pe")
         _merge_series_data(merged, _parse_series_response(combined, boards, "pb"), "pb")
+    # 多板块合并问法未命中任何板块时，不再浪费调用逐指标重试，交由调用方退化为单板块
+    if len(boards) > 1 and not merged:
+        return 0, client.calls - calls_before, 0
 
     # 对缺失的指标分别补齐
     for metric, phrase in (("pe", "近10年每日市盈率(pe)"), ("pb", "近10年每日市净率")):
@@ -619,6 +629,13 @@ def main() -> int:
                     f"[问财历史序列] 批量问法探测: {'支持' if batch_supported else '不支持'}（本批命中 {matched}/{len(chunk)}）",
                     flush=True,
                 )
+                if matched == 0:
+                    # 多板块问法未命中，本次不计入进度，下一轮改用单板块查询
+                    continue
+            if batch_supported and len(chunk) > 1 and matched == 0:
+                # 批量问法在更大批次失败：退化为单板块并重新处理当前板块
+                batch_supported = False
+                continue
             idx += len(chunk)
             save_json(CACHE_PATH, cache)
     except iw.IwencaiQuotaError as exc:

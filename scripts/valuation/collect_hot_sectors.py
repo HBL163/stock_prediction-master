@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import sys
 from collections import Counter
 from datetime import datetime
@@ -117,7 +118,12 @@ def _normalize_news_item(item: dict, source: str) -> dict | None:
         return None
     summary = str(item.get("summary") or item.get("digest") or item.get("content") or "").strip()
     url = str(item.get("url") or item.get("link") or item.get("shareUrl") or "").strip()
-    publish_time = item.get("publish_time") or item.get("publishTime") or item.get("time") or item.get("date")
+    publish_time = item.get("publish_time") or item.get("publishTime") or item.get("time") or item.get("date") or item.get("ctime") or item.get("rtime")
+    if publish_time is not None and str(publish_time).isdigit() and len(str(publish_time)) >= 9:
+        try:
+            publish_time = datetime.fromtimestamp(int(str(publish_time)[:10]), TZ).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            pass
     return {
         "title": title[:180],
         "summary": summary[:320],
@@ -167,7 +173,7 @@ class NewsCollector:
         if self._feed is not None:
             return self._feed
         items: list[dict] = []
-        for page in (1, 2, 3):
+        for page in range(1, min(21, max(1, int(os.environ.get("THS_NEWS_FEED_PAGES", "20"))) + 1)):
             try:
                 resp = requests.get(
                     THS_NEWS_FEED_URL,
@@ -224,12 +230,32 @@ class NewsCollector:
                 x = {k: v for k, v in item.items() if not k.startswith("_")}
                 cleaned.append(x)
             return cleaned, source
-        # 公开新闻需要关键词过滤
-        needles = [board_name]
+        # 公开新闻需要关键词过滤（板块名、去掉常见后缀/括号后的主题词、领涨股名称）
+        needles = []
+
+        def add_needle(value: str) -> None:
+            text = str(value or "").strip()
+            if len(text) >= 2 and text not in needles:
+                needles.append(text)
+
+        add_needle(board_name)
+        base_name = re.sub(r"[（(].*?[)）]", "", board_name).strip()
+        add_needle(base_name)
+        for suffix in ("概念股", "概念", "板块", "行业", "指数", "自贸区", "自贸港"):
+            if base_name.endswith(suffix) and len(base_name) > len(suffix) + 1:
+                add_needle(base_name[: -len(suffix)])
+        for part in re.findall(r"[（(](.*?)[)）]", board_name):
+            add_needle(part)
+        for token in re.split(r"[及与和、/]", base_name):
+            add_needle(token)
+        if not base_name.endswith(("概念", "概念股", "板块", "行业", "指数")) and len(base_name) >= 4:
+            add_needle(base_name[:2])
+            add_needle(base_name[-2:])
         for s in stocks[:5]:
             name = str(s.get("name") or "").strip()
             if len(name) >= 2:
-                needles.append(name)
+                add_needle(name)
+        needles = [n for n in needles if len(n) >= 2]
         matched = []
         seen = set()
         for item in raw_news:
