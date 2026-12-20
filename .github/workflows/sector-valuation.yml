@@ -67,7 +67,7 @@ jobs:
           import json
           from pathlib import Path
           root = Path("site/valuation")
-          required = ["valuation.json", "board_universe.json",
+          required = ["valuation.json", "valuation_history.json", "board_universe.json",
                       "ths_board_history.json", "leader_financial_history.json"]
           for name in required:
               path = root / name

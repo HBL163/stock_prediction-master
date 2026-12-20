@@ -764,6 +764,41 @@ def main():
             row["divergence"] = "历史样本或盈利数据不足，暂不判断"
 
     save_json(HISTORY, history)
+    # 发布同花顺每日估值快照给前端图表使用（PE/PB/分位随每日运行逐步积累）。
+    published_history = {
+        "meta": {
+            "generated_at": datetime.now(ZoneInfo("UTC")).isoformat(),
+            "source": "同花顺",
+            "note": "本工作流每日留存的同花顺板块估值快照，用于前端历史图表；每个交易日一条记录。",
+        },
+        "boards": {},
+    }
+    type_labels = {"industry": "行业板块", "concept": "概念板块"}
+    for hist_key, points in history.items():
+        if ":" not in hist_key:
+            continue
+        hist_type, hist_name = hist_key.split(":", 1)
+        category = type_labels.get(hist_type, hist_type)
+        clean_points = []
+        for point in points:
+            pe = point.get("pe_dynamic_median")
+            pb = point.get("pb_median")
+            if pe is None and pb is None:
+                continue
+            clean_points.append(
+                {
+                    "date": point.get("date"),
+                    "pe_ttm": pe,
+                    "pb": pb,
+                    "profit_yoy_median_pct": point.get("profit_yoy_median_pct"),
+                    "revenue_yoy_median_pct": point.get("revenue_yoy_median_pct"),
+                }
+            )
+        if clean_points:
+            published_history["boards"][f"{category}:{hist_name}"] = clean_points
+    (OUT / "valuation_history.json").write_text(
+        json.dumps(published_history, ensure_ascii=False), "utf-8"
+    )
     save_json(
         BOARD_LEADERS_CACHE,
         {
