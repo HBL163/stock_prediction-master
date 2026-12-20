@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- data/securities_board.json data/securities_board_history.json site/valuation/securities_board.json site/valuation/securities_board_history.json site/valuation/valuation.json
+          git add -A -- data/securities_board.json data/securities_board_history.json data/ths_board_constituents.json data/valuation_history_ths.json site/valuation/securities_board.json site/valuation/securities_board_history.json site/valuation/valuation.json site/valuation/valuation_history.json
           if git diff --cached --quiet; then
             echo "证券板块数据没有变化。"
             exit 0

@@ -227,6 +227,92 @@ def main() -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(history, ensure_ascii=False, indent=2), "utf-8")
 
+    # 与主估值流水线共用成分股缓存、历史快照和前端估值历史文件，保持数据口径联动。
+    shared_key = f'{board["category"]}:{board["name"]}'
+    history_type = "industry" if board["category"] == "行业板块" else "concept"
+    shared_history_key = f'{history_type}:{board["name"]}'
+    try:
+        cache_path = ROOT / "data" / "ths_board_constituents.json"
+        if cache_path.exists():
+            shared_cache = json.loads(cache_path.read_text("utf-8"))
+        else:
+            shared_cache = {"boards": {}}
+        if not isinstance(shared_cache, dict) or not isinstance(shared_cache.get("boards"), dict):
+            shared_cache = {"boards": {}}
+        shared_cache["boards"][shared_key] = {
+            "category": board["category"],
+            "name": board["name"],
+            "code": board["code"],
+            "updated_at": now.isoformat(),
+            "constituents": [
+                {"code": item["code"], "name": item.get("name") or item["code"]}
+                for item in constituents
+            ],
+        }
+        shared_cache["meta"] = {
+            "generated_at": now.isoformat(),
+            "source": "同花顺",
+            "boards_count": len(shared_cache["boards"]),
+            "note": "板块成分股名单缓存；主估值流水线与证券板块流水线共用。",
+        }
+        cache_path.write_text(json.dumps(shared_cache, ensure_ascii=False, indent=2), "utf-8")
+        print(f"[证券板块] 已更新共享成分股缓存 {cache_path}", flush=True)
+    except Exception as exc:
+        print(f"[证券板块] 更新共享成分股缓存失败: {type(exc).__name__}: {exc}", flush=True)
+
+    try:
+        shared_hist_path = ROOT / "data" / "valuation_history_ths.json"
+        if shared_hist_path.exists():
+            shared_hist = json.loads(shared_hist_path.read_text("utf-8"))
+        else:
+            shared_hist = {}
+        if not isinstance(shared_hist, dict):
+            shared_hist = {}
+        shared_points = shared_hist.setdefault(shared_history_key, [])
+        shared_snapshot = {
+            "date": today,
+            "pe_dynamic_median": row.get("pe_dynamic_median"),
+            "pb_median": row.get("pb_median"),
+            "profit_yoy_median_pct": row.get("profit_yoy_median_pct"),
+            "revenue_yoy_median_pct": row.get("revenue_yoy_median_pct"),
+        }
+        existing_shared = next((p for p in shared_points if p.get("date") == today), None)
+        if existing_shared is not None:
+            existing_shared.update(shared_snapshot)
+        else:
+            shared_points.append(shared_snapshot)
+        shared_points.sort(key=lambda p: str(p.get("date", "")))
+        shared_hist_path.write_text(json.dumps(shared_hist, ensure_ascii=False), "utf-8")
+        print(f"[证券板块] 已更新共享估值历史 {shared_hist_path}", flush=True)
+
+        site_hist_path = ROOT / "site" / "valuation" / "valuation_history.json"
+        try:
+            site_hist = json.loads(site_hist_path.read_text("utf-8"))
+            if not isinstance(site_hist, dict) or not isinstance(site_hist.get("boards"), dict):
+                site_hist = {"meta": {}, "boards": {}}
+        except Exception:
+            site_hist = {"meta": {}, "boards": {}}
+        site_hist["meta"] = {
+            "generated_at": datetime.now(TZ).isoformat(),
+            "source": "同花顺",
+            "note": "本工作流每日留存的同花顺板块估值快照，用于前端历史图表；每个交易日一条记录。",
+        }
+        site_hist["boards"][shared_key] = [
+            {
+                "date": p.get("date"),
+                "pe_ttm": p.get("pe_ttm"),
+                "pb": p.get("pb"),
+                "profit_yoy_median_pct": p.get("profit_yoy_median_pct"),
+                "revenue_yoy_median_pct": p.get("revenue_yoy_median_pct"),
+            }
+            for p in board_points
+            if p.get("pe_ttm") is not None or p.get("pb") is not None
+        ]
+        site_hist_path.write_text(json.dumps(site_hist, ensure_ascii=False), "utf-8")
+        print(f"[证券板块] 已更新前端估值历史 {site_hist_path}", flush=True)
+    except Exception as exc:
+        print(f"[证券板块] 更新共享估值历史失败: {type(exc).__name__}: {exc}", flush=True)
+
     stock_details = []
     for item in constituents:
         code = item["code"]
