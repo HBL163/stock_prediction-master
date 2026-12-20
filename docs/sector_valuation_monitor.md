@@ -45,3 +45,12 @@ python scripts/valuation/collect_valuation.py
 python scripts/valuation/collect_leader_financial_history.py
 python scripts/valuation/collect_ths_board_history.py
 ```
+
+
+## 2026-12-20 全板块详情升级
+
+- 全部 90 个行业板块与 375 个概念板块均生成 `site/valuation/boards/<code>.json` 详情，共享 `site/valuation/stocks.json` 个股行情/财务明细。
+- 新增 `site/valuation/board_index/<code>.json`（近10年同花顺板块指数日线）与 `site/valuation/board_valuation/<code>.json`（同花顺问财近10年每日 PE/PB 序列，额度允许时分批补齐）。
+- 前端主页面选择任意板块即可查看 KPI、官方分位、龙头股、完整成分股表、指数点位（最近1月日K/近1年月K/更早年K）、PE/PB与滚动分位、估值通道。
+- 页面最下方新增“每日大涨板块 · 原因初析与最相关标的”（`site/valuation/hot_sectors.json`）；非交易日自动使用最近交易日数据。
+- 工作流 `A股全板块估值监控` 每天北京时间 16:30 与次日 00:10 自动更新并发布 GitHub Pages。

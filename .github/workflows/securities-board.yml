@@ -1,11 +1,8 @@
 name: 证券板块估值数据
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - ".github/workflows/securities-board.yml"
-      - "scripts/securities_board.py"
+  # 全行业与概念板块（含证券板块）现由 A股全板块估值监控 每日自动采集；
+  # 本工作流仅保留手动补采入口，避免与全量流水线并发写同一批数据文件。
   workflow_dispatch:
 
 permissions:

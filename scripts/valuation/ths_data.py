@@ -396,7 +396,11 @@ def build_leader_points(reports: list[dict[str, Any]], max_periods: int = 12) ->
 
 
 def parse_financial_reports(payload: dict[str, Any]) -> list[dict[str, Any]]:
-    """解析同花顺 F10 主要指标接口返回的季度/报告期数据。"""
+    """解析同花顺 F10 主要指标接口返回的季度/报告期数据。
+
+    净利润及同比统一采用扣非净利润口径（index_deduct_holder_net_profit），
+    同时保留归母净利润字段用于对照；毛利率、销售净利率来自同花顺 F10。
+    """
     reports = ((payload or {}).get("data") or {}).get("data") or []
     points: list[dict[str, Any]] = []
     for rep in reports:
@@ -410,22 +414,44 @@ def parse_financial_reports(payload: dict[str, Any]) -> list[dict[str, Any]]:
         if revenue_yoy is None:
             frac = _metric(il, "operating_income_total", "yoy")
             revenue_yoy = frac * 100 if frac is not None else None
-        profit_yoy = _metric(il, "calculate_parent_holder_net_profit_yoy_growth_ratio")
-        if profit_yoy is None:
+
+        # 归母净利润同比（仅用于对照展示）
+        parent = _metric(il, "parent_holder_net_profit")
+        parent_yoy = _metric(il, "calculate_parent_holder_net_profit_yoy_growth_ratio")
+        if parent_yoy is None:
             frac = _metric(il, "parent_holder_net_profit", "yoy")
-            profit_yoy = frac * 100 if frac is not None else None
+            parent_yoy = frac * 100 if frac is not None else None
+
+        # 扣非净利润及同比（主口径，与同花顺 F10 页面一致）
+        deducted = _metric(il, "index_deduct_holder_net_profit")
+        deducted_yoy_frac = _metric(il, "index_deduct_holder_net_profit", "yoy")
+        if deducted_yoy_frac is not None:
+            deducted_yoy = deducted_yoy_frac * 100
+        else:
+            deducted_yoy = _metric(il, "deduct_net_profit_yoy_growth_ratio")
+
+        gross_margin = _metric(il, "sale_gross_margin")
+        gross_margin_single = _metric(il, "sale_gross_margin", "single")
+        net_margin = _metric(il, "sale_net_interest_ratio")
+        net_margin_single = _metric(il, "sale_net_interest_ratio", "single")
+
         points.append(
             {
                 "date": date,
                 "report_name": rep.get("report_name"),
                 "revenue": _metric(il, "operating_income_total"),
                 "revenue_yoy_pct": revenue_yoy,
-                "net_profit": _metric(il, "parent_holder_net_profit"),
-                "net_profit_yoy_pct": profit_yoy,
-                "deducted_net_profit": _metric(il, "index_deduct_holder_net_profit"),
+                "net_profit": deducted if deducted is not None else parent,
+                "net_profit_yoy_pct": deducted_yoy,
+                "deducted_net_profit": deducted,
                 "deducted_net_profit_single": _metric(il, "index_deduct_holder_net_profit", "single"),
-                "gross_margin_pct": _metric(il, "sale_gross_margin"),
-                "gross_margin_single_pct": _metric(il, "sale_gross_margin", "single"),
+                "deducted_net_profit_yoy_pct": deducted_yoy,
+                "parent_net_profit": parent,
+                "parent_net_profit_yoy_pct": parent_yoy,
+                "gross_margin_pct": gross_margin,
+                "gross_margin_single_pct": gross_margin_single,
+                "net_margin_pct": net_margin,
+                "net_margin_single_pct": net_margin_single,
                 "bvps": _metric(il, "calc_per_net_assets"),
                 "basic_eps": _metric(il, "basic_eps"),
             }
@@ -550,3 +576,99 @@ def fetch_quote(code: str, retries: int = 4) -> dict[str, Any]:
             time.sleep((0.6, 1.5, 3.0)[min(attempt, 2)] + random.uniform(0.0, 0.4))
     raise ThsTransientError(f"同花顺行情获取失败 {code}: {last_error}")
 
+
+
+# ---------------------------------------------------------------------------
+# 同花顺板块指数日线（d.10jqka.com.cn）：按年返回日期、开盘、最高、最低、收盘等。
+# 供全板块指数点位历史与每日涨跌幅统计使用。
+# ---------------------------------------------------------------------------
+INDEX_LINE_MIN_INTERVAL = float(os.environ.get("THS_INDEX_MIN_INTERVAL", "0.15"))
+_INDEX_LINE_LOCK = threading.Lock()
+_LAST_INDEX_LINE_TS = 0.0
+
+
+def _index_line_throttle() -> None:
+    global _LAST_INDEX_LINE_TS
+    with _INDEX_LINE_LOCK:
+        wait = INDEX_LINE_MIN_INTERVAL - (time.monotonic() - _LAST_INDEX_LINE_TS)
+        if wait > 0:
+            time.sleep(wait)
+        _LAST_INDEX_LINE_TS = time.monotonic()
+
+
+def parse_index_line_js(text: str) -> list[dict[str, Any]]:
+    """解析同花顺 ``/v4/line/bk_<code>/01/<year>.js`` 日线响应。"""
+    start = text.find("(")
+    end = text.rfind(")")
+    if start < 0 or end <= start:
+        return []
+    try:
+        payload = json.loads(text[start + 1 : end])
+    except Exception:
+        return []
+    data_text = str((payload or {}).get("data") or "")
+    out: list[dict[str, Any]] = []
+    for part in data_text.split(";"):
+        fields = part.split(",")
+        if len(fields) < 5:
+            continue
+        raw_date = fields[0].strip()
+        if len(raw_date) != 8 or not raw_date.isdigit():
+            continue
+        try:
+            close = float(fields[4])
+        except Exception:
+            continue
+        if not (close > 0):
+            continue
+        point: dict[str, Any] = {
+            "date": f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}",
+            "close": round(close, 4),
+        }
+        # 可选保留开高低，便于前端后续扩展 K 线展示
+        for idx, key in ((1, "open"), (2, "high"), (3, "low")):
+            try:
+                val = float(fields[idx])
+                if val > 0:
+                    point[key] = round(val, 4)
+            except Exception:
+                pass
+        out.append(point)
+    return out
+
+
+def fetch_index_line_year(code: str, year: int, *, retries: int = 4, timeout: float = 20) -> list[dict[str, Any]]:
+    """抓取单个板块指数某年的日线；502/504/超时做有限退避重试，401/403 抛访问验证异常。"""
+    url = f"https://d.10jqka.com.cn/v4/line/bk_{code}/01/{year}.js"
+    last_error: Exception | None = None
+    for attempt in range(retries):
+        _index_line_throttle()
+        try:
+            resp = requests.get(
+                url,
+                headers={"User-Agent": THS_UA, "Referer": "http://q.10jqka.com.cn"},
+                timeout=timeout,
+            )
+            if resp.status_code in (401, 403):
+                raise ThsCaptchaError(f"同花顺板块日线接口返回 HTTP {resp.status_code}（访问验证）")
+            if resp.status_code == 404:
+                return []
+            if resp.status_code == 429 or resp.status_code >= 500:
+                raise ThsTransientError(f"HTTP {resp.status_code}")
+            resp.raise_for_status()
+            return parse_index_line_js(resp.text)
+        except ThsCaptchaError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            last_error = exc
+            msg = f"{type(exc).__name__}: {exc}".lower()
+            transient = isinstance(exc, ThsTransientError) or any(
+                k in msg
+                for k in ("429", "502", "503", "504", "timeout", "timed out", "connection reset", "remote end closed")
+            )
+            if not transient or attempt == retries - 1:
+                if transient:
+                    raise ThsTransientError(f"同花顺板块日线获取失败 {code}/{year}: {last_error}") from exc
+                raise
+            time.sleep((0.8, 2.0, 4.0)[min(attempt, 2)] + random.uniform(0.0, 0.3))
+    raise ThsTransientError(f"同花顺板块日线获取失败 {code}/{year}: {last_error}")

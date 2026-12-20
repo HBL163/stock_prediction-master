@@ -31,9 +31,15 @@ HISTORY = ROOT / "data" / "valuation_history_ths.json"
 FIN_CACHE = ROOT / "data" / "ths_financial_cache.json"
 BOARD_LEADERS_CACHE = ROOT / "data" / "ths_board_leaders.json"
 CONSTITUENTS_CACHE = ROOT / "data" / "ths_board_constituents.json"
+OFFICIAL_CACHE = ROOT / "data" / "ths_iwencai_valuation_cache.json"
 OUT = ROOT / "site" / "valuation"
+DETAIL_DIR = OUT / "boards"
+INDEX_DIR = OUT / "board_index"
+SERIES_DIR = OUT / "board_valuation"
+STOCKS_FILE = OUT / "stocks.json"
 OUT.mkdir(parents=True, exist_ok=True)
 HISTORY.parent.mkdir(parents=True, exist_ok=True)
+FIN_SCHEMA_VERSION = 2
 warnings.filterwarnings("ignore")
 
 TZ = ZoneInfo("Asia/Shanghai")
@@ -117,6 +123,9 @@ def _parse_iso(value: str | None) -> datetime | None:
 def _needs_refresh(entry: dict | None, target_report_date: str, now: datetime) -> bool:
     if not entry:
         return True
+    # 旧缓存（归母净利润口径）升级到扣非净利润口径时统一刷新一次
+    if int(entry.get("schema_version") or 0) < FIN_SCHEMA_VERSION:
+        return True
     report_date = str(entry.get("report_date") or "")
     if not entry.get("history"):
         return True
@@ -147,18 +156,24 @@ def get_financial_snapshot(
         eligible = [r for r in reports if r.get("date", "") <= target_iso]
         chosen = eligible[-1] if eligible else reports[-1]
         entry = {
+            "schema_version": FIN_SCHEMA_VERSION,
             "report_date": chosen.get("date"),
             "report_name": chosen.get("report_name"),
             "revenue": chosen.get("revenue"),
             "revenue_yoy_pct": chosen.get("revenue_yoy_pct"),
+            # 净利润与同比统一为扣非净利润口径
             "net_profit": chosen.get("net_profit"),
             "net_profit_yoy_pct": chosen.get("net_profit_yoy_pct"),
-            "bvps": chosen.get("bvps"),
             "deducted_net_profit": chosen.get("deducted_net_profit"),
+            "deducted_net_profit_yoy_pct": chosen.get("deducted_net_profit_yoy_pct"),
+            "parent_net_profit": chosen.get("parent_net_profit"),
+            "parent_net_profit_yoy_pct": chosen.get("parent_net_profit_yoy_pct"),
+            "bvps": chosen.get("bvps"),
             "gross_margin_pct": chosen.get("gross_margin_pct"),
+            "net_margin_pct": chosen.get("net_margin_pct"),
             "basic_eps": chosen.get("basic_eps"),
             "history": ths.build_leader_points(reports, max_periods=12),
-            "source": "同花顺F10主要指标",
+            "source": "同花顺F10主要指标（扣非净利润口径）",
             "updated_at": now.isoformat(),
         }
         stocks[code] = entry
@@ -248,12 +263,16 @@ def _refresh_constituents(
     cache: dict,
     now: datetime,
     errors: list[str],
-) -> int:
-    """有限刷新指定板块的同花顺成分股名单；遇到访问验证立即停止，不重试不绕过。"""
+) -> tuple[int, bool]:
+    """有限刷新指定板块的同花顺成分股名单；遇到访问验证立即停止，不重试不绕过。
+
+    返回 ``(成功刷新数量, 是否遇到同花顺访问验证)``。
+    """
     if not boards:
-        return 0
+        return 0, False
     boards_cache = cache.setdefault("boards", {})
     refreshed = 0
+    captcha_hit = False
 
     def _fetch(board: dict):
         return board, ths.fetch_board_constituents(_board_kind(board), board["name"], board["code"])
@@ -281,6 +300,7 @@ def _refresh_constituents(
                     flush=True,
                 )
             except ths.ThsCaptchaError as exc:
+                captcha_hit = True
                 errors.append(f"{full_name}: 同花顺访问验证，已停止刷新: {exc}")
                 print(
                     f"[同花顺访问验证] {full_name}: {exc}；立即停止本轮{label}详情页刷新，不重试、不绕过",
@@ -296,7 +316,7 @@ def _refresh_constituents(
             if done % 20 == 0:
                 save_json(CONSTITUENTS_CACHE, cache)
     save_json(CONSTITUENTS_CACHE, cache)
-    return refreshed
+    return refreshed, captcha_hit
 
 
 def _build_row(
@@ -402,8 +422,8 @@ def _build_row(
         "constituents_updated_at": constituents_updated_at,
         "source": "同花顺",
         "valuation_method": (
-            "同花顺板块成分股名单（板块详情页缓存）；同花顺实时行情接口取现价、动态市盈率、市净率、流通市值；"
-            "PE、PB 取成分股中位数"
+            "同花顺板块成分股名单（板块详情页缓存）；同花顺实时行情接口取现价、涨跌幅、动态市盈率、市净率、流通市值；"
+            "PE、PB 取成分股中位数；净利润及同比为扣非净利润口径"
         ),
         "pe_dynamic_median": _median(pe_vals),
         "pb_median": _median(pb_vals),
@@ -487,20 +507,28 @@ def collect():
     refreshed_boards = 0
     waited_seconds = 0
     batch_number = 0
+    wait_round = 0
     while True:
         batch_now = datetime.now(TZ)
         industry_todo, concept_todo = _select_refresh_boards(catalog, cache, batch_now)
+        batch_refreshed = 0
+        captcha_hit = False
         if industry_todo or concept_todo:
             batch_number += 1
             print(
                 f"[成分股缓存] 第 {batch_number} 批待刷新：行业 {len(industry_todo)} 个"
-                f"（上限 {INDUSTRY_REFRESH_LIMIT}），概念 {len(concept_todo)} 个（上限 {CONCEPT_REFRESH_LIMIT}）",
+                f"（每日上限 {INDUSTRY_REFRESH_LIMIT}），概念 {len(concept_todo)} 个（每日上限 {CONCEPT_REFRESH_LIMIT}）",
                 flush=True,
             )
         if industry_todo:
-            refreshed_boards += _refresh_constituents(industry_todo, "行业板块", cache, batch_now, errors)
+            got, hit = _refresh_constituents(industry_todo, "行业板块", cache, batch_now, errors)
+            batch_refreshed += got
+            captcha_hit = captcha_hit or hit
         if concept_todo:
-            refreshed_boards += _refresh_constituents(concept_todo, "概念板块", cache, batch_now, errors)
+            got, hit = _refresh_constituents(concept_todo, "概念板块", cache, batch_now, errors)
+            batch_refreshed += got
+            captcha_hit = captcha_hit or hit
+        refreshed_boards += batch_refreshed
 
         missing_boards = []
         for board in catalog:
@@ -516,7 +544,12 @@ def collect():
                 f"（已等待 {waited_seconds}s，达到 THS_MAX_WAIT_SECONDS={MAX_WAIT_SECONDS}）；"
                 "已保存缓存进度，下一轮运行会继续补采，本轮不发布残缺数据。"
             )
-        factor = 2 ** min(max(batch_number - 1, 0), 3)
+        if not captcha_hit and batch_refreshed > 0:
+            # 本批正常推进：无需等待，直接继续下一批（只在触发访问验证或完全无进展时退避等待）
+            save_json(CONSTITUENTS_CACHE, cache)
+            continue
+        wait_round += 1
+        factor = 2 ** min(max(wait_round - 1, 0), 3)
         wait_this = min(BATCH_WAIT_SECONDS * max(1, factor), 1800)
         wait_this = min(wait_this, MAX_WAIT_SECONDS - waited_seconds)
         names = "、".join(b["name"] for b in missing_boards[:8])
@@ -671,7 +704,12 @@ def collect():
         "quotes_ok": len(quotes),
         "quote_errors_count": len(quote_errors),
     }
-    return rows, errors, finance_errors, quote_errors, target_report_date, leaders_map, stats
+    context = {
+        "usable": usable,
+        "snaps": snaps,
+        "quotes": quotes,
+    }
+    return rows, errors, finance_errors, quote_errors, target_report_date, leaders_map, stats, context
 
 def compute_percentile(
     value: float | None,
@@ -692,11 +730,342 @@ def compute_percentile(
             samples.append(v)
     if len(samples) < MIN_PERCENTILE_OBSERVATIONS:
         return None
-    return round(100 * sum(x <= value for x in samples) / len(samples), 1)
+    return round(100 * sum(x < value for x in samples) / len(samples), 1)
+
+
+def _official_payload_for(board: dict, entry: dict | None) -> dict | None:
+    """合并官方问财分位与历史序列推导分位，生成板块详情里的估值分位面板数据。"""
+    if not isinstance(entry, dict):
+        return None
+    official = dict(entry.get("official_valuation") or {})
+    derived = dict(entry.get("derived_valuation") or {})
+    if not official and not derived:
+        return None
+    payload: dict = {}
+    if official:
+        payload.update(official)
+    payload.setdefault("index_code", f'{board["code"]}.TI')
+    payload.setdefault("index_name", board["name"])
+    pct_keys = (
+        "pe_percentile_3y_pct", "pe_percentile_5y_pct", "pe_percentile_10y_pct",
+        "pb_percentile_3y_pct", "pb_percentile_5y_pct", "pb_percentile_10y_pct",
+    )
+    if derived:
+        for key in ("date", "pe_ttm", "pb", *pct_keys):
+            if payload.get(key) is None and derived.get(key) is not None:
+                payload[key] = derived[key]
+        if official:
+            payload["derived_source"] = derived.get("source")
+            base_note = official.get("note") or "同花顺问财官方指数口径分位。"
+            payload["note"] = (
+                base_note
+                + "；部分窗口由同花顺问财历史每日估值序列按官方“严格小于当前值样本占比”口径补算。"
+            )
+        else:
+            payload["source"] = derived.get("source")
+            payload["note"] = (
+                "基于同花顺问财历史每日 PE/PB 序列，按同花顺官方“严格小于当前值样本占比”"
+                "口径计算近3/5/10年分位。"
+            )
+    has_value = any(
+        payload.get(k) is not None
+        for k in (*pct_keys, "pe_percentile_default_pct", "pb_percentile_default_pct", "pe_ttm", "pb")
+    )
+    return payload if has_value else None
+
+
+def _apply_official_to_row(row: dict, official: dict | None) -> None:
+    if not official:
+        return
+    mapping = (
+        ("pe_percentile_5y", "pe_percentile_5y_pct"),
+        ("pe_percentile_10y", "pe_percentile_10y_pct"),
+        ("pb_percentile_5y", "pb_percentile_5y_pct"),
+        ("pb_percentile_10y", "pb_percentile_10y_pct"),
+    )
+    for row_key, official_key in mapping:
+        value = official.get(official_key)
+        if value is not None:
+            row[row_key] = value
+    row["pe_percentile_3y"] = official.get("pe_percentile_3y_pct")
+    row["pb_percentile_3y"] = official.get("pb_percentile_3y_pct")
+    row["pe_percentile_default"] = official.get("pe_percentile_default_pct")
+    row["pb_percentile_default"] = official.get("pb_percentile_default_pct")
+    row["percentile_source"] = official.get("source") or "同花顺问财"
+
+
+def _refresh_divergence(row: dict) -> None:
+    p5 = row.get("pe_percentile_5y")
+    if p5 is None:
+        p5 = row.get("pe_percentile_default")
+    if p5 is None and row.get("pb_percentile_5y") is not None:
+        p5 = row["pb_percentile_5y"]
+    profit = row.get("profit_yoy_median_pct")
+    if p5 is None or profit is None:
+        row["divergence"] = "历史样本或盈利数据不足，暂不判断"
+    elif p5 <= 20 and profit < 0:
+        row["divergence"] = "低估值但盈利同比为负：警惕价值陷阱"
+    elif p5 >= 80 and profit < 0:
+        row["divergence"] = "高估值且盈利同比为负：估值/盈利双重压力"
+    elif p5 <= 30 and profit > 0:
+        row["divergence"] = "估值偏低且盈利增长：重点观察"
+    else:
+        row["divergence"] = "估值与盈利信号暂未触发"
+
+
+def _build_stock_details(context: dict) -> dict[str, dict]:
+    """汇总全部板块涉及的去重成分股行情与财务明细（供个股表共享，避免重复存储）。"""
+    stocks: dict[str, dict] = {}
+    usable = context.get("usable") or {}
+    snaps = context.get("snaps") or {}
+    quotes = context.get("quotes") or {}
+    for entry in usable.values():
+        for item in entry.get("constituents", []):
+            code = str(item.get("code") or "").zfill(6)
+            if not code or code in stocks:
+                continue
+            q = quotes.get(code) or {}
+            snap = snaps.get(code) or {}
+            stocks[code] = {
+                "code": code,
+                "name": q.get("name") or item.get("name") or code,
+                "price": q.get("price"),
+                "change_pct": q.get("change_pct"),
+                "pe_dynamic": q.get("pe_dynamic"),
+                "pb": q.get("pb"),
+                "float_market_cap_100m": round(q["float_market_cap"] / 1e8, 2)
+                if q.get("float_market_cap") is not None
+                else None,
+                "total_market_cap_100m": round(q["total_market_cap"] / 1e8, 2)
+                if q.get("total_market_cap") is not None
+                else None,
+                "report_date": snap.get("report_date"),
+                "report_name": snap.get("report_name"),
+                "revenue_100m": round(snap["revenue"] / 1e8, 2)
+                if snap.get("revenue") is not None
+                else None,
+                "revenue_yoy_pct": snap.get("revenue_yoy_pct"),
+                "net_profit_100m": round(snap["net_profit"] / 1e8, 2)
+                if snap.get("net_profit") is not None
+                else None,
+                "net_profit_yoy_pct": snap.get("net_profit_yoy_pct"),
+                "deducted_net_profit_100m": round(snap["deducted_net_profit"] / 1e8, 2)
+                if snap.get("deducted_net_profit") is not None
+                else None,
+                "deducted_net_profit_yoy_pct": snap.get("deducted_net_profit_yoy_pct"),
+                "parent_net_profit_100m": round(snap["parent_net_profit"] / 1e8, 2)
+                if snap.get("parent_net_profit") is not None
+                else None,
+                "parent_net_profit_yoy_pct": snap.get("parent_net_profit_yoy_pct"),
+                "bvps": snap.get("bvps"),
+                "basic_eps": snap.get("basic_eps"),
+                "gross_margin_pct": snap.get("gross_margin_pct"),
+                "net_margin_pct": snap.get("net_margin_pct"),
+            }
+    return stocks
+
+
+def _dump_stocks_file(stocks: dict[str, dict], now: datetime) -> None:
+    """写出共享个股明细文件（每只股票一行，便于 Git 增量）。"""
+    lines = ["{", f'"meta": {json.dumps({"generated_at": now.isoformat(), "source": "同花顺", "count": len(stocks), "note": "全部板块成分股去重后的同花顺实时行情与 F10 财务指标（扣非净利润口径）。"}, ensure_ascii=False)},']
+    lines.append('"stocks": {')
+    codes = sorted(stocks)
+    for idx, code in enumerate(codes):
+        comma = "," if idx < len(codes) - 1 else ""
+        lines.append(f'"{code}": {json.dumps(stocks[code], ensure_ascii=False, separators=(",", ":"))}{comma}')
+    lines.append("}")
+    lines.append("}")
+    tmp = STOCKS_FILE.with_suffix(".json.tmp")
+    tmp.write_text("\n".join(lines) + "\n", "utf-8")
+    tmp.replace(STOCKS_FILE)
+
+
+def _write_board_details(
+    catalog: list[dict],
+    rows: list[dict],
+    context: dict,
+    leaders_map: dict,
+    official_cache: dict,
+    history: dict,
+    report_date: str,
+    now: datetime,
+    previous_securities: dict,
+) -> tuple[int, dict[str, dict]]:
+    """为每个同花顺行业/概念板块输出与证券板块同结构的详情 JSON。"""
+    DETAIL_DIR.mkdir(parents=True, exist_ok=True)
+    row_by_key = {f'{r.get("category")}:{r.get("name")}': r for r in rows}
+    official_boards = official_cache.get("boards", {}) if isinstance(official_cache, dict) else {}
+    usable = context.get("usable") or {}
+    today = now.strftime("%Y-%m-%d")
+    written = 0
+    written_payloads: dict[str, dict] = {}
+    for idx, board in enumerate(catalog):
+        key = f'{board["category"]}:{board["name"]}'
+        row = row_by_key.get(key)
+        if not row:
+            continue
+        code = str(board["code"])
+        entry = usable.get(idx) or {}
+        constituents = entry.get("constituents") or []
+        constituent_codes = [str(item["code"]).zfill(6) for item in constituents if item.get("code")]
+        cache_entry = official_boards.get(code) if isinstance(official_boards, dict) else None
+        official_payload = _official_payload_for(board, cache_entry)
+        local_points = history.get(f'{row["type"]}:{row["name"]}', [])
+        series_cache = cache_entry if isinstance(cache_entry, dict) else {}
+        has_series = (SERIES_DIR / f"{code}.json").exists()
+        leaders_entry = leaders_map.get(key, {})
+        detail = {
+            "meta": {
+                "board": board["name"],
+                "code": code,
+                "category": board["category"],
+                "data_date": today,
+                "generated_at": now.isoformat(),
+                "source": "同花顺",
+                "source_policy": "全部数据与板块名称来自同花顺",
+                "earnings_report_period": report_date,
+                "constituents_updated_at": entry.get("updated_at"),
+                "net_profit_basis": "扣非净利润（扣除非经常性损益后的归母净利润）",
+                "gross_margin_note": "同花顺F10销售毛利率；金融企业财报无营业成本，未披露时为—",
+                "pe_history_observations": len(local_points),
+                "pe_history_first_date": local_points[0]["date"] if local_points else None,
+                "pe_history_last_date": local_points[-1]["date"] if local_points else None,
+                "min_percentile_observations": MIN_PERCENTILE_OBSERVATIONS,
+                "valuation_history_points": series_cache.get("series_points") or 0,
+                "valuation_history_start": series_cache.get("series_start"),
+                "valuation_history_end": series_cache.get("series_end"),
+                "index_history_file": f"board_index/{code}.json",
+                "valuation_history_file": f"board_valuation/{code}.json" if has_series else None,
+            },
+            "summary": {
+                k: row.get(k)
+                for k in (
+                    "collection_status",
+                    "constituents",
+                    "pe_dynamic_median",
+                    "pb_median",
+                    "profit_yoy_median_pct",
+                    "revenue_yoy_median_pct",
+                    "pe_coverage",
+                    "pb_coverage",
+                    "earnings_coverage",
+                    "sector_revenue_100m",
+                    "sector_net_profit_100m",
+                    "revenue_financial_coverage",
+                    "profit_financial_coverage",
+                    "pe_percentile_3y",
+                    "pe_percentile_5y",
+                    "pe_percentile_10y",
+                    "pb_percentile_3y",
+                    "pb_percentile_5y",
+                    "pb_percentile_10y",
+                    "pe_percentile_default",
+                    "pb_percentile_default",
+                    "percentile_source",
+                    "valuation_method",
+                    "source",
+                    "divergence",
+                    "collection_error",
+                )
+            },
+            "leaders_by_financial": row.get("leader_stocks", []),
+            "leaders_by_float_market_cap": leaders_entry.get("leaders", []),
+            "constituents": constituent_codes,
+            "ths_official_valuation": official_payload,
+            "reference_valuation": previous_securities.get("reference_valuation") if code == "881157" else None,
+        }
+        path = DETAIL_DIR / f"{code}.json"
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(detail, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        tmp.replace(path)
+        written += 1
+        written_payloads[code] = detail
+    return written, written_payloads
+
+
+def _write_securities_compat(
+    detail: dict | None,
+    stocks: dict[str, dict],
+    now: datetime,
+) -> None:
+    """保持旧版 securities_board.json 结构可用（由新详情+共享个股表展开）。"""
+    if not detail:
+        return
+    meta = detail.get("meta", {})
+    code = str(meta.get("code") or "881157")
+    expanded = []
+    for code_item in detail.get("constituents", []):
+        stock = stocks.get(code_item)
+        if not stock:
+            continue
+        expanded.append(
+            {
+                "code": code_item,
+                "name": stock.get("name"),
+                "price": stock.get("price"),
+                "change_pct": stock.get("change_pct"),
+                "pe_dynamic": stock.get("pe_dynamic"),
+                "pb": stock.get("pb"),
+                "float_market_cap_100m": stock.get("float_market_cap_100m"),
+                "report_date": stock.get("report_date"),
+                "report_name": stock.get("report_name"),
+                "revenue_100m": stock.get("revenue_100m"),
+                "revenue_yoy_pct": stock.get("revenue_yoy_pct"),
+                "net_profit_100m": stock.get("net_profit_100m"),
+                "net_profit_yoy_pct": stock.get("net_profit_yoy_pct"),
+                "parent_net_profit_100m": stock.get("parent_net_profit_100m"),
+                "parent_net_profit_yoy_pct": stock.get("parent_net_profit_yoy_pct"),
+                "deducted_net_profit": stock.get("deducted_net_profit_100m"),
+                "deducted_net_profit_100m": stock.get("deducted_net_profit_100m"),
+                "bvps": stock.get("bvps"),
+                "gross_margin_pct": stock.get("gross_margin_pct"),
+                "net_margin_pct": stock.get("net_margin_pct"),
+            }
+        )
+    expanded.sort(
+        key=lambda x: (x.get("float_market_cap_100m") is not None, x.get("float_market_cap_100m") or 0),
+        reverse=True,
+    )
+    index_points: list[dict] = []
+    index_path = INDEX_DIR / f"{code}.json"
+    if index_path.exists():
+        try:
+            payload = json.loads(index_path.read_text("utf-8"))
+            for item in payload.get("points") or []:
+                if isinstance(item, (list, tuple)) and len(item) >= 2:
+                    date, close = item[0], item[1]
+                    index_points.append(
+                        {
+                            "date": date,
+                            "name": meta.get("board"),
+                            "index_code": code,
+                            "index_close": close,
+                            "pe_ttm": None,
+                            "pb": None,
+                            "level": meta.get("category"),
+                            "frequency": "daily",
+                            "source": "同花顺",
+                        }
+                    )
+        except Exception:
+            pass
+    compat = {
+        "meta": meta,
+        "summary": detail.get("summary", {}),
+        "leaders_by_financial": detail.get("leaders_by_financial", []),
+        "leaders_by_float_market_cap": detail.get("leaders_by_float_market_cap", []),
+        "index_history": index_points[-90:],
+        "ths_official_valuation": detail.get("ths_official_valuation"),
+        "reference_valuation": detail.get("reference_valuation"),
+        "constituents": expanded,
+    }
+    for path in (OUT / "securities_board.json", ROOT / "data" / "securities_board.json"):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(compat, ensure_ascii=False, indent=2), "utf-8")
 
 
 def main():
-    rows, errors, finance_errors, quote_errors, report_date, leaders_map, stats = collect()
+    rows, errors, finance_errors, quote_errors, report_date, leaders_map, stats, context = collect()
     if not rows or not any(r.get("collection_status") == "success" for r in rows):
         print(
             json.dumps(
@@ -711,11 +1080,18 @@ def main():
         )
         sys.exit(2)
 
-    today = datetime.now(TZ).strftime("%Y-%m-%d")
+    now = datetime.now(TZ)
+    today = now.strftime("%Y-%m-%d")
     history = load_json(HISTORY, {})
     if not isinstance(history, dict):
         history = {}
     cutoff_10y = f"{int(today[:4]) - 10:04d}-{today[5:]}"
+    official_cache = load_json(OFFICIAL_CACHE, {"boards": {}})
+    if not isinstance(official_cache, dict) or not isinstance(official_cache.get("boards"), dict):
+        official_cache = {"boards": {}}
+    official_boards = official_cache["boards"]
+    catalog = load_catalog()
+    catalog_by_key = {f'{b["category"]}:{b["name"]}': b for b in catalog}
 
     for row in rows:
         key = f'{row["type"]}:{row["name"]}'
@@ -750,18 +1126,27 @@ def main():
         row["pb_percentile_10y"] = compute_percentile(
             row["pb_median"], points, "pb_median", 10, today
         )
-        p5 = row["pe_percentile_5y"] if row["pe_percentile_5y"] is not None else row["pb_percentile_5y"]
-        profit = row["profit_yoy_median_pct"]
-        if p5 is not None and p5 <= 20 and profit is not None and profit < 0:
-            row["divergence"] = "低估值但盈利同比为负：警惕价值陷阱"
-        elif p5 is not None and p5 >= 80 and profit is not None and profit < 0:
-            row["divergence"] = "高估值且盈利同比为负：估值/盈利双重压力"
-        elif p5 is not None and p5 <= 30 and profit is not None and profit > 0:
-            row["divergence"] = "估值偏低且盈利增长：重点观察"
-        elif p5 is not None and profit is not None:
-            row["divergence"] = "估值与盈利信号暂未触发"
-        else:
-            row["divergence"] = "历史样本或盈利数据不足，暂不判断"
+        # 优先使用同花顺问财官方分位/历史序列推导分位
+        board = catalog_by_key.get(f'{row.get("category")}:{row.get("name")}')
+        code = str(row.get("code") or (board or {}).get("code") or "")
+        cache_entry = official_boards.get(code) if code else None
+        official_payload = _official_payload_for(board or {"code": code, "name": row.get("name")}, cache_entry)
+        _apply_official_to_row(row, official_payload)
+        _refresh_divergence(row)
+        row["_official_payload"] = official_payload  # 仅内存使用，写出前移除
+
+    # 先构建详情数据（需使用 row 中的 official payload），再移除内部字段
+    previous_securities = load_json(OUT / "securities_board.json", {})
+    stocks = _build_stock_details(context)
+    detail_count, detail_payloads = _write_board_details(
+        catalog, rows, context, leaders_map, official_cache, history, report_date, now,
+        previous_securities if isinstance(previous_securities, dict) else {},
+    )
+    for row in rows:
+        row.pop("_official_payload", None)
+    _dump_stocks_file(stocks, now)
+    _write_securities_compat(detail_payloads.get("881157"), stocks, now)
+    print(f"[估值] 已写出 {detail_count} 个板块详情与 {len(stocks)} 只去重成分股明细", flush=True)
 
     save_json(HISTORY, history)
     # 发布同花顺每日估值快照给前端图表使用（PE/PB/分位随每日运行逐步积累）。
@@ -769,7 +1154,7 @@ def main():
         "meta": {
             "generated_at": datetime.now(ZoneInfo("UTC")).isoformat(),
             "source": "同花顺",
-            "note": "本工作流每日留存的同花顺板块估值快照，用于前端历史图表；每个交易日一条记录。",
+            "note": "本工作流每日留存的同花顺板块估值快照；10年每日估值序列见 board_valuation/<code>.json。",
         },
         "boards": {},
     }
@@ -803,7 +1188,7 @@ def main():
         BOARD_LEADERS_CACHE,
         {
             "meta": {
-                "generated_at": datetime.now(TZ).isoformat(),
+                "generated_at": now.isoformat(),
                 "source": "同花顺",
                 "selection": "同花顺行业/概念板块成分股按当前流通市值排序前5名；当前快照不代表历史时点成分。",
             },
@@ -831,17 +1216,23 @@ def main():
             if rows
             else 0,
         },
+        "detail_files": detail_count,
+        "index_boards_count": len(list(INDEX_DIR.glob("*.json"))),
+        "valuation_history_boards": len([p for p in SERIES_DIR.glob("*.json") if p.stat().st_size > 200]) if SERIES_DIR.exists() else 0,
+        "stocks_count": len(stocks),
+        "official_cache": official_cache.get("meta", {}),
         "history_note": (
-            "5年/10年分位基于本工作流每日留存的同花顺真实估值快照"
-            "（data/valuation_history_ths.json）；有效样本不足20个时显示为空，不伪造历史。"
+            "分位优先使用同花顺问财官方指数分位；缺失时使用同花顺问财近10年每日估值序列按官方"
+            "“严格小于当前值样本占比”口径计算；再缺失时使用本工作流每日留存快照（样本不足20个时留空）。"
         ),
         "errors": errors[:80],
         "financial_errors": finance_errors[:80],
         "quote_errors": quote_errors[:80],
         "source_policy": "全部数据与板块名称均来自同花顺，不混用东方财富/腾讯/申万口径。",
         "source": (
-            "同花顺：板块目录、板块成分股名单（板块详情页缓存，按配额轮换刷新）、实时行情接口（现价/动态PE/PB/流通市值）、"
-            "F10主要指标接口（营收、净利润、同比）；分位来自本工作流积累的同花顺日度快照。"
+            "同花顺：板块目录、板块成分股名单（板块详情页缓存，按配额轮换刷新）、实时行情接口（现价/涨跌幅/动态PE/PB/流通市值）、"
+            "F10主要指标接口（营收、扣非净利润及同比、毛利率、销售净利率、每股净资产）；"
+            "估值分位与历史序列来自同花顺问财 OpenAPI，或由本工作流每日快照积累。"
         ),
     }
     (OUT / "valuation.json").write_text(
@@ -849,7 +1240,7 @@ def main():
     )
     (OUT / "valuation.csv").write_text(pd.DataFrame(rows).to_csv(index=False), "utf-8-sig")
     build_html(meta, rows)
-    print(json.dumps(meta, ensure_ascii=False))
+    print(json.dumps({k: meta[k] for k in ("data_date", "rows", "detail_files", "stocks_count", "universe")}, ensure_ascii=False))
 
 
 def build_html(meta, rows):

@@ -1,6 +1,19 @@
-﻿# Changelog
+# Changelog
 
 遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本（SemVer）。
+
+## [Unreleased] - 2026-12-20（全板块详情与每日大涨分析）
+### Added
+- 全部同花顺行业/概念板块（465 个）统一生成与证券板块同结构的详情页：扣非净利润口径、毛利率/销售净利率、龙头股、成分股明细、官方估值分位、近10年指数日线、PE/PB 估值历史与估值通道。
+- 新增 `collect_board_index_history.py`：直接采集同花顺板块指数近10年日线（每日刷新当年、缺失年份自动补齐），输出 `site/valuation/board_index/<code>.json`。
+- 新增 `collect_iwencai_valuations.py` 与 `iwencai_data.py`：额度感知地调用同花顺问财官方分位与近10年每日 PE/PB 序列，支持批量问法、缓存、额度耗尽回退，并按官方“严格小于”口径计算派生分位。
+- 新增 `collect_hot_sectors.py`：每日大涨板块榜单、初步原因分析（问财新闻搜索/同花顺公开新闻回退）及最相关 5 个标的，输出 `site/valuation/hot_sectors.json` 并在主页面最下方展示；非交易日自动使用最近交易日数据。
+- 工作流改为每天 16:30 与次日 00:10（北京时间）自动运行，前端指数点位/估值图按“最近1个月日K、近1年月K、更早年K”自适应采样展示。
+
+### Changed
+- 主估值流水线财务缓存升级为扣非净利润口径（schema v2），新增归母净利润对照、销售净利率字段；板块详情与共享个股明细拆分存储。
+- 成分股缓存改为每日小批量轮换刷新，避免集中访问同花顺详情页触发访问验证。
+- 证券专属页面并入全板块详情页（`securities_board.html` / `board.html` 跳转到统一页面并定位板块）。
 
 ## [Unreleased] - 2026-12-20
 ### Changed

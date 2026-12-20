@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>板块详情</title><style>body{margin:0;background:#080e19;color:#edf3fb;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;padding:40px}p{color:#91a4bd}a{color:#67c7e8}</style></head>
+<body><p>正在打开板块详情… <a id="link" href="./index.html">若未自动跳转请点击这里</a></p>
+<script>
+const p=new URLSearchParams(location.search);const code=p.get('code')||p.get('board')||'881157';
+location.replace('./index.html?code='+encodeURIComponent(code));
+</script></body></html>
