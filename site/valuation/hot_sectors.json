@@ -1,0 +1,1437 @@
+{
+ "meta": {
+  "generated_at": "2026-12-20T18:23:51.994765+08:00",
+  "trade_date": "2026-12-18",
+  "source": "同花顺",
+  "generated_from": "同花顺板块指数日线、同花顺 realhead 行情、同花顺 F10、同花顺问财/公开新闻",
+  "top_n": 10,
+  "note": "每日按板块指数日涨跌幅选出涨幅居前的行业/概念板块；若当前不是交易日，trade_date 自动取最近共同交易日。原因为基于公开新闻标题与板块内领涨股的初步分析，不构成投资建议；相关标的按涨幅、消息提及与龙头属性综合排序。",
+  "top_boards": 10
+ },
+ "latest": {
+  "trade_date": "2026-12-18",
+  "items": [
+   {
+    "trade_date": "2026-12-18",
+    "category": "概念板块",
+    "name": "海南自贸区",
+    "code": "308428",
+    "change_pct": 4.77,
+    "close": 1213.291,
+    "prev_close": 1158.028,
+    "reason_type": "资金/题材驱动（待核实）",
+    "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“海南自贸区”当日涨幅 +4.77%，板块内 康芝药业(+20.09%)、百迈科(+11.53%)、海峡股份(+10.06%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+    "news_source": "未检索到公开消息面线索",
+    "news": [],
+    "top_stocks": [
+     {
+      "code": "300086",
+      "name": "康芝药业",
+      "price": 5.5,
+      "change_pct": 20.09,
+      "pe_dynamic": null,
+      "pb": 3.038,
+      "float_market_cap_100m": 24.24,
+      "relevance_score": 20.56,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "920268",
+      "name": "百迈科",
+      "price": 23.12,
+      "change_pct": 11.53,
+      "pe_dynamic": 15.292,
+      "pb": 2.015,
+      "float_market_cap_100m": 4.18,
+      "relevance_score": 11.77,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "002320",
+      "name": "海峡股份",
+      "price": 5.69,
+      "change_pct": 10.06,
+      "pe_dynamic": 69.167,
+      "pb": 3.138,
+      "float_market_cap_100m": 127.28,
+      "relevance_score": 10.76,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "000796",
+      "name": "凯撒旅业",
+      "price": 3.38,
+      "change_pct": 10.1,
+      "pe_dynamic": null,
+      "pb": 6.165,
+      "float_market_cap_100m": 44.98,
+      "relevance_score": 10.65,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "000572",
+      "name": "海马汽车",
+      "price": 3.5,
+      "change_pct": 10.06,
+      "pe_dynamic": null,
+      "pb": 3.851,
+      "float_market_cap_100m": 57.48,
+      "relevance_score": 10.65,
+      "relevance_reason": "板块内涨幅居前"
+     }
+    ],
+    "constituents_count": 30
+   },
+   {
+    "trade_date": "2026-12-18",
+    "category": "概念板块",
+    "name": "自由贸易港",
+    "code": "306398",
+    "change_pct": 2.51,
+    "close": 888.714,
+    "prev_close": 866.973,
+    "reason_type": "资金/题材驱动（待核实）",
+    "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“自由贸易港”当日涨幅 +2.51%，板块内 百迈科(+11.53%)、海峡股份(+10.06%)、海马汽车(+10.06%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+    "news_source": "未检索到公开消息面线索",
+    "news": [],
+    "top_stocks": [
+     {
+      "code": "920268",
+      "name": "百迈科",
+      "price": 23.12,
+      "change_pct": 11.53,
+      "pe_dynamic": 15.292,
+      "pb": 2.015,
+      "float_market_cap_100m": 4.18,
+      "relevance_score": 11.77,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "002320",
+      "name": "海峡股份",
+      "price": 5.69,
+      "change_pct": 10.06,
+      "pe_dynamic": 69.167,
+      "pb": 3.138,
+      "float_market_cap_100m": 127.28,
+      "relevance_score": 10.76,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "000572",
+      "name": "海马汽车",
+      "price": 3.5,
+      "change_pct": 10.06,
+      "pe_dynamic": null,
+      "pb": 3.851,
+      "float_market_cap_100m": 57.48,
+      "relevance_score": 10.65,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "002119",
+      "name": "康强电子",
+      "price": 21.92,
+      "change_pct": 9.98,
+      "pe_dynamic": 44.226,
+      "pb": 5.877,
+      "float_market_cap_100m": 82.26,
+      "relevance_score": 10.62,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "603069",
+      "name": "海汽集团",
+      "price": 11.78,
+      "change_pct": 9.99,
+      "pe_dynamic": null,
+      "pb": 5.126,
+      "float_market_cap_100m": 37.22,
+      "relevance_score": 10.52,
+      "relevance_reason": "板块内涨幅居前"
+     }
+    ],
+    "constituents_count": 47
+   },
+   {
+    "trade_date": "2026-12-18",
+    "category": "概念板块",
+    "name": "赛马概念",
+    "code": "301602",
+    "change_pct": 1.85,
+    "close": 750.007,
+    "prev_close": 736.419,
+    "reason_type": "资金/题材驱动（待核实）",
+    "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“赛马概念”当日涨幅 +1.85%，板块内 *ST正平(+10.00%)、新 华 都(-0.19%)、中体产业(-0.33%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+    "news_source": "未检索到公开消息面线索",
+    "news": [],
+    "top_stocks": [
+     {
+      "code": "603843",
+      "name": "*ST正平",
+      "price": 2.97,
+      "change_pct": 10.0,
+      "pe_dynamic": null,
+      "pb": -8.935,
+      "float_market_cap_100m": 20.78,
+      "relevance_score": 13.45,
+      "relevance_reason": "板块内涨幅居前、板块龙头"
+     },
+     {
+      "code": "002264",
+      "name": "新 华 都",
+      "price": 5.31,
+      "change_pct": -0.19,
+      "pe_dynamic": 17.708,
+      "pb": 1.835,
+      "float_market_cap_100m": 34.56,
+      "relevance_score": 3.33,
+      "relevance_reason": "板块龙头"
+     },
+     {
+      "code": "600158",
+      "name": "中体产业",
+      "price": 6.04,
+      "change_pct": -0.33,
+      "pe_dynamic": null,
+      "pb": 2.415,
+      "float_market_cap_100m": 57.95,
+      "relevance_score": 3.26,
+      "relevance_reason": "板块龙头"
+     },
+     {
+      "code": "600195",
+      "name": "中牧股份",
+      "price": 5.59,
+      "change_pct": -2.1,
+      "pe_dynamic": 73.47,
+      "pb": 1.008,
+      "float_market_cap_100m": 57.08,
+      "relevance_score": 1.49,
+      "relevance_reason": "板块龙头"
+     }
+    ],
+    "constituents_count": 4
+   },
+   {
+    "trade_date": "2026-12-18",
+    "category": "行业板块",
+    "name": "旅游及酒店",
+    "code": "881160",
+    "change_pct": 1.81,
+    "close": 2589.732,
+    "prev_close": 2543.674,
+    "reason_type": "资金/题材驱动（待核实）",
+    "reason_summary": "公开消息面暂未检索到明确单一催化，行业板块“旅游及酒店”当日涨幅 +1.81%，板块内 凯撒旅业(+10.10%)、峨眉山Ａ(+10.00%)、西安饮食(+10.02%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+    "news_source": "未检索到公开消息面线索",
+    "news": [],
+    "top_stocks": [
+     {
+      "code": "000796",
+      "name": "凯撒旅业",
+      "price": 3.38,
+      "change_pct": 10.1,
+      "pe_dynamic": null,
+      "pb": 6.165,
+      "float_market_cap_100m": 44.98,
+      "relevance_score": 10.65,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "000888",
+      "name": "峨眉山Ａ",
+      "price": 14.96,
+      "change_pct": 10.0,
+      "pe_dynamic": 27.735,
+      "pb": 2.816,
+      "float_market_cap_100m": 78.83,
+      "relevance_score": 10.63,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "000721",
+      "name": "西安饮食",
+      "price": 10.43,
+      "change_pct": 10.02,
+      "pe_dynamic": null,
+      "pb": 59.668,
+      "float_market_cap_100m": 53.44,
+      "relevance_score": 10.6,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "300859",
+      "name": "西域旅游",
+      "price": 23.2,
+      "change_pct": 9.18,
+      "pe_dynamic": 44.175,
+      "pb": 4.501,
+      "float_market_cap_100m": 35.96,
+      "relevance_score": 9.7,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "002707",
+      "name": "众信旅游",
+      "price": 5.02,
+      "change_pct": 1.83,
+      "pe_dynamic": 54.617,
+      "pb": 5.136,
+      "float_market_cap_100m": 43.44,
+      "relevance_score": 5.38,
+      "relevance_reason": "板块内上涨、板块龙头"
+     }
+    ],
+    "constituents_count": 35
+   },
+   {
+    "trade_date": "2026-12-18",
+    "category": "概念板块",
+    "name": "免税店",
+    "code": "308657",
+    "change_pct": 1.74,
+    "close": 841.016,
+    "prev_close": 826.651,
+    "reason_type": "资金/题材驱动（待核实）",
+    "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“免税店”当日涨幅 +1.74%，板块内 凯撒旅业(+10.10%)、海南发展(+9.93%)、ST华扬(+10.07%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+    "news_source": "未检索到公开消息面线索",
+    "news": [],
+    "top_stocks": [
+     {
+      "code": "000796",
+      "name": "凯撒旅业",
+      "price": 3.38,
+      "change_pct": 10.1,
+      "pe_dynamic": null,
+      "pb": 6.165,
+      "float_market_cap_100m": 44.98,
+      "relevance_score": 10.65,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "002163",
+      "name": "海南发展",
+      "price": 6.75,
+      "change_pct": 9.93,
+      "pe_dynamic": null,
+      "pb": 10.647,
+      "float_market_cap_100m": 54.24,
+      "relevance_score": 10.51,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "603825",
+      "name": "ST华扬",
+      "price": 6.45,
+      "change_pct": 10.07,
+      "pe_dynamic": null,
+      "pb": -13.628,
+      "float_market_cap_100m": 16.34,
+      "relevance_score": 10.48,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "601021",
+      "name": "春秋航空",
+      "price": 46.45,
+      "change_pct": 2.11,
+      "pe_dynamic": 18.492,
+      "pb": 2.507,
+      "float_market_cap_100m": 454.44,
+      "relevance_score": 6.0,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "600018",
+      "name": "上港集团",
+      "price": 5.98,
+      "change_pct": 1.53,
+      "pe_dynamic": 7.979,
+      "pb": 0.929,
+      "float_market_cap_100m": 1392.04,
+      "relevance_score": 5.58,
+      "relevance_reason": "板块内上涨、板块龙头"
+     }
+    ],
+    "constituents_count": 27
+   },
+   {
+    "trade_date": "2026-12-18",
+    "category": "行业板块",
+    "name": "机场航运",
+    "code": "881151",
+    "change_pct": 1.22,
+    "close": 1749.576,
+    "prev_close": 1728.555,
+    "reason_type": "资金/题材驱动（待核实）",
+    "reason_summary": "公开消息面暂未检索到明确单一催化，行业板块“机场航运”当日涨幅 +1.22%，板块内 春秋航空(+2.11%)、南方航空(+1.79%)、海航控股(+1.71%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+    "news_source": "未检索到公开消息面线索",
+    "news": [],
+    "top_stocks": [
+     {
+      "code": "601021",
+      "name": "春秋航空",
+      "price": 46.45,
+      "change_pct": 2.11,
+      "pe_dynamic": 18.492,
+      "pb": 2.507,
+      "float_market_cap_100m": 454.44,
+      "relevance_score": 6.0,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "600029",
+      "name": "南方航空",
+      "price": 5.13,
+      "change_pct": 1.79,
+      "pe_dynamic": null,
+      "pb": 3.15,
+      "float_market_cap_100m": 691.38,
+      "relevance_score": 5.74,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "600221",
+      "name": "海航控股",
+      "price": 1.19,
+      "change_pct": 1.71,
+      "pe_dynamic": 47.042,
+      "pb": 8.386,
+      "float_market_cap_100m": 509.86,
+      "relevance_score": 5.61,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "601111",
+      "name": "中国国航",
+      "price": 6.3,
+      "change_pct": 1.12,
+      "pe_dynamic": null,
+      "pb": 2.157,
+      "float_market_cap_100m": 733.2,
+      "relevance_score": 5.08,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "600115",
+      "name": "中国东航",
+      "price": 3.59,
+      "change_pct": 1.13,
+      "pe_dynamic": null,
+      "pb": 8.075,
+      "float_market_cap_100m": 611.2,
+      "relevance_score": 5.06,
+      "relevance_reason": "板块内上涨、板块龙头"
+     }
+    ],
+    "constituents_count": 13
+   },
+   {
+    "trade_date": "2026-12-18",
+    "category": "概念板块",
+    "name": "网约车",
+    "code": "302142",
+    "change_pct": 1.17,
+    "close": 1202.782,
+    "prev_close": 1188.889,
+    "reason_type": "新闻/公告催化",
+    "reason_summary": "消息面线索：上海出租汽车新规实施首日：司机算新账，管理部门回应运力。板块内 海马汽车(+10.06%)、龙洲股份(+10.08%)、海汽集团(+9.99%) 领涨，初步判断与该消息面催化及资金聚焦相关。",
+    "news_source": "同花顺公开新闻",
+    "news": [
+     {
+      "title": "上海出租汽车新规实施首日：司机算新账，管理部门回应运力",
+      "summary": "2026年12月20日，新版《上海市出租汽车条例》（以下简称新《条例》）正式施行。新《条例》最大的变化，就是把巡游出租车与网约车第一次被装进同一部法规，合称“出租汽车”，纳入一体化管理。\n当天，记者跟随上海市交通委执法总队前往现场执法，并采访多位政府部门、企业相关负责人，对近期乘客关心的运力、价格等问题进行回应。\n针对部分市民反映的“打车难”、等待时间变长、打车体感变差等情况，上海市交通委相关负责人表示已关注到。\n“这几天的动态监测数据显示，上海日均单量维持在200万单以上，运力供应基本上是充足的。”上海市交通委客运处处长王建军在接受澎湃新闻记者采访时表示，清退不合规车辆，是落实新《条例》的必然要求，目前本市合法网约车有10万多辆，",
+      "url": "https://news.10jqka.com.cn/20261220/c683067615.shtml",
+      "publish_time": null,
+      "source": "同花顺新闻"
+     }
+    ],
+    "top_stocks": [
+     {
+      "code": "000572",
+      "name": "海马汽车",
+      "price": 3.5,
+      "change_pct": 10.06,
+      "pe_dynamic": null,
+      "pb": 3.851,
+      "float_market_cap_100m": 57.48,
+      "relevance_score": 10.65,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "002682",
+      "name": "龙洲股份",
+      "price": 4.15,
+      "change_pct": 10.08,
+      "pe_dynamic": null,
+      "pb": 5.093,
+      "float_market_cap_100m": 23.34,
+      "relevance_score": 10.54,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "603069",
+      "name": "海汽集团",
+      "price": 11.78,
+      "change_pct": 9.99,
+      "pe_dynamic": null,
+      "pb": 5.126,
+      "float_market_cap_100m": 37.22,
+      "relevance_score": 10.52,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "920130",
+      "name": "立方控股",
+      "price": 15.02,
+      "change_pct": 9.08,
+      "pe_dynamic": null,
+      "pb": 3.085,
+      "float_market_cap_100m": 8.61,
+      "relevance_score": 9.41,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "301608",
+      "name": "博实结",
+      "price": 52.01,
+      "change_pct": 4.86,
+      "pe_dynamic": 27.03,
+      "pb": 3.031,
+      "float_market_cap_100m": 30.95,
+      "relevance_score": 8.36,
+      "relevance_reason": "板块内上涨、板块龙头"
+     }
+    ],
+    "constituents_count": 28
+   },
+   {
+    "trade_date": "2026-12-18",
+    "category": "行业板块",
+    "name": "公路铁路运输",
+    "code": "881149",
+    "change_pct": 1.17,
+    "close": 1306.001,
+    "prev_close": 1290.845,
+    "reason_type": "资金/题材驱动（待核实）",
+    "reason_summary": "公开消息面暂未检索到明确单一催化，行业板块“公路铁路运输”当日涨幅 +1.17%，板块内 海汽集团(+9.99%)、海南高速(+9.38%)、京沪高铁(+1.53%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+    "news_source": "未检索到公开消息面线索",
+    "news": [],
+    "top_stocks": [
+     {
+      "code": "603069",
+      "name": "海汽集团",
+      "price": 11.78,
+      "change_pct": 9.99,
+      "pe_dynamic": null,
+      "pb": 5.126,
+      "float_market_cap_100m": 37.22,
+      "relevance_score": 10.52,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "000886",
+      "name": "海南高速",
+      "price": 4.08,
+      "change_pct": 9.38,
+      "pe_dynamic": 70.049,
+      "pb": 1.248,
+      "float_market_cap_100m": 39.97,
+      "relevance_score": 9.92,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "601816",
+      "name": "京沪高铁",
+      "price": 5.32,
+      "change_pct": 1.53,
+      "pe_dynamic": 18.216,
+      "pb": 1.219,
+      "float_market_cap_100m": 2602.85,
+      "relevance_score": 5.67,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "002357",
+      "name": "富临运业",
+      "price": 10.86,
+      "change_pct": 4.83,
+      "pe_dynamic": 8.048,
+      "pb": 1.688,
+      "float_market_cap_100m": 34.04,
+      "relevance_score": 5.34,
+      "relevance_reason": "板块内上涨"
+     },
+     {
+      "code": "600350",
+      "name": "山东高速",
+      "price": 10.59,
+      "change_pct": 1.44,
+      "pe_dynamic": 15.738,
+      "pb": 1.709,
+      "float_market_cap_100m": 510.49,
+      "relevance_score": 5.34,
+      "relevance_reason": "板块内上涨、板块龙头"
+     }
+    ],
+    "constituents_count": 32
+   },
+   {
+    "trade_date": "2026-12-18",
+    "category": "概念板块",
+    "name": "可燃冰",
+    "code": "300277",
+    "change_pct": 1.13,
+    "close": 1355.78,
+    "prev_close": 1340.645,
+    "reason_type": "资金/题材驱动（待核实）",
+    "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“可燃冰”当日涨幅 +1.13%，板块内 时代电气(+3.70%)、广州发展(+2.26%)、海默科技(+5.14%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+    "news_source": "未检索到公开消息面线索",
+    "news": [],
+    "top_stocks": [
+     {
+      "code": "688187",
+      "name": "时代电气",
+      "price": 49.66,
+      "change_pct": 3.7,
+      "pe_dynamic": 17.668,
+      "pb": 1.541,
+      "float_market_cap_100m": 431.5,
+      "relevance_score": 7.58,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "600098",
+      "name": "广州发展",
+      "price": 6.8,
+      "change_pct": 2.26,
+      "pe_dynamic": 12.398,
+      "pb": 0.854,
+      "float_market_cap_100m": 238.4,
+      "relevance_score": 6.05,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "300084",
+      "name": "海默科技",
+      "price": 6.96,
+      "change_pct": 5.14,
+      "pe_dynamic": null,
+      "pb": 2.968,
+      "float_market_cap_100m": 34.95,
+      "relevance_score": 5.66,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "600028",
+      "name": "中国石化",
+      "price": 5.67,
+      "change_pct": 1.25,
+      "pe_dynamic": 13.167,
+      "pb": 0.816,
+      "float_market_cap_100m": 5366.55,
+      "relevance_score": 5.49,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "601808",
+      "name": "中海油服",
+      "price": 12.63,
+      "change_pct": 1.12,
+      "pe_dynamic": 13.982,
+      "pb": 1.241,
+      "float_market_cap_100m": 373.91,
+      "relevance_score": 4.98,
+      "relevance_reason": "板块内上涨、板块龙头"
+     }
+    ],
+    "constituents_count": 14
+   },
+   {
+    "trade_date": "2026-12-18",
+    "category": "行业板块",
+    "name": "港口航运",
+    "code": "881148",
+    "change_pct": 1.12,
+    "close": 1199.442,
+    "prev_close": 1186.132,
+    "reason_type": "资金/题材驱动（待核实）",
+    "reason_summary": "公开消息面暂未检索到明确单一催化，行业板块“港口航运”当日涨幅 +1.12%，板块内 海峡股份(+10.06%)、招商港口(+2.95%)、宁波港(+2.76%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+    "news_source": "未检索到公开消息面线索",
+    "news": [],
+    "top_stocks": [
+     {
+      "code": "002320",
+      "name": "海峡股份",
+      "price": 5.69,
+      "change_pct": 10.06,
+      "pe_dynamic": 69.167,
+      "pb": 3.138,
+      "float_market_cap_100m": 127.28,
+      "relevance_score": 10.76,
+      "relevance_reason": "板块内涨幅居前"
+     },
+     {
+      "code": "001872",
+      "name": "招商港口",
+      "price": 28.29,
+      "change_pct": 2.95,
+      "pe_dynamic": 12.633,
+      "pb": 1.062,
+      "float_market_cap_100m": 651.31,
+      "relevance_score": 6.89,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "601018",
+      "name": "宁波港",
+      "price": 3.72,
+      "change_pct": 2.76,
+      "pe_dynamic": 15.058,
+      "pb": 0.88,
+      "float_market_cap_100m": 723.7,
+      "relevance_score": 6.71,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "601919",
+      "name": "中远海控",
+      "price": 17.74,
+      "change_pct": 2.31,
+      "pe_dynamic": 6.606,
+      "pb": 1.117,
+      "float_market_cap_100m": 2218.7,
+      "relevance_score": 6.43,
+      "relevance_reason": "板块内上涨、板块龙头"
+     },
+     {
+      "code": "600018",
+      "name": "上港集团",
+      "price": 5.98,
+      "change_pct": 1.53,
+      "pe_dynamic": 7.979,
+      "pb": 0.929,
+      "float_market_cap_100m": 1392.04,
+      "relevance_score": 5.58,
+      "relevance_reason": "板块内上涨、板块龙头"
+     }
+    ],
+    "constituents_count": 36
+   }
+  ]
+ },
+ "history": [
+  {
+   "trade_date": "2026-12-18",
+   "items": [
+    {
+     "trade_date": "2026-12-18",
+     "category": "概念板块",
+     "name": "海南自贸区",
+     "code": "308428",
+     "change_pct": 4.77,
+     "close": 1213.291,
+     "prev_close": 1158.028,
+     "reason_type": "资金/题材驱动（待核实）",
+     "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“海南自贸区”当日涨幅 +4.77%，板块内 康芝药业(+20.09%)、百迈科(+11.53%)、海峡股份(+10.06%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+     "news_source": "未检索到公开消息面线索",
+     "news": [],
+     "top_stocks": [
+      {
+       "code": "300086",
+       "name": "康芝药业",
+       "price": 5.5,
+       "change_pct": 20.09,
+       "pe_dynamic": null,
+       "pb": 3.038,
+       "float_market_cap_100m": 24.24,
+       "relevance_score": 20.56,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "920268",
+       "name": "百迈科",
+       "price": 23.12,
+       "change_pct": 11.53,
+       "pe_dynamic": 15.292,
+       "pb": 2.015,
+       "float_market_cap_100m": 4.18,
+       "relevance_score": 11.77,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "002320",
+       "name": "海峡股份",
+       "price": 5.69,
+       "change_pct": 10.06,
+       "pe_dynamic": 69.167,
+       "pb": 3.138,
+       "float_market_cap_100m": 127.28,
+       "relevance_score": 10.76,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "000796",
+       "name": "凯撒旅业",
+       "price": 3.38,
+       "change_pct": 10.1,
+       "pe_dynamic": null,
+       "pb": 6.165,
+       "float_market_cap_100m": 44.98,
+       "relevance_score": 10.65,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "000572",
+       "name": "海马汽车",
+       "price": 3.5,
+       "change_pct": 10.06,
+       "pe_dynamic": null,
+       "pb": 3.851,
+       "float_market_cap_100m": 57.48,
+       "relevance_score": 10.65,
+       "relevance_reason": "板块内涨幅居前"
+      }
+     ],
+     "constituents_count": 30
+    },
+    {
+     "trade_date": "2026-12-18",
+     "category": "概念板块",
+     "name": "自由贸易港",
+     "code": "306398",
+     "change_pct": 2.51,
+     "close": 888.714,
+     "prev_close": 866.973,
+     "reason_type": "资金/题材驱动（待核实）",
+     "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“自由贸易港”当日涨幅 +2.51%，板块内 百迈科(+11.53%)、海峡股份(+10.06%)、海马汽车(+10.06%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+     "news_source": "未检索到公开消息面线索",
+     "news": [],
+     "top_stocks": [
+      {
+       "code": "920268",
+       "name": "百迈科",
+       "price": 23.12,
+       "change_pct": 11.53,
+       "pe_dynamic": 15.292,
+       "pb": 2.015,
+       "float_market_cap_100m": 4.18,
+       "relevance_score": 11.77,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "002320",
+       "name": "海峡股份",
+       "price": 5.69,
+       "change_pct": 10.06,
+       "pe_dynamic": 69.167,
+       "pb": 3.138,
+       "float_market_cap_100m": 127.28,
+       "relevance_score": 10.76,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "000572",
+       "name": "海马汽车",
+       "price": 3.5,
+       "change_pct": 10.06,
+       "pe_dynamic": null,
+       "pb": 3.851,
+       "float_market_cap_100m": 57.48,
+       "relevance_score": 10.65,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "002119",
+       "name": "康强电子",
+       "price": 21.92,
+       "change_pct": 9.98,
+       "pe_dynamic": 44.226,
+       "pb": 5.877,
+       "float_market_cap_100m": 82.26,
+       "relevance_score": 10.62,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "603069",
+       "name": "海汽集团",
+       "price": 11.78,
+       "change_pct": 9.99,
+       "pe_dynamic": null,
+       "pb": 5.126,
+       "float_market_cap_100m": 37.22,
+       "relevance_score": 10.52,
+       "relevance_reason": "板块内涨幅居前"
+      }
+     ],
+     "constituents_count": 47
+    },
+    {
+     "trade_date": "2026-12-18",
+     "category": "概念板块",
+     "name": "赛马概念",
+     "code": "301602",
+     "change_pct": 1.85,
+     "close": 750.007,
+     "prev_close": 736.419,
+     "reason_type": "资金/题材驱动（待核实）",
+     "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“赛马概念”当日涨幅 +1.85%，板块内 *ST正平(+10.00%)、新 华 都(-0.19%)、中体产业(-0.33%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+     "news_source": "未检索到公开消息面线索",
+     "news": [],
+     "top_stocks": [
+      {
+       "code": "603843",
+       "name": "*ST正平",
+       "price": 2.97,
+       "change_pct": 10.0,
+       "pe_dynamic": null,
+       "pb": -8.935,
+       "float_market_cap_100m": 20.78,
+       "relevance_score": 13.45,
+       "relevance_reason": "板块内涨幅居前、板块龙头"
+      },
+      {
+       "code": "002264",
+       "name": "新 华 都",
+       "price": 5.31,
+       "change_pct": -0.19,
+       "pe_dynamic": 17.708,
+       "pb": 1.835,
+       "float_market_cap_100m": 34.56,
+       "relevance_score": 3.33,
+       "relevance_reason": "板块龙头"
+      },
+      {
+       "code": "600158",
+       "name": "中体产业",
+       "price": 6.04,
+       "change_pct": -0.33,
+       "pe_dynamic": null,
+       "pb": 2.415,
+       "float_market_cap_100m": 57.95,
+       "relevance_score": 3.26,
+       "relevance_reason": "板块龙头"
+      },
+      {
+       "code": "600195",
+       "name": "中牧股份",
+       "price": 5.59,
+       "change_pct": -2.1,
+       "pe_dynamic": 73.47,
+       "pb": 1.008,
+       "float_market_cap_100m": 57.08,
+       "relevance_score": 1.49,
+       "relevance_reason": "板块龙头"
+      }
+     ],
+     "constituents_count": 4
+    },
+    {
+     "trade_date": "2026-12-18",
+     "category": "行业板块",
+     "name": "旅游及酒店",
+     "code": "881160",
+     "change_pct": 1.81,
+     "close": 2589.732,
+     "prev_close": 2543.674,
+     "reason_type": "资金/题材驱动（待核实）",
+     "reason_summary": "公开消息面暂未检索到明确单一催化，行业板块“旅游及酒店”当日涨幅 +1.81%，板块内 凯撒旅业(+10.10%)、峨眉山Ａ(+10.00%)、西安饮食(+10.02%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+     "news_source": "未检索到公开消息面线索",
+     "news": [],
+     "top_stocks": [
+      {
+       "code": "000796",
+       "name": "凯撒旅业",
+       "price": 3.38,
+       "change_pct": 10.1,
+       "pe_dynamic": null,
+       "pb": 6.165,
+       "float_market_cap_100m": 44.98,
+       "relevance_score": 10.65,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "000888",
+       "name": "峨眉山Ａ",
+       "price": 14.96,
+       "change_pct": 10.0,
+       "pe_dynamic": 27.735,
+       "pb": 2.816,
+       "float_market_cap_100m": 78.83,
+       "relevance_score": 10.63,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "000721",
+       "name": "西安饮食",
+       "price": 10.43,
+       "change_pct": 10.02,
+       "pe_dynamic": null,
+       "pb": 59.668,
+       "float_market_cap_100m": 53.44,
+       "relevance_score": 10.6,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "300859",
+       "name": "西域旅游",
+       "price": 23.2,
+       "change_pct": 9.18,
+       "pe_dynamic": 44.175,
+       "pb": 4.501,
+       "float_market_cap_100m": 35.96,
+       "relevance_score": 9.7,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "002707",
+       "name": "众信旅游",
+       "price": 5.02,
+       "change_pct": 1.83,
+       "pe_dynamic": 54.617,
+       "pb": 5.136,
+       "float_market_cap_100m": 43.44,
+       "relevance_score": 5.38,
+       "relevance_reason": "板块内上涨、板块龙头"
+      }
+     ],
+     "constituents_count": 35
+    },
+    {
+     "trade_date": "2026-12-18",
+     "category": "概念板块",
+     "name": "免税店",
+     "code": "308657",
+     "change_pct": 1.74,
+     "close": 841.016,
+     "prev_close": 826.651,
+     "reason_type": "资金/题材驱动（待核实）",
+     "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“免税店”当日涨幅 +1.74%，板块内 凯撒旅业(+10.10%)、海南发展(+9.93%)、ST华扬(+10.07%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+     "news_source": "未检索到公开消息面线索",
+     "news": [],
+     "top_stocks": [
+      {
+       "code": "000796",
+       "name": "凯撒旅业",
+       "price": 3.38,
+       "change_pct": 10.1,
+       "pe_dynamic": null,
+       "pb": 6.165,
+       "float_market_cap_100m": 44.98,
+       "relevance_score": 10.65,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "002163",
+       "name": "海南发展",
+       "price": 6.75,
+       "change_pct": 9.93,
+       "pe_dynamic": null,
+       "pb": 10.647,
+       "float_market_cap_100m": 54.24,
+       "relevance_score": 10.51,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "603825",
+       "name": "ST华扬",
+       "price": 6.45,
+       "change_pct": 10.07,
+       "pe_dynamic": null,
+       "pb": -13.628,
+       "float_market_cap_100m": 16.34,
+       "relevance_score": 10.48,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "601021",
+       "name": "春秋航空",
+       "price": 46.45,
+       "change_pct": 2.11,
+       "pe_dynamic": 18.492,
+       "pb": 2.507,
+       "float_market_cap_100m": 454.44,
+       "relevance_score": 6.0,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "600018",
+       "name": "上港集团",
+       "price": 5.98,
+       "change_pct": 1.53,
+       "pe_dynamic": 7.979,
+       "pb": 0.929,
+       "float_market_cap_100m": 1392.04,
+       "relevance_score": 5.58,
+       "relevance_reason": "板块内上涨、板块龙头"
+      }
+     ],
+     "constituents_count": 27
+    },
+    {
+     "trade_date": "2026-12-18",
+     "category": "行业板块",
+     "name": "机场航运",
+     "code": "881151",
+     "change_pct": 1.22,
+     "close": 1749.576,
+     "prev_close": 1728.555,
+     "reason_type": "资金/题材驱动（待核实）",
+     "reason_summary": "公开消息面暂未检索到明确单一催化，行业板块“机场航运”当日涨幅 +1.22%，板块内 春秋航空(+2.11%)、南方航空(+1.79%)、海航控股(+1.71%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+     "news_source": "未检索到公开消息面线索",
+     "news": [],
+     "top_stocks": [
+      {
+       "code": "601021",
+       "name": "春秋航空",
+       "price": 46.45,
+       "change_pct": 2.11,
+       "pe_dynamic": 18.492,
+       "pb": 2.507,
+       "float_market_cap_100m": 454.44,
+       "relevance_score": 6.0,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "600029",
+       "name": "南方航空",
+       "price": 5.13,
+       "change_pct": 1.79,
+       "pe_dynamic": null,
+       "pb": 3.15,
+       "float_market_cap_100m": 691.38,
+       "relevance_score": 5.74,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "600221",
+       "name": "海航控股",
+       "price": 1.19,
+       "change_pct": 1.71,
+       "pe_dynamic": 47.042,
+       "pb": 8.386,
+       "float_market_cap_100m": 509.86,
+       "relevance_score": 5.61,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "601111",
+       "name": "中国国航",
+       "price": 6.3,
+       "change_pct": 1.12,
+       "pe_dynamic": null,
+       "pb": 2.157,
+       "float_market_cap_100m": 733.2,
+       "relevance_score": 5.08,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "600115",
+       "name": "中国东航",
+       "price": 3.59,
+       "change_pct": 1.13,
+       "pe_dynamic": null,
+       "pb": 8.075,
+       "float_market_cap_100m": 611.2,
+       "relevance_score": 5.06,
+       "relevance_reason": "板块内上涨、板块龙头"
+      }
+     ],
+     "constituents_count": 13
+    },
+    {
+     "trade_date": "2026-12-18",
+     "category": "概念板块",
+     "name": "网约车",
+     "code": "302142",
+     "change_pct": 1.17,
+     "close": 1202.782,
+     "prev_close": 1188.889,
+     "reason_type": "新闻/公告催化",
+     "reason_summary": "消息面线索：上海出租汽车新规实施首日：司机算新账，管理部门回应运力。板块内 海马汽车(+10.06%)、龙洲股份(+10.08%)、海汽集团(+9.99%) 领涨，初步判断与该消息面催化及资金聚焦相关。",
+     "news_source": "同花顺公开新闻",
+     "news": [
+      {
+       "title": "上海出租汽车新规实施首日：司机算新账，管理部门回应运力",
+       "summary": "2026年12月20日，新版《上海市出租汽车条例》（以下简称新《条例》）正式施行。新《条例》最大的变化，就是把巡游出租车与网约车第一次被装进同一部法规，合称“出租汽车”，纳入一体化管理。\n当天，记者跟随上海市交通委执法总队前往现场执法，并采访多位政府部门、企业相关负责人，对近期乘客关心的运力、价格等问题进行回应。\n针对部分市民反映的“打车难”、等待时间变长、打车体感变差等情况，上海市交通委相关负责人表示已关注到。\n“这几天的动态监测数据显示，上海日均单量维持在200万单以上，运力供应基本上是充足的。”上海市交通委客运处处长王建军在接受澎湃新闻记者采访时表示，清退不合规车辆，是落实新《条例》的必然要求，目前本市合法网约车有10万多辆，",
+       "url": "https://news.10jqka.com.cn/20261220/c683067615.shtml",
+       "publish_time": null,
+       "source": "同花顺新闻"
+      }
+     ],
+     "top_stocks": [
+      {
+       "code": "000572",
+       "name": "海马汽车",
+       "price": 3.5,
+       "change_pct": 10.06,
+       "pe_dynamic": null,
+       "pb": 3.851,
+       "float_market_cap_100m": 57.48,
+       "relevance_score": 10.65,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "002682",
+       "name": "龙洲股份",
+       "price": 4.15,
+       "change_pct": 10.08,
+       "pe_dynamic": null,
+       "pb": 5.093,
+       "float_market_cap_100m": 23.34,
+       "relevance_score": 10.54,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "603069",
+       "name": "海汽集团",
+       "price": 11.78,
+       "change_pct": 9.99,
+       "pe_dynamic": null,
+       "pb": 5.126,
+       "float_market_cap_100m": 37.22,
+       "relevance_score": 10.52,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "920130",
+       "name": "立方控股",
+       "price": 15.02,
+       "change_pct": 9.08,
+       "pe_dynamic": null,
+       "pb": 3.085,
+       "float_market_cap_100m": 8.61,
+       "relevance_score": 9.41,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "301608",
+       "name": "博实结",
+       "price": 52.01,
+       "change_pct": 4.86,
+       "pe_dynamic": 27.03,
+       "pb": 3.031,
+       "float_market_cap_100m": 30.95,
+       "relevance_score": 8.36,
+       "relevance_reason": "板块内上涨、板块龙头"
+      }
+     ],
+     "constituents_count": 28
+    },
+    {
+     "trade_date": "2026-12-18",
+     "category": "行业板块",
+     "name": "公路铁路运输",
+     "code": "881149",
+     "change_pct": 1.17,
+     "close": 1306.001,
+     "prev_close": 1290.845,
+     "reason_type": "资金/题材驱动（待核实）",
+     "reason_summary": "公开消息面暂未检索到明确单一催化，行业板块“公路铁路运输”当日涨幅 +1.17%，板块内 海汽集团(+9.99%)、海南高速(+9.38%)、京沪高铁(+1.53%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+     "news_source": "未检索到公开消息面线索",
+     "news": [],
+     "top_stocks": [
+      {
+       "code": "603069",
+       "name": "海汽集团",
+       "price": 11.78,
+       "change_pct": 9.99,
+       "pe_dynamic": null,
+       "pb": 5.126,
+       "float_market_cap_100m": 37.22,
+       "relevance_score": 10.52,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "000886",
+       "name": "海南高速",
+       "price": 4.08,
+       "change_pct": 9.38,
+       "pe_dynamic": 70.049,
+       "pb": 1.248,
+       "float_market_cap_100m": 39.97,
+       "relevance_score": 9.92,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "601816",
+       "name": "京沪高铁",
+       "price": 5.32,
+       "change_pct": 1.53,
+       "pe_dynamic": 18.216,
+       "pb": 1.219,
+       "float_market_cap_100m": 2602.85,
+       "relevance_score": 5.67,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "002357",
+       "name": "富临运业",
+       "price": 10.86,
+       "change_pct": 4.83,
+       "pe_dynamic": 8.048,
+       "pb": 1.688,
+       "float_market_cap_100m": 34.04,
+       "relevance_score": 5.34,
+       "relevance_reason": "板块内上涨"
+      },
+      {
+       "code": "600350",
+       "name": "山东高速",
+       "price": 10.59,
+       "change_pct": 1.44,
+       "pe_dynamic": 15.738,
+       "pb": 1.709,
+       "float_market_cap_100m": 510.49,
+       "relevance_score": 5.34,
+       "relevance_reason": "板块内上涨、板块龙头"
+      }
+     ],
+     "constituents_count": 32
+    },
+    {
+     "trade_date": "2026-12-18",
+     "category": "概念板块",
+     "name": "可燃冰",
+     "code": "300277",
+     "change_pct": 1.13,
+     "close": 1355.78,
+     "prev_close": 1340.645,
+     "reason_type": "资金/题材驱动（待核实）",
+     "reason_summary": "公开消息面暂未检索到明确单一催化，概念板块“可燃冰”当日涨幅 +1.13%，板块内 时代电气(+3.70%)、广州发展(+2.26%)、海默科技(+5.14%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+     "news_source": "未检索到公开消息面线索",
+     "news": [],
+     "top_stocks": [
+      {
+       "code": "688187",
+       "name": "时代电气",
+       "price": 49.66,
+       "change_pct": 3.7,
+       "pe_dynamic": 17.668,
+       "pb": 1.541,
+       "float_market_cap_100m": 431.5,
+       "relevance_score": 7.58,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "600098",
+       "name": "广州发展",
+       "price": 6.8,
+       "change_pct": 2.26,
+       "pe_dynamic": 12.398,
+       "pb": 0.854,
+       "float_market_cap_100m": 238.4,
+       "relevance_score": 6.05,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "300084",
+       "name": "海默科技",
+       "price": 6.96,
+       "change_pct": 5.14,
+       "pe_dynamic": null,
+       "pb": 2.968,
+       "float_market_cap_100m": 34.95,
+       "relevance_score": 5.66,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "600028",
+       "name": "中国石化",
+       "price": 5.67,
+       "change_pct": 1.25,
+       "pe_dynamic": 13.167,
+       "pb": 0.816,
+       "float_market_cap_100m": 5366.55,
+       "relevance_score": 5.49,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "601808",
+       "name": "中海油服",
+       "price": 12.63,
+       "change_pct": 1.12,
+       "pe_dynamic": 13.982,
+       "pb": 1.241,
+       "float_market_cap_100m": 373.91,
+       "relevance_score": 4.98,
+       "relevance_reason": "板块内上涨、板块龙头"
+      }
+     ],
+     "constituents_count": 14
+    },
+    {
+     "trade_date": "2026-12-18",
+     "category": "行业板块",
+     "name": "港口航运",
+     "code": "881148",
+     "change_pct": 1.12,
+     "close": 1199.442,
+     "prev_close": 1186.132,
+     "reason_type": "资金/题材驱动（待核实）",
+     "reason_summary": "公开消息面暂未检索到明确单一催化，行业板块“港口航运”当日涨幅 +1.12%，板块内 海峡股份(+10.06%)、招商港口(+2.95%)、宁波港(+2.76%) 领涨；初步判断为资金/题材驱动，建议结合同花顺公告与新闻进一步核实。",
+     "news_source": "未检索到公开消息面线索",
+     "news": [],
+     "top_stocks": [
+      {
+       "code": "002320",
+       "name": "海峡股份",
+       "price": 5.69,
+       "change_pct": 10.06,
+       "pe_dynamic": 69.167,
+       "pb": 3.138,
+       "float_market_cap_100m": 127.28,
+       "relevance_score": 10.76,
+       "relevance_reason": "板块内涨幅居前"
+      },
+      {
+       "code": "001872",
+       "name": "招商港口",
+       "price": 28.29,
+       "change_pct": 2.95,
+       "pe_dynamic": 12.633,
+       "pb": 1.062,
+       "float_market_cap_100m": 651.31,
+       "relevance_score": 6.89,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "601018",
+       "name": "宁波港",
+       "price": 3.72,
+       "change_pct": 2.76,
+       "pe_dynamic": 15.058,
+       "pb": 0.88,
+       "float_market_cap_100m": 723.7,
+       "relevance_score": 6.71,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "601919",
+       "name": "中远海控",
+       "price": 17.74,
+       "change_pct": 2.31,
+       "pe_dynamic": 6.606,
+       "pb": 1.117,
+       "float_market_cap_100m": 2218.7,
+       "relevance_score": 6.43,
+       "relevance_reason": "板块内上涨、板块龙头"
+      },
+      {
+       "code": "600018",
+       "name": "上港集团",
+       "price": 5.98,
+       "change_pct": 1.53,
+       "pe_dynamic": 7.979,
+       "pb": 0.929,
+       "float_market_cap_100m": 1392.04,
+       "relevance_score": 5.58,
+       "relevance_reason": "板块内上涨、板块龙头"
+      }
+     ],
+     "constituents_count": 36
+    }
+   ]
+  }
+ ]
+}
