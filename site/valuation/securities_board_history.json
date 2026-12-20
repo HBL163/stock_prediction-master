@@ -1,0 +1,24 @@
+{
+  "boards": {
+    "行业板块:证券": [
+      {
+        "date": "2026-12-20",
+        "pe_ttm": 12.22,
+        "pb": 0.96,
+        "profit_yoy_median_pct": 10.05,
+        "revenue_yoy_median_pct": 7.8
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-20T13:09:07.138396+08:00",
+    "source": "同花顺",
+    "board": "证券",
+    "code": "881157",
+    "observations": 1,
+    "min_observations": 20,
+    "first_date": "2026-12-20",
+    "last_date": "2026-12-20",
+    "note": "每个交易日留存一条同花顺板块估值快照；有效样本不足20个交易日时历史分位为空，不伪造历史。"
+  }
+}
