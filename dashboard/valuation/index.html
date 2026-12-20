@@ -146,7 +146,7 @@ function rollingPercentile(raw,key,years){
  for(let i=0;i<raw.length;i++){
   while(l<=i&&ms[l]<ms[i]-spanMs)l++;
   let cnt=0,le=0;
-  for(let j=l;j<=i;j++){const v=vals[j];if(Number.isFinite(v)&&v>0){cnt++;if(v<=vals[i])le++}}
+  for(let j=l;j<=i;j++){const v=vals[j];if(Number.isFinite(v)&&v>0){cnt++;if(v<vals[i])le++}}
   out[i]=cnt>=20?100*le/cnt:null;
  }
  rollingPercentile._cache[cacheKey]=out;
