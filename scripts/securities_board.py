@@ -828,3 +828,5 @@ if __name__ == "__main__":
 # trigger: standalone securities board action rerun
 
 # trigger: 使用 IWENCAI_API_KEY Secret 获取同花顺问财官方估值分位
+
+# trigger: 部署新版时间刻度图表
