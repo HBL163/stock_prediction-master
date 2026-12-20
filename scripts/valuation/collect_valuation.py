@@ -14,6 +14,7 @@ import math
 import os
 import statistics
 import sys
+import time
 import warnings
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
@@ -43,6 +44,8 @@ QUOTE_WORKERS = max(1, int(os.environ.get("THS_QUOTE_WORKERS", "4")))
 BOARD_CACHE_TTL_DAYS = int(os.environ.get("THS_BOARD_CACHE_TTL_DAYS", "14"))
 INDUSTRY_REFRESH_LIMIT = max(0, int(os.environ.get("THS_INDUSTRY_REFRESH_LIMIT", "45")))
 CONCEPT_REFRESH_LIMIT = max(0, int(os.environ.get("THS_CONCEPT_REFRESH_LIMIT", "400")))
+BATCH_WAIT_SECONDS = max(1, int(os.environ.get("THS_BATCH_WAIT_SECONDS", "300")))
+MAX_WAIT_SECONDS = max(0, int(os.environ.get("THS_MAX_WAIT_SECONDS", "14400")))
 
 
 def num(value):
@@ -476,17 +479,56 @@ def collect():
     quote_errors: list[str] = []
 
     # 第一阶段：按缓存与刷新配额，有限刷新同花顺板块成分股名单（避免触发访问验证）。
+    # 若仍有板块缺少有效成分股名单，等待一段时间后继续补采，全部拿到后才进入下一步；
+    # 达到最大等待时间仍未补全则失败退出（保存缓存进度），绝不发布残缺数据。
     cache = load_json(CONSTITUENTS_CACHE, {"boards": {}})
     if not isinstance(cache, dict) or not isinstance(cache.get("boards"), dict):
         cache = {"boards": {}}
-    industry_todo, concept_todo = _select_refresh_boards(catalog, cache, now)
-    print(
-        f"[成分股缓存] 待刷新：行业 {len(industry_todo)} 个（上限 {INDUSTRY_REFRESH_LIMIT}），"
-        f"概念 {len(concept_todo)} 个（上限 {CONCEPT_REFRESH_LIMIT}）",
-        flush=True,
-    )
-    refreshed_boards = _refresh_constituents(industry_todo, "行业板块", cache, now, errors)
-    refreshed_boards += _refresh_constituents(concept_todo, "概念板块", cache, now, errors)
+    refreshed_boards = 0
+    waited_seconds = 0
+    batch_number = 0
+    while True:
+        batch_now = datetime.now(TZ)
+        industry_todo, concept_todo = _select_refresh_boards(catalog, cache, batch_now)
+        if industry_todo or concept_todo:
+            batch_number += 1
+            print(
+                f"[成分股缓存] 第 {batch_number} 批待刷新：行业 {len(industry_todo)} 个"
+                f"（上限 {INDUSTRY_REFRESH_LIMIT}），概念 {len(concept_todo)} 个（上限 {CONCEPT_REFRESH_LIMIT}）",
+                flush=True,
+            )
+        if industry_todo:
+            refreshed_boards += _refresh_constituents(industry_todo, "行业板块", cache, batch_now, errors)
+        if concept_todo:
+            refreshed_boards += _refresh_constituents(concept_todo, "概念板块", cache, batch_now, errors)
+
+        missing_boards = []
+        for board in catalog:
+            entry = cache.get("boards", {}).get(_board_key(board))
+            if not _valid_cache_entry(entry, board) or not _normalize_constituents(entry.get("constituents")):
+                missing_boards.append(board)
+        if not missing_boards:
+            break
+        if waited_seconds >= MAX_WAIT_SECONDS:
+            save_json(CONSTITUENTS_CACHE, cache)
+            raise RuntimeError(
+                f"仍有 {len(missing_boards)} 个板块未取得同花顺成分股名单"
+                f"（已等待 {waited_seconds}s，达到 THS_MAX_WAIT_SECONDS={MAX_WAIT_SECONDS}）；"
+                "已保存缓存进度，下一轮运行会继续补采，本轮不发布残缺数据。"
+            )
+        factor = 2 ** min(max(batch_number - 1, 0), 3)
+        wait_this = min(BATCH_WAIT_SECONDS * max(1, factor), 1800)
+        wait_this = min(wait_this, MAX_WAIT_SECONDS - waited_seconds)
+        names = "、".join(b["name"] for b in missing_boards[:8])
+        more = " 等" if len(missing_boards) > 8 else ""
+        print(
+            f"[等待重试] 仍有 {len(missing_boards)} 个板块缺少成分股名单（{names}{more}）；"
+            f"等待 {wait_this}s 后继续，累计等待 {waited_seconds + wait_this}s",
+            flush=True,
+        )
+        save_json(CONSTITUENTS_CACHE, cache)
+        time.sleep(wait_this)
+        waited_seconds += wait_this
 
     usable: dict[int, dict] = {}
     missing_indices: list[int] = []
@@ -504,7 +546,7 @@ def collect():
         "boards_count": len(usable),
         "note": (
             "板块成分股名单缓存；按 TTL 轮换刷新，单轮行业板块刷新上限 "
-            f"{INDUSTRY_REFRESH_LIMIT}，遇到同花顺访问验证立即停止，不重试、不绕过验证。"
+            f"{INDUSTRY_REFRESH_LIMIT}，遇到同花顺访问验证立即停止并等待后重试，不绕过验证。"
         ),
     }
     save_json(CONSTITUENTS_CACHE, cache)
@@ -623,6 +665,7 @@ def collect():
 
     stats = {
         "refreshed_boards": refreshed_boards,
+        "waited_seconds": waited_seconds,
         "missing_boards": len(missing_indices),
         "quotes_total": len(all_codes),
         "quotes_ok": len(quotes),
