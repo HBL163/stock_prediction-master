@@ -12,10 +12,13 @@ from __future__ import annotations
 import json
 import statistics
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "valuation"))
@@ -30,6 +33,11 @@ HISTORY_FILES = [
     ROOT / "data" / "securities_board_history.json",
     ROOT / "site" / "valuation" / "securities_board_history.json",
 ]
+INDEX_HISTORY_FILES = [
+    ROOT / "data" / "ths_board_history.json",
+    ROOT / "site" / "valuation" / "ths_board_history.json",
+]
+INDEX_HISTORY_WINDOW_DAYS = 90
 CATALOG = ROOT / "site" / "valuation" / "board_universe.json"
 
 
@@ -51,6 +59,78 @@ def load_board() -> dict:
         if board.get("category") == BOARD_CATEGORY and board.get("name") == BOARD_NAME:
             return board
     raise RuntimeError(f"同花顺板块目录中找不到 {BOARD_CATEGORY}/{BOARD_NAME}")
+
+
+def _fetch_board_line_year(code: str, year: int) -> list[dict]:
+    url = f"https://d.10jqka.com.cn/v4/line/bk_{code}/01/{year}.js"
+    resp = requests.get(
+        url,
+        headers={"User-Agent": ths.THS_UA, "Referer": "http://q.10jqka.com.cn"},
+        timeout=20,
+    )
+    if resp.status_code in (401, 403):
+        raise ths.ThsCaptchaError(f"同花顺板块日线接口返回 HTTP {resp.status_code}（访问验证）")
+    if resp.status_code != 200:
+        return []
+    text = resp.text
+    start = text.find("(")
+    end = text.rfind(")")
+    if start < 0 or end <= start:
+        return []
+    try:
+        payload = json.loads(text[start + 1 : end])
+    except Exception:
+        return []
+    data_text = str(payload.get("data") or "")
+    out = []
+    for part in data_text.split(";"):
+        fields = part.split(",")
+        if len(fields) < 5:
+            continue
+        raw_date = fields[0].strip()
+        if len(raw_date) != 8 or not raw_date.isdigit():
+            continue
+        try:
+            close = float(fields[4])
+        except Exception:
+            continue
+        out.append(
+            {
+                "date": f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}",
+                "index_close": round(close, 4),
+            }
+        )
+    return out
+
+
+def _update_ths_board_history(board: dict, points: list[dict], now: datetime) -> None:
+    today = now.strftime("%Y-%m-%d")
+    key = f'{board["category"]}|同花顺|{board["code"]}|{board["name"]}'
+    for path in INDEX_HISTORY_FILES:
+        try:
+            if path.exists():
+                payload = json.loads(path.read_text("utf-8"))
+                if not isinstance(payload, dict) or not isinstance(payload.get("boards"), dict):
+                    payload = {"boards": {}, "meta": {}}
+            else:
+                payload = {"boards": {}, "meta": {}}
+            payload["boards"][key] = {
+                "category": board["category"],
+                "name": board["name"],
+                "code": board["code"],
+                "source": "同花顺",
+                "points": points,
+                "status": "ok",
+                "updated_at": today,
+            }
+            meta = payload.setdefault("meta", {})
+            if isinstance(meta, dict):
+                meta["generated_at"] = now.isoformat()
+                meta.setdefault("note", "同花顺板块近期日频指数点位；证券板块由单板块流水线补充刷新。")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(payload, ensure_ascii=False), "utf-8")
+        except Exception as exc:
+            print(f"[证券板块] 更新 {path} 失败: {type(exc).__name__}: {exc}", flush=True)
 
 
 def main() -> int:
@@ -156,6 +236,43 @@ def main() -> int:
             except Exception as exc:
                 finance_errors.append(f"{code}: {type(exc).__name__}: {exc}")
     print(f"[证券板块] 财务获取 {len(snaps)}/{len(constituents)}，失败 {len(finance_errors)}", flush=True)
+
+    # 同步同花顺证券板块指数日线（用于主看板“指数点位”图表）
+    index_points: list[dict] = []
+    try:
+        start_day = (now - timedelta(days=INDEX_HISTORY_WINDOW_DAYS)).strftime("%Y-%m-%d")
+        end_day = now.strftime("%Y-%m-%d")
+        years = sorted({int(start_day[:4]), int(end_day[:4])})
+        raw_points: list[dict] = []
+        for idx_year, year in enumerate(years):
+            if idx_year:
+                time.sleep(0.5)
+            raw_points.extend(_fetch_board_line_year(board["code"], year))
+        seen_dates = set()
+        for point in sorted(raw_points, key=lambda p: p["date"]):
+            if point["date"] < start_day or point["date"] > end_day or point["date"] in seen_dates:
+                continue
+            if point["index_close"] is None:
+                continue
+            seen_dates.add(point["date"])
+            index_points.append(
+                {
+                    "date": point["date"],
+                    "name": board["name"],
+                    "index_code": board["code"],
+                    "index_close": point["index_close"],
+                    "pe_ttm": None,
+                    "pb": None,
+                    "level": board["category"],
+                    "frequency": "daily",
+                    "source": "同花顺",
+                }
+            )
+        if index_points:
+            _update_ths_board_history(board, index_points, now)
+            print(f"[证券板块] 指数日线 {len(index_points)} 点已写入共享 ths_board_history", flush=True)
+    except Exception as exc:
+        print(f"[证券板块] 获取指数日线失败（不影响估值结果）: {type(exc).__name__}: {exc}", flush=True)
 
     row, leader_entry = cv._build_row(
         board, constituents, quotes, snaps, now.isoformat()
@@ -368,6 +485,7 @@ def main() -> int:
             "min_percentile_observations": cv.MIN_PERCENTILE_OBSERVATIONS,
             "pe_history_first_date": board_points[0]["date"] if board_points else None,
             "pe_history_last_date": board_points[-1]["date"] if board_points else None,
+            "index_history_points": len(index_points),
         },
         "summary": {
             k: row.get(k)
@@ -396,6 +514,7 @@ def main() -> int:
         },
         "leaders_by_financial": row.get("leader_stocks", []),
         "leaders_by_float_market_cap": leader_entry.get("leaders", []),
+        "index_history": index_points,
         "constituents": sorted(
             stock_details,
             key=lambda x: (x.get("float_market_cap_100m") is not None, x.get("float_market_cap_100m") or 0),
