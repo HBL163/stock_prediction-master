@@ -133,6 +133,49 @@ def _update_ths_board_history(board: dict, points: list[dict], now: datetime) ->
             print(f"[证券板块] 更新 {path} 失败: {type(exc).__name__}: {exc}", flush=True)
 
 
+def _fetch_reference_valuation() -> dict | None:
+    """获取蛋卷基金（雪球）证券公司指数估值分位，作为第三方参考口径。"""
+    url = "https://danjuanfunds.com/djapi/index_eva/detail/SZ399975"
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": ths.THS_UA, "Referer": "https://danjuanfunds.com/"},
+            timeout=15,
+        )
+        if resp.status_code != 200:
+            return None
+        payload = resp.json()
+        data = payload.get("data") if isinstance(payload, dict) else None
+        if not isinstance(data, dict):
+            return None
+
+        def _pct(value):
+            try:
+                return round(float(value) * 100, 2)
+            except Exception:
+                return None
+
+        return {
+            "source": "蛋卷基金（雪球）指数估值",
+            "index_name": data.get("name"),
+            "index_code": data.get("index_code"),
+            "date": data.get("date"),
+            "pe": data.get("pe"),
+            "pb": data.get("pb"),
+            "pe_percentile_pct": _pct(data.get("pe_percentile")),
+            "pb_percentile_pct": _pct(data.get("pb_percentile")),
+            "eva_type": data.get("eva_type"),
+            "url": url,
+            "note": (
+                "第三方参考口径：蛋卷基金“证券公司”指数（SZ399975，中证全指证券公司指数），"
+                "与同花顺证券行业板块（881157）成分和指数编制不同；百分位为蛋卷基金按其历史数据计算。"
+            ),
+        }
+    except Exception as exc:
+        print(f"[证券板块] 获取蛋卷参考估值失败（不影响同花顺主数据）: {type(exc).__name__}: {exc}", flush=True)
+        return None
+
+
 def main() -> int:
     now = datetime.now(TZ)
     board = load_board()
@@ -466,6 +509,14 @@ def main() -> int:
             }
         )
 
+    reference_valuation = _fetch_reference_valuation()
+    if reference_valuation:
+        print(
+            "[证券板块] 蛋卷参考分位：PE分位 %s%%，PB分位 %s%%（证券公司指数 SZ399975）"
+            % (reference_valuation.get("pe_percentile_pct"), reference_valuation.get("pb_percentile_pct")),
+            flush=True,
+        )
+
     payload = {
         "meta": {
             "board": board["name"],
@@ -515,6 +566,7 @@ def main() -> int:
         "leaders_by_financial": row.get("leader_stocks", []),
         "leaders_by_float_market_cap": leader_entry.get("leaders", []),
         "index_history": index_points,
+        "reference_valuation": reference_valuation,
         "constituents": sorted(
             stock_details,
             key=lambda x: (x.get("float_market_cap_100m") is not None, x.get("float_market_cap_100m") or 0),

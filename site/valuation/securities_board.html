@@ -19,6 +19,11 @@ main{max-width:1500px;margin:auto;padding:28px 22px 60px}
 <body><main>
 <header class="top"><div><div class="eyebrow">A-SHARE SECTOR · THS DATA</div><h1>证券板块估值</h1><div class="sub">同花顺行业板块 881157 · <a href="./index.html">返回全行业估值</a></div></div><div class="stamp" id="stamp">正在读取数据…</div></header>
 <section class="cards" id="cards"></section>
+<section class="panel" id="refPanel" style="display:none;margin-top:0;margin-bottom:14px">
+<div class="panel-head"><h2>第三方参考估值分位（蛋卷基金）</h2><span class="muted" id="refSub"></span></div>
+<div class="detail-grid" id="refCards"></div>
+<div class="status" id="refNote"></div>
+</section>
 <div class="grid2">
 <section class="panel"><div class="panel-head"><h2>流通市值前 5 龙头</h2><span class="muted">同花顺成分股当前流通市值排序</span></div><div class="table-wrap" style="max-height:none"><table><thead><tr><th class="left">股票</th><th class="left">代码</th><th>流通市值（亿元）</th></tr></thead><tbody id="mcapRows"></tbody></table></div></section>
 <section class="panel"><div class="panel-head"><h2>营收 / 扣非净利润龙头</h2><span class="muted">最新财报期，营收前5与扣非净利润前5去重</span></div><div class="table-wrap" style="max-height:none"><table><thead><tr><th class="left">股票</th><th class="left">代码</th><th class="left">入选依据</th><th>营收（亿元）</th><th>扣非净利润（亿元）</th></tr></thead><tbody id="finRows"></tbody></table></div></section>
@@ -93,8 +98,25 @@ function renderTable(){
   '<td class="num-cell">'+fmt(x.bvps)+'</td>'+
   '<td class="left">'+safe(x.report_name||x.report_date||'—')+'</td></tr>').join(''):'<tr><td colspan="14" class="empty">没有匹配的股票</td></tr>';
 }
+function renderReference(){
+ const r=data.reference_valuation;
+ if(!r||!r.index_code){$('refPanel').style.display='none';return}
+ $('refPanel').style.display='';
+ $('refSub').textContent=(r.index_name||'证券公司')+' · '+(r.index_code||'')+' · 数据日期 '+(r.date||'—');
+ const evaMap={low:'低估',mid:'合理',high:'高估'};
+ const cells=[
+  ['PE',fmt(r.pe)],
+  ['PB',fmt(r.pb)],
+  ['PE历史分位',pct(r.pe_percentile_pct)],
+  ['PB历史分位',pct(r.pb_percentile_pct)],
+  ['估值状态',evaMap[r.eva_type]||r.eva_type||'—'],
+  ['来源',r.source||'蛋卷基金']
+ ];
+ $('refCards').innerHTML=cells.map(x=>'<div class="dcell"><span>'+safe(x[0])+'</span><b>'+safe(x[1])+'</b></div>').join('');
+ $('refNote').textContent=r.note||'';
+}
 function init(){
- renderCards();renderLeaders();
+ renderCards();renderReference();renderLeaders();
  const m=data.meta||{};
  $('method').textContent='口径说明：'+(data.summary?.valuation_method||'')+'；净利润及净利润同比均为扣非净利润口径；毛利率为同花顺F10销售毛利率（券商等金融企业财报无营业成本科目，未披露时显示“—”）；板块成分股名单与财务指标均来自同花顺，行情来自同花顺 realhead 接口；历史分位基于每个交易日留存的估值快照（当前 '+m.pe_history_observations+' 个交易日，至少需要 '+m.min_percentile_observations+' 个才计算）；缺失值显示“—”，不补造。';
  $('q').addEventListener('input',renderTable);
