@@ -299,6 +299,47 @@ def _fetch_ths_official_valuation(board_code: str = "881157") -> dict | None:
     return result
 
 
+def _fetch_ths_valuation_series(board_code: str = "881157") -> list[dict]:
+    """用同花顺问财技能查询证券行业指数近10年每日 PE(TTM) 与 PB 序列，用于前端历史图表。"""
+    if not _iwencai_api_key():
+        return []
+    series: dict[str, dict] = {}
+    queries = [
+        ("pe", "证券行业 近10年每日市盈率(pe)"),
+        ("pb", "证券行业 近10年每日市净率"),
+    ]
+    for metric, query in queries:
+        try:
+            data = _query_iwencai_sector(query)
+            rows = data.get("datas") if isinstance(data, dict) else None
+            if not rows:
+                continue
+            row = rows[0]
+            pattern = re.compile(r"^(?:市盈率\(pe,ttm\)|市净率)\[(\d{8})\]$") if metric == "pe" else re.compile(r"^市净率\[(\d{8})\]$")
+            count = 0
+            for key, value in row.items():
+                m = pattern.match(str(key))
+                if not m:
+                    continue
+                try:
+                    num = float(value)
+                except Exception:
+                    continue
+                if not (num > 0):
+                    continue
+                raw_date = m.group(1)
+                iso = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}"
+                point = series.setdefault(iso, {"date": iso, "pe_ttm": None, "pb": None,
+                                                "profit_yoy_median_pct": None, "revenue_yoy_median_pct": None})
+                point[f"{metric}_ttm" if metric == "pe" else "pb"] = round(num, 4)
+                count += 1
+            print(f"[证券板块] 问财 {query}: {count} 个数据点", flush=True)
+        except Exception as exc:
+            print(f"[证券板块] 获取历史估值序列失败 {query}: {type(exc).__name__}: {exc}", flush=True)
+    points = [series[k] for k in sorted(series) if series[k].get("pe_ttm") is not None or series[k].get("pb") is not None]
+    return points
+
+
 def main() -> int:
     now = datetime.now(TZ)
     board = load_board()
@@ -580,17 +621,20 @@ def main() -> int:
             "source": "同花顺",
             "note": "本工作流每日留存的同花顺板块估值快照，用于前端历史图表；每个交易日一条记录。",
         }
-        site_hist["boards"][shared_key] = [
-            {
-                "date": p.get("date"),
-                "pe_ttm": p.get("pe_ttm"),
-                "pb": p.get("pb"),
-                "profit_yoy_median_pct": p.get("profit_yoy_median_pct"),
-                "revenue_yoy_median_pct": p.get("revenue_yoy_median_pct"),
-            }
-            for p in board_points
-            if p.get("pe_ttm") is not None or p.get("pb") is not None
-        ]
+        if valuation_series:
+            site_hist["boards"][shared_key] = valuation_series
+        else:
+            site_hist["boards"][shared_key] = [
+                {
+                    "date": p.get("date"),
+                    "pe_ttm": p.get("pe_ttm"),
+                    "pb": p.get("pb"),
+                    "profit_yoy_median_pct": p.get("profit_yoy_median_pct"),
+                    "revenue_yoy_median_pct": p.get("revenue_yoy_median_pct"),
+                }
+                for p in board_points
+                if p.get("pe_ttm") is not None or p.get("pb") is not None
+            ]
         site_hist_path.write_text(json.dumps(site_hist, ensure_ascii=False), "utf-8")
         print(f"[证券板块] 已更新前端估值历史 {site_hist_path}", flush=True)
     except Exception as exc:
@@ -665,6 +709,14 @@ def main() -> int:
             else:
                 row["divergence"] = "估值与盈利信号暂未触发"
 
+    valuation_series = _fetch_ths_valuation_series(board["code"])
+    if valuation_series:
+        print(
+            f"[证券板块] 同花顺官方估值历史序列 {len(valuation_series)} 个交易日"
+            f"（{valuation_series[0]['date']} ~ {valuation_series[-1]['date']}）",
+            flush=True,
+        )
+
     reference_valuation = _fetch_reference_valuation()
     if reference_valuation:
         print(
@@ -693,6 +745,9 @@ def main() -> int:
             "pe_history_first_date": board_points[0]["date"] if board_points else None,
             "pe_history_last_date": board_points[-1]["date"] if board_points else None,
             "index_history_points": len(index_points),
+            "valuation_history_points": len(valuation_series),
+            "valuation_history_start": valuation_series[0]["date"] if valuation_series else None,
+            "valuation_history_end": valuation_series[-1]["date"] if valuation_series else None,
         },
         "summary": {
             k: row.get(k)
