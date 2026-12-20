@@ -836,3 +836,5 @@ if __name__ == "__main__":
 # trigger: 部署PE/PB与分位同图
 
 # trigger: 部署分位口径修复
+
+# trigger: 部署分位口径修复v2
