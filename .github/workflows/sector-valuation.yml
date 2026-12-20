@@ -28,8 +28,8 @@ jobs:
     timeout-minutes: 150
     env:
       PYTHONUNBUFFERED: "1"
-      THS_MAX_WORKERS: "6"
-      THS_MIN_INTERVAL: "0.3"
+      THS_MAX_WORKERS: "4"
+      THS_MIN_INTERVAL: "0.5"
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4

@@ -187,7 +187,13 @@ def ths_get(
             if resp.status_code in (401, 403) and attempt < retries - 1:
                 _refresh_cookie(cookie)
                 last_error = ThsTransientError(f"HTTP {resp.status_code}（已刷新 cookie 重试）")
-                time.sleep(1.5 + attempt * 1.5)
+                retry_after = ths_num(resp.headers.get("Retry-After"))
+                delay = max(retry_after or 0, (4, 10, 20)[min(attempt, 2)]) + random.uniform(0.2, 1.0)
+                print(
+                    f"[同花顺限流/鉴权] HTTP {resp.status_code} {url}，{delay:.1f}s 后刷新 cookie 重试",
+                    flush=True,
+                )
+                time.sleep(delay)
                 continue
             if resp.status_code == 429 or resp.status_code >= 500:
                 raise ThsTransientError(f"HTTP {resp.status_code}")
