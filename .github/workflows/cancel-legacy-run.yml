@@ -1,0 +1,19 @@
+name: cancel-legacy-run
+on:
+  push:
+    paths:
+      - ".github/workflows/cancel-legacy-run.yml"
+permissions:
+  actions: write
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取消旧版全板块采集运行
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/runs/50601794802/cancel" \
+            -o /tmp/cancel.json -w "HTTP %{http_code}\n"
+          cat /tmp/cancel.json || true
