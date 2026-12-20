@@ -4,12 +4,14 @@
     "code": "881157",
     "category": "行业板块",
     "data_date": "2026-12-20",
-    "generated_at": "2026-12-20T15:40:09.532836+08:00",
+    "generated_at": "2026-12-20T15:46:14.499647+08:00",
     "source": "同花顺",
     "source_policy": "全部数据与板块名称来自同花顺",
     "earnings_report_period": "20260930",
-    "constituents_updated_at": "2026-12-20T15:40:09.532836+08:00",
-    "quote_errors": [],
+    "constituents_updated_at": "2026-12-20T15:46:14.499647+08:00",
+    "quote_errors": [
+      "601066: SSLError: HTTPSConnectionPool(host='d.10jqka.com.cn', port=443): Max retries exceeded with url: /v6/realhead/17_601066/last.js (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)')))"
+    ],
     "finance_errors": [],
     "net_profit_basis": "扣非净利润（扣除非经常性损益后的归母净利润）",
     "gross_margin_note": "同花顺F10销售毛利率；券商等金融企业财报无营业成本，未披露时为—",
@@ -25,12 +27,12 @@
   "summary": {
     "collection_status": "success",
     "constituents": 48,
-    "pe_dynamic_median": 12.22,
+    "pe_dynamic_median": 13.01,
     "pb_median": 0.96,
     "profit_yoy_median_pct": 10.05,
     "revenue_yoy_median_pct": 7.8,
-    "pe_coverage": 47,
-    "pb_coverage": 48,
+    "pe_coverage": 46,
+    "pb_coverage": 47,
     "earnings_coverage": 48,
     "sector_revenue_100m": 5280.41,
     "sector_net_profit_100m": 2207.28,
@@ -111,15 +113,15 @@
       "selection_basis": "同花顺板块成分股当前流通市值前5名"
     },
     {
-      "code": "601066",
-      "name": "中信建投",
-      "float_market_cap_100m": 1365.39,
-      "selection_basis": "同花顺板块成分股当前流通市值前5名"
-    },
-    {
       "code": "601688",
       "name": "华泰证券",
       "float_market_cap_100m": 1231.19,
+      "selection_basis": "同花顺板块成分股当前流通市值前5名"
+    },
+    {
+      "code": "600999",
+      "name": "招商证券",
+      "float_market_cap_100m": 1131.11,
       "selection_basis": "同花顺板块成分股当前流通市值前5名"
     }
   ],
@@ -862,26 +864,6 @@
       "deducted_net_profit": 23946898337.0,
       "gross_margin_pct": null,
       "net_margin_pct": 43.7289
-    },
-    {
-      "code": "601066",
-      "name": "中信建投",
-      "price": 21.02,
-      "pe_dynamic": 11.922,
-      "pb": 1.814,
-      "float_market_cap_100m": 1365.39,
-      "report_date": null,
-      "report_name": "2026三季报",
-      "revenue_100m": 232.74,
-      "revenue_yoy_pct": 34.61723,
-      "net_profit_100m": 103.8,
-      "net_profit_yoy_pct": 47.298761999999996,
-      "parent_net_profit_100m": 102.57,
-      "parent_net_profit_yoy_pct": 44.696739,
-      "bvps": 11.5864,
-      "deducted_net_profit": 10379702131.63,
-      "gross_margin_pct": null,
-      "net_margin_pct": 44.0822
     },
     {
       "code": "601688",
@@ -1762,6 +1744,26 @@
       "deducted_net_profit": -35988591.01,
       "gross_margin_pct": null,
       "net_margin_pct": -10.7469
+    },
+    {
+      "code": "601066",
+      "name": "中信建投",
+      "price": null,
+      "pe_dynamic": null,
+      "pb": null,
+      "float_market_cap_100m": null,
+      "report_date": null,
+      "report_name": "2026三季报",
+      "revenue_100m": 232.74,
+      "revenue_yoy_pct": 34.61723,
+      "net_profit_100m": 103.8,
+      "net_profit_yoy_pct": 47.298761999999996,
+      "parent_net_profit_100m": 102.57,
+      "parent_net_profit_yoy_pct": 44.696739,
+      "bvps": 11.5864,
+      "deducted_net_profit": 10379702131.63,
+      "gross_margin_pct": null,
+      "net_margin_pct": 44.0822
     }
   ]
 }
