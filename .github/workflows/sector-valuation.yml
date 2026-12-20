@@ -5,7 +5,6 @@ on:
     branches: [master]
     paths:
       - ".github/workflows/sector-valuation.yml"
-      - "scripts/valuation/collect_monthly_history.py"
       - "scripts/valuation/**"
       - "site/valuation/index.html"
       - "site/index.html"
@@ -26,7 +25,7 @@ concurrency:
 jobs:
   collect-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -48,25 +47,17 @@ jobs:
       - name: 增量采集同花顺行业和概念最近45天日线
         continue-on-error: true
         run: python scripts/valuation/collect_ths_board_history.py
-      - name: 增量采集指数板块最近45天日线
-        continue-on-error: true
-        run: python scripts/valuation/collect_index_history.py
-      - name: 采集申万行业前5大权重龙头股季度财务曲线
-        continue-on-error: true # 个别财报接口失败时保留已有数据，曲线缺失处留空
+      - name: 采集同花顺板块龙头股季度财务曲线
+        continue-on-error: true # 个别股票财务接口失败时保留已有缓存，缺失处留空
         run: python scripts/valuation/collect_leader_financial_history.py
-      - name: 回补20年月度行业估值并生成历史图表
-        id: monthly_history
-        continue-on-error: true # 申万接口超时/限流时，不阻断当日估值页面发布
-        run: |
-          python scripts/valuation/collect_monthly_history.py
       - name: 校验发布数据完整性（禁止发布空文件或错误结构）
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           root = Path("site/valuation")
-          required = ["valuation.json", "board_universe.json", "monthly_history.json",
-                      "ths_board_history.json", "leader_financial_history.json", "index_history.json"]
+          required = ["valuation.json", "board_universe.json",
+                      "ths_board_history.json", "leader_financial_history.json"]
           for name in required:
               path = root / name
               if not path.exists() or path.stat().st_size < 20:

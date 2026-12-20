@@ -29,3 +29,11 @@
 ## 工具与脚本假设（2025-10-22）
 - 新增 `scripts/analyze_predictions.py` 用于批量诊断 png/test、png/predict 中的 CSV，默认阈值 `std_ratio<0.8`、`|bias|>0.5`。
 - 诊断输出依赖 `distribution_report`，脚本要求 CSV 提供 `Date`、`Actual`、`Forecast` 三列。
+
+## 估值模块同花顺单一数据源假设（2026-12-20）
+- 板块目录、成分股、现价、市盈率、流通市值、财务指标、板块历史日线全部来自同花顺，不混用东方财富、腾讯、申万口径。
+- PB 由同花顺板块成分股页面现价 ÷ 同花顺 F10 最新报告期每股净资产（MRQ）计算；停牌、无现价或每股净资产 ≤ 0 的股票不计入 PB 样本。
+- 同花顺 F10 主要指标结果缓存于 `data/ths_financial_cache.json`；目标报告期已覆盖时不重复请求，未披露新报告期的股票 3 天后重试刷新。
+- 5年/10年估值分位仅基于本工作流每日留存的同花顺真实快照（`data/valuation_history_ths.json`），有效样本不足 20 个时为空，不伪造历史。
+- 同花顺轻量财务接口不提供应收账款余额，龙头股财务曲线中的 `accounts_receivable` 保留为空。
+- 板块名单以 `site/valuation/board_universe.json` 同花顺目录为准；目录为空或缺失时阻断估值发布。
