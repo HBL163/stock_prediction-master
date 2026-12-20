@@ -4,14 +4,12 @@
     "code": "881157",
     "category": "行业板块",
     "data_date": "2026-12-20",
-    "generated_at": "2026-12-20T15:46:14.499647+08:00",
+    "generated_at": "2026-12-20T15:48:09.640404+08:00",
     "source": "同花顺",
     "source_policy": "全部数据与板块名称来自同花顺",
     "earnings_report_period": "20260930",
-    "constituents_updated_at": "2026-12-20T15:46:14.499647+08:00",
-    "quote_errors": [
-      "601066: SSLError: HTTPSConnectionPool(host='d.10jqka.com.cn', port=443): Max retries exceeded with url: /v6/realhead/17_601066/last.js (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)')))"
-    ],
+    "constituents_updated_at": "2026-12-20T15:48:09.640404+08:00",
+    "quote_errors": [],
     "finance_errors": [],
     "net_profit_basis": "扣非净利润（扣除非经常性损益后的归母净利润）",
     "gross_margin_note": "同花顺F10销售毛利率；券商等金融企业财报无营业成本，未披露时为—",
