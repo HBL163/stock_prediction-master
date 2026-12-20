@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import statistics
 import sys
@@ -182,14 +183,27 @@ IWENCAI_QUERY_URL = "https://openapi.iwencai.com/v1/query2data"
 IWENCAI_SECTOR_SKILL = "hithink-sector-selector"
 
 
+def _clean_iwencai_key(value: str | None) -> str:
+    text = str(value or "").strip()
+    if text.lower().startswith("export "):
+        text = text[7:].strip()
+    if text.startswith("IWENCAI_API_KEY="):
+        text = text.split("=", 1)[1]
+    if text.lower().startswith("bearer "):
+        text = text[7:].strip()
+    text = text.strip().strip('"').strip("'")
+    # 去掉复制/Secret 粘贴时可能带入的换行、制表符、空格等非法 header 字符
+    return re.sub(r"\s+", "", text)
+
+
 def _iwencai_api_key() -> str | None:
-    key = (os.environ.get("IWENCAI_API_KEY") or "").strip()
+    key = _clean_iwencai_key(os.environ.get("IWENCAI_API_KEY"))
     if key:
         return key
     for path in (Path.home() / ".config" / "iwencai_api_key", ROOT / ".iwencai_api_key"):
         try:
             if path.exists():
-                value = path.read_text("utf-8").strip()
+                value = _clean_iwencai_key(path.read_text("utf-8"))
                 if value:
                     return value
         except Exception:
