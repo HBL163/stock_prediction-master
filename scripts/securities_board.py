@@ -757,3 +757,5 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 # trigger: standalone securities board action rerun
+
+# trigger: 使用 IWENCAI_API_KEY Secret 获取同花顺问财官方估值分位
