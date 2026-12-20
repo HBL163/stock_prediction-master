@@ -29,7 +29,7 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <div class="table-wrap"><table><thead><tr><th>板块名称</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody></table></div>
 <div class="status" id="dataStatus"></div></section>
 <section class="panel"><div class="panel-head"><div><h2 id="chartTitle">板块历史走势</h2><div class="muted" id="chartSub">选择左侧板块查看月度历史</div></div></div>
-<div class="chart-actions"><button data-metric="index_close" class="active">指数点位</button><button data-metric="pe_ttm">PE-TTM</button><button data-metric="pb">PB</button><button data-metric="pe_percentile">PE历史分位</button><button data-metric="pb_percentile">PB历史分位</button></div>
+<div class="chart-actions"><button data-metric="index_close" class="active">指数点位</button><button data-metric="pe_ttm">PE-TTM 与分位</button><button data-metric="pb">PB 与分位</button></div>
 <div class="chart-box"><canvas id="chart" width="900" height="460"></canvas></div><div class="status" id="chartInfo">历史数据仅展示真实采集值，不补造缺失点</div>
 </section></div>
 <section class="panel" id="detailPanel" style="margin-top:14px">
@@ -135,31 +135,74 @@ function drawSelected(){
  else points=selectedValuationPoints||[];
  draw(points);
 }
-function draw(points){
- let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
- let isPct=metric==='pe_percentile'||metric==='pb_percentile';
- let key=metric==='pe_percentile'?'pe_ttm':metric==='pb_percentile'?'pb':'';
- let raw=(points||[]).filter(p=>isPct?(typeof p[key]==='number'&&isFinite(p[key])):(typeof p[metric]==='number'&&isFinite(p[metric]))).sort((x,y)=>String(x.date).localeCompare(String(y.date)));
- if(isPct&&raw.length<20){ctx.fillStyle='#91a4bd';ctx.font='17px sans-serif';ctx.fillText('历史分位需至少20个有效观测（当前 '+raw.length+' 个）',28,55);$('chartInfo').textContent='估值快照每日累积，样本不足20个时不计算历史分位';return}
- let a=isPct?raw.map((p,i)=>{let win=raw.slice(Math.max(0,i-59),i+1).map(x=>x[key]);return {d:p.date,v:100*win.filter(x=>x<=p[key]).length/win.length}}):raw.map(p=>({d:p.date,v:p[metric]}));
- if(!a.length){ctx.fillStyle='#91a4bd';ctx.font='17px sans-serif';ctx.fillText('暂无该指标历史数据',28,55);$('chartInfo').textContent='该板块/指标暂无可核验数据';return}
- let lo=isPct?0:Math.min(...a.map(x=>x.v)),hi=isPct?100:Math.max(...a.map(x=>x.v));if(lo===hi){lo-=1;hi+=1}
- let L=65,R=20,T=24,B=38;ctx.font='12px sans-serif';
- for(let i=0;i<5;i++){let y=T+(h-T-B)*i/4;ctx.strokeStyle='#263852';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillStyle='#91a4bd';ctx.fillText((hi-(hi-lo)*i/4).toFixed(0===i?0:2),5,y+4)}
- if(isPct){for(const n of [50,30,20]){let y=T+(h-T-B)*(hi-n)/(hi-lo);ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle=n===50?'#f2bd68':'#91a4bd';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=n===50?'#f2bd68':'#91a4bd';ctx.fillText(n+'分位',w-R-54,y-5);ctx.restore()}}
- ctx.strokeStyle='#67c7e8';ctx.lineWidth=2.5;ctx.beginPath();a.forEach((p,i)=>{let x=L+(w-L-R)*i/Math.max(1,a.length-1),y=T+(h-T-B)*(hi-p.v)/(hi-lo);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
- if(a.length<=60){ctx.fillStyle='#67c7e8';a.forEach((p,i)=>{let x=L+(w-L-R)*i/Math.max(1,a.length-1),y=T+(h-T-B)*(hi-p.v)/(hi-lo);ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill()})}
- // 时间刻度：按数据跨度生成多级日期刻度与纵向网格线
- let n=a.length,tickCount=Math.min(8,n),ticks=[];
+function rollingPercentile(raw,key,years){
+ const cacheKey=key+':'+years+':'+raw.length+':'+(raw[0]?.date||'')+':'+(raw[raw.length-1]?.date||'');
+ if(rollingPercentile._cache[cacheKey])return rollingPercentile._cache[cacheKey];
+ const ms=raw.map(p=>new Date(p.date).getTime());
+ const vals=raw.map(p=>Number(p[key]));
+ const out=new Array(raw.length).fill(null);
+ const spanMs=years*365.25*86400000;
+ let l=0;
+ for(let i=0;i<raw.length;i++){
+  while(l<=i&&ms[l]<ms[i]-spanMs)l++;
+  let cnt=0,le=0;
+  for(let j=l;j<=i;j++){const v=vals[j];if(Number.isFinite(v)&&v>0){cnt++;if(v<=vals[i])le++}}
+  out[i]=cnt>=20?100*le/cnt:null;
+ }
+ rollingPercentile._cache[cacheKey]=out;
+ return out;
+}
+rollingPercentile._cache={};
+function drawTimeAxis(ctx,w,h,L,R,T,B,a){
+ const n=a.length,tickCount=Math.min(8,n),ticks=[];
  if(n<=8){for(let i=0;i<n;i++)ticks.push(i)}else{for(let i=0;i<tickCount;i++){let idx=Math.round(i*(n-1)/(tickCount-1));if(!ticks.includes(idx))ticks.push(idx)}}
  const t0=new Date(a[0].d).getTime(),t1=new Date(a[n-1].d).getTime(),spanDays=(t1-t0)/86400000;
- const tickLabel=d=>{d=String(d);if(spanDays>400)return d.slice(0,7);if(spanDays>60)return d.slice(5,10);return d.slice(5,10)};
+ const tickLabel=d=>{d=String(d);return spanDays>400?d.slice(0,7):d.slice(5,10)};
  ctx.save();ctx.strokeStyle='#1f3048';ctx.lineWidth=1;
  ticks.forEach(idx=>{let x=L+(w-L-R)*idx/Math.max(1,n-1);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,h-B);ctx.stroke()});
  ctx.fillStyle='#91a4bd';ctx.textAlign='center';
  ticks.forEach(idx=>{let x=L+(w-L-R)*idx/Math.max(1,n-1),label=tickLabel(a[idx].d),tw=ctx.measureText(label).width/2,tx=Math.max(L+tw,Math.min(w-R-tw,x));ctx.fillText(label,tx,h-14)});
  ctx.restore();
- $('chartInfo').textContent='有效历史点：'+a.length+' · 最新值：'+fmt(a[a.length-1].v)+(isPct?' · 最近最多60个有效观测值滚动计算':'');
+}
+function draw(points){
+ let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ const combined=metric==='pe_ttm'||metric==='pb';
+ const pctOnly=metric==='pe_percentile'||metric==='pb_percentile';
+ const pctKey=(metric==='pe_ttm'||metric==='pe_percentile')?'pe_ttm':'pb';
+ const valKey=combined?metric:(pctOnly?pctKey:metric);
+ let raw=(points||[]).filter(p=>Number.isFinite(Number(p[valKey]))).sort((x,y)=>String(x.date).localeCompare(String(y.date)));
+ if((combined||pctOnly)&&raw.length<20){ctx.fillStyle='#91a4bd';ctx.font='17px sans-serif';ctx.fillText('历史分位需至少20个有效观测（当前 '+raw.length+' 个）',28,55);$('chartInfo').textContent='样本不足，暂不计算滚动分位';return}
+ if(!raw.length){ctx.fillStyle='#91a4bd';ctx.font='17px sans-serif';ctx.fillText('暂无该指标历史数据',28,55);$('chartInfo').textContent='该板块/指标暂无可核验数据';return}
+ let a,pctSeries=null;
+ if(combined||pctOnly){
+  pctSeries=rollingPercentile(raw,pctKey,5);
+  if(pctOnly){a=raw.map((p,i)=>({d:p.date,v:pctSeries[i]})).filter(x=>x.v!=null&&Number.isFinite(x.v))}
+  else{a=raw.map((p,i)=>({d:p.date,v:Number(p[valKey]),pct:pctSeries[i]}))}
+ }else{a=raw.map(p=>({d:p.date,v:Number(p[valKey])}))}
+ if(!a.length){ctx.fillStyle='#91a4bd';ctx.font='17px sans-serif';ctx.fillText('暂无该指标历史数据',28,55);$('chartInfo').textContent='该板块/指标暂无可核验数据';return}
+ const L=65,R=(combined||pctOnly)?46:20,T=34,B=40;
+ const drawPctOnly=pctOnly;
+ let lo,hi;
+ if(drawPctOnly){lo=0;hi=100}
+ else{lo=Math.min(...a.map(x=>x.v));hi=Math.max(...a.map(x=>x.v));if(lo===hi){lo-=1;hi+=1}}
+ ctx.font='12px sans-serif';
+ for(let i=0;i<5;i++){
+  let y=T+(h-T-B)*i/4;ctx.strokeStyle='#263852';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();
+  if(combined){ctx.fillStyle='#67c7e8';ctx.textAlign='right';ctx.fillText((hi-(hi-lo)*i/4).toFixed(i===0?0:2),L-7,y+4);ctx.fillStyle='#f2bd68';ctx.textAlign='left';ctx.fillText((100-i*25)+'%',w-R+6,y+4);ctx.textAlign='left'}
+  else{ctx.fillStyle='#91a4bd';ctx.fillText((hi-(hi-lo)*i/4).toFixed(i===0?0:2),5,y+4)}
+ }
+ if(drawPctOnly){for(const n of [50,30,20]){let y=T+(h-T-B)*(hi-n)/(hi-lo);ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle=n===50?'#f2bd68':'#91a4bd';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=n===50?'#f2bd68':'#91a4bd';ctx.fillText(n+'分位',w-R-54,y-5);ctx.restore()}}
+ ctx.strokeStyle='#67c7e8';ctx.lineWidth=2.2;ctx.beginPath();a.forEach((p,i)=>{let x=L+(w-L-R)*i/Math.max(1,a.length-1),y=T+(h-T-B)*(hi-p.v)/(hi-lo);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ if(combined){
+  let started=false;ctx.beginPath();ctx.strokeStyle='#f2bd68';ctx.lineWidth=1.8;ctx.setLineDash([5,3]);
+  a.forEach((p,i)=>{if(p.pct==null||!Number.isFinite(p.pct))return;let x=L+(w-L-R)*i/Math.max(1,a.length-1),y=T+(h-T-B)*(100-p.pct)/100;if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y)});ctx.stroke();ctx.setLineDash([]);
+  ctx.font='12px sans-serif';ctx.fillStyle='#67c7e8';ctx.fillText((valKey==='pe_ttm'?'PE(TTM)':'PB'),L+6,15);ctx.fillStyle='#f2bd68';ctx.fillText((valKey==='pe_ttm'?'PE':'PB')+' 近5年滚动分位',L+78,15);
+ }
+ if(a.length<=60&&!combined){ctx.fillStyle='#67c7e8';a.forEach((p,i)=>{let x=L+(w-L-R)*i/Math.max(1,a.length-1),y=T+(h-T-B)*(hi-p.v)/(hi-lo);ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill()})}
+ drawTimeAxis(ctx,w,h,L,R,T,B,a);
+ if(combined){const last=a[a.length-1];$('chartInfo').textContent='有效历史点：'+a.length+' · 最新 '+(valKey==='pe_ttm'?'PE(TTM)':'PB')+'：'+fmt(last.v)+(last.pct==null?'':' · 近5年分位：'+fmt(last.pct,2)+'%')}
+ else if(drawPctOnly){$('chartInfo').textContent='有效历史点：'+a.length+' · 最新5年滚动分位：'+fmt(a[a.length-1].v,2)+'%'}
+ else{$('chartInfo').textContent='有效历史点：'+a.length+' · 最新值：'+fmt(a[a.length-1].v)}
 }
 document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;document.querySelectorAll('[data-metric]').forEach(x=>x.classList.toggle('active',x===b));if(selected){drawSelected()}});
 ['search','category','sort'].forEach(id=>$(id).addEventListener('input',render));
