@@ -21,14 +21,14 @@ main{max-width:1500px;margin:auto;padding:28px 22px 60px}
 <section class="cards" id="cards"></section>
 <div class="grid2">
 <section class="panel"><div class="panel-head"><h2>流通市值前 5 龙头</h2><span class="muted">同花顺成分股当前流通市值排序</span></div><div class="table-wrap" style="max-height:none"><table><thead><tr><th class="left">股票</th><th class="left">代码</th><th>流通市值（亿元）</th></tr></thead><tbody id="mcapRows"></tbody></table></div></section>
-<section class="panel"><div class="panel-head"><h2>营收 / 净利润龙头</h2><span class="muted">最新财报期，营收前5与净利润前5去重</span></div><div class="table-wrap" style="max-height:none"><table><thead><tr><th class="left">股票</th><th class="left">代码</th><th class="left">入选依据</th><th>营收（亿元）</th><th>净利润（亿元）</th></tr></thead><tbody id="finRows"></tbody></table></div></section>
+<section class="panel"><div class="panel-head"><h2>营收 / 扣非净利润龙头</h2><span class="muted">最新财报期，营收前5与扣非净利润前5去重</span></div><div class="table-wrap" style="max-height:none"><table><thead><tr><th class="left">股票</th><th class="left">代码</th><th class="left">入选依据</th><th>营收（亿元）</th><th>扣非净利润（亿元）</th></tr></thead><tbody id="finRows"></tbody></table></div></section>
 </div>
 <section class="panel">
 <div class="panel-head"><h2>成分股明细</h2><span class="muted" id="count">—</span></div>
-<div class="toolbar"><input id="q" placeholder="搜索股票代码 / 名称"><select id="sort"><option value="float_market_cap_100m">按流通市值从高到低</option><option value="pe_dynamic">按动态PE从低到高</option><option value="pb">按PB从低到高</option><option value="net_profit_yoy_pct">按净利润同比从高到低</option><option value="revenue_yoy_pct">按营收同比从高到低</option><option value="revenue_100m">按营收从高到低</option><option value="net_profit_100m">按净利润从高到低</option><option value="code">按代码</option></select></div>
+<div class="toolbar"><input id="q" placeholder="搜索股票代码 / 名称"><select id="sort"><option value="float_market_cap_100m">按流通市值从高到低</option><option value="pe_dynamic">按动态PE从低到高</option><option value="pb">按PB从低到高</option><option value="gross_margin_pct">按毛利率从高到低</option><option value="net_margin_pct">按销售净利率从高到低</option><option value="net_profit_yoy_pct">按扣非净利润同比从高到低</option><option value="revenue_yoy_pct">按营收同比从高到低</option><option value="revenue_100m">按营收从高到低</option><option value="net_profit_100m">按扣非净利润从高到低</option><option value="code">按代码</option></select></div>
 <div class="table-wrap"><table><thead><tr>
-<th class="left" data-key="code">代码</th><th class="left" data-key="name">名称</th><th data-key="price">现价</th><th data-key="pe_dynamic">动态PE</th><th data-key="pb">PB</th><th data-key="float_market_cap_100m">流通市值(亿)</th><th data-key="revenue_100m">营收(亿)</th><th data-key="revenue_yoy_pct">营收同比</th><th data-key="net_profit_100m">净利润(亿)</th><th data-key="net_profit_yoy_pct">净利润同比</th><th data-key="bvps">每股净资产</th><th class="left" data-key="report_name">报告期</th>
-</tr></thead><tbody id="rows"><tr><td colspan="12" class="empty">加载中…</td></tr></tbody></table></div></section>
+<th class="left" data-key="code">代码</th><th class="left" data-key="name">名称</th><th data-key="price">现价</th><th data-key="pe_dynamic">动态PE</th><th data-key="pb">PB</th><th data-key="float_market_cap_100m">流通市值(亿)</th><th data-key="revenue_100m">营收(亿)</th><th data-key="revenue_yoy_pct">营收同比</th><th data-key="net_profit_100m">扣非净利润(亿)</th><th data-key="net_profit_yoy_pct">扣非净利润同比</th><th data-key="gross_margin_pct">毛利率</th><th data-key="net_margin_pct">销售净利率</th><th data-key="bvps">每股净资产</th><th class="left" data-key="report_name">报告期</th>
+</tr></thead><tbody id="rows"><tr><td colspan="14" class="empty">加载中…</td></tr></tbody></table></div></section>
 <div class="note" id="method">数据口径加载中…</div>
 </main>
 <script>
@@ -41,14 +41,21 @@ let data=null,sortKey='float_market_cap_100m',sortDir=-1;
 function renderCards(){
  const m=data.meta||{},s=data.summary||{};
  $('stamp').textContent='数据更新 '+(m.data_date||'—')+' · 来源 '+(m.source||'—');
+ const obs=m.pe_history_observations??0,minObs=m.min_percentile_observations??20;
+ const pNote=v=>v==null?('历史快照 '+obs+'/'+minObs+' 个交易日'):('基于 '+obs+' 个交易日快照');
+ const pVal=v=>v==null?'样本不足':pct(v);
  const cards=[
   ['成分股',s.constituents,'只'],
   ['动态PE中位数',fmt(s.pe_dynamic_median),'覆盖 '+(s.pe_coverage??'—')+' 只'],
   ['PB中位数',fmt(s.pb_median),'覆盖 '+(s.pb_coverage??'—')+' 只'],
-  ['净利润同比中位数',pct(s.profit_yoy_median_pct),'覆盖 '+(s.earnings_coverage??'—')+' 只'],
+  ['PE 5年分位',pVal(s.pe_percentile_5y),pNote(s.pe_percentile_5y)],
+  ['PE 10年分位',pVal(s.pe_percentile_10y),pNote(s.pe_percentile_10y)],
+  ['PB 5年分位',pVal(s.pb_percentile_5y),pNote(s.pb_percentile_5y)],
+  ['PB 10年分位',pVal(s.pb_percentile_10y),pNote(s.pb_percentile_10y)],
+  ['扣非净利润同比中位数',pct(s.profit_yoy_median_pct),'覆盖 '+(s.earnings_coverage??'—')+' 只'],
   ['营收同比中位数',pct(s.revenue_yoy_median_pct),''],
   ['板块营收合计',fmt(s.sector_revenue_100m,2)+' 亿','覆盖 '+(s.revenue_financial_coverage??'—')+' 只'],
-  ['板块净利润合计',fmt(s.sector_net_profit_100m,2)+' 亿','覆盖 '+(s.profit_financial_coverage??'—')+' 只'],
+  ['板块扣非净利润合计',fmt(s.sector_net_profit_100m,2)+' 亿','覆盖 '+(s.profit_financial_coverage??'—')+' 只'],
   ['财报期',m.earnings_report_period||'—','股本/财务数据来自同花顺 F10']
  ];
  $('cards').innerHTML=cards.map(c=>'<div class="card"><span class="label">'+safe(c[0])+'</span><div class="num">'+safe(c[1])+'</div><small>'+safe(c[2])+'</small></div>').join('');
@@ -81,12 +88,15 @@ function renderTable(){
   '<td class="num-cell '+cls(x.revenue_yoy_pct)+'">'+pct(x.revenue_yoy_pct)+'</td>'+
   '<td class="num-cell">'+fmt(x.net_profit_100m)+'</td>'+
   '<td class="num-cell '+cls(x.net_profit_yoy_pct)+'">'+pct(x.net_profit_yoy_pct)+'</td>'+
+  '<td class="num-cell">'+(x.gross_margin_pct==null?'—':fmt(x.gross_margin_pct)+'%')+'</td>'+
+  '<td class="num-cell">'+(x.net_margin_pct==null?'—':fmt(x.net_margin_pct)+'%')+'</td>'+
   '<td class="num-cell">'+fmt(x.bvps)+'</td>'+
-  '<td class="left">'+safe(x.report_name||x.report_date||'—')+'</td></tr>').join(''):'<tr><td colspan="12" class="empty">没有匹配的股票</td></tr>';
+  '<td class="left">'+safe(x.report_name||x.report_date||'—')+'</td></tr>').join(''):'<tr><td colspan="14" class="empty">没有匹配的股票</td></tr>';
 }
 function init(){
  renderCards();renderLeaders();
- $('method').textContent='口径说明：'+(data.summary?.valuation_method||'')+'；板块成分股名单与财务指标均来自同花顺；行情来自同花顺 realhead 接口；缺失值显示“—”，不补造。';
+ const m=data.meta||{};
+ $('method').textContent='口径说明：'+(data.summary?.valuation_method||'')+'；净利润及净利润同比均为扣非净利润口径；毛利率为同花顺F10销售毛利率（券商等金融企业财报无营业成本科目，未披露时显示“—”）；板块成分股名单与财务指标均来自同花顺，行情来自同花顺 realhead 接口；历史分位基于每个交易日留存的估值快照（当前 '+m.pe_history_observations+' 个交易日，至少需要 '+m.min_percentile_observations+' 个才计算）；缺失值显示“—”，不补造。';
  $('q').addEventListener('input',renderTable);
  $('sort').addEventListener('change',()=>{const [k,d]=$('sort').value.split('|');sortKey=k;sortDir=d?Number(d):(k==='code'?-1:1);if(k==='pe_dynamic'||k==='pb'){sortDir=1}renderTable();});
  document.querySelectorAll('th[data-key]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.key;if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=(k==='code'||k==='pe_dynamic'||k==='pb')?1:-1}renderTable();}));
@@ -99,7 +109,7 @@ async function load(){
   data=await r.json();init();
  }catch(e){
   $('stamp').textContent='数据加载失败：'+e.message;
-  $('rows').innerHTML='<tr><td colspan="12" class="empty">securities_board.json 读取失败，请确认工作流已成功运行</td></tr>';
+  $('rows').innerHTML='<tr><td colspan="14" class="empty">securities_board.json 读取失败，请确认工作流已成功运行</td></tr>';
  }
 }
 load();

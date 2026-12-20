@@ -26,6 +26,10 @@ TZ = ZoneInfo("Asia/Shanghai")
 BOARD_NAME = "证券"
 BOARD_CATEGORY = "行业板块"
 OUT_FILES = [ROOT / "data" / "securities_board.json", ROOT / "site" / "valuation" / "securities_board.json"]
+HISTORY_FILES = [
+    ROOT / "data" / "securities_board_history.json",
+    ROOT / "site" / "valuation" / "securities_board_history.json",
+]
 CATALOG = ROOT / "site" / "valuation" / "board_universe.json"
 
 
@@ -74,28 +78,73 @@ def main() -> int:
                 quote_errors.append(f"{code}: {type(exc).__name__}: {exc}")
     print(f"[证券板块] 行情获取 {len(quotes)}/{len(constituents)}，失败 {len(quote_errors)}", flush=True)
 
-    # 并发获取同花顺 F10 财务指标
+    # 并发获取同花顺 F10 财务指标（净利润统一使用扣非净利润口径）
     target_report_date = cv.latest_report_date(now)
     target_iso = cv._iso_date(target_report_date)
     snaps: dict[str, dict | None] = {}
     finance_errors: list[str] = []
 
     def _finance(code: str):
-        reports = ths.fetch_financial_reports(code)
-        eligible = [r for r in reports if r.get("date", "") <= target_iso]
-        chosen = eligible[-1] if eligible else reports[-1]
-        return code, {
-            "report_date": chosen.get("date"),
-            "report_name": chosen.get("report_name"),
-            "revenue": chosen.get("revenue"),
-            "revenue_yoy_pct": chosen.get("revenue_yoy_pct"),
-            "net_profit": chosen.get("net_profit"),
-            "net_profit_yoy_pct": chosen.get("net_profit_yoy_pct"),
-            "bvps": chosen.get("bvps"),
-            "deducted_net_profit": chosen.get("deducted_net_profit"),
-            "gross_margin_pct": chosen.get("gross_margin_pct"),
-            "basic_eps": chosen.get("basic_eps"),
+        params = {
+            "code": code,
+            "id": "client_stock_importance",
+            "market": ths.market_for_code(code),
+            "type": "stock",
+            "page": "1",
+            "size": "50",
+            "period": "0",
         }
+        resp = ths.ths_get(
+            ths.FINANCE_API,
+            params=params,
+            headers={"Referer": f"https://basic.10jqka.com.cn/new/{code}/finance.html"},
+            timeout=20,
+            use_cookie=False,
+        )
+        raw_reports = ((resp.json().get("data") or {}).get("data") or [])
+        parsed: list[dict] = []
+        for rep in raw_reports:
+            if not isinstance(rep, dict):
+                continue
+            date = str(rep.get("date") or "").strip()
+            il = rep.get("index_list") or {}
+            if not date or not isinstance(il, dict):
+                continue
+
+            def metric(key: str, field: str = "value"):
+                item = il.get(key)
+                if not isinstance(item, dict):
+                    return None
+                return ths.ths_num(item.get(field))
+
+            deducted_yoy = metric("index_deduct_holder_net_profit", "yoy")
+            deducted_yoy_pct = deducted_yoy * 100 if deducted_yoy is not None else metric("deduct_net_profit_yoy_growth_ratio")
+            parent_yoy = metric("parent_holder_net_profit", "yoy")
+            parent_yoy_pct = parent_yoy * 100 if parent_yoy is not None else metric("calculate_parent_holder_net_profit_yoy_growth_ratio")
+            parsed.append(
+                {
+                    "date": date,
+                    "report_name": rep.get("report_name"),
+                    "revenue": metric("operating_income_total"),
+                    "revenue_yoy_pct": metric("calculate_operating_income_total_yoy_growth_ratio"),
+                    "net_profit": metric("index_deduct_holder_net_profit"),
+                    "net_profit_yoy_pct": deducted_yoy_pct,
+                    "deducted_net_profit": metric("index_deduct_holder_net_profit"),
+                    "parent_net_profit": metric("parent_holder_net_profit"),
+                    "parent_net_profit_yoy_pct": parent_yoy_pct,
+                    "bvps": metric("calc_per_net_assets"),
+                    "gross_margin_pct": metric("sale_gross_margin"),
+                    "net_margin_pct": metric("sale_net_interest_ratio"),
+                    "basic_eps": metric("basic_eps"),
+                }
+            )
+        parsed = [x for x in parsed if x["date"]]
+        if not parsed:
+            raise RuntimeError(f"同花顺财务接口未返回 {code} 的有效报告期数据")
+        parsed.sort(key=lambda x: x["date"])
+        eligible = [r for r in parsed if r["date"] <= target_iso]
+        chosen = eligible[-1] if eligible else parsed[-1]
+        return code, chosen
 
     with ThreadPoolExecutor(max_workers=4) as executor:
         future_map = {executor.submit(_finance, item["code"]): item["code"] for item in constituents}
@@ -111,11 +160,72 @@ def main() -> int:
     row, leader_entry = cv._build_row(
         board, constituents, quotes, snaps, now.isoformat()
     )
-    row.setdefault("pe_percentile_5y", None)
-    row.setdefault("pe_percentile_10y", None)
-    row.setdefault("pb_percentile_5y", None)
-    row.setdefault("pb_percentile_10y", None)
-    row["divergence"] = "历史样本不足，暂不判断"
+    row["valuation_method"] = (
+        str(row.get("valuation_method") or "")
+        + "；净利润及同比为扣非净利润口径"
+    ).strip("；")
+
+    # 板块估值历史快照与分位：每个交易日留存一条，有效样本达到门槛后才计算分位。
+    today = now.strftime("%Y-%m-%d")
+    board_key = f'{board["category"]}:{board["name"]}'
+    history_path = ROOT / "data" / "securities_board_history.json"
+    try:
+        history = json.loads(history_path.read_text("utf-8"))
+        if not isinstance(history, dict) or not isinstance(history.get("boards"), dict):
+            history = {"boards": {}}
+    except Exception:
+        history = {"boards": {}}
+    board_points = history["boards"].setdefault(board_key, [])
+    snapshot = {
+        "date": today,
+        "pe_ttm": row.get("pe_dynamic_median"),
+        "pb": row.get("pb_median"),
+        "profit_yoy_median_pct": row.get("profit_yoy_median_pct"),
+        "revenue_yoy_median_pct": row.get("revenue_yoy_median_pct"),
+    }
+    existing_point = next((p for p in board_points if p.get("date") == today), None)
+    if existing_point is not None:
+        existing_point.update(snapshot)
+    else:
+        board_points.append(snapshot)
+    cutoff_10y = f"{int(today[:4]) - 10:04d}-{today[5:]}"
+    board_points[:] = [p for p in board_points if str(p.get("date", "")) >= cutoff_10y]
+    board_points.sort(key=lambda p: str(p.get("date", "")))
+
+    row["pe_percentile_5y"] = cv.compute_percentile(row["pe_dynamic_median"], board_points, "pe_ttm", 5, today)
+    row["pe_percentile_10y"] = cv.compute_percentile(row["pe_dynamic_median"], board_points, "pe_ttm", 10, today)
+    row["pb_percentile_5y"] = cv.compute_percentile(row["pb_median"], board_points, "pb", 5, today)
+    row["pb_percentile_10y"] = cv.compute_percentile(row["pb_median"], board_points, "pb", 10, today)
+    if row["pe_percentile_5y"] is None and row["pb_percentile_5y"] is None:
+        row["divergence"] = f"历史样本不足（{len(board_points)}/{cv.MIN_PERCENTILE_OBSERVATIONS} 个交易日），暂不判断"
+    elif row["pe_percentile_5y"] is not None and row["profit_yoy_median_pct"] is not None:
+        p5 = row["pe_percentile_5y"]
+        profit = row["profit_yoy_median_pct"]
+        if p5 <= 20 and profit < 0:
+            row["divergence"] = "低估值但盈利同比为负：警惕价值陷阱"
+        elif p5 >= 80 and profit < 0:
+            row["divergence"] = "高估值且盈利同比为负：估值/盈利双重压力"
+        elif p5 <= 30 and profit > 0:
+            row["divergence"] = "估值偏低且盈利增长：重点观察"
+        else:
+            row["divergence"] = "估值与盈利信号暂未触发"
+    else:
+        row["divergence"] = "历史样本或盈利数据不足，暂不判断"
+
+    history["meta"] = {
+        "generated_at": now.isoformat(),
+        "source": "同花顺",
+        "board": board["name"],
+        "code": board["code"],
+        "observations": len(board_points),
+        "min_observations": cv.MIN_PERCENTILE_OBSERVATIONS,
+        "first_date": board_points[0]["date"] if board_points else None,
+        "last_date": board_points[-1]["date"] if board_points else None,
+        "note": "每个交易日留存一条同花顺板块估值快照；有效样本不足20个交易日时历史分位为空，不伪造历史。",
+    }
+    for path in HISTORY_FILES:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(history, ensure_ascii=False, indent=2), "utf-8")
 
     stock_details = []
     for item in constituents:
@@ -142,9 +252,14 @@ def main() -> int:
                 if snap.get("net_profit") is not None
                 else None,
                 "net_profit_yoy_pct": snap.get("net_profit_yoy_pct"),
+                "parent_net_profit_100m": round(snap["parent_net_profit"] / 1e8, 2)
+                if snap.get("parent_net_profit") is not None
+                else None,
+                "parent_net_profit_yoy_pct": snap.get("parent_net_profit_yoy_pct"),
                 "bvps": snap.get("bvps"),
                 "deducted_net_profit": snap.get("deducted_net_profit"),
                 "gross_margin_pct": snap.get("gross_margin_pct"),
+                "net_margin_pct": snap.get("net_margin_pct"),
             }
         )
 
@@ -161,6 +276,12 @@ def main() -> int:
             "constituents_updated_at": now.isoformat(),
             "quote_errors": quote_errors,
             "finance_errors": finance_errors,
+            "net_profit_basis": "扣非净利润（扣除非经常性损益后的归母净利润）",
+            "gross_margin_note": "同花顺F10销售毛利率；券商等金融企业财报无营业成本，未披露时为—",
+            "pe_history_observations": len(board_points),
+            "min_percentile_observations": cv.MIN_PERCENTILE_OBSERVATIONS,
+            "pe_history_first_date": board_points[0]["date"] if board_points else None,
+            "pe_history_last_date": board_points[-1]["date"] if board_points else None,
         },
         "summary": {
             k: row.get(k)
@@ -178,6 +299,10 @@ def main() -> int:
                 "sector_net_profit_100m",
                 "revenue_financial_coverage",
                 "profit_financial_coverage",
+                "pe_percentile_5y",
+                "pe_percentile_10y",
+                "pb_percentile_5y",
+                "pb_percentile_10y",
                 "valuation_method",
                 "source",
                 "divergence",
@@ -202,10 +327,10 @@ def main() -> int:
             main_data = json.loads(main_valuation_path.read_text("utf-8"))
             if isinstance(main_data, dict) and isinstance(main_data.get("rows"), list):
                 merged_row = dict(row)
-                merged_row["pe_percentile_5y"] = None
-                merged_row["pe_percentile_10y"] = None
-                merged_row["pb_percentile_5y"] = None
-                merged_row["pb_percentile_10y"] = None
+                merged_row.setdefault("pe_percentile_5y", None)
+                merged_row.setdefault("pe_percentile_10y", None)
+                merged_row.setdefault("pb_percentile_5y", None)
+                merged_row.setdefault("pb_percentile_10y", None)
                 replaced = False
                 for idx, existing in enumerate(main_data["rows"]):
                     if (
