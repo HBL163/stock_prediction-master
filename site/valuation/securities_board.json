@@ -4,11 +4,11 @@
     "code": "881157",
     "category": "行业板块",
     "data_date": "2026-12-20",
-    "generated_at": "2026-12-20T14:45:13.504442+08:00",
+    "generated_at": "2026-12-20T15:11:59.788951+08:00",
     "source": "同花顺",
     "source_policy": "全部数据与板块名称来自同花顺",
     "earnings_report_period": "20260930",
-    "constituents_updated_at": "2026-12-20T14:45:13.504442+08:00",
+    "constituents_updated_at": "2026-12-20T15:11:59.788951+08:00",
     "quote_errors": [],
     "finance_errors": [],
     "net_profit_basis": "扣非净利润（扣除非经常性损益后的归母净利润）",
@@ -771,6 +771,19 @@
       "source": "同花顺"
     }
   ],
+  "reference_valuation": {
+    "source": "蛋卷基金（雪球）指数估值",
+    "index_name": "证券公司",
+    "index_code": "SZ399975",
+    "date": "12-18",
+    "pe": 11.6775,
+    "pb": 1.0849,
+    "pe_percentile_pct": 0.36,
+    "pb_percentile_pct": 0.6,
+    "eva_type": "low",
+    "url": "https://danjuanfunds.com/djapi/index_eva/detail/SZ399975",
+    "note": "第三方参考口径：蛋卷基金“证券公司”指数（SZ399975，中证全指证券公司指数），与同花顺证券行业板块（881157）成分和指数编制不同；百分位为蛋卷基金按其历史数据计算。"
+  },
   "constituents": [
     {
       "code": "600030",
