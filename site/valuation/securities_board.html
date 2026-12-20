@@ -20,7 +20,7 @@ main{max-width:1500px;margin:auto;padding:28px 22px 60px}
 <header class="top"><div><div class="eyebrow">A-SHARE SECTOR · THS DATA</div><h1>证券板块估值</h1><div class="sub">同花顺行业板块 881157 · <a href="./index.html">返回全行业估值</a></div></div><div class="stamp" id="stamp">正在读取数据…</div></header>
 <section class="cards" id="cards"></section>
 <section class="panel" id="refPanel" style="display:none;margin-top:0;margin-bottom:14px">
-<div class="panel-head"><h2>第三方参考估值分位（蛋卷基金）</h2><span class="muted" id="refSub"></span></div>
+<div class="panel-head"><h2 id="refTitle">参考估值分位</h2><span class="muted" id="refSub"></span></div>
 <div class="detail-grid" id="refCards"></div>
 <div class="status" id="refNote"></div>
 </section>
@@ -47,7 +47,8 @@ function renderCards(){
  const m=data.meta||{},s=data.summary||{};
  $('stamp').textContent='数据更新 '+(m.data_date||'—')+' · 来源 '+(m.source||'—');
  const obs=m.pe_history_observations??0,minObs=m.min_percentile_observations??20;
- const pNote=v=>v==null?('历史快照 '+obs+'/'+minObs+' 个交易日'):('基于 '+obs+' 个交易日快照');
+ const off=data.ths_official_valuation;
+ const pNote=v=>off?('同花顺问财 · '+(off.date||'')):(v==null?('历史快照 '+obs+'/'+minObs+' 个交易日'):('基于 '+obs+' 个交易日快照'));
  const pVal=v=>v==null?'样本不足':pct(v);
  const cards=[
   ['成分股',s.constituents,'只'],
@@ -99,9 +100,29 @@ function renderTable(){
   '<td class="left">'+safe(x.report_name||x.report_date||'—')+'</td></tr>').join(''):'<tr><td colspan="14" class="empty">没有匹配的股票</td></tr>';
 }
 function renderReference(){
+ const off=data.ths_official_valuation;
+ if(off){
+  $('refPanel').style.display='';
+  $('refTitle').textContent='同花顺行业指数估值分位（问财）';
+  $('refSub').textContent=(off.index_name||'证券')+' · '+(off.index_code||'')+' · 数据日期 '+(off.date||'—');
+  const cells=[
+   ['PE(TTM)',fmt(off.pe_ttm,4)],
+   ['PB',fmt(off.pb,4)],
+   ['PE 3年分位',pct(off.pe_percentile_3y_pct)],
+   ['PE 5年分位',pct(off.pe_percentile_5y_pct)],
+   ['PE 10年分位',pct(off.pe_percentile_10y_pct)],
+   ['PB 3年分位',pct(off.pb_percentile_3y_pct)],
+   ['PB 5年分位',pct(off.pb_percentile_5y_pct)],
+   ['PB 10年分位',pct(off.pb_percentile_10y_pct)]
+  ];
+  $('refCards').innerHTML=cells.map(x=>'<div class="dcell"><span>'+safe(x[0])+'</span><b>'+safe(x[1])+'</b></div>').join('');
+  $('refNote').textContent=off.note||'';
+  return;
+ }
  const r=data.reference_valuation;
  if(!r||!r.index_code){$('refPanel').style.display='none';return}
  $('refPanel').style.display='';
+ $('refTitle').textContent='第三方参考估值分位（蛋卷基金）';
  $('refSub').textContent=(r.index_name||'证券公司')+' · '+(r.index_code||'')+' · 数据日期 '+(r.date||'—');
  const evaMap={low:'低估',mid:'合理',high:'高估'};
  const cells=[

@@ -10,6 +10,8 @@
 from __future__ import annotations
 
 import json
+import os
+import secrets
 import statistics
 import sys
 import time
@@ -174,6 +176,113 @@ def _fetch_reference_valuation() -> dict | None:
     except Exception as exc:
         print(f"[证券板块] 获取蛋卷参考估值失败（不影响同花顺主数据）: {type(exc).__name__}: {exc}", flush=True)
         return None
+
+
+IWENCAI_QUERY_URL = "https://openapi.iwencai.com/v1/query2data"
+IWENCAI_SECTOR_SKILL = "hithink-sector-selector"
+
+
+def _iwencai_api_key() -> str | None:
+    key = (os.environ.get("IWENCAI_API_KEY") or "").strip()
+    if key:
+        return key
+    for path in (Path.home() / ".config" / "iwencai_api_key", ROOT / ".iwencai_api_key"):
+        try:
+            if path.exists():
+                value = path.read_text("utf-8").strip()
+                if value:
+                    return value
+        except Exception:
+            pass
+    return None
+
+
+def _query_iwencai_sector(query: str) -> dict | None:
+    key = _iwencai_api_key()
+    if not key:
+        return None
+    payload = {"query": query, "page": "1", "limit": "10", "is_cache": "1", "expand_index": "true"}
+    headers = {
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json",
+        "X-Claw-Call-Type": "normal",
+        "X-Claw-Skill-Id": IWENCAI_SECTOR_SKILL,
+        "X-Claw-Skill-Version": "1.0.0",
+        "X-Claw-Trace-Id": secrets.token_hex(32),
+    }
+    resp = requests.post(IWENCAI_QUERY_URL, headers=headers, json=payload, timeout=30)
+    if resp.status_code in (401, 403):
+        raise RuntimeError(f"同花顺问财 OpenAPI 鉴权失败 HTTP {resp.status_code}")
+    resp.raise_for_status()
+    return resp.json()
+
+
+def _fetch_ths_official_valuation(board_code: str = "881157") -> dict | None:
+    """通过同花顺问财官方 OpenAPI（hithink-sector-selector skill）获取行业指数估值分位。"""
+    if not _iwencai_api_key():
+        print("[证券板块] 未配置 IWENCAI_API_KEY，跳过同花顺问财官方估值分位", flush=True)
+        return None
+    result: dict = {
+        "source": "同花顺问财 OpenAPI（hithink-sector-selector）",
+        "index_code": f"{board_code}.TI",
+        "index_name": "证券",
+        "date": None,
+        "pe_ttm": None,
+        "pb": None,
+        "pe_percentile_3y_pct": None,
+        "pe_percentile_5y_pct": None,
+        "pe_percentile_10y_pct": None,
+        "pb_percentile_3y_pct": None,
+        "pb_percentile_5y_pct": None,
+        "pb_percentile_10y_pct": None,
+        "note": (
+            "同花顺行业指数口径（881157.TI，即同花顺证券行业指数）；分位由同花顺问财按对应统计窗口的历史交易日计算，"
+            "与成分股中位数口径不同。"
+        ),
+    }
+    windows = [("", "3y"), ("近5年", "5y"), ("近10年", "10y")]
+    metrics = [("市盈率", "pe"), ("市净率", "pb")]
+    for metric_cn, metric_key in metrics:
+        for window_cn, window_key in windows:
+            query = f"证券行业 {window_cn}{metric_cn}分位点".replace("  ", " ")
+            try:
+                data = _query_iwencai_sector(query)
+                rows = data.get("datas") if isinstance(data, dict) else None
+                row = None
+                for item in rows or []:
+                    if str(item.get("指数代码", "")).startswith(str(board_code)):
+                        row = item
+                        break
+                if row is None and rows:
+                    row = rows[0]
+                if not row:
+                    continue
+                for k, v in row.items():
+                    if k.startswith(f"{metric_cn}分位点") and isinstance(v, (int, float)):
+                        result[f"{metric_key}_percentile_{window_key}_pct"] = round(float(v) * 100, 2)
+                        if "[" in k and "]" in k:
+                            raw_date = k[k.find("[") + 1 : k.find("]")]
+                            if len(raw_date) == 8 and raw_date.isdigit():
+                                result["date"] = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}"
+                    elif metric_key == "pe" and k.startswith("市盈率(pe,ttm)") and isinstance(v, (int, float)):
+                        result["pe_ttm"] = round(float(v), 4)
+                    elif metric_key == "pb" and k.startswith("市净率") and "分位" not in k and isinstance(v, (int, float)):
+                        result["pb"] = round(float(v), 4)
+            except Exception as exc:
+                print(f"[证券板块] 同花顺问财查询失败 {query}: {type(exc).__name__}: {exc}", flush=True)
+    if all(
+        result.get(k) is None
+        for k in (
+            "pe_percentile_3y_pct",
+            "pe_percentile_5y_pct",
+            "pe_percentile_10y_pct",
+            "pb_percentile_3y_pct",
+            "pb_percentile_5y_pct",
+            "pb_percentile_10y_pct",
+        )
+    ):
+        return None
+    return result
 
 
 def main() -> int:
@@ -509,6 +618,39 @@ def main() -> int:
             }
         )
 
+    official_valuation = _fetch_ths_official_valuation(board["code"])
+    if official_valuation:
+        print(
+            "[证券板块] 同花顺官方分位：PE 5年 %s%%，PE 10年 %s%%，PB 5年 %s%%，PB 10年 %s%%"
+            % (
+                official_valuation.get("pe_percentile_5y_pct"),
+                official_valuation.get("pe_percentile_10y_pct"),
+                official_valuation.get("pb_percentile_5y_pct"),
+                official_valuation.get("pb_percentile_10y_pct"),
+            ),
+            flush=True,
+        )
+        # 页面/主估值表优先展示同花顺官方指数口径分位
+        if official_valuation.get("pe_percentile_5y_pct") is not None:
+            row["pe_percentile_5y"] = official_valuation["pe_percentile_5y_pct"]
+        if official_valuation.get("pe_percentile_10y_pct") is not None:
+            row["pe_percentile_10y"] = official_valuation["pe_percentile_10y_pct"]
+        if official_valuation.get("pb_percentile_5y_pct") is not None:
+            row["pb_percentile_5y"] = official_valuation["pb_percentile_5y_pct"]
+        if official_valuation.get("pb_percentile_10y_pct") is not None:
+            row["pb_percentile_10y"] = official_valuation["pb_percentile_10y_pct"]
+        p5 = row.get("pe_percentile_5y") if row.get("pe_percentile_5y") is not None else row.get("pb_percentile_5y")
+        profit = row.get("profit_yoy_median_pct")
+        if p5 is not None and profit is not None:
+            if p5 <= 20 and profit < 0:
+                row["divergence"] = "低估值但盈利同比为负：警惕价值陷阱"
+            elif p5 >= 80 and profit < 0:
+                row["divergence"] = "高估值且盈利同比为负：估值/盈利双重压力"
+            elif p5 <= 30 and profit > 0:
+                row["divergence"] = "估值偏低且盈利增长：重点观察"
+            else:
+                row["divergence"] = "估值与盈利信号暂未触发"
+
     reference_valuation = _fetch_reference_valuation()
     if reference_valuation:
         print(
@@ -566,6 +708,7 @@ def main() -> int:
         "leaders_by_financial": row.get("leader_stocks", []),
         "leaders_by_float_market_cap": leader_entry.get("leaders", []),
         "index_history": index_points,
+        "ths_official_valuation": official_valuation,
         "reference_valuation": reference_valuation,
         "constituents": sorted(
             stock_details,
