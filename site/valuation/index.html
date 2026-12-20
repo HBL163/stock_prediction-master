@@ -32,6 +32,12 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <div class="chart-actions"><button data-metric="index_close" class="active">指数点位</button><button data-metric="pe_ttm">PE-TTM 与分位</button><button data-metric="pb">PB 与分位</button></div>
 <div class="chart-box"><canvas id="chart" width="900" height="460"></canvas></div><div class="status" id="chartInfo">历史数据仅展示真实采集值，不补造缺失点</div>
 </section></div>
+<section class="panel" id="channelPanel" style="margin-top:14px">
+<div class="panel-head"><div><h2 id="channelTitle">估值通道</h2><div class="muted" id="channelSub">选择左侧板块查看估值通道</div></div>
+<div class="chart-actions" id="channelTabs"><button data-channel="pe" class="active">市盈率</button><button data-channel="pb">市净率</button><select id="channelRange"><option value="1" selected>1年</option><option value="3">3年</option><option value="5">5年</option><option value="10">10年</option></select></div></div>
+<div class="chart-box" style="height:420px"><canvas id="channelChart" width="900" height="420"></canvas></div>
+<div class="status" id="channelInfo">历史数据仅展示真实采集值，不补造缺失点</div>
+</section>
 <section class="panel" id="detailPanel" style="margin-top:14px">
 <div class="panel-head"><div><h2 id="detailTitle">板块详情</h2><div class="muted" id="detailSub">选择左侧板块查看估值、盈利与龙头股</div></div></div>
 <div id="detailBody"><div class="empty">选择左侧板块查看详情</div></div>
@@ -39,7 +45,7 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <div class="note" id="method">口径说明：全部板块与数据来自同花顺。龙头股取同花顺板块成分股当前流通市值前5名（当前快照，不代表历史时点成分）；财务指标缺失时显示“暂无数据”，不以估值或股价推算。</div>
 </main>
 <script>
-const $=id=>document.getElementById(id);let valuation=null,leaders=null,history=null,catalog=null,indexHistory=null,thsHistory=null,selected=null,selectedCategory=null,selectedDailyPoints=[],selectedMonthlyPoints=[],valuationHistory=null,selectedValuationPoints=[],metric='index_close';
+const $=id=>document.getElementById(id);let valuation=null,leaders=null,history=null,catalog=null,indexHistory=null,thsHistory=null,selected=null,selectedCategory=null,selectedDailyPoints=[],selectedMonthlyPoints=[],valuationHistory=null,selectedValuationPoints=[],metric='index_close',channelMetric='pe',channelRange=1;
 const fmt=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(n);
 const pct=v=>v==null?'—':fmt(v,1)+'%';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -88,6 +94,7 @@ function select(name,category,source,code){
  if(vp.length)parts.push('估值快照 '+vp.length+' 个交易日（'+vp[0].date+' 至 '+vp[vp.length-1].date+'）');
  $('chartSub').textContent=parts.length?parts.join(' · '):'该板块尚无历史数据；指数日线按批次轮转采集，估值快照每日累积。';
  renderDetail(name,category,source,code);
+ renderChannel(name,category);
  drawSelected();
 }
 function renderDetail(name,category,source,code){
@@ -128,6 +135,47 @@ function renderDetail(name,category,source,code){
  const vhp=(valuationHistory?.boards?.[category+':'+name]||[]);
  if(vhp.length)html+='<div class="status">同花顺估值历史快照：'+vhp.length+' 个交易日（'+safe(vhp[0].date)+' 至 '+safe(vhp[vhp.length-1].date)+'，由本工作流每日累积）</div>';
  $('detailBody').innerHTML=html;
+}
+function renderChannel(name,category){
+ const canvas=$('channelChart'),ctx=canvas.getContext('2d');
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ const key=channelMetric==='pe'?'pe_ttm':'pb';
+ const label=channelMetric==='pe'?'市盈率':'市净率';
+ const all=(valuationHistory?.boards?.[category+':'+name]||[])
+  .filter(p=>Number.isFinite(Number(p.index_close))&&Number.isFinite(Number(p[key]))&&Number(p[key])>0)
+  .slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ $('channelSub').textContent=name+' · '+category+' · '+label+'估值通道';
+ if(!all.length){$('channelInfo').textContent='该板块暂无指数点位/估值历史序列';ctx.fillStyle='#91a4bd';ctx.font='17px sans-serif';ctx.fillText('暂无估值通道数据',28,55);return}
+ const endDate=all[all.length-1].date;
+ const cutoff=new Date(endDate+'T00:00:00');cutoff.setFullYear(cutoff.getFullYear()-channelRange);
+ const cutoffStr=cutoff.toISOString().slice(0,10);
+ const win=all.filter(p=>String(p.date)>=cutoffStr);
+ if(win.length<20){$('channelInfo').textContent='当前窗口样本不足20个交易日';ctx.fillStyle='#91a4bd';ctx.font='17px sans-serif';ctx.fillText('样本不足',28,55);return}
+ const vals=win.map(p=>Number(p[key])).sort((a,b)=>a-b);
+ const quant=q=>{const idx=(vals.length-1)*q/100,i=Math.floor(idx),f=idx-i;return vals[i]*(1-f)+vals[Math.min(i+1,vals.length-1)]*f};
+ const bandPcts=[20,35,50,65,80];
+ const bands=bandPcts.map(q=>({q,mult:quant(q)}));
+ const points=win.map(p=>{const close=Number(p.index_close),m=Number(p[key]),unit=m>0?close/m:null;return {d:p.date,close,bands:bands.map(b=>unit!=null?b.mult*unit:null)}}).filter(x=>Number.isFinite(x.close));
+ drawChannel(ctx,points,bands,label);
+ $('channelSub').textContent=name+' · '+category+' · '+label+'估值通道（近'+channelRange+'年，20/35/50/65/80分位带）';
+ $('channelInfo').textContent='窗口：'+win[0].date+' 至 '+endDate+'（'+points.length+' 个交易日） · 最新'+label+'倍数带：'+bands.map(b=>fmt(b.mult,2)+'x').join(' / ');
+}
+function drawChannel(ctx,points,bands,label){
+ const w=ctx.canvas.width,h=ctx.canvas.height;ctx.clearRect(0,0,w,h);
+ const allVals=[...points.map(p=>p.close),...points.flatMap(p=>p.bands.filter(v=>v!=null))].filter(v=>Number.isFinite(v));
+ let lo=Math.min(...allVals),hi=Math.max(...allVals);if(lo===hi){lo-=1;hi+=1}
+ const pad=(hi-lo)*0.06;lo-=pad;hi+=pad;
+ const L=68,R=24,T=44,B=40;ctx.font='12px sans-serif';
+ for(let i=0;i<5;i++){let y=T+(h-T-B)*i/4;ctx.strokeStyle='#263852';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillStyle='#91a4bd';ctx.textAlign='right';ctx.fillText((hi-(hi-lo)*i/4).toFixed(0),L-7,y+4)}
+ ctx.textAlign='left';
+ const colors=['#f2bd68','#c792ea','#49c99a','#5ad1c8','#e8eef7'];
+ let lx=L;
+ ctx.fillStyle='#67c7e8';ctx.fillRect(lx,10,18,2);ctx.fillText('收盘价',lx+22,15);lx+=78;
+ bands.forEach((b,i)=>{const c=colors[i%colors.length];ctx.fillStyle=c;ctx.fillRect(lx,10,18,2);ctx.fillText(fmt(b.mult)+'x',lx+22,15);lx+=72});
+ const xAt=i=>L+(w-L-R)*i/Math.max(1,points.length-1);
+ bands.forEach((b,bi)=>{let started=false;ctx.beginPath();ctx.strokeStyle=colors[bi%colors.length];ctx.lineWidth=1.4;points.forEach((p,i)=>{const v=p.bands[bi];if(v==null||!Number.isFinite(v))return;const x=xAt(i),y=T+(h-T-B)*(hi-v)/(hi-lo);if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y)});ctx.stroke()});
+ ctx.beginPath();ctx.strokeStyle='#67c7e8';ctx.lineWidth=2;points.forEach((p,i)=>{const x=xAt(i),y=T+(h-T-B)*(hi-p.close)/(hi-lo);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ drawTimeAxis(ctx,w,h,L,R,T,B,points);
 }
 function drawSelected(){
  let points=[];
@@ -205,6 +253,8 @@ function draw(points){
  else{$('chartInfo').textContent='有效历史点：'+a.length+' · 最新值：'+fmt(a[a.length-1].v)}
 }
 document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;document.querySelectorAll('[data-metric]').forEach(x=>x.classList.toggle('active',x===b));if(selected){drawSelected()}});
+document.querySelectorAll('#channelTabs [data-channel]').forEach(b=>b.onclick=()=>{channelMetric=b.dataset.channel;document.querySelectorAll('#channelTabs [data-channel]').forEach(x=>x.classList.toggle('active',x===b));if(selected){renderChannel(selected,selectedCategory)}});
+$('channelRange').addEventListener('change',()=>{channelRange=Number($('channelRange').value)||1;if(selected){renderChannel(selected,selectedCategory)}});
 ['search','category','sort'].forEach(id=>$(id).addEventListener('input',render));
 async function load(){try{let [v,l,c,th]=await Promise.all(['valuation.json','leader_financial_history.json','board_universe.json','ths_board_history.json'].map(f=>fetch('./'+f).then(r=>{if(!r.ok)throw Error(f+' HTTP '+r.status);return r.json()})));let vh={boards:{}};try{let r=await fetch('./valuation_history.json');if(r.ok)vh=await r.json()}catch(e){}valuation=v;leaders=l;catalog=c;thsHistory=th;valuationHistory=vh;history={boards:{}};indexHistory={boards:{}};let uniq=new Set();Object.values(l.boards||{}).forEach(b=>(b.leaders||[]).forEach(x=>uniq.add(x.code)));$('mBoards').textContent=(c.boards||[]).length;$('mLeaders').textContent=uniq.size;$('mCheap').textContent=(v.rows||[]).filter(r=>r.pe_dynamic_median!=null||r.pb_median!=null).length;$('mHistory').textContent=new Set([...Object.values(th.boards||{}).filter(x=>(x.points||[]).length).map(x=>x.name),...Object.keys(vh.boards||{}).filter(k=>(vh.boards[k]||[]).length).map(k=>k.split(':').slice(1).join(':'))]).size;$('stamp').textContent='数据更新 '+(v.meta?.data_date||'—')+' · 板块目录 '+(c.meta?.generated_at||'').slice(0,10);$('method').textContent='口径说明：'+(l.meta?.selection||'同花顺板块成分股按流通市值排序。')+' 估值来源：'+(v.meta?.source||'')+'；财务指标缺失时留空，不作推算。';render()}catch(e){$('stamp').textContent='数据加载失败：'+e.message;$('rows').innerHTML='<tr><td colspan="7" class="empty">数据文件读取失败，请检查 Actions 是否已生成 valuation.json、leader_financial_history.json、board_universe.json 和 ths_board_history.json</td></tr>'}}
 load();
