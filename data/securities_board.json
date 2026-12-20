@@ -4,11 +4,11 @@
     "code": "881157",
     "category": "行业板块",
     "data_date": "2026-12-20",
-    "generated_at": "2026-12-20T16:01:55.146332+08:00",
+    "generated_at": "2026-12-20T16:08:29.751547+08:00",
     "source": "同花顺",
     "source_policy": "全部数据与板块名称来自同花顺",
     "earnings_report_period": "20260930",
-    "constituents_updated_at": "2026-12-20T16:01:55.146332+08:00",
+    "constituents_updated_at": "2026-12-20T16:08:29.751547+08:00",
     "quote_errors": [],
     "finance_errors": [],
     "net_profit_basis": "扣非净利润（扣除非经常性损益后的归母净利润）",
@@ -787,7 +787,8 @@
     "pb_percentile_3y_pct": null,
     "pb_percentile_5y_pct": null,
     "pb_percentile_10y_pct": null,
-    "note": "同花顺行业指数口径（881157.TI，即同花顺证券行业指数）；分位由同花顺问财按对应统计窗口的历史交易日计算，与成分股中位数口径不同。"
+    "note": "同花顺行业指数口径（881157.TI，即同花顺证券行业指数）；分位由同花顺问财按对应统计窗口的历史交易日计算，与成分股中位数口径不同。",
+    "cached_fallback": true
   },
   "reference_valuation": {
     "source": "蛋卷基金（雪球）指数估值",
