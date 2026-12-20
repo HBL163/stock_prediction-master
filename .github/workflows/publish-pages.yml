@@ -1,0 +1,37 @@
+name: 发布静态站点（仅数据更新）
+
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: 上传完整站点
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: 发布 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
