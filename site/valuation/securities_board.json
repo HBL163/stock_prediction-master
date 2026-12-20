@@ -4,11 +4,11 @@
     "code": "881157",
     "category": "行业板块",
     "data_date": "2026-12-20",
-    "generated_at": "2026-12-20T15:32:13.703110+08:00",
+    "generated_at": "2026-12-20T15:37:27.466146+08:00",
     "source": "同花顺",
     "source_policy": "全部数据与板块名称来自同花顺",
     "earnings_report_period": "20260930",
-    "constituents_updated_at": "2026-12-20T15:32:13.703110+08:00",
+    "constituents_updated_at": "2026-12-20T15:37:27.466146+08:00",
     "quote_errors": [],
     "finance_errors": [],
     "net_profit_basis": "扣非净利润（扣除非经常性损益后的归母净利润）",
@@ -17,7 +17,10 @@
     "min_percentile_observations": 20,
     "pe_history_first_date": "2026-12-20",
     "pe_history_last_date": "2026-12-20",
-    "index_history_points": 59
+    "index_history_points": 59,
+    "valuation_history_points": 2449,
+    "valuation_history_start": "2016-12-19",
+    "valuation_history_end": "2026-12-18"
   },
   "summary": {
     "collection_status": "success",
