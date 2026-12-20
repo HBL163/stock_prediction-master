@@ -30,6 +30,11 @@ jobs:
       PYTHONUNBUFFERED: "1"
       THS_MAX_WORKERS: "4"
       THS_MIN_INTERVAL: "0.5"
+      THS_QUOTE_WORKERS: "4"
+      THS_QUOTE_MIN_INTERVAL: "0.18"
+      THS_BOARD_CACHE_TTL_DAYS: "14"
+      THS_INDUSTRY_REFRESH_LIMIT: "45"
+      THS_CONCEPT_REFRESH_LIMIT: "400"
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4

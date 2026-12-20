@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import json
 import os
 import random
 import re
@@ -122,6 +123,10 @@ class ThsCircuitOpenError(RuntimeError):
     """连续多次请求失败，熔断本轮采集，避免继续无效请求或发布残缺数据。"""
 
 
+class ThsCaptchaError(RuntimeError):
+    """同花顺返回访问验证页面（401/403）；立即停止该页面采集，不重试、不绕过验证。"""
+
+
 def reset_circuit() -> None:
     """重置熔断状态（测试或手动重试时使用）。"""
     global _CONSECUTIVE_FAILURES, _CIRCUIT_OPEN
@@ -184,20 +189,10 @@ def ths_get(
                 req_headers.setdefault("Cookie", f"v={cookie}")
         try:
             resp = requests.get(url, params=params, headers=req_headers, timeout=timeout)
-            if resp.status_code in (401, 403) and attempt < retries - 1:
-                _refresh_cookie(cookie)
-                last_error = ThsTransientError(f"HTTP {resp.status_code}（已刷新 cookie 重试）")
-                retry_after = ths_num(resp.headers.get("Retry-After"))
-                delay = max(retry_after or 0, (4, 10, 20)[min(attempt, 2)]) + random.uniform(0.2, 1.0)
-                print(
-                    f"[同花顺限流/鉴权] HTTP {resp.status_code} {url}，{delay:.1f}s 后刷新 cookie 重试",
-                    flush=True,
-                )
-                time.sleep(delay)
-                continue
-            if resp.status_code == 429 or resp.status_code >= 500:
-                raise ThsTransientError(f"HTTP {resp.status_code}")
             if resp.status_code in (401, 403):
+                # 同花顺返回滑动验证/访问限制页面：立即停止，不做任何绕过或高频重试。
+                raise ThsCaptchaError(f"HTTP {resp.status_code}（同花顺访问验证）")
+            if resp.status_code == 429 or resp.status_code >= 500:
                 raise ThsTransientError(f"HTTP {resp.status_code}")
             resp.raise_for_status()
             _record_success()
@@ -208,7 +203,7 @@ def ths_get(
             transient = isinstance(exc, ThsTransientError) or any(
                 k in msg
                 for k in (
-                    "429", "too many requests", "401", "403", "502", "503", "504",
+                    "429", "too many requests", "502", "503", "504",
                     "timeout", "timed out", "connection reset", "remote end closed",
                 )
             )
@@ -463,3 +458,95 @@ def fetch_financial_reports(code: str) -> list[dict[str, Any]]:
     if not points:
         raise RuntimeError(f"同花顺财务接口未返回 {code} 的有效报告期数据")
     return points
+
+# ---------------------------------------------------------------------------
+# 同花顺实时行情接口（d.10jqka.com.cn）：按股票代码获取现价、动态PE、PB、流通市值。
+# 用于每日估值刷新，避免每天重复访问板块详情页触发同花顺访问验证。
+# ---------------------------------------------------------------------------
+QUOTE_MIN_INTERVAL = float(os.environ.get("THS_QUOTE_MIN_INTERVAL", "0.18"))
+_QUOTE_LOCK = threading.Lock()
+_LAST_QUOTE_TS = 0.0
+
+
+def _quote_throttle() -> None:
+    global _LAST_QUOTE_TS
+    with _QUOTE_LOCK:
+        wait = QUOTE_MIN_INTERVAL - (time.monotonic() - _LAST_QUOTE_TS)
+        if wait > 0:
+            time.sleep(wait + random.uniform(0, 0.03))
+        _LAST_QUOTE_TS = time.monotonic()
+
+
+def market_id_for_code(code: str) -> int:
+    """同花顺 realhead 接口市场编号：沪市 17，深市/北交所 33。"""
+    c = str(code or "").strip().zfill(6)
+    if c.startswith(("4", "8")) or c.startswith("92"):
+        return 33
+    if c.startswith(("6", "9")):
+        return 17
+    return 33
+
+
+def parse_quote_js(text: str) -> dict[str, Any]:
+    """解析同花顺 realhead last.js 响应。"""
+    start = text.find("(")
+    end = text.rfind(")")
+    if start < 0 or end <= start:
+        raise ValueError("同花顺行情响应格式异常")
+    payload = json.loads(text[start + 1 : end])
+    items = payload.get("items") or {}
+    if not isinstance(items, dict):
+        raise ValueError("同花顺行情响应缺少 items")
+    raw_code = str(items.get("5") or "").strip()
+    code = re.sub(r"\D", "", raw_code).zfill(6) if raw_code else ""
+    return {
+        "code": code,
+        "name": items.get("name"),
+        "price": ths_num(items.get("10")),
+        "change_pct": ths_num(items.get("199112")),
+        "pe_dynamic": ths_num(items.get("2942")),
+        "pb": ths_num(items.get("1149395")),
+        "float_market_cap": ths_num(items.get("3475914")),
+        "total_market_cap": ths_num(items.get("3541450")),
+    }
+
+
+def fetch_quote(code: str, retries: int = 4) -> dict[str, Any]:
+    """获取单只股票同花顺实时行情；502/504/超时做有限退避重试。"""
+    code = str(code).strip().zfill(6)
+    url = f"https://d.10jqka.com.cn/v6/realhead/{market_id_for_code(code)}_{code}/last.js"
+    last_error: Exception | None = None
+    for attempt in range(retries):
+        _quote_throttle()
+        try:
+            resp = requests.get(
+                url,
+                headers={"User-Agent": THS_UA, "Referer": "http://q.10jqka.com.cn"},
+                timeout=15,
+            )
+            if resp.status_code in (401, 403):
+                raise ThsCaptchaError(f"同花顺行情接口返回 HTTP {resp.status_code}（访问验证）")
+            if resp.status_code == 429 or resp.status_code >= 500:
+                raise ThsTransientError(f"HTTP {resp.status_code}")
+            resp.raise_for_status()
+            data = parse_quote_js(resp.text)
+            if not data.get("code"):
+                data["code"] = code
+            if data.get("price") is None and data.get("pe_dynamic") is None and data.get("pb") is None:
+                raise ThsTransientError("行情字段为空")
+            return data
+        except ThsCaptchaError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            last_error = exc
+            msg = f"{type(exc).__name__}: {exc}".lower()
+            transient = isinstance(exc, ThsTransientError) or any(
+                k in msg for k in ("502", "503", "504", "429", "timeout", "timed out", "connection reset", "remote end closed")
+            )
+            if not transient or attempt == retries - 1:
+                if transient:
+                    raise ThsTransientError(f"同花顺行情获取失败 {code}: {last_error}") from exc
+                raise
+            time.sleep((0.6, 1.5, 3.0)[min(attempt, 2)] + random.uniform(0.0, 0.4))
+    raise ThsTransientError(f"同花顺行情获取失败 {code}: {last_error}")
+

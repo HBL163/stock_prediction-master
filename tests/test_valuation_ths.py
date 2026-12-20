@@ -156,3 +156,36 @@ def test_latest_report_date_is_conservative():
     assert collect_valuation.latest_report_date(datetime(2026, 9, 1)) == "20260630"
     assert collect_valuation.latest_report_date(datetime(2026, 6, 1)) == "20260331"
     assert collect_valuation.latest_report_date(datetime(2026, 3, 1)) == "20251231"
+
+
+QUOTE_JS = (
+    'quotebridge_v6_realhead_33_000001_last({"items":{"5":"000001","name":"平安银行",'
+    '"10":"11.70","199112":"-0.68","2942":"4.346","1149395":"0.476","3475914":"227046510000.000",'
+    '"3541450":"227049240000.000"},"status":"ok"});'
+)
+
+
+def test_parse_quote_js():
+    quote = ths_data.parse_quote_js(QUOTE_JS)
+    assert quote["code"] == "000001"
+    assert quote["name"] == "平安银行"
+    assert quote["price"] == 11.70
+    assert quote["pe_dynamic"] == 4.346
+    assert quote["pb"] == 0.476
+    assert quote["float_market_cap"] == 227046510000.0
+    assert quote["total_market_cap"] == 227049240000.0
+
+
+def test_market_id_for_code():
+    assert ths_data.market_id_for_code("600519") == 17
+    assert ths_data.market_id_for_code("688981") == 17
+    assert ths_data.market_id_for_code("000001") == 33
+    assert ths_data.market_id_for_code("300750") == 33
+    assert ths_data.market_id_for_code("920001") == 33
+
+
+def test_normalize_constituents_dedup_and_filter():
+    rows = collect_valuation._normalize_constituents(
+        [{"code": "600519", "name": "贵州茅台"}, {"code": "600519", "name": "重复"}, {"code": "", "name": "x"}]
+    )
+    assert rows == [{"code": "600519", "name": "贵州茅台"}]

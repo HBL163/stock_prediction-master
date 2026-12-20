@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HISTORY = ROOT / "data" / "valuation_history_ths.json"
 FIN_CACHE = ROOT / "data" / "ths_financial_cache.json"
 BOARD_LEADERS_CACHE = ROOT / "data" / "ths_board_leaders.json"
+CONSTITUENTS_CACHE = ROOT / "data" / "ths_board_constituents.json"
 OUT = ROOT / "site" / "valuation"
 OUT.mkdir(parents=True, exist_ok=True)
 HISTORY.parent.mkdir(parents=True, exist_ok=True)
@@ -38,6 +39,10 @@ TZ = ZoneInfo("Asia/Shanghai")
 MIN_PERCENTILE_OBSERVATIONS = 20
 FIN_CACHE_SAVE_EVERY = 200
 MAX_WORKERS = max(1, int(os.environ.get("THS_MAX_WORKERS", "8")))
+QUOTE_WORKERS = max(1, int(os.environ.get("THS_QUOTE_WORKERS", "4")))
+BOARD_CACHE_TTL_DAYS = int(os.environ.get("THS_BOARD_CACHE_TTL_DAYS", "14"))
+INDUSTRY_REFRESH_LIMIT = max(0, int(os.environ.get("THS_INDUSTRY_REFRESH_LIMIT", "45")))
+CONCEPT_REFRESH_LIMIT = max(0, int(os.environ.get("THS_CONCEPT_REFRESH_LIMIT", "400")))
 
 
 def num(value):
@@ -155,7 +160,7 @@ def get_financial_snapshot(
         }
         stocks[code] = entry
         return entry
-    except ths.ThsCircuitOpenError:
+    except (ths.ThsCircuitOpenError, ths.ThsCaptchaError):
         raise
     except Exception as exc:  # 单只股票失败不影响整表，保留缓存中的旧值（若有）
         errors.append(f"{code}: {type(exc).__name__}: {exc}")
@@ -176,13 +181,130 @@ def _safe_float(value) -> float | None:
         return None
 
 
+def _board_kind(board: dict) -> str:
+    return "industry" if board["category"] == "行业板块" else "concept"
+
+
+def _board_key(board: dict) -> str:
+    return f'{board["category"]}:{board["name"]}'
+
+
+def _normalize_constituents(raw) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for item in raw or []:
+        if not isinstance(item, dict):
+            continue
+        code = str(item.get("code") or "").strip().zfill(6)
+        if not code or code == "000000" or code in seen:
+            continue
+        seen.add(code)
+        out.append({"code": code, "name": str(item.get("name") or code)})
+    return out
+
+
+def _valid_cache_entry(entry: dict | None, board: dict) -> bool:
+    return bool(
+        isinstance(entry, dict)
+        and str(entry.get("code") or "") == str(board.get("code") or "")
+        and entry.get("constituents")
+    )
+
+
+def _select_refresh_boards(catalog: list[dict], cache: dict, now: datetime) -> tuple[list[dict], list[dict]]:
+    industry: list[tuple] = []
+    concept: list[tuple] = []
+    boards_cache = cache.setdefault("boards", {})
+    for idx, board in enumerate(catalog):
+        entry = boards_cache.get(_board_key(board))
+        if _valid_cache_entry(entry, board):
+            updated = _parse_iso(entry.get("updated_at"))
+            if updated is not None and (now - updated) <= timedelta(days=BOARD_CACHE_TTL_DAYS):
+                continue
+            priority = 1
+            ts = updated.timestamp() if updated else 0.0
+        else:
+            priority = 0
+            ts = 0.0
+        item = (priority, ts, idx, board)
+        if board["category"] == "行业板块":
+            industry.append(item)
+        else:
+            concept.append(item)
+    industry.sort(key=lambda x: (x[0], x[1], x[2]))
+    concept.sort(key=lambda x: (x[0], x[1], x[2]))
+    return (
+        [x[3] for x in industry[:INDUSTRY_REFRESH_LIMIT]],
+        [x[3] for x in concept[:CONCEPT_REFRESH_LIMIT]],
+    )
+
+
+def _refresh_constituents(
+    boards: list[dict],
+    label: str,
+    cache: dict,
+    now: datetime,
+    errors: list[str],
+) -> int:
+    """有限刷新指定板块的同花顺成分股名单；遇到访问验证立即停止，不重试不绕过。"""
+    if not boards:
+        return 0
+    boards_cache = cache.setdefault("boards", {})
+    refreshed = 0
+
+    def _fetch(board: dict):
+        return board, ths.fetch_board_constituents(_board_kind(board), board["name"], board["code"])
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        future_map = {executor.submit(_fetch, board): board for board in boards}
+        done = 0
+        for future in as_completed(future_map):
+            board = future_map[future]
+            full_name = f'{board["category"]}/{board["name"]}'
+            done += 1
+            try:
+                board, rows = future.result()
+                key = _board_key(board)
+                boards_cache[key] = {
+                    "category": board["category"],
+                    "name": board["name"],
+                    "code": board["code"],
+                    "updated_at": now.isoformat(),
+                    "constituents": _normalize_constituents(rows),
+                }
+                refreshed += 1
+                print(
+                    f"[成分股刷新] {label} {done}/{len(boards)} {full_name} 成分{len(rows)}",
+                    flush=True,
+                )
+            except ths.ThsCaptchaError as exc:
+                errors.append(f"{full_name}: 同花顺访问验证，已停止刷新: {exc}")
+                print(
+                    f"[同花顺访问验证] {full_name}: {exc}；立即停止本轮{label}详情页刷新，不重试、不绕过",
+                    flush=True,
+                )
+                for pending in future_map:
+                    pending.cancel()
+                break
+            except Exception as exc:
+                message = f"{type(exc).__name__}: {exc}"
+                errors.append(f"{full_name}: {message}")
+                print(f"[成分股刷新失败] {full_name}: {message}", flush=True)
+            if done % 20 == 0:
+                save_json(CONSTITUENTS_CACHE, cache)
+    save_json(CONSTITUENTS_CACHE, cache)
+    return refreshed
+
+
 def _build_row(
     board: dict,
     constituents: list[dict],
+    quotes: dict[str, dict],
     reports_by_code: dict[str, dict | None],
+    constituents_updated_at: str | None,
 ) -> tuple[dict, dict]:
-    """由成分股与财务快照生成板块估值行，同时返回龙头股缓存条目。"""
-    kind = "industry" if board["category"] == "行业板块" else "concept"
+    """由成分股名单、同花顺实时行情与财务快照生成板块估值行。"""
+    kind = _board_kind(board)
     label = board["category"]
     now_date = datetime.now(TZ).strftime("%Y-%m-%d")
 
@@ -194,15 +316,14 @@ def _build_row(
 
     for item in constituents:
         code = item["code"]
-        pe = _safe_float(item.get("pe"))
-        price = _safe_float(item.get("price"))
-        snap = reports_by_code.get(code)
-        bvps = _safe_float(snap.get("bvps")) if snap else None
-        pb = price / bvps if price and bvps and price > 0 and bvps > 0 else None
+        quote = quotes.get(code) or {}
+        pe = _safe_float(quote.get("pe_dynamic"))
+        pb = _safe_float(quote.get("pb"))
         if pe is not None and pe > 0:
             pe_vals.append(pe)
         if pb is not None and pb > 0:
             pb_vals.append(pb)
+        snap = reports_by_code.get(code)
         if snap:
             if snap.get("net_profit_yoy_pct") is not None:
                 profit_vals.append(float(snap["net_profit_yoy_pct"]))
@@ -275,10 +396,11 @@ def _build_row(
         "code": board.get("code", ""),
         "collection_status": "success",
         "constituents": len(constituents),
+        "constituents_updated_at": constituents_updated_at,
         "source": "同花顺",
         "valuation_method": (
-            "同花顺板块成分股页面（现价、市盈率、流通市值）；"
-            "PE 取页面“市盈率”列中位数；PB 按同花顺最新报告期每股净资产计算（现价÷每股净资产）后取中位数"
+            "同花顺板块成分股名单（板块详情页缓存）；同花顺实时行情接口取现价、动态市盈率、市净率、流通市值；"
+            "PE、PB 取成分股中位数"
         ),
         "pe_dynamic_median": _median(pe_vals),
         "pb_median": _median(pb_vals),
@@ -295,19 +417,24 @@ def _build_row(
     }
 
     top_mcap = sorted(
-        (r for r in constituents if (r.get("float_market_cap") or 0) > 0),
-        key=lambda r: r["float_market_cap"],
+        (
+            item
+            for item in constituents
+            if _safe_float((quotes.get(item["code"]) or {}).get("float_market_cap"))
+            and float((quotes.get(item["code"]) or {})["float_market_cap"]) > 0
+        ),
+        key=lambda item: float(quotes[item["code"]]["float_market_cap"]),
         reverse=True,
     )[:5]
     leader_entry = {
         "leaders": [
             {
-                "code": r["code"],
-                "name": r.get("name") or r["code"],
-                "float_market_cap_100m": round(r["float_market_cap"] / 1e8, 2),
+                "code": item["code"],
+                "name": item.get("name") or item["code"],
+                "float_market_cap_100m": round(float(quotes[item["code"]]["float_market_cap"]) / 1e8, 2),
                 "selection_basis": "同花顺板块成分股当前流通市值前5名",
             }
-            for r in top_mcap
+            for item in top_mcap
         ]
     }
     return row, leader_entry
@@ -344,69 +471,92 @@ def collect():
     now = datetime.now(TZ)
     target_report_date = latest_report_date(now)
     catalog = load_catalog()
-    fin_cache = load_json(FIN_CACHE, {"stocks": {}})
-    if "stocks" not in fin_cache or not isinstance(fin_cache.get("stocks"), dict):
-        fin_cache = {"stocks": {}}
-    rows: list[dict] = []
     errors: list[str] = []
     finance_errors: list[str] = []
-    leaders_map: dict[str, dict] = {}
+    quote_errors: list[str] = []
 
-    # 第一阶段：并发抓取各板块同花顺成分股页面（全局限速由 ths_data 统一控制）。
-    fetched_boards: dict[int, tuple[list[dict] | None, str | None]] = {}
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        future_map = {}
-        for idx, board in enumerate(catalog):
-            kind = "industry" if board["category"] == "行业板块" else "concept"
-            future = executor.submit(ths.fetch_board_constituents, kind, board["name"], board["code"])
-            future_map[future] = idx
-        done = 0
-        for future in as_completed(future_map):
-            idx = future_map[future]
-            done += 1
-            try:
-                constituents = future.result()
-                fetched_boards[idx] = (constituents, None)
-            except ths.ThsCircuitOpenError:
-                for pending in future_map:
-                    pending.cancel()
-                raise
-            except Exception as exc:
-                fetched_boards[idx] = (None, f"{type(exc).__name__}: {exc}")
-            if done % 50 == 0 or done == len(catalog):
-                print(f"[成分股] {done}/{len(catalog)} 个板块已抓取", flush=True)
+    # 第一阶段：按缓存与刷新配额，有限刷新同花顺板块成分股名单（避免触发访问验证）。
+    cache = load_json(CONSTITUENTS_CACHE, {"boards": {}})
+    if not isinstance(cache, dict) or not isinstance(cache.get("boards"), dict):
+        cache = {"boards": {}}
+    industry_todo, concept_todo = _select_refresh_boards(catalog, cache, now)
+    print(
+        f"[成分股缓存] 待刷新：行业 {len(industry_todo)} 个（上限 {INDUSTRY_REFRESH_LIMIT}），"
+        f"概念 {len(concept_todo)} 个（上限 {CONCEPT_REFRESH_LIMIT}）",
+        flush=True,
+    )
+    refreshed_boards = _refresh_constituents(industry_todo, "行业板块", cache, now, errors)
+    refreshed_boards += _refresh_constituents(concept_todo, "概念板块", cache, now, errors)
 
-    # 第一轮失败的板块再做一次串行重试（例如 cookie 过期、偶发超时）。
-    retry_indices = [idx for idx, (_cons, err) in fetched_boards.items() if err is not None]
-    if retry_indices:
-        print(f"[成分股] 重试 {len(retry_indices)} 个失败板块", flush=True)
-        for idx in retry_indices:
-            board = catalog[idx]
-            kind = "industry" if board["category"] == "行业板块" else "concept"
-            try:
-                fetched_boards[idx] = (ths.fetch_board_constituents(kind, board["name"], board["code"]), None)
-                print(f"[成分股重试成功] {board['category']}/{board['name']}", flush=True)
-            except ths.ThsCircuitOpenError:
-                raise
-            except Exception as exc:
-                fetched_boards[idx] = (None, f"{type(exc).__name__}: {exc}")
+    usable: dict[int, dict] = {}
+    missing_indices: list[int] = []
+    for idx, board in enumerate(catalog):
+        entry = cache.get("boards", {}).get(_board_key(board))
+        if _valid_cache_entry(entry, board):
+            entry["constituents"] = _normalize_constituents(entry.get("constituents"))
+            usable[idx] = entry
+        else:
+            missing_indices.append(idx)
 
-    # 第二阶段：汇总全部成分股代码，并发刷新/读取同花顺 F10 财务快照。
-    unique_codes: list[str] = []
+    cache["meta"] = {
+        "generated_at": datetime.now(TZ).isoformat(),
+        "source": "同花顺",
+        "boards_count": len(usable),
+        "note": (
+            "板块成分股名单缓存；按 TTL 轮换刷新，单轮行业板块刷新上限 "
+            f"{INDUSTRY_REFRESH_LIMIT}，遇到同花顺访问验证立即停止，不重试、不绕过验证。"
+        ),
+    }
+    save_json(CONSTITUENTS_CACHE, cache)
+
+    # 第二阶段：用同花顺实时行情接口刷新所有成分股的价格/PE/PB/流通市值。
+    all_codes: list[str] = []
     seen_codes: set[str] = set()
     for idx in range(len(catalog)):
-        constituents, _err = fetched_boards.get(idx, (None, "板块未抓取"))
-        if not constituents:
+        entry = usable.get(idx)
+        if not entry:
             continue
-        for item in constituents:
+        for item in entry["constituents"]:
             code = item["code"]
             if code not in seen_codes:
                 seen_codes.add(code)
-                unique_codes.append(code)
+                all_codes.append(code)
 
+    quotes: dict[str, dict] = {}
+    if all_codes:
+        def _fetch_quote(code: str):
+            return code, ths.fetch_quote(code)
+
+        captcha_exc: Exception | None = None
+        with ThreadPoolExecutor(max_workers=QUOTE_WORKERS) as executor:
+            future_map = {executor.submit(_fetch_quote, code): code for code in all_codes}
+            done = 0
+            for future in as_completed(future_map):
+                done += 1
+                code = future_map[future]
+                try:
+                    code, quote = future.result()
+                    quotes[code] = quote
+                except ths.ThsCaptchaError as exc:
+                    captcha_exc = exc
+                    for pending in future_map:
+                        pending.cancel()
+                    break
+                except Exception as exc:
+                    quote_errors.append(f"{code}: {type(exc).__name__}: {exc}")
+                if done % 200 == 0 or done == len(all_codes):
+                    print(f"[行情] {done}/{len(all_codes)} 只股票已获取", flush=True)
+        if captcha_exc is not None:
+            print(f"[同花顺行情访问验证] {captcha_exc}；中止本轮，保留上一份有效报告", flush=True)
+            raise captcha_exc
+
+    # 第三阶段：并发刷新/读取同花顺 F10 财务快照（带缓存）。
+    fin_cache = load_json(FIN_CACHE, {"stocks": {}})
+    if "stocks" not in fin_cache or not isinstance(fin_cache.get("stocks"), dict):
+        fin_cache = {"stocks": {}}
     snaps: dict[str, dict | None] = {}
     fetched_since_save = 0
-    if unique_codes:
+    if all_codes:
         def _ensure(code: str):
             before = fin_cache["stocks"].get(code, {}).get("updated_at")
             snap = get_financial_snapshot(code, target_report_date, fin_cache, now, finance_errors)
@@ -414,19 +564,19 @@ def collect():
             return code, snap, bool(after and after != before)
 
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-            future_map = {executor.submit(_ensure, code): code for code in unique_codes}
+            future_map = {executor.submit(_ensure, code): code for code in all_codes}
             done = 0
             for future in as_completed(future_map):
                 done += 1
+                code = future_map[future]
                 try:
                     code, snap, fetched = future.result()
-                except ths.ThsCircuitOpenError:
+                except (ths.ThsCircuitOpenError, ths.ThsCaptchaError):
                     for pending in future_map:
                         pending.cancel()
                     save_json(FIN_CACHE, fin_cache)
                     raise
                 except Exception as exc:
-                    code = future_map[future]
                     finance_errors.append(f"{code}: {type(exc).__name__}: {exc}")
                     snap = fin_cache["stocks"].get(code)
                     fetched = False
@@ -436,25 +586,29 @@ def collect():
                 if fetched_since_save >= FIN_CACHE_SAVE_EVERY:
                     save_json(FIN_CACHE, fin_cache)
                     fetched_since_save = 0
-                if done % 200 == 0 or done == len(unique_codes):
-                    print(f"[财务] {done}/{len(unique_codes)} 只股票已检查", flush=True)
-
+                if done % 200 == 0 or done == len(all_codes):
+                    print(f"[财务] {done}/{len(all_codes)} 只股票已检查", flush=True)
     save_json(FIN_CACHE, fin_cache)
 
-    # 第三阶段：汇总各板块估值行与龙头股缓存。
+    # 第四阶段：汇总各板块估值行与龙头股缓存。
+    rows: list[dict] = []
+    leaders_map: dict[str, dict] = {}
     for idx, board in enumerate(catalog):
-        kind = "industry" if board["category"] == "行业板块" else "concept"
+        kind = _board_kind(board)
         label = board["category"]
         name = board["name"]
-        constituents, err = fetched_boards.get(idx, (None, "板块未抓取"))
-        if err is not None or not constituents:
-            message = err or "板块成分股为空"
+        entry = usable.get(idx)
+        if entry is None:
+            message = "同花顺板块成分股名单缓存缺失（受同花顺访问验证与刷新配额限制，后续运行自动补采）"
             errors.append(f"{label}/{name}: {message}")
             rows.append(_failed_row(board, kind, label, name, now, message))
             continue
+        constituents = entry["constituents"]
         reports_by_code = {item["code"]: snaps.get(item["code"]) for item in constituents}
         try:
-            row, leader_entry = _build_row(board, constituents, reports_by_code)
+            row, leader_entry = _build_row(
+                board, constituents, quotes, reports_by_code, entry.get("updated_at")
+            )
             rows.append(row)
             leaders_map[f"{label}:{name}"] = leader_entry
             print(
@@ -467,8 +621,14 @@ def collect():
             errors.append(f"{label}/{name}: {message}")
             rows.append(_failed_row(board, kind, label, name, now, message))
 
-    save_json(FIN_CACHE, fin_cache)
-    return rows, errors, finance_errors, target_report_date, leaders_map
+    stats = {
+        "refreshed_boards": refreshed_boards,
+        "missing_boards": len(missing_indices),
+        "quotes_total": len(all_codes),
+        "quotes_ok": len(quotes),
+        "quote_errors_count": len(quote_errors),
+    }
+    return rows, errors, finance_errors, quote_errors, target_report_date, leaders_map, stats
 
 def compute_percentile(
     value: float | None,
@@ -493,8 +653,8 @@ def compute_percentile(
 
 
 def main():
-    rows, errors, finance_errors, report_date, leaders_map = collect()
-    if not rows:
+    rows, errors, finance_errors, quote_errors, report_date, leaders_map, stats = collect()
+    if not rows or not any(r.get("collection_status") == "success" for r in rows):
         print(
             json.dumps(
                 {
@@ -580,6 +740,8 @@ def main():
         "rows": len(rows),
         "errors_count": len(errors),
         "financial_errors_count": len(finance_errors),
+        "quote_errors_count": len(quote_errors),
+        "collection_stats": stats,
         "universe": {
             "industry_discovered": sum(1 for x in rows if x.get("type") == "industry"),
             "concept_discovered": sum(1 for x in rows if x.get("type") == "concept"),
@@ -597,10 +759,11 @@ def main():
         ),
         "errors": errors[:80],
         "financial_errors": finance_errors[:80],
+        "quote_errors": quote_errors[:80],
         "source_policy": "全部数据与板块名称均来自同花顺，不混用东方财富/腾讯/申万口径。",
         "source": (
-            "同花顺：板块目录、板块成分股页面（现价/市盈率/流通市值）、F10主要指标接口（营收、净利润、同比、每股净资产）；"
-            "PB=现价÷最新报告期每股净资产；分位来自本工作流积累的同花顺日度快照。"
+            "同花顺：板块目录、板块成分股名单（板块详情页缓存，按配额轮换刷新）、实时行情接口（现价/动态PE/PB/流通市值）、"
+            "F10主要指标接口（营收、净利润、同比）；分位来自本工作流积累的同花顺日度快照。"
         ),
     }
     (OUT / "valuation.json").write_text(
@@ -631,7 +794,7 @@ def build_html(meta, rows):
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}
 main{max-width:1500px;margin:auto;padding:28px 20px}h1{font-size:28px;margin:0}p,.muted{color:var(--muted)}.wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:1200px;background:var(--panel)}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#1a2940}.warning{border-left:3px solid #e0a84f;padding:12px;background:#211e19;border-radius:6px;margin:14px 0}
 </style></head><body><main><h1>A股全行业估值监控（同花顺数据源）</h1>
-<div class="warning"><b>数据口径说明：</b>全部板块名称与数据来自同花顺；PE 为成分股页面“市盈率”列中位数，PB 由成分股现价÷同花顺最新报告期每股净资产计算后取中位数；分位来自本工作流每日留存的同花顺真实估值快照，样本不足时显示“—”。</div>
+<div class="warning"><b>数据口径说明：</b>全部板块名称与数据来自同花顺；板块成分股名单来自同花顺板块详情页缓存，每日通过同花顺实时行情接口刷新成分股现价、动态PE、PB与流通市值，PE/PB取成分股中位数；分位来自本工作流每日留存的同花顺真实估值快照，样本不足时显示“—”。</div>
 <div class="wrap"><table><thead><tr><th>分类</th><th>板块</th><th>数据来源</th><th>估值口径</th><th>动态PE中位数</th><th>PE 5年分位</th><th>PE 10年分位</th><th>PB中位数</th><th>PB 5年分位</th><th>PB 10年分位</th><th>净利润同比中位数%</th><th>营收同比中位数%</th><th>估值/盈利信号</th></tr></thead><tbody id="rows">"""
         + body
         + """</tbody></table></div>
