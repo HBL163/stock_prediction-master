@@ -385,6 +385,9 @@ def _derive_valuation(points: dict[str, list[float | None]]) -> dict | None:
     if not points:
         return None
     dates = sorted(points)
+    # 少于20个交易日（如年度稀疏点）不足以计算可信分位与历史曲线，返回空待下轮补齐
+    if len(dates) < MIN_PERCENTILE_OBSERVATIONS:
+        return None
     pe_pairs = [(d, points[d][0]) for d in dates if points[d][0] is not None]
     pb_pairs = [(d, points[d][1]) for d in dates if points[d][1] is not None]
     out: dict[str, Any] = {
@@ -434,6 +437,8 @@ def _update_series_cache(cache: dict, board: dict, points: dict, now: datetime, 
         derived = _derive_valuation(points)
         if derived:
             entry["derived_valuation"] = derived
+        else:
+            entry.pop("derived_valuation", None)
 
 
 def board_term(board: dict) -> str:
@@ -677,6 +682,8 @@ def main() -> int:
             derived = _derive_valuation(existing)
             if derived:
                 entry["derived_valuation"] = derived
+            else:
+                entry.pop("derived_valuation", None)
 
     client = iw.IwencaiClient()
     if not client.api_key:
