@@ -558,6 +558,22 @@ def _query_series_for_boards(
     return written, client.calls - calls_before, len(merged)
 
 
+def clean_official_cache(cache: dict, now: datetime) -> None:
+    """清理批量问句产生的不可靠官方分位（窗口/日期错乱），统一改用历史序列推导分位。"""
+    boards = cache.get("boards")
+    if not isinstance(boards, dict):
+        return
+    removed = 0
+    for entry in boards.values():
+        if not isinstance(entry, dict):
+            continue
+        if entry.pop("official_valuation", None) is not None:
+            removed += 1
+        entry.pop("official_updated_at", None)
+    if removed:
+        print(f"[问财估值] 已清理 {removed} 个不可靠批量官方分位缓存，改用历史每日估值序列推导分位", flush=True)
+
+
 def seed_from_existing(cache: dict, catalog_by_code: dict[str, dict], now: datetime) -> None:
     """将证券板块既有的官方分位与 10 年每日序列迁移到新缓存/新目录。"""
     sec_board = catalog_by_code.get("881157")
