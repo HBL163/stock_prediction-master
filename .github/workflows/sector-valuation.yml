@@ -22,7 +22,7 @@ permissions:
 
 concurrency:
   # 独立并发组：新版采集运行时可主动取消旧版长任务；Pages 部署仍由 github-pages 环境保护。
-  group: pages-all-boards-v2
+  group: pages-all-boards-v3
   cancel-in-progress: false
 
 jobs:

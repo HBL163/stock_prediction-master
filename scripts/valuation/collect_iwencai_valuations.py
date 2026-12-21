@@ -329,7 +329,7 @@ def _parse_series_response(data: dict, boards: list[dict], metric: str) -> dict[
         primary = re.compile(r"^市净率\[(\d{8})\]$")
         fallback = primary
     expected_by_board = {b["code"]: ths.resolve_board_index_code(str(b["code"])) for b in boards}
-    by_expected = {idx_code: b for b, idx_code in expected_by_board.items()}
+    by_expected = {idx_code: b for b in boards for idx_code in [expected_by_board[b["code"]]]}
     for row in rows:
         row_code = iw.board_code_from_row(row)
         board = by_expected.get(row_code) if row_code else None
