@@ -486,31 +486,58 @@ def _query_series_for_boards(
 
     if len(boards) == 1:
         board = boards[0]
+        code = board["code"]
         name = str(board.get("name") or "").strip()
         variants: list[str] = []
         for term in (board_term(board), f"{name}板块", f"{name}行业", name):
             term = term.strip()
             if term and term not in variants:
                 variants.append(term)
-        succeeded_term: str | None = None
-        for term in variants:
-            if not client.available:
-                break
-            data = fetch(f"{term} 近10年每日市盈率(pe) 近10年每日市净率")
-            if data is None:
-                continue
-            _merge_series_data(merged, _parse_series_response(data, boards, "pe"), "pe")
-            _merge_series_data(merged, _parse_series_response(data, boards, "pb"), "pb")
-            if metric_present(board["code"], "pe") or metric_present(board["code"], "pb"):
-                succeeded_term = term
-                break
-        if succeeded_term and client.available:
+        best: dict[str, dict[str, list[tuple[str, float]]]] = {"pe": {}, "pb": {}}
+
+        def consider(data: dict | None) -> None:
+            if not data:
+                return
+            for metric in ("pe", "pb"):
+                parsed = _parse_series_response(data, boards, metric)
+                for c, pts in parsed.items():
+                    if len(pts) > len(best[metric].get(c, [])):
+                        best[metric][c] = pts
+
+        def dense(metric: str) -> bool:
+            return len(best[metric].get(code, [])) >= 100
+
+        if variants and client.available:
+            term = variants[0]
+            combined = fetch(f"{term} 近10年每日市盈率(pe) 近10年每日市净率")
+            consider(combined)
+            # 合并问句有时会返回年度稀疏点；对稀疏指标改用单指标问句补齐日频序列
             for metric, phrase in (("pe", "近10年每日市盈率(pe)"), ("pb", "近10年每日市净率")):
-                if metric_present(board["code"], metric):
+                if dense(metric) or not client.available:
                     continue
-                data = fetch(f"{succeeded_term} {phrase}")
-                if data is not None:
-                    _merge_series_data(merged, _parse_series_response(data, boards, metric), metric)
+                data = fetch(f"{term} {phrase}")
+                consider(data)
+            # 主查询词全部稀疏时尝试备用查询词
+            if not dense("pe") and not dense("pb"):
+                for alt in variants[1:]:
+                    if not client.available:
+                        break
+                    consider(fetch(f"{alt} 近10年每日市盈率(pe) 近10年每日市净率"))
+                    for metric, phrase in (("pe", "近10年每日市盈率(pe)"), ("pb", "近10年每日市净率")):
+                        if not dense(metric) and client.available:
+                            consider(fetch(f"{alt} {phrase}"))
+                    if dense("pe") and dense("pb"):
+                        break
+        # 汇总该板块的最佳 PE/PB 序列
+        pe_pts = best["pe"].get(code, [])
+        pb_pts = best["pb"].get(code, [])
+        new_points: dict[str, list[float | None]] = {}
+        for date, val in pe_pts:
+            new_points.setdefault(date, [None, None])[0] = val
+        for date, val in pb_pts:
+            new_points.setdefault(date, [None, None])[1] = val
+        if new_points:
+            merged[code] = new_points
     else:
         terms = [board_term(b) for b in boards]
         joined = "、".join(terms)
@@ -666,20 +693,38 @@ def main() -> int:
         # 统一使用历史每日 PE/PB 序列按官方严格小于口径计算 3/5/10 年分位。
         updated_official = 0
 
-        # 历史序列轮询：缺序列的优先，其次最久未尝试的优先；行业板块优先于概念板块。
+        # 历史序列轮询：缺序列/稀疏序列（<100 个交易日）最优先，其次是需要刷新到最新交易日的板块。
         boards_cache = cache.setdefault("boards", {})
+        latest_trade_date = ""
+        try:
+            sample_index = json.loads((ROOT / "site" / "valuation" / "board_index" / "881157.json").read_text("utf-8"))
+            latest_trade_date = str(sample_index.get("latest_date") or "")
+        except Exception:
+            latest_trade_date = ""
+
         def sort_key(board: dict):
             entry = boards_cache.get(board["code"], {})
-            if entry.get("series_updated_at"):
-                stale_ts = str(entry.get("series_updated_at") or "")
-                missing = 1
-            else:
-                stale_ts = str(entry.get("series_attempted_at") or "")
+            pts = int(entry.get("series_points") or 0)
+            updated = entry.get("series_updated_at")
+            if not updated or pts < 100:
+                stale_ts = str(updated or entry.get("series_attempted_at") or "")
                 missing = 0
+            else:
+                stale_ts = str(updated or "")
+                missing = 1
             cat = 0 if board["category"] == "行业板块" else 1
             return (missing, stale_ts, cat, board["code"])
 
-        todo = sorted(catalog, key=sort_key)
+        def needs_series(board: dict) -> bool:
+            entry = boards_cache.get(board["code"], {})
+            pts = int(entry.get("series_points") or 0)
+            if not entry.get("series_updated_at") or pts < 100:
+                return True
+            if latest_trade_date and str(entry.get("series_end") or "") < latest_trade_date:
+                return True
+            return False
+
+        todo = sorted([b for b in catalog if needs_series(b)], key=sort_key)
         # 若已有缓存，优先刷新最久没更新的；缺失序列的排最前
         idx = 0
         # 多板块合并问句实测不可用，默认直接单板块查询（一次同时取 PE+PB）
