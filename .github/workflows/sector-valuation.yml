@@ -32,7 +32,7 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"
       IWENCAI_API_KEY: ${{ secrets.IWENCAI_API_KEY }}
-      IWENCAI_MAX_CALLS: "120"
+      IWENCAI_MAX_CALLS: "600"
       IWENCAI_NEWS_MAX_CALLS: "10"
       THS_MAX_WORKERS: "6"
       THS_MIN_INTERVAL: "0.2"

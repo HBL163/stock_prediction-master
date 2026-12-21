@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import iwencai_data as iw  # noqa: E402
+import ths_data as ths  # noqa: E402
 
 TZ = ZoneInfo("Asia/Shanghai")
 CATALOG = ROOT / "site" / "valuation" / "board_universe.json"
@@ -327,9 +328,22 @@ def _parse_series_response(data: dict, boards: list[dict], metric: str) -> dict[
     else:
         primary = re.compile(r"^市净率\[(\d{8})\]$")
         fallback = primary
+    expected_by_board = {b["code"]: ths.resolve_board_index_code(str(b["code"])) for b in boards}
+    by_expected = {idx_code: b for b, idx_code in expected_by_board.items()}
     for row in rows:
-        board = _match_board(row, by_code, by_name)
-        if board is None and len(rows) == 1 and len(boards) == 1:
+        row_code = iw.board_code_from_row(row)
+        board = by_expected.get(row_code) if row_code else None
+        if board is None:
+            # 仅当返回行没有代码且名称唯一匹配时才按名称兜底；避免把同名的其他指数误当成板块指数
+            name = iw.board_name_from_row(row)
+            if name:
+                candidates = [b for b in boards if b["name"] == name]
+                if len(candidates) == 1:
+                    cand = candidates[0]
+                    exp = expected_by_board.get(cand["code"])
+                    if not row_code or exp == row_code:
+                        board = cand
+        if board is None and len(rows) == 1 and len(boards) == 1 and not row_code:
             board = boards[0]
         if board is None:
             continue
@@ -451,62 +465,94 @@ def _query_series_for_boards(
     cache: dict,
     now: datetime,
 ) -> tuple[int, int, int]:
-    """查询一批板块的历史序列（先试合并问法，再对缺失指标/板块逐项补齐）。"""
+    """查询一批板块的历史序列（默认单板块：一次问句同时取 PE+PB，必要时尝试备用查询词）。"""
     if not boards:
         return 0, 0, 0
     merged: dict[str, dict[str, list[float | None]]] = {}
     calls_before = client.calls
-    terms = [board_term(b) for b in boards]
-    joined = "、".join(terms)
 
     def fetch(query: str) -> dict | None:
         try:
-            return client.query2data(query, skill_id=iw.SECTOR_SKILL, limit=500)
+            return client.query2data(query, skill_pool=iw.SERIES_SKILLS, limit=500)
         except iw.IwencaiQuotaError:
             raise
         except iw.IwencaiError as exc:
             print(f"[问财历史序列] 查询失败 {query[:90]}: {exc}", flush=True)
             return None
 
-    # 第一轮：尝试一次查询同时取 PE 与 PB（若问财支持可把调用次数减半）
-    combined = fetch(f"{joined} 近10年每日市盈率(pe) 近10年每日市净率")
-    if combined is not None:
-        _merge_series_data(merged, _parse_series_response(combined, boards, "pe"), "pe")
-        _merge_series_data(merged, _parse_series_response(combined, boards, "pb"), "pb")
-    # 多板块合并问法未命中任何板块时，不再浪费调用逐指标重试，交由调用方退化为单板块
-    if len(boards) > 1 and not merged:
-        return 0, client.calls - calls_before, 0
-
-    # 对缺失的指标分别补齐
-    for metric, phrase in (("pe", "近10年每日市盈率(pe)"), ("pb", "近10年每日市净率")):
+    def metric_present(board_code: str, metric: str) -> bool:
         col = 0 if metric == "pe" else 1
-        have_all = bool(merged) and all(
-            b["code"] in merged and any(v[col] is not None for v in merged[b["code"]].values())
-            for b in boards
-        )
-        if have_all or not client.available:
-            continue
-        data = fetch(f"{joined} {phrase}")
-        if data is not None:
-            _merge_series_data(merged, _parse_series_response(data, boards, metric), metric)
+        return any(v[col] is not None for v in (merged.get(board_code) or {}).values())
+
+    if len(boards) == 1:
+        board = boards[0]
+        name = str(board.get("name") or "").strip()
+        variants: list[str] = []
+        for term in (board_term(board), f"{name}板块", f"{name}行业", name):
+            term = term.strip()
+            if term and term not in variants:
+                variants.append(term)
+        succeeded_term: str | None = None
+        for term in variants:
+            if not client.available:
+                break
+            data = fetch(f"{term} 近10年每日市盈率(pe) 近10年每日市净率")
+            if data is None:
+                continue
+            _merge_series_data(merged, _parse_series_response(data, boards, "pe"), "pe")
+            _merge_series_data(merged, _parse_series_response(data, boards, "pb"), "pb")
+            if metric_present(board["code"], "pe") or metric_present(board["code"], "pb"):
+                succeeded_term = term
+                break
+        if succeeded_term and client.available:
+            for metric, phrase in (("pe", "近10年每日市盈率(pe)"), ("pb", "近10年每日市净率")):
+                if metric_present(board["code"], metric):
+                    continue
+                data = fetch(f"{succeeded_term} {phrase}")
+                if data is not None:
+                    _merge_series_data(merged, _parse_series_response(data, boards, metric), metric)
+    else:
+        terms = [board_term(b) for b in boards]
+        joined = "、".join(terms)
+        combined = fetch(f"{joined} 近10年每日市盈率(pe) 近10年每日市净率")
+        if combined is not None:
+            _merge_series_data(merged, _parse_series_response(combined, boards, "pe"), "pe")
+            _merge_series_data(merged, _parse_series_response(combined, boards, "pb"), "pb")
+        if merged:
+            for metric, phrase in (("pe", "近10年每日市盈率(pe)"), ("pb", "近10年每日市净率")):
+                col = 0 if metric == "pe" else 1
+                have_all = all(
+                    b["code"] in merged and any(v[col] is not None for v in merged[b["code"]].values())
+                    for b in boards
+                )
+                if have_all or not client.available:
+                    continue
+                data = fetch(f"{joined} {phrase}")
+                if data is not None:
+                    _merge_series_data(merged, _parse_series_response(data, boards, metric), metric)
 
     written = 0
     for board in boards:
         code = board["code"]
         existing = load_series(OUT_DIR / f"{code}.json")
         new_points = merged.get(code) or {}
-        for date, pe_pb in new_points.items():
-            old = existing.get(date) or [None, None]
-            existing[date] = [
-                pe_pb[0] if pe_pb[0] is not None else old[0],
-                pe_pb[1] if pe_pb[1] is not None else old[1],
-            ]
+        # 若本次拿到的是完整 10 年序列，则以新数据替换旧数据（修正历史上可能匹配错误的序列）
+        if len(new_points) >= 100:
+            merged_points = {d: list(v) for d, v in new_points.items()}
+        else:
+            merged_points = existing
+            for date, pe_pb in new_points.items():
+                old = merged_points.get(date) or [None, None]
+                merged_points[date] = [
+                    pe_pb[0] if pe_pb[0] is not None else old[0],
+                    pe_pb[1] if pe_pb[1] is not None else old[1],
+                ]
         if new_points:
-            dump_series_file(board, existing, now)
+            dump_series_file(board, merged_points, now)
             written += 1
-        _update_series_cache(cache, board, existing, now, attempted=True)
+        _update_series_cache(cache, board, merged_points, now, attempted=True)
         print(
-            f'[问财历史序列] {board["category"]}/{board["name"]}({code}) 本次 {len(new_points)} 点，累计 {len(existing)} 点',
+            f'[问财历史序列] {board["category"]}/{board["name"]}({code}) 本次 {len(new_points)} 点，累计 {len(merged_points)} 点',
             flush=True,
         )
     return written, client.calls - calls_before, len(merged)
@@ -571,6 +617,23 @@ def main() -> int:
         cache = {"meta": {}, "boards": {}}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     seed_from_existing(cache, by_code, now)
+    clean_official_cache(cache, now)
+
+    # 已有序列文件的板块重新计算推导分位（不改变其刷新时间）
+    boards_cache = cache.setdefault("boards", {})
+    for board in catalog:
+        code = board["code"]
+        existing = load_series(OUT_DIR / f"{code}.json")
+        if existing:
+            entry = boards_cache.setdefault(code, {})
+            entry.update({"code": code, "name": board["name"], "category": board["category"]})
+            ordered = sorted(existing)
+            entry["series_start"] = ordered[0]
+            entry["series_end"] = ordered[-1]
+            entry["series_points"] = len(ordered)
+            derived = _derive_valuation(existing)
+            if derived:
+                entry["derived_valuation"] = derived
 
     client = iw.IwencaiClient()
     if not client.api_key:
@@ -583,10 +646,9 @@ def main() -> int:
     series_written = 0
     series_calls = 0
     try:
-        if client.available:
-            updated_official = _query_batch_percentiles(client, catalog, cache, now)
-            save_json(CACHE_PATH, cache)
-            print(f"[问财官方分位] 本轮更新 {updated_official} 个板块", flush=True)
+        # 说明：问财批量窗口分位问句会返回错乱的统计日期/窗口，已停用；
+        # 统一使用历史每日 PE/PB 序列按官方严格小于口径计算 3/5/10 年分位。
+        updated_official = 0
 
         # 历史序列轮询：缺序列的优先，其次最久未尝试的优先；行业板块优先于概念板块。
         boards_cache = cache.setdefault("boards", {})
@@ -604,7 +666,10 @@ def main() -> int:
         todo = sorted(catalog, key=sort_key)
         # 若已有缓存，优先刷新最久没更新的；缺失序列的排最前
         idx = 0
-        batch_supported: bool | None = None
+        # 多板块合并问句实测不可用，默认直接单板块查询（一次同时取 PE+PB）
+        batch_supported: bool | None = (
+            None if os.environ.get("IWENCAI_SERIES_BATCH_PROBE", "0") == "1" else False
+        )
         while idx < len(todo) and client.available:
             if batch_supported is False:
                 chunk = todo[idx : idx + 1]
@@ -652,9 +717,11 @@ def main() -> int:
         "calls_this_run": client.calls,
         "quota_exhausted": client.quota_exhausted,
         "disabled_reason": client.disabled_reason,
+        "skill_calls": client.skill_calls,
+        "skill_quota_exhausted": sorted(client.skill_quota_exhausted),
         "boards_with_official": sum(1 for e in cache.get("boards", {}).values() if e.get("official_valuation")),
         "boards_with_series": sum(1 for e in cache.get("boards", {}).values() if e.get("series_points")),
-        "note": "官方分位优先；无官方分位时主流水线使用历史序列按官方严格小于口径计算的分位。",
+        "note": "使用同花顺问财历史每日 PE/PB 序列，按同花顺官方“严格小于当前值样本占比”口径计算 3/5/10 年分位；多技能额度池轮询查询。",
     })
     save_json(CACHE_PATH, cache)
     print(

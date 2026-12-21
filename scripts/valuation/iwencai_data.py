@@ -26,6 +26,33 @@ INDUSTRY_SKILL = "hithink-industry-query"
 NEWS_SKILL = "news-search"
 ANNOUNCEMENT_SKILL = "announcement-search"
 
+# SkillHub 上已安装的问财技能共享同一网关，但每个技能 ID 有独立额度；
+# 历史估值序列查询按轮询均匀使用这些技能，避免单个技能额度提前耗尽。
+SERIES_SKILLS = [
+    "hithink-industry-query",
+    "hithink-astock-selector",
+    "hithink-finance-query",
+    "hithink-market-query",
+    "hithink-zhishu-query",
+    "hithink-basicinfo-query",
+    "hithink-business-query",
+    "hithink-event-query",
+    "hithink-insresearch-query",
+    "hithink-macro-query",
+    "hithink-management-query",
+    "hithink-cb-selector",
+    "hithink-etf-selector",
+    "hithink-fund-query",
+    "hithink-fund-selector",
+    "hithink-fundcompany-selector",
+    "hithink-fundmanager-selector",
+    "hithink-futures-query",
+    "hithink-futures-selector",
+    "hithink-hkstock-selector",
+    "hithink-usstock-selector",
+    "hithink-sector-selector",
+]
+
 
 class IwencaiError(RuntimeError):
     """问财接口通用错误。"""
@@ -72,6 +99,9 @@ class IwencaiClient:
         self.api_key = clean_api_key(api_key) if api_key else get_api_key()
         self.quota_exhausted = False
         self.disabled_reason: str | None = None
+        self.skill_quota_exhausted: set[str] = set()
+        self.skill_calls: dict[str, int] = {}
+        self._skill_cursor = 0
 
     @property
     def available(self) -> bool:
@@ -93,12 +123,13 @@ class IwencaiClient:
         if not self.api_key:
             self.disabled_reason = "未配置 IWENCAI_API_KEY"
             raise IwencaiAuthError(self.disabled_reason)
-        if self.quota_exhausted:
-            raise IwencaiQuotaError(self.disabled_reason or "问财当日调用额度已用完")
+        if skill_id in self.skill_quota_exhausted:
+            raise IwencaiQuotaError(f"{skill_id} 当日调用额度已用完")
         if self.calls >= self.max_calls:
             self.disabled_reason = f"达到本轮问财调用预算上限 {self.max_calls}"
             raise IwencaiError(self.disabled_reason)
         self.calls += 1
+        self.skill_calls[skill_id] = self.skill_calls.get(skill_id, 0) + 1
         try:
             resp = requests.post(
                 url,
@@ -111,8 +142,8 @@ class IwencaiClient:
         body_text = resp.text or ""
         if resp.status_code in (401, 403) or "次数已用完" in body_text:
             if "次数已用完" in body_text or "额度" in body_text:
-                self.quota_exhausted = True
-                self.disabled_reason = "问财当日调用额度已用完"
+                self.skill_quota_exhausted.add(skill_id)
+                self.disabled_reason = f"{skill_id} 问财当日调用额度已用完"
                 raise IwencaiQuotaError(self.disabled_reason)
             self.disabled_reason = f"问财鉴权失败 HTTP {resp.status_code}"
             raise IwencaiAuthError(self.disabled_reason)
@@ -124,8 +155,8 @@ class IwencaiClient:
         if isinstance(data, dict) and data.get("status_code") not in (None, 0, "0"):
             msg = str(data.get("msg") or data.get("message") or "")
             if "次数" in msg or "额度" in msg:
-                self.quota_exhausted = True
-                self.disabled_reason = "问财当日调用额度已用完"
+                self.skill_quota_exhausted.add(skill_id)
+                self.disabled_reason = f"{skill_id} 问财当日调用额度已用完"
                 raise IwencaiQuotaError(self.disabled_reason)
         return data
 
@@ -134,11 +165,12 @@ class IwencaiClient:
         query: str,
         *,
         skill_id: str = SECTOR_SKILL,
+        skill_pool: list[str] | None = None,
         limit: int = 500,
         page: int = 1,
         timeout: float = 60,
     ) -> dict[str, Any]:
-        """调用问财选板块/选股/行业查询接口。"""
+        """调用问财选板块/选股/行业查询接口；skill_pool 存在时在多个技能额度间轮询。"""
         payload = {
             "query": query,
             "page": str(page),
@@ -146,7 +178,33 @@ class IwencaiClient:
             "is_cache": "1",
             "expand_index": "true",
         }
-        return self._post(QUERY2DATA_URL, payload, skill_id, timeout=timeout)
+        if not skill_pool:
+            try:
+                return self._post(QUERY2DATA_URL, payload, skill_id, timeout=timeout)
+            except IwencaiQuotaError:
+                self.quota_exhausted = True
+                raise
+        pool = list(skill_pool)
+        last_error: Exception | None = None
+        n = len(pool)
+        start = self._skill_cursor % n
+        for offset in range(n):
+            idx = (start + offset) % n
+            sid = pool[idx]
+            if sid in self.skill_quota_exhausted:
+                continue
+            try:
+                data = self._post(QUERY2DATA_URL, payload, sid, timeout=timeout)
+                self._skill_cursor = (idx + 1) % n
+                return data
+            except IwencaiQuotaError as exc:
+                last_error = exc
+                continue
+        self.quota_exhausted = True
+        if last_error is not None:
+            raise last_error
+        self.disabled_reason = "所有问财技能当日调用额度均已用完"
+        raise IwencaiQuotaError(self.disabled_reason)
 
     def search_news(
         self,
@@ -164,7 +222,11 @@ class IwencaiClient:
             "app_id": "AIME_SKILL",
             "size": int(size),
         }
-        return self._post(SEARCH_URL, payload, skill_id, timeout=timeout)
+        try:
+            return self._post(SEARCH_URL, payload, skill_id, timeout=timeout)
+        except IwencaiQuotaError:
+            self.quota_exhausted = True
+            raise
 
 
 def parse_key_date(key: str) -> str | None:
