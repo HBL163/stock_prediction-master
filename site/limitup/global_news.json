@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T15:46:43+08:00",
+    "generated_at": "2026-12-26T15:50:41+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
@@ -16,6 +16,7 @@
       "同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）"
     ],
     "source_errors": [
+      "东方财富请求失败: ConnectionError: HTTPSConnectionPool(host='np-weblist.eastmoney.com', port=443): Read timed out.",
       "问财新闻搜索失败（AI安全）: IwencaiQuotaError: news-search 问财当日调用额度已用完"
     ],
     "note": "同花顺提供初始涨停名单与原因标签；原因核实通过 Google News / 同花顺公开新闻 / 新浪财经多源检索，仅表示是否存在公开信息提及，不代表已证实因果关系，不构成投资建议。"
@@ -481,12 +482,12 @@
         "language": "zh-CN"
       },
       {
-        "title": "南方基金：中央经济工作会议再发明确信号，资本市场稳市机制合力进一步增强 - 新浪财经",
-        "summary": "南方基金：中央经济工作会议再发明确信号，资本市场稳市机制合力进一步增强 新浪财经",
-        "url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxQTVBMWG5ERkNtTWFkTkhaMl9samMzSEFRQmxjOVhQM2IwVHFmQ0NVd2RjaDJsMW5ZOXFydFF3YXpIdUJuaVNhNjhySTZQWS1odkZPUDFiekxHQWVaVm9qWkNKSGxDcEloZHRxNVVwak1RaDZQSEU3dTVJekcxcEFZd0FpZGM0c3JqY2R4ZG9ZbkM4UFNWRE51bzhYRy0zY3dMZmdMRm4tTGxtTzVxMnZSeGVIMUQ2UGlEMnFYZGJLbFVXS19VRzdyZHQ2bE9HYWJ0QkdaYU1uRkMtbW9WOFE1cnhrQXdhSlh2dzFTbzlCWE5fRkNJZUZFQjg3eW5pZjQ5WTNFNG1LQ2d3ZkR",
+        "title": "中央经济工作会议再提“完善资本市场稳市机制”，专家详解后市影响 | 中央经济工作会议解读 - Jiemian.com",
+        "summary": "中央经济工作会议再提“完善资本市场稳市机制”，专家详解后市影响 | 中央经济工作会议解读 Jiemian.com",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE84T3hqT3JxdFgzMU9vb0xzdEZnWnZkX3VFOHlPN2xrNDA2VW05cDV3OUQzRkhMUWd5d2FHaXFvTncxbkFEYTRCSWpwbE9NbXA4dzhnSjNR?oc=5",
         "time": "2026-12-10 16:00",
-        "source": "新浪财经",
-        "publisher": "新浪财经",
+        "source": "Jiemian.com",
+        "publisher": "Jiemian.com",
         "channel": "Google News 主题(中国官方/会议/政策)",
         "language": "zh-CN"
       },
@@ -991,7 +992,7 @@
         "Ynetnews",
         "东方财富网",
         "同花顺",
-        "川观新闻"
+        "同花顺财经"
       ],
       "channels": [
         "Google News",
@@ -1049,12 +1050,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "A股热点一夜“变脸”，资金盯上了零食板块丨川观解盘 - 川观新闻",
-          "summary": "A股热点一夜“变脸”，资金盯上了零食板块丨川观解盘 川观新闻",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1TSXZBRzU0YlRFRnR0MWNSaDJxSXo3MFVpMG1SRFg1QmpaMnprRkxnb1lMcVB5T1o1dmZxRmx0Q0dNVHpxQUdQcm1LMTNGZw?oc=5",
-          "time": "2026-12-22 20:30",
-          "source": "川观新闻",
-          "publisher": "川观新闻",
+          "title": "网安板块集体走强 抗量子密码收入仍停在百万级 - 同花顺财经",
+          "summary": "网安板块集体走强 抗量子密码收入仍停在百万级 同花顺财经",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9sNDBwOHIzMkxCdFFHUGtDd2J0Q3hYRF9ycjM0MDZWZ1VKOE5VTnhLVk54VXk5RFBNWDVpWHV5NUFzSThZMXI4VjB3Q1JrRDZacmNzaWJiN041bm80SEozTw?oc=5",
+          "time": "2026-12-22 08:41",
+          "source": "同花顺财经",
+          "publisher": "同花顺财经",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1240,7 +1241,7 @@
         {
           "title": "China's Trip.com privacy advisers discuss targeted ads, AI data security - MLex",
           "summary": "China's Trip.com privacy advisers discuss targeted ads, AI data security MLex",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSi1EdmNUcFdBa0V1aHJpWnc5N3dlX0E3cjVBaGk0UVF4Zno4MVNqOC1mb2dYU20tdUIxRXR3LThEYTVTYnBmQ1RJRFBIUXJfUjF5U3hIV2RFZF9aeExBRmdIbG5DZE1DYmtRYjE4M1JrYlh1QTNkcC1PMGtlTVJjYmZ5ZW1KZUloMVlnTm55a2xTb1FoS3BkQkQ3XzZpaWE4MERIdnBsc2xsUEk0cE5ETkhqaXHSAVpBVV95cUxNaEtoeE1PREk5SUtIZE0tZU0wWTJLT1NpaWpVUWxNVU9WUW5uXzRvQ3Z5SXEwRkVzaEJKOWJzWHlsaUJWMm42WG9mdk5hMVJ2Mk16Z1V",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaWVZb0dTU204OUMxUWpFWmhPNHhuc2pjSG9ZOFlNQlA1MmhHOWJKLWcyNXlLOHBlS29QZHpXRGlWd0pTZ3RGMk1oUFZ3S1RrdVRodFZYOWRkaEFBSC0zSTVpelYweVczek02emQwRWhpTW1iNWN6WTI2NnFIWTR4cDhaWlRobGpydEVCV2k3UVUxQUtYekJJZHVlRC1jV2pQbndybU1PUFlEQm1xSDBYSmJTZnl0YWZReW5rV2Zvck9lU0x2TzNPNmNrdUw0Zk9CT2fSAVpBVV95cUxNaEtoeE1PREk5SUtIZE0tZU0wWTJLT1NpaWpVUWxNVU9WUW5uXzRvQ3Z5SXEwRkV",
           "time": "2026-12-24 12:01",
           "source": "MLex",
           "publisher": "MLex",
@@ -1444,16 +1445,6 @@
           "publisher": "AgWeb",
           "channel": "Google News",
           "language": "en"
-        },
-        {
-          "title": "央广财评丨百万亿央企“含科量” 从“量大”向“质优”华丽转身",
-          "summary": "【央广财评丨百万亿央企“含科量” 从“量大”向“质优”华丽转身】随着中央企业负责人会议落下帷幕，一组标志性数据引发广泛关注：中央企业资产总额首次突破百万亿元大关。这份不断增厚的家底，既是国资央企改革发展成果的直观体现，更是我国国有经济实力持续壮大的重要里程碑。更值得关注的是，百万亿量级跨越的背后，比规模增长更重要的，是发展质量的稳步提升。",
-          "url": "https://finance.eastmoney.com/a/202612263964925079.html",
-          "time": "2026-12-26 13:13:41",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "东方财富7×24",
-          "language": "zh-CN"
         }
       ]
     },
@@ -1482,16 +1473,6 @@
         "Google News"
       ],
       "items": [
-        {
-          "title": "稀土永磁概念股异动！000795早盘直线涨停 - 东方财富",
-          "summary": "稀土永磁概念股异动！000795早盘直线涨停 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE94RmVDbGRqSXFlVWF4S1R6RlhNQ3I2c1daS1pYbUp6bDZNVnM5SnVfRF9kMUkyVnpzTlFYMUozNmN5WGdPeEFJZ1cwbGV2NGlCWFpQYkVocXEtYXZMdFdiUC12M3ZaZw?oc=5",
-          "time": "2026-12-25 10:42",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
         {
           "title": "稀土永磁板块涨1.63% 3只个股涨停 - 证券日报",
           "summary": "稀土永磁板块涨1.63% 3只个股涨停 证券日报",
@@ -1529,6 +1510,16 @@
           "time": "2026-12-22 02:05",
           "source": "上海有色金属网",
           "publisher": "上海有色金属网",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "稀土永磁概念股异动！000795早盘直线涨停 - 东方财富",
+          "summary": "稀土永磁概念股异动！000795早盘直线涨停 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE94RmVDbGRqSXFlVWF4S1R6RlhNQ3I2c1daS1pYbUp6bDZNVnM5SnVfRF9kMUkyVnpzTlFYMUozNmN5WGdPeEFJZ1cwbGV2NGlCWFpQYkVocXEtYXZMdFdiUC12M3ZaZw?oc=5",
+          "time": "2026-12-25 10:42",
+          "source": "东方财富",
+          "publisher": "东方财富",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1756,16 +1747,6 @@
           "language": "zh-CN"
         },
         {
-          "title": "12月25日浙江东方涨停：量子科技，创投概念概念热股_个股掘金 - 证券之星",
-          "summary": "12月25日浙江东方涨停：量子科技，创投概念概念热股_个股掘金 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xcG9DYUgxM3F0NlVoRFMxemxlSHBmSU56MkxqQVItWWVfdmptLVFub1JEMzdPUEtCQjFZNHB6Rm9uWEpnM2NaV3k4N2hWRFlEX3ZqMW9CWWczOUFkb0dibw?oc=5",
-          "time": "2026-12-25 16:44",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "量子科技概念午后再度拉升 恒宝股份涨停 - 东方财富",
           "summary": "量子科技概念午后再度拉升 恒宝股份涨停 东方财富",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01WWpEbUVfMGZNU1ktODF2VXhYdDl2c19JWDYxVXI0VlI4cm5wdmJoSGtYak85MzByWng3QjBRSW15S1pRQlYxVmxIaC16YmZfUmxKSFRIZ1BEUXRwQ2ZYRnVGSC1IQQ?oc=5",
@@ -1776,22 +1757,32 @@
           "language": "zh-CN"
         },
         {
+          "title": "量子科技人气股一字涨停，斩获3连板 - 同花顺财经",
+          "summary": "量子科技人气股一字涨停，斩获3连板 同花顺财经",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VWTR3RWN4dUV2cGg1aXpuelk3bkFhRHJuSkpSaXY2RWM3ekZmTy1Hanl6T2lldzktMW1aT1pnYmtsM0ZVdW42NTExUE5uRTVJZ3RXamZvNHRkYkZYWUE?oc=5",
+          "time": "2026-12-21 12:32",
+          "source": "同花顺财经",
+          "publisher": "同花顺财经",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "12月23日恒宝股份涨停：电子身份证，量子科技，人工智能概念热股_个股掘金 - 证券之星",
+          "summary": "12月23日恒宝股份涨停：电子身份证，量子科技，人工智能概念热股_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1uc2VPdnVpSXFDeFEzYjRvc3B3NVoyZThTem5IMEU5SjNjaGowbGxvOVRXWjBNNDhiWmJvT3BlVnVzT3hzX3MxNlQ3SzVDWUo2bHJBTkxzZkZ5NEpvSXJkYg?oc=5",
+          "time": "2026-12-23 16:42",
+          "source": "证券之星",
+          "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
           "title": "量子科技延续强势 天融信、恒宝股份双双涨停 - 新浪网",
           "summary": "量子科技延续强势 天融信、恒宝股份双双涨停 新浪网",
           "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9yTzI1MXNESnRDcURwNXlzeHFtTzdaUC1hRXdhaGhuSlBkalhya0dSeFBaYzB3RG5PUkxUTlZoT2pjSXNKNlpBNXFEOA?oc=5",
           "time": "2026-12-25 09:32",
           "source": "新浪网",
           "publisher": "新浪网",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "多股直线涨停，量子科技概念拉升 - 同花顺财经",
-          "summary": "多股直线涨停，量子科技概念拉升 同花顺财经",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YRWRpbUwxNWZ2OGRKRV9sbmVoV28zZEwyWmV1cnNoV3hFUHIwVk1aZV96ZWV6ZF96RXZqck0zQXVoMkZoZW9vWFpnRTRJSXhIQm1CcFZRZ1RRd1VCczFFM2JRUQ?oc=5",
-          "time": "2026-12-09 18:49",
-          "source": "同花顺财经",
-          "publisher": "同花顺财经",
           "channel": "Google News",
           "language": "zh-CN"
         },

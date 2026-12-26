@@ -2,5 +2,73 @@
   "meta": {
     "note": "每日涨停复盘 LLM 分析与次日验证记忆"
   },
-  "days": {}
+  "days": {
+    "2026-12-25": {
+      "trade_date": "2026-12-25",
+      "model": "deepseek-chat",
+      "generated_at": "2026-12-26T15:50:51+08:00",
+      "top_themes": [
+        {
+          "keyword": "AI安全",
+          "count": 3
+        },
+        {
+          "keyword": "网络安全",
+          "count": 2
+        },
+        {
+          "keyword": "抗量子密码",
+          "count": 2
+        },
+        {
+          "keyword": "数据安全",
+          "count": 2
+        },
+        {
+          "keyword": "央企",
+          "count": 2
+        },
+        {
+          "keyword": "稀土永磁",
+          "count": 2
+        },
+        {
+          "keyword": "央企背景",
+          "count": 1
+        },
+        {
+          "keyword": "石油树脂",
+          "count": 1
+        }
+      ],
+      "watchlist": [
+        {
+          "code": "002268",
+          "name": "电科网安",
+          "board": "数据安全"
+        },
+        {
+          "code": "688499",
+          "name": "利元亨",
+          "board": "机器人概念"
+        },
+        {
+          "code": "003029",
+          "name": "吉大正元",
+          "board": "数据安全"
+        },
+        {
+          "code": "300073",
+          "name": "当升科技",
+          "board": "电池"
+        },
+        {
+          "code": "300490",
+          "name": "华自科技",
+          "board": "机器人概念"
+        }
+      ],
+      "lesson": "情绪退潮期（涨停数骤降、炸板率高）应聚焦主线龙头，避免追高跟风首板；封单占比低于1%的个股次日溢价有限。"
+    }
+  }
 }
