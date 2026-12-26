@@ -1,17 +1,638 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T15:19:12+08:00",
+    "generated_at": "2026-12-26T15:46:43+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
+      "宏观/科技/政治/中国要闻：CNBC / 纽约时报（科技、经济、政治）/ BBC Business / The Verge / 36氪 / 人民网 + Google News 主题检索",
+      "中国官方/会议/政策：新华网时政 RSS + Google News 检索国务院常务会议/政治局会议/中央经济工作会议/gov.cn/证监会/央行/发改委/工信部/财政部",
+      "国际媒体涉华：BBC China / South China Morning Post / Nikkei Asia / Financial Times + Google News 检索 Reuters/Bloomberg 等",
       "同花顺公开新闻快讯",
-      "新浪财经滚动新闻"
+      "新浪财经滚动新闻",
+      "东方财富 7×24 快讯",
+      "财联社电报",
+      "华尔街见闻快讯",
+      "同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）"
     ],
     "source_errors": [
-      "Google News HTTP 429（zh-CN）"
+      "问财新闻搜索失败（AI安全）: IwencaiQuotaError: news-search 问财当日调用额度已用完"
     ],
     "note": "同花顺提供初始涨停名单与原因标签；原因核实通过 Google News / 同花顺公开新闻 / 新浪财经多源检索，仅表示是否存在公开信息提及，不代表已证实因果关系，不构成投资建议。"
+  },
+  "macro": {
+    "us_tech": [
+      {
+        "title": "OpenAI Reveals What Caused Its A.I. Agents to Hold a Virtual Wedding",
+        "summary": "An employee gave A.I. agents unauthorized access to the internet and deliberately disabled alerts that would have been sent to other employees.",
+        "url": "https://www.nytimes.com/2026/12/24/business/openai-agents-wedding-cause.html",
+        "time": "2026-12-25 03:09",
+        "source": "纽约时报科技",
+        "publisher": "纽约时报科技",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "How Super Micro, Nvidia’s Oldest Ally, Became a Back Door For Chinese Chip Smuggling",
+        "summary": "Super Micro has become a liability for Nvidia, pulling it deeper into investigations of $2.5 billion in sales of servers and restricted chips to Chinese buyers.",
+        "url": "https://www.nytimes.com/2026/12/24/technology/nvidia-supermicro-chip-smuggling.html",
+        "time": "2026-12-24 20:27",
+        "source": "纽约时报科技",
+        "publisher": "纽约时报科技",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Google’s A.I. Agent Has Arrived. Try These 5 Tasks.",
+        "summary": "Google’s new Gemini agent can speed up and enhance the way we use the company’s services, including Gmail, Maps and Calendar.",
+        "url": "https://www.nytimes.com/2026/12/23/technology/personaltech/google-gemini-ai-agent.html",
+        "time": "2026-12-24 04:11",
+        "source": "纽约时报科技",
+        "publisher": "纽约时报科技",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "A Spoiler-Filled Guide to ‘You Can See Everything’ [Re-Air]",
+        "summary": "“You shouldn’t overbeat scrambled eggs.”",
+        "url": "https://www.nytimes.com/2026/12/25/podcasts/hardfork-you-can-see-everything-reair.html",
+        "time": "2026-12-25 19:00",
+        "source": "纽约时报科技",
+        "publisher": "纽约时报科技",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "‘Artificial’ Movie Cast Guide: Who Plays Sam Altman and More",
+        "summary": "Luca Guadagnino’s new film about the rise of OpenAI, with Andrew Garfield as Sam Altman, is packed with tech-world heavy-hitters.",
+        "url": "https://www.nytimes.com/2026/12/25/movies/artificial-movie-cast-character-guide.html",
+        "time": "2026-12-25 19:58",
+        "source": "纽约时报科技",
+        "publisher": "纽约时报科技",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Have You Found These Features in Your Phone’s Web Browser?",
+        "summary": "Google Chrome and Apple’s Safari have gained new skills in recent updates, but you need to know where to look for them.",
+        "url": "https://www.nytimes.com/2026/12/24/technology/personaltech/chrome-safari-browser-new-features.html",
+        "time": "2026-12-24 18:02",
+        "source": "纽约时报科技",
+        "publisher": "纽约时报科技",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Xbox and Other Tech Outages? Maybe It’s Time for an Analog Christmas.",
+        "summary": "A season of downtime might make you nostalgic for predigital holiday activities.",
+        "url": "https://www.nytimes.com/2026/12/23/technology/xbox-outages-christmas-technology.html",
+        "time": "2026-12-24 06:11",
+        "source": "纽约时报科技",
+        "publisher": "纽约时报科技",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Are We Starting to Talk Like Chatbots?",
+        "summary": "We’re saturated in A.I.-generated language. Research suggests that it may be planting words in our heads.",
+        "url": "https://www.nytimes.com/2026/12/23/magazine/ai-talking-chatbots-language.html",
+        "time": "2026-12-23 18:02",
+        "source": "纽约时报科技",
+        "publisher": "纽约时报科技",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Chinese developers pivoting to use of domestic AI chips - China Daily",
+        "summary": "Chinese developers pivoting to use of domestic AI chips China Daily",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBmTzY2aEJIOUhDT20wU0dLS0hINnhBZENtYVlpMjlzelRpQ3lXWGROY0ItanloSUlVVS1HZmxSNE1LRVQzU3NObmU1bWF5UktRQ0tNXzJFU0sydGsxVTR1ajFqeUxWeGo2a21GeWlyQVpqdlo3dHJIM0cwdnlWQQ?oc=5",
+        "time": "2026-12-23 07:17",
+        "source": "China Daily",
+        "publisher": "China Daily",
+        "channel": "Google News 主题(美国科技)",
+        "language": "en"
+      },
+      {
+        "title": "Sen. Josh Hawley moves to stop American AI tech from being exported, diverted to China - CBS News",
+        "summary": "Sen. Josh Hawley moves to stop American AI tech from being exported, diverted to China CBS News",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbmlkOE1YeUo1LWtQb0tKTFJXSUlBMVpSVDA5Uzd1bnpXVEQ1V1p0dTJFeUFNSTBLc1ltaGxhT3hjN05qcGNyb192M3ZEZEN3bzd4ZTdsZ0RhUzZXd3YxSXJnUXRQeTd3SzJzY0lyMm1DNGRMN1RUM3FfMWJrYVFwMFZodDNlNzZpaUpNSDhqTjlLaFVWS1lteWptaUtXN0Nhel81bmlKcVpEUQ?oc=5",
+        "time": "2026-12-14 16:00",
+        "source": "CBS News",
+        "publisher": "CBS News",
+        "channel": "Google News 主题(美国科技)",
+        "language": "en"
+      }
+    ],
+    "us_economy": [
+      {
+        "title": "AI is accelerating cyberattacks. The playbook looks familiar",
+        "summary": "Artificial intelligence is changing the game for cybersecurity experts, but hackers are still using familiar break-in tactics.",
+        "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
+        "time": "2026-12-25 20:00",
+        "source": "CNBC Top News",
+        "publisher": "CNBC Top News",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
+        "summary": "The divestment comes as Democrats prepare to investigate the UAE’s investment in Trump’s World Liberty Financial and subsequent U.S. policy decisions.",
+        "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
+        "time": "2026-12-25 08:22",
+        "source": "CNBC Top News",
+        "publisher": "CNBC Top News",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+        "summary": "Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand",
+        "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+        "time": "2026-12-26 14:00",
+        "source": "CNBC Top News",
+        "publisher": "CNBC Top News",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
+        "summary": "FirstMark Capital founder and partner Rick Heitzmann says he's aggressively investing in cybersecurity names due to the meteoric rise in AI-driven attacks.",
+        "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+        "time": "2026-12-25 00:34",
+        "source": "CNBC Top News",
+        "publisher": "CNBC Top News",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Tech CEO’s top interview tip: Be ready to explain how you caught AI mistakes",
+        "summary": "Spotting AI’s mistakes, handling ambiguity and continuous learning will set job candidates apart, hiring leaders say.",
+        "url": "https://www.cnbc.com/2026/12/24/job-interview-ai-skills-2027.html",
+        "time": "2026-12-25 09:00",
+        "source": "CNBC Top News",
+        "publisher": "CNBC Top News",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "12 anonymous executives predict the events that will shake up sports and media in 2027",
+        "summary": "12 anonymous media and sports executives each make one bold industry prediction for the new year.",
+        "url": "https://www.cnbc.com/2026/12/24/12-executives-predict-events-that-will-shake-up-sports-media-in-2027.html",
+        "time": "2026-12-24 22:18",
+        "source": "CNBC Top News",
+        "publisher": "CNBC Top News",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Business is booming in the year-round Christmas town",
+        "summary": "Business owners have leaned into Christmas to drive tourism in Frankenmuth, Michigan. Now, the town wants to be a year-around destination.",
+        "url": "https://www.cnbc.com/2026/12/24/frankenmuth-michigan-christmas-tourism.html",
+        "time": "2026-12-25 06:35",
+        "source": "CNBC Top News",
+        "publisher": "CNBC Top News",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
+        "summary": "The Energy Department has approved home energy rebate programs for many states since July, after a delay when the Trump administration took office.",
+        "url": "https://www.cnbc.com/2026/12/23/states-home-energy-rebates-rollout.html",
+        "time": "2026-12-23 21:15",
+        "source": "CNBC Top News",
+        "publisher": "CNBC Top News",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "U.S. and China Extend Trade Truce to July",
+        "summary": "Both countries agreed to add six months, easing fears of potential Chinese retaliation against new U.S. curbs on chips.",
+        "url": "https://www.nytimes.com/2026/12/23/business/economy/us-china-trade-truce-extended.html",
+        "time": "2026-12-25 03:32",
+        "source": "纽约时报经济",
+        "publisher": "纽约时报经济",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Price Increases Kept Pressure on U.S. Consumers in November",
+        "summary": "The Personal Consumption Expenditures index, the Federal Reserve’s preferred inflation gauge, showed a 3.8 percent increase in consumer prices from a year earlier.",
+        "url": "https://www.nytimes.com/2026/12/23/business/economy/inflation-pce-interest-rates.html",
+        "time": "2026-12-25 01:34",
+        "source": "纽约时报经济",
+        "publisher": "纽约时报经济",
+        "channel": "Google News",
+        "language": "en"
+      }
+    ],
+    "us_politics": [
+      {
+        "title": "Inside Trump’s Mar-a-Lago, a World Outside Washington’s Reality",
+        "summary": "President Trump has turned his Christmas working vacation into a Florida-based Festivus, airing grievances about the praise he feels he is owed and signaling that he will spend the next two years fighting.",
+        "url": "https://www.nytimes.com/2026/12/25/us/politics/trump-mar-a-lago-christmas-florida.html",
+        "time": "2026-12-26 12:12",
+        "source": "纽约时报政治",
+        "publisher": "纽约时报政治",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
+        "summary": "After the Nvidia scandal, new export controls and a check on smuggling should extend the U.S. lead by nearly two months, according to experts and a New York Times analysis.",
+        "url": "https://www.nytimes.com/2026/12/25/us/politics/chip-crackdown-congress-china.html",
+        "time": "2026-12-26 04:18",
+        "source": "纽约时报政治",
+        "publisher": "纽约时报政治",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Trump Says He Will Sign AI Chip Exports Control Bill Despite His Reservations",
+        "summary": "President Trump, who has said that the bipartisan legislation could lead to a trade war, told reporters on Thursday that he would sign the measure.",
+        "url": "https://www.nytimes.com/2026/12/24/us/politics/trump-ai-chips-exports-bill.html",
+        "time": "2026-12-25 07:34",
+        "source": "纽约时报政治",
+        "publisher": "纽约时报政治",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Trump Push to Expel Somali Immigrants Shows How He Targets Nationalities",
+        "summary": "President Trump’s attempt to deport thousands of Somali refugees reflects how he has sought to wall off entire communities from the United States as part of his aggressive immigration overhaul.",
+        "url": "https://www.nytimes.com/2026/12/24/us/politics/trump-somali-immigrants-nationalities.html",
+        "time": "2026-12-25 02:49",
+        "source": "纽约时报政治",
+        "publisher": "纽约时报政治",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "The Supreme Court’s Mixed Record on Respecting Precedent",
+        "summary": "The current court overturns relatively few rulings. When it does, though, it veers right.",
+        "url": "https://www.nytimes.com/2026/12/24/us/politics/the-docket-precedents.html",
+        "time": "2026-12-25 03:13",
+        "source": "纽约时报政治",
+        "publisher": "纽约时报政治",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Pentagon Seeks Bigger Role for Industry in Military Cyber Operations",
+        "summary": "A new Pentagon strategy aims to more aggressively leverage digital weapons in war and develop deeper relationships with cyber contractors.",
+        "url": "https://www.nytimes.com/2026/12/24/us/politics/pentagon-cyberattacks-military-war.html",
+        "time": "2026-12-24 23:31",
+        "source": "纽约时报政治",
+        "publisher": "纽约时报政治",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Supporters Launch ‘Draft’ Campaigns Urging Likely 2028 Contenders to Run",
+        "summary": "Groups with names like Draft Beshear and Run Ro! are urging potential Democratic presidential candidates to enter the race. Why anyone needs this is up for debate.",
+        "url": "https://www.nytimes.com/2026/12/24/us/politics/democratic-candidates-2028-draft-campaigns.html",
+        "time": "2026-12-24 18:01",
+        "source": "纽约时报政治",
+        "publisher": "纽约时报政治",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "How Scott Colom’s Victory Spotlighted Voting Difficulties in Mississippi",
+        "summary": "Black voting surged in Mississippi last month, and so did the number of provisional ballots. More than a quarter of those ballots were never counted.",
+        "url": "https://www.nytimes.com/2026/12/24/us/politics/colom-mississippi-voting-affidavit-ballots.html",
+        "time": "2026-12-26 09:38",
+        "source": "纽约时报政治",
+        "publisher": "纽约时报政治",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Three Ways the New Democratic Congress Could Constrain Trump on Foreign Policy - Carnegie Endowment for International Peace",
+        "summary": "Three Ways the New Democratic Congress Could Constrain Trump on Foreign Policy Carnegie Endowment for International Peace",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbEVwdWVrN3Y4OGpGbXhBYS1yZ2tMYXQyUlFUNzZkckdIcGQtaUlZV0R0dXZ4SkhmOGdnckZXYV9ubTdIUG11bjVlMnZVZ3p6VGQ2TDFzS1o5SGlFRlBPNFFJa0FTT0xRNmdUM1BkUTRmbS02UDBfSWxKQm5BNU8yQk5mNTc5TnVaMFFJQmdsZnFwdExNWHZocHlMTXY?oc=5",
+        "time": "2026-11-04 16:00",
+        "source": "Carnegie Endowment for International Peace",
+        "publisher": "Carnegie Endowment for International Peace",
+        "channel": "Google News 主题(美国政治)",
+        "language": "en"
+      },
+      {
+        "title": "Seven Solutions to Rein In Abuses of Executive Power - Brennan Center for Justice",
+        "summary": "Seven Solutions to Rein In Abuses of Executive Power Brennan Center for Justice",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNX2JPbXhZMFV5VE15VUNhenUzZUcwYUMzNENpdXM5YUlMczhGdEpTZVRsZzQ2c0dXai1obUNWa0tqa0RhOUFtU0xIX1hUOXhhTlZFRWMwczFwUXJkOXdHa0VQeUJJZ244emVWWW5GZHpUVnFTR0ZQLXd3V2VrRUNpaUtOMHNTN1NaQnNrRWxFQ0VrbDRhZXRSVkw5Zkk3UlJF?oc=5",
+        "time": "2026-10-22 15:00",
+        "source": "Brennan Center for Justice",
+        "publisher": "Brennan Center for Justice",
+        "channel": "Google News 主题(美国政治)",
+        "language": "en"
+      }
+    ],
+    "china": [
+      {
+        "title": "学习卡丨“人不负青山，青山定不负人”",
+        "summary": "生态环境是关系党的使命宗旨的重大政治问题，也是关系民生的重大社会问题。 习近平总书记多次指出，必须站在中华民族永续发展根本大计的高度，尊重自然、顺应自然、保护自然，建设人与自然和谐共生的现代化，建设望得见山、看得见水、记得住乡愁的美丽中国。 今天（6月5日）是世界环境日。如何像保护眼睛一样保护自然和生态环境？一起学习↓↓↓ 总监制丨闫帅南 监制丨李浙 主编丨王兴栋 编辑&制图丨马玮璐",
+        "url": "http://politics.people.com.cn/n1/2025/0605/c1001-40494898.html",
+        "time": "2025-06-05",
+        "source": "人民网时政",
+        "publisher": "人民网时政",
+        "channel": "Google News",
+        "language": "zh-CN"
+      },
+      {
+        "title": "镜观·足迹｜呵护千山万水 擘画永续发展",
+        "summary": "大美中国，江山如画。 党的十八大以来，习近平总书记的考察足迹遍及神州大地。祁连山麓、坝上林海，秦岭深处、黄河之滨，总书记在大江奔涌处谋划千秋大计，在山川锦绣间擘画生态蓝图。一系列重要论述，为新时代生态文明建设提供了根本遵循和行动指南。 世界环境日到来之际，我们跟随习近平总书记的脚步，一起呵护山水、寄情山水，领悟守护绿水青山、建设生态文明之道。 江河为脉 心系长江之变，习近平总书记前往沿江重镇，考察长江经济带发展。从三峡库区到洞庭湖畔，从",
+        "url": "http://politics.people.com.cn/n1/2025/0605/c1001-40494899.html",
+        "time": "2025-06-05",
+        "source": "人民网时政",
+        "publisher": "人民网时政",
+        "channel": "Google News",
+        "language": "zh-CN"
+      },
+      {
+        "title": "学习手记 | “环境就是民生”",
+        "summary": "6月5日是世界环境日，也是我国环境保护法确立的环境日。 22年前的这一天，在时任浙江省委书记习近平部署推动下，以农村人居环境整治为重点的“千万工程”启动。 当时，习近平同志担任浙江省委书记刚半年多，工作千头万绪。他何以将农村人居环境整治作为重点工作？ 在基层调研时，习近平同志发现，在浙江经济快速发展的同时，广大农村却面临“成长的烦恼”，村庄面貌不如人意。 全省3.4万个村庄中，人居环境较好的仅4000个。有人形容：“走过一村又一村，村村",
+        "url": "http://politics.people.com.cn/n1/2025/0605/c1001-40494900.html",
+        "time": "2025-06-05",
+        "source": "人民网时政",
+        "publisher": "人民网时政",
+        "channel": "Google News",
+        "language": "zh-CN"
+      },
+      {
+        "title": "刘国中在安徽调研时强调 全力以赴夺取夏粮丰收 全面打牢秋粮生产基础",
+        "summary": "新华社合肥6月5日电 中共中央政治局委员、国务院副总理刘国中3日至5日到安徽调研“三夏”农业生产工作。他强调，要深入学习贯彻习近平总书记关于国家粮食安全的重要论述，按照党中央、国务院部署，扛稳政治责任，毫不放松抓好夏收夏种夏管，全力以赴夺取夏粮丰收，全面打牢秋粮生产基础，确保完成全年粮食生产目标任务。 刘国中先后来到宿州市、淮南市、六安市，深入小麦机收和夏播现场、农机跨区作业服务点、农事服务中心、粮食仓储中心、地方农科院等，实地察看夏收",
+        "url": "http://politics.people.com.cn/n1/2025/0605/c1001-40494881.html",
+        "time": "2025-06-05",
+        "source": "人民网时政",
+        "publisher": "人民网时政",
+        "channel": "Google News",
+        "language": "zh-CN"
+      },
+      {
+        "title": "韩正会见中美高级别二轨对话美方代表团",
+        "summary": "新华社北京6月5日电 6月5日，国家副主席韩正在北京会见中美高级别二轨对话美方代表团。 韩正表示，中美关系是当今世界最重要的双边关系之一。当前，中美关系处于关键历史节点。中美相互尊重、和平共处、合作共赢，不仅有利于两国，也有利于世界和平与发展。希望中美高级别二轨对话能不断汇聚两国有识之士的真知灼见，增进美国各界对中国的了解和理解，共同推动中美关系稳定、健康、可持续发展。 美方表示，美中高级别二轨对话有助于双方更好理解对方，为两国关系发展",
+        "url": "http://politics.people.com.cn/n1/2025/0605/c1001-40494879.html",
+        "time": "2025-06-05",
+        "source": "人民网时政",
+        "publisher": "人民网时政",
+        "channel": "Google News",
+        "language": "zh-CN"
+      },
+      {
+        "title": "国务院印发《关于开展第四次全国农业普查的通知》",
+        "summary": "新华社北京6月5日电 国务院日前印发《关于开展第四次全国农业普查的通知》（以下简称《通知》）。根据《中华人民共和国统计法》和《全国农业普查条例》规定，国务院决定于2026年开展第四次全国农业普查。 《通知》强调，第四次全国农业普查是在以中国式现代化全面推进中华民族伟大复兴的新征程上开展的一项重大国情国力调查，要以习近平新时代中国特色社会主义思想为指导，深入贯彻党的二十大和二十届二中、三中全会精神，认真落实党中央、国务院决策部署，坚持依法",
+        "url": "http://politics.people.com.cn/n1/2025/0605/c1001-40494878.html",
+        "time": "2025-06-05",
+        "source": "人民网时政",
+        "publisher": "人民网时政",
+        "channel": "Google News",
+        "language": "zh-CN"
+      },
+      {
+        "title": "中央军委主席习近平签署命令 发布《军事设施建设条例》",
+        "summary": "新华社北京6月5日电 中央军委主席习近平日前签署命令，发布《军事设施建设条例》，自2025年8月1日起施行。 条例深入贯彻习近平强军思想，深入贯彻新时代军事战略方针，聚焦服务备战打仗，适应新的领导指挥体制和保障模式，科学规范军事设施建设的基本原则、管理体制、运行机制和工作制度，是军事设施建设工作的重要依据。 条例共11章63条，按照军委管总、战区主战、军种主建的总原则，围绕理顺建设链、管理链、监督链，重点从军事设施建设计划管理、项目审批",
+        "url": "http://politics.people.com.cn/n1/2025/0605/c1024-40494849.html",
+        "time": "2025-06-05",
+        "source": "人民网时政",
+        "publisher": "人民网时政",
+        "channel": "Google News",
+        "language": "zh-CN"
+      },
+      {
+        "title": "丁薛祥在山西调研时强调 守好公平公正“生命线” 确保实现“平安高考”目标",
+        "summary": "新华社太原6月5日电 6月3日至4日，中共中央政治局常委、国务院副总理丁薛祥在山西调研高考组织保障和能源改革发展等工作。 丁薛祥首先前往山西省招生考试管理中心和太原市晋源区实验中学考点，听取高考工作情况汇报，实地察看考务组织各环节工作情况。他说，高考事关国计民生，关系千家万户切身利益。要认真学习贯彻习近平总书记重要指示精神，贯彻落实党中央和国务院决策部署，确保实现“平安高考”目标。考试招生制度改革和高考组织实施，都要始终牢记为党育人、为",
+        "url": "http://politics.people.com.cn/n1/2025/0605/c1024-40494847.html",
+        "time": "2025-06-05",
+        "source": "人民网时政",
+        "publisher": "人民网时政",
+        "channel": "Google News",
+        "language": "zh-CN"
+      },
+      {
+        "title": "焦点访谈｜政策“组合拳”精准发力 中国经济交出亮眼“成绩单” - 央视网",
+        "summary": "焦点访谈｜政策“组合拳”精准发力 中国经济交出亮眼“成绩单” 央视网",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBNYnFVeW8zcEZEZ0l3dFhSMWJvd0duTVJSZ1dURmNhX3A1NXNyQVM3SjBhNkhwY0NpUnpSRjd4RDVXckhwSkFUNFVoX1B1am1sYUE2VkRpNGJCcDgxOGR2b2JCVWl4eEs3M2pLRjh4OU1McENWeVVZZA?oc=5",
+        "time": "2026-12-09 16:00",
+        "source": "央视网",
+        "publisher": "央视网",
+        "channel": "Google News 主题(中国要闻)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "国际锐评丨中国经济“任务书”为世界提供了“机遇清单” - 中国网新闻中心",
+        "summary": "国际锐评丨中国经济“任务书”为世界提供了“机遇清单” 中国网新闻中心",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1VWnZGODlXeUlVbXFkc0NySGg1eloxVE1ZQTUyOFJmUXBycGRueTM5Z1pHSldFNkZFcDVfcDRqR215M0hkR0dieXBLMWFOREhaN0RPeGhrNE1MdTkySlRHSFFRa2pBaXBIaGxj?oc=5",
+        "time": "2026-12-12 16:00",
+        "source": "中国网新闻中心",
+        "publisher": "中国网新闻中心",
+        "channel": "Google News 主题(中国要闻)",
+        "language": "zh-CN"
+      }
+    ],
+    "china_policy": [
+      {
+        "title": "中央经济工作会议在北京举行 习近平发表重要讲话 - 中华人民共和国最高人民法院",
+        "summary": "中央经济工作会议在北京举行 习近平发表重要讲话 中华人民共和国最高人民法院",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9VTXV5M3MtSW82UEE0MWZmaW0xX1Q4VVBESnZoR2Z6clB1Y05YeXNmSnNWcGdFTVJmN1kwX25MNjB5Si14cGdZNmF6WWZtWG52Y2N5ekRZLVBMZVkxUDZhLWJn?oc=5",
+        "time": "2026-12-10 16:00",
+        "source": "中华人民共和国最高人民法院",
+        "publisher": "中华人民共和国最高人民法院",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "山西省卫生健康委员会网站 - 山西省卫生健康委员会",
+        "summary": "山西省卫生健康委员会网站 山西省卫生健康委员会",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1XbE5tN2lMY0F0SFE0M3dELXJmOGZHNlU4WGFyZjRCRWtUSVRIWW1nZVQ3OTR1YzBuczRfbkFGdURlMHhjYnU3eVoyV19kdEhTSlhaX3BYajFSQWJkcUlwazBwYnkxTllveC1LQnBPYVNMeFQwdGc?oc=5",
+        "time": "2026-12-23 09:20",
+        "source": "山西省卫生健康委员会",
+        "publisher": "山西省卫生健康委员会",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "粮袋子稳稳在线！全国粮食储备会议释放保供强信号 - 京报网",
+        "summary": "粮袋子稳稳在线！全国粮食储备会议释放保供强信号 京报网",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSVEwM1RJeGZDa2VMaWRLb2xaM0lMbzFwZ2pjc2tnZlpGR090cFRSWHVoOXNJbkdDaDhWMXBrY3BXYUxVMVMybVM4NDJKM2NvOEtyZ1kycXUxV3B5SGJqazhyWkdCak1OdHdjLTNTc3JVWkdNeVlQVFo2VzJFem5LVF9FWFFraDNkR1J4d0J0NE1XSUE?oc=5",
+        "time": "2026-12-24 15:44",
+        "source": "京报网",
+        "publisher": "京报网",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "政治局会议再提稳市：资本市场为何被写进宏观政策大局 - 21财经",
+        "summary": "政治局会议再提稳市：资本市场为何被写进宏观政策大局 21财经",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQeWtOWVktTjN0UVNTdXJMb1pRWlhwc0tjMmpKcEJSTEZFakpndl93ZC1vM3pKc3FCWV9BTThnQzVYa3NfRU1BZl9wYW9qWDRnRm5CVmktMHdxRFVvMGhjNVZldjJ2LTRfLS15Z3FGOTY5cHZoeVVRdE1Iemo4TUE1RTBVTVEwSnY3WWxCeVFZVmtoM0RX?oc=5",
+        "time": "2026-12-08 01:57",
+        "source": "21财经",
+        "publisher": "21财经",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "中央政治局会议定调2027年经济工作—— 实施积极有为宏观政策加力稳就业、稳企业、稳市场、稳预期 - 证券时报",
+        "summary": "中央政治局会议定调2027年经济工作—— 实施积极有为宏观政策加力稳就业、稳企业、稳市场、稳预期 证券时报",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE04Y29Qa0w1S0I5bE05dEJJblc0YWVjSWprcXdoWWFLRFd1U2hHUzBTMW9GaTNTWGxFQ0sxUWhpWXBsalQ3UVhHbV9pRjlHZjdnMU1sMGMxTU53TTVp?oc=5",
+        "time": "2026-12-08 16:00",
+        "source": "证券时报",
+        "publisher": "证券时报",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "南方基金：中央经济工作会议再发明确信号，资本市场稳市机制合力进一步增强 - 新浪财经",
+        "summary": "南方基金：中央经济工作会议再发明确信号，资本市场稳市机制合力进一步增强 新浪财经",
+        "url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxQTVBMWG5ERkNtTWFkTkhaMl9samMzSEFRQmxjOVhQM2IwVHFmQ0NVd2RjaDJsMW5ZOXFydFF3YXpIdUJuaVNhNjhySTZQWS1odkZPUDFiekxHQWVaVm9qWkNKSGxDcEloZHRxNVVwak1RaDZQSEU3dTVJekcxcEFZd0FpZGM0c3JqY2R4ZG9ZbkM4UFNWRE51bzhYRy0zY3dMZmdMRm4tTGxtTzVxMnZSeGVIMUQ2UGlEMnFYZGJLbFVXS19VRzdyZHQ2bE9HYWJ0QkdaYU1uRkMtbW9WOFE1cnhrQXdhSlh2dzFTbzlCWE5fRkNJZUZFQjg3eW5pZjQ5WTNFNG1LQ2d3ZkR",
+        "time": "2026-12-10 16:00",
+        "source": "新浪财经",
+        "publisher": "新浪财经",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "中华人民共和国国家发展和改革委员会 - 中华人民共和国国家发展和改革委员会",
+        "summary": "中华人民共和国国家发展和改革委员会 中华人民共和国国家发展和改革委员会",
+        "url": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE5PSjhReGhmbDc0N1lLY1V2b1R2dW91TE9aSGN6UnNBQVpWbklGTlpjWk0yYThrSWVqVUxXaQ?oc=5",
+        "time": "2017-05-05 16:33",
+        "source": "中华人民共和国国家发展和改革委员会",
+        "publisher": "中华人民共和国国家发展和改革委员会",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "上海市人民政府办公厅印发《上海市关于加快人工智能驱动创新创业生态建设的实施意见》的通知 - 上海市人民政府",
+        "summary": "上海市人民政府办公厅印发《上海市关于加快人工智能驱动创新创业生态建设的实施意见》的通知 上海市人民政府",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeTRFLThfVVlsTkxzWDF6RGFZSVJ1Q3NqYV9EbFJUMWVuU0libTRLalp5UUM1LW9VajR1WVU5VDhPWW44UEdQOTNpRkpNM2xZdjBNb3ZFUTZ6c0pMa05JRHRDbTRqTkVqT3c2SVZTN1BWMEoyajJwODRyci1UVGp4Y2Fxc1E0blpfZXc?oc=5",
+        "time": "2026-12-23 10:30",
+        "source": "上海市人民政府",
+        "publisher": "上海市人民政府",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "上海市人民政府 - 上海市人民政府",
+        "summary": "上海市人民政府 上海市人民政府",
+        "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5FbTNBcWdxOGxlQjB0VlBTTkRtalVid2JaSzBOaFJCb2p2cXVMZkltbmpWQmxLS3ZEbFZlQXo1QmI5Zw?oc=5",
+        "time": "2020-10-11 07:50",
+        "source": "上海市人民政府",
+        "publisher": "上海市人民政府",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      },
+      {
+        "title": "中华人民共和国教育部政府门户网站 - 中华人民共和国教育部政府门户网站",
+        "summary": "中华人民共和国教育部政府门户网站 中华人民共和国教育部政府门户网站",
+        "url": "https://news.google.com/rss/articles/CBMiOkFVX3lxTE9NdHNnaU9ZbXNpMGdZU2ZwM2hxalhnLVlqYl8wRzF4QmFNN2RaZkYwbi1yWW1LMm5vX1E?oc=5",
+        "time": "2006-03-02 05:11",
+        "source": "中华人民共和国教育部政府门户网站",
+        "publisher": "中华人民共和国教育部政府门户网站",
+        "channel": "Google News 主题(中国官方/会议/政策)",
+        "language": "zh-CN"
+      }
+    ],
+    "intl_media": [
+      {
+        "title": "UK renews calls for release of Jimmy Lai following reports he is in hospital",
+        "summary": "Jimmy Lai's family have repeatedly warned about his deteriorating health during his years spent behind bars.",
+        "url": "https://www.bbc.co.uk/news/articles/cw8rrdmrgkzxo?at_medium=RSS&at_campaign=rss",
+        "time": "2026-12-23 16:04",
+        "source": "BBC China",
+        "publisher": "BBC China",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Source of Mers virus cases in China remains unexplained",
+        "summary": "No link between the people infected has been identified, leading scientists to say the outbreak needs to be managed carefully.",
+        "url": "https://www.bbc.co.uk/news/articles/cjn55ze74y5vo?at_medium=RSS&at_campaign=rss",
+        "time": "2026-12-23 02:28",
+        "source": "BBC China",
+        "publisher": "BBC China",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Chinese premiere of Dune: Part Three cancelled",
+        "summary": "Cinemas in several Chinese cities have also pulled advance screenings.",
+        "url": "https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&at_campaign=rss",
+        "time": "2026-12-20 11:56",
+        "source": "BBC China",
+        "publisher": "BBC China",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Activist Joshua Wong was jailed for 10 years - his friends say he's worried they'll forget him",
+        "summary": "Hong Kong activist Joshua Wong’s letters to friends have become a way to hold onto the city as his world stopped.",
+        "url": "https://www.bbc.co.uk/news/articles/crkgvv488pj9o?at_medium=RSS&at_campaign=rss",
+        "time": "2026-12-19 07:01",
+        "source": "BBC China",
+        "publisher": "BBC China",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "US lawmakers vote to ban Chinese vehicle sales until 2042",
+        "summary": "The measure is mostly symbolic as Chinese cars are already effectively banned in the US due to high tariffs.",
+        "url": "https://www.bbc.co.uk/news/articles/c6g7llryv48ko?at_medium=RSS&at_campaign=rss",
+        "time": "2026-12-18 00:30",
+        "source": "BBC China",
+        "publisher": "BBC China",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "What's at stake as Trump and Xi meet for the fourth time this year?",
+        "summary": "Their relationship faces several hurdles as they prepare to meet for the fourth and final time this year.",
+        "url": "https://www.bbc.co.uk/news/articles/c6y80zv435k3o?at_medium=RSS&at_campaign=rss",
+        "time": "2026-12-15 16:47",
+        "source": "BBC China",
+        "publisher": "BBC China",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack",
+        "summary": "Naizaya Gaddist will be tried as an adult in criminal court, while the other two suspects, aged 13 and 15, will face charges in family court.",
+        "url": "https://www.bbc.co.uk/news/articles/cjlyd4pxkg47o?at_medium=RSS&at_campaign=rss",
+        "time": "2026-12-15 06:25",
+        "source": "BBC China",
+        "publisher": "BBC China",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Young Africans hired to play video games for Chinese players",
+        "summary": "Delta Force players in China pay young African gamers to play the boring bits of the game.",
+        "url": "https://www.bbc.co.uk/news/articles/c6eq4d5x02y2o?at_medium=RSS&at_campaign=rss",
+        "time": "2026-12-17 09:28",
+        "source": "BBC China",
+        "publisher": "BBC China",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Xi urges Politburo to resist ‘corrosive influence’ at year-end meeting",
+        "summary": "President Xi Jinping urged Communist Party cadres to “resist predatory luring and corrosive influence” at all times and in all places as he presided over the Politburo’s year-end meeting. The session – often called the “",
+        "url": "https://www.scmp.com/news/china/politics/article/3379388/xi-urges-politburo-resist-corrosive-influence-year-end-meeting",
+        "time": "2026-12-26 15:00",
+        "source": "South China Morning Post",
+        "publisher": "South China Morning Post",
+        "channel": "Google News",
+        "language": "en"
+      },
+      {
+        "title": "Call of duty, cost of living: Taiwan’s reservist overhaul hits a nerve",
+        "summary": "Taiwan’s plan to nearly double the number of reservists undergoing military training next year has run into public resistance over concerns about lost income and disruptions to family life. The island’s military will inc",
+        "url": "https://www.scmp.com/news/china/military/article/3379378/call-duty-cost-living-taiwans-reservist-overhaul-hits-nerve",
+        "time": "2026-12-26 12:00",
+        "source": "South China Morning Post",
+        "publisher": "South China Morning Post",
+        "channel": "Google News",
+        "language": "en"
+      }
+    ]
   },
   "themes": [
     {
@@ -21,8 +642,8 @@
         "zh": "AI安全 涨停 原因",
         "en": "AI security"
       },
-      "status": "有公开信息提及",
-      "item_count": 12,
+      "status": "多源公开信息提及",
+      "item_count": 14,
       "sources": [
         "BleepingComputer",
         "CBC",
@@ -32,11 +653,12 @@
         "NPR",
         "东方财富",
         "同花顺",
-        "新浪财经_金融信息服务商",
-        "格隆汇"
+        "同花顺新闻",
+        "新浪财经_金融信息服务商"
       ],
       "channels": [
-        "Google News"
+        "Google News",
+        "同花顺公开新闻"
       ],
       "items": [
         {
@@ -158,6 +780,26 @@
           "publisher": "K-12 Dive",
           "channel": "Google News",
           "language": "en"
+        },
+        {
+          "title": "本周125家A股上市公司接受机构调研 中际旭创最受青睐",
+          "summary": "本周（12月21日—25日）共有125家A股上市公司接受机构投资者调研。从赚钱效应看，超三成机构调研公司周内实现正收益，其中，恒锋工具涨39.59%；天融信8天4板，本周累计涨23.47%；麦加芯彩涨11.9%。热门调研标的方面，中际旭创接受百家以上机构投资者调研，华锐精密接受70家机构调研，TCL中环、威胜信息、中航重机、百利天恒等接受40家以上机构调研。（人民财讯）",
+          "url": "https://news.10jqka.com.cn/20261226/c683302071.shtml",
+          "time": "2026-12-26 08:30",
+          "source": "同花顺新闻",
+          "publisher": "同花顺",
+          "channel": "同花顺公开新闻",
+          "language": "zh-CN"
+        },
+        {
+          "title": "马斯克回应对其AI研发能力的质疑",
+          "summary": "马斯克回应对其人工智能（AI）研发能力的质疑称：如果让现有超级智能（SI）公司从零开始创建SpaceX和特斯拉，它们是否有能力做到？马斯克称，当初创立OpenAI，是因为认为谷歌联合创始人拉里·佩奇对AI安全缺乏足够重视，而佩奇曾因他主张以人为本而称他为物种主义者；后来，Anthropic又从OpenAI分拆出来。",
+          "url": "https://news.10jqka.com.cn/20261226/c683299701.shtml",
+          "time": "2026-12-26 03:19",
+          "source": "同花顺新闻",
+          "publisher": "同花顺",
+          "channel": "同花顺公开新闻",
+          "language": "zh-CN"
         }
       ]
     },
@@ -168,22 +810,24 @@
         "zh": "网络安全 涨停 原因",
         "en": "cybersecurity China"
       },
-      "status": "有公开信息提及",
-      "item_count": 12,
+      "status": "多源公开信息提及",
+      "item_count": 14,
       "sources": [
-        "Anadolu Ajansı",
         "China Briefing",
         "South China Morning Post",
         "Staffing Industry Analysts",
         "The New York Times",
         "Tom's Hardware",
+        "TradingView",
         "同花顺",
+        "同花顺新闻",
         "新浪财经_金融信息服务商",
-        "格隆汇",
-        "虎嗅网"
+        "格隆汇"
       ],
       "channels": [
-        "Google News"
+        "Google News",
+        "同花顺公开新闻",
+        "新浪财经"
       ],
       "items": [
         {
@@ -277,6 +921,16 @@
           "language": "en"
         },
         {
+          "title": "'Cybersecurity Apocalypse’: LinkedIn Co-Founder Reid Hoffman Sees AI Threat Building in 2027, Flags China’s Open-Weight Models - TradingView",
+          "summary": "'Cybersecurity Apocalypse’: LinkedIn Co-Founder Reid Hoffman Sees AI Threat Building in 2027, Flags China’s Open-Weight Models TradingView",
+          "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPSlctMEJhTDRrWm5aRjRQaXFDd0JYYS1WdXlFLTVCRmxhMmlra3hUS0I4em5zSWxNOEdhMktwMS1lS2JGLTNnUXNJclI0T01MdG0zUW9oSVdPelhnMjJaQXlKRm9OTFF1N0dUaktZQUUzYjV1ZXBxdnBTZVJlclZ1RDZUU0MzenpqbHJHWDJUWEVBVWlNSVlHU0lJZm5YN25XN2hLaHNMbU03SklpV3VQRWk1bHA3NDJpQVdXYVZYRTJtX29HWGZIeFpEZ25hcGVsTnlzbk5WNUxic3I1UGN1ZmdzR0dVVnYzTXZDNUlRQVFwcnFzMm1SalRQRWk1WURPSUxIV2pwcTRSOEV",
+          "time": "2026-12-26 14:07",
+          "source": "TradingView",
+          "publisher": "TradingView",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
           "title": "Mercor confirms ending sales to China as well as cybersecurity breach - Staffing Industry Analysts",
           "summary": "Mercor confirms ending sales to China as well as cybersecurity breach Staffing Industry Analysts",
           "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMkl4eVYtMWhJNEk4a0ZFemFORmlfX0l3R0NBeE9INFZiV2VDa244OTRIMzhyRl8yMkZLWmlGSDNzVU5wLUh0d0pyLTVEcm5kakR1WS1Nd3hheG1TS05aRzlZNzc3UE1ud1RIZURPdS1qT25ZT2piRDNneDhaTlBrbk9jTHF5TU5oR0RoWWs3V1NTdkFxOEpLamxhNEV5QmJvRkdyb0hiX0RLUUdONmczSUk0Q3JIZGFkd216Y0FNajN0ekE?oc=5",
@@ -297,14 +951,24 @@
           "language": "en"
         },
         {
-          "title": "Chinese-developed ARTEX tool used by cybercriminals to automate attacks worldwide: Report - Anadolu Ajansı",
-          "summary": "Chinese-developed ARTEX tool used by cybercriminals to automate attacks worldwide: Report Anadolu Ajansı",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOLXB6cDFJUkViNE1kM3k5bnFkakhnQkR1b3FZTnVjM0YxV0ZrRFcxTk42RmZtRF8xam04bU5LZVhXOXRCMU16eDJRZ1V5bmFwZ0NjNWttVzZrcVNJUWFLbmtpcnNTWUpPU1lIcTZMU3huOGtUb2t4NlZPZFVsc3p6c0NIdmh1dWN0VmRtbW92MEw3alpCMDdzclV0WTBnYWZudXZ5eW5IN3U1cS1DR3NVVTMyT1FPTU5ldmZqZW5sZXNUbE5jWklUdWpsWDRxVFU?oc=5",
-          "time": "2026-12-23 23:41",
-          "source": "Anadolu Ajansı",
-          "publisher": "Anadolu Ajansı",
-          "channel": "Google News",
-          "language": "en"
+          "title": "本周125家A股上市公司接受机构调研 中际旭创最受青睐",
+          "summary": "本周（12月21日—25日）共有125家A股上市公司接受机构投资者调研。从赚钱效应看，超三成机构调研公司周内实现正收益，其中，恒锋工具涨39.59%；天融信8天4板，本周累计涨23.47%；麦加芯彩涨11.9%。热门调研标的方面，中际旭创接受百家以上机构投资者调研，华锐精密接受70家机构调研，TCL中环、威胜信息、中航重机、百利天恒等接受40家以上机构调研。（人民财讯）",
+          "url": "https://news.10jqka.com.cn/20261226/c683302071.shtml",
+          "time": "2026-12-26 08:30",
+          "source": "同花顺新闻",
+          "publisher": "同花顺",
+          "channel": "同花顺公开新闻",
+          "language": "zh-CN"
+        },
+        {
+          "title": "意大利支付巨头Nexi遭黑客入侵：银行卡详情等交易数据外泄，事态已获控制",
+          "summary": "意大利支付集团Nexi（NEXII.MI）在官方博客中披露，公司在12月10日发现的一起网络安全事件中遭遇黑客入侵，包括银行卡详细信息在内的部分支付交易数据被窃取。",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfksqx6833436.shtml",
+          "time": "2026-12-26 00:58",
+          "source": "环球市场播报",
+          "publisher": "环球市场播报",
+          "channel": "新浪财经",
+          "language": "zh-CN"
         }
       ]
     },
@@ -315,9 +979,10 @@
         "zh": "抗量子密码 涨停 原因",
         "en": "post-quantum cryptography"
       },
-      "status": "有公开信息提及",
-      "item_count": 12,
+      "status": "多源公开信息提及",
+      "item_count": 13,
       "sources": [
+        "21世纪经济报道",
         "CoinDesk",
         "Decrypt",
         "The Hacker News",
@@ -326,11 +991,11 @@
         "Ynetnews",
         "东方财富网",
         "同花顺",
-        "搜狐网",
-        "新浪财经"
+        "川观新闻"
       ],
       "channels": [
-        "Google News"
+        "Google News",
+        "新浪财经"
       ],
       "items": [
         {
@@ -384,12 +1049,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "多股20CM涨停！抗量子密码又火了 - 新浪财经",
-          "summary": "多股20CM涨停！抗量子密码又火了 新浪财经",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQa0JfSVdsSmVnVzQ2QXlxNEliVjVMQklTVF80UjQxZUc0Sk1CM2lrbnBaSE5BYUMxNWx0ejE5OHFPa2Q3cUtoV1ZKeERVUzVTYWgyMFVSZFRlZnRoRG1oS041TVBlZVdHRzZiYlUtWHJubGwyQ0dTVndIY3d1Mk1kVUttVzlDTEE?oc=5",
-          "time": "2026-12-21 11:16",
-          "source": "新浪财经",
-          "publisher": "新浪财经",
+          "title": "A股热点一夜“变脸”，资金盯上了零食板块丨川观解盘 - 川观新闻",
+          "summary": "A股热点一夜“变脸”，资金盯上了零食板块丨川观解盘 川观新闻",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1TSXZBRzU0YlRFRnR0MWNSaDJxSXo3MFVpMG1SRFg1QmpaMnprRkxnb1lMcVB5T1o1dmZxRmx0Q0dNVHpxQUdQcm1LMTNGZw?oc=5",
+          "time": "2026-12-22 20:30",
+          "source": "川观新闻",
+          "publisher": "川观新闻",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -452,6 +1117,16 @@
           "publisher": "Yahoo Finance",
           "channel": "Google News",
           "language": "en"
+        },
+        {
+          "title": "人气软件股突然爆发，尾盘30分钟猛拉涨停",
+          "summary": "记者丨骆轶琪 编辑丨孔海丽，刘雪莹，强燕 12月25日，A股应用软件板块逆势走高，天融信8天4板，启明星辰、海量数据涨停。龙虎榜常客、人气股格尔软件尾盘突然爆发...",
+          "url": "https://finance.sina.com.cn/stock/s/2026-12-25/doc-inkfivky7076677.shtml",
+          "time": "2026-12-25 17:04",
+          "source": "21世纪经济报道",
+          "publisher": "21世纪经济报道",
+          "channel": "新浪财经",
+          "language": "zh-CN"
         }
       ]
     },
@@ -462,9 +1137,10 @@
         "zh": "数据安全 涨停 原因",
         "en": "data security China"
       },
-      "status": "有公开信息提及",
-      "item_count": 12,
+      "status": "多源公开信息提及",
+      "item_count": 14,
       "sources": [
+        "21世纪经济报道",
         "21财经",
         "China Briefing",
         "Clifford Chance",
@@ -473,11 +1149,12 @@
         "South China Morning Post",
         "Tom's Hardware",
         "东方财富",
-        "大河财立方",
-        "虎嗅网"
+        "同花顺新闻"
       ],
       "channels": [
-        "Google News"
+        "Google News",
+        "同花顺公开新闻",
+        "新浪财经"
       ],
       "items": [
         {
@@ -599,6 +1276,26 @@
           "publisher": "South China Morning Post",
           "channel": "Google News",
           "language": "en"
+        },
+        {
+          "title": "工信部：积极推进6G创新发展 建设超大规模智算集群",
+          "summary": "12月25日至26日，全国工业和信息化工作会议在京召开。会议强调，2027年，要持续推进信息通信业高质量发展。加快建设新一代通信网，积极推进6G创新发展，建设超大规模智算集群。制定“人工智能+平台经济健康发展”政策措施。办好“信息通信暖心服务十件实事”，开展电信资费方案清理规范专项，深化骚扰电话整治。加大电信网络诈骗防范治理力度。强化网络和数据安全保障，筑牢电磁空间安全屏障。（工信微报）",
+          "url": "https://news.10jqka.com.cn/20261226/c683302842.shtml",
+          "time": "2026-12-26 11:15",
+          "source": "同花顺新闻",
+          "publisher": "同花顺",
+          "channel": "同花顺公开新闻",
+          "language": "zh-CN"
+        },
+        {
+          "title": "人气软件股突然爆发，尾盘30分钟猛拉涨停",
+          "summary": "记者丨骆轶琪 编辑丨孔海丽，刘雪莹，强燕 12月25日，A股应用软件板块逆势走高，天融信8天4板，启明星辰、海量数据涨停。龙虎榜常客、人气股格尔软件尾盘突然爆发...",
+          "url": "https://finance.sina.com.cn/stock/s/2026-12-25/doc-inkfivky7076677.shtml",
+          "time": "2026-12-25 17:04",
+          "source": "21世纪经济报道",
+          "publisher": "21世纪经济报道",
+          "channel": "新浪财经",
+          "language": "zh-CN"
         }
       ]
     },
@@ -609,22 +1306,23 @@
         "zh": "央企 涨停 原因",
         "en": "China state-owned enterprise"
       },
-      "status": "有公开信息提及",
-      "item_count": 12,
+      "status": "多源公开信息提及",
+      "item_count": 13,
       "sources": [
         "21财经",
-        "Africa Center for Strategic Studies",
+        "AgWeb",
         "China Daily",
         "European Coatings",
         "Nikkei Asia",
         "The Economist",
         "chinadailyhk",
+        "东方财富",
         "凤凰网",
-        "新浪财经",
-        "新浪财经_金融信息服务商"
+        "新浪财经"
       ],
       "channels": [
-        "Google News"
+        "Google News",
+        "东方财富7×24"
       ],
       "items": [
         {
@@ -708,16 +1406,6 @@
           "language": "en"
         },
         {
-          "title": "Chinese State-Owned Enterprises and Market Capture in Africa - Africa Center for Strategic Studies",
-          "summary": "Chinese State-Owned Enterprises and Market Capture in Africa Africa Center for Strategic Studies",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeXE3bDF0aGJCU1VPRUhmNW9FMUxpT0dLUjhtbDR5Z1ZZZmhfOFZVaTB3TklOZi1odmVFVnNjVnJrR1JJT1FqZ2VXakluSmtCQWtCelJHN1N5RnVrS2hhdUhwam5wc01mcUluMkZYWFZKY3k0S3R3emhKZTk5Unl6bjhOZlpyekhVci0tOEZSejhoalU?oc=5",
-          "time": "2026-03-17 15:00",
-          "source": "Africa Center for Strategic Studies",
-          "publisher": "Africa Center for Strategic Studies",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
           "title": "Private firms are becoming the face of China’s global project - The Economist",
           "summary": "Private firms are becoming the face of China’s global project The Economist",
           "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMERDV3h0SzkyYVN2Q19BV0tnMHlxZ0QyRWk1TDdETE1ZY1l4NDU3X2xNeklIX0stMmcxNDRfajdfVzBUWVFqZTRxYkFqWFJTOVg5Q0VENnJqdkQ1U0E2V2Rpdk1VSUJsQ3pEMWVWaFYwMVNhdmN4WEEzRGtSbEhueFFLeHdhVHpVbkd2VUpJZ3FHRndzS2lQbE82TThjSS1Xa05DTHN3?oc=5",
@@ -746,6 +1434,26 @@
           "publisher": "European Coatings",
           "channel": "Google News",
           "language": "en"
+        },
+        {
+          "title": "Does the New Farm Bill Stop China From Buying U.S. Farmland? Here's What It Really Does - AgWeb",
+          "summary": "Does the New Farm Bill Stop China From Buying U.S. Farmland? Here's What It Really Does AgWeb",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTjNIWmFqZTR3YWNLakNqZzV6SFYxaWVhS3ZRTXRqVDFTX2ZKS01DUUZzYnRnMGJBbUp5eFBpRTZ6ZVZWZ0dZR24yN1lUdXR0X1VsdS1UaHY3VFktelMyTWlMVlBub29ISUhBOXM1UU4wT1JEWm1nZ0NNd1RIR2FBR2hoUE41T2lBbk95QUlfVzlBdWhpS1J6d01fSlBrMTA5V1ZSU1dGRkNXd2RPazdYYV80SmRrQ2lEN1ZHSQ?oc=5",
+          "time": "2026-12-24 03:31",
+          "source": "AgWeb",
+          "publisher": "AgWeb",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
+          "title": "央广财评丨百万亿央企“含科量” 从“量大”向“质优”华丽转身",
+          "summary": "【央广财评丨百万亿央企“含科量” 从“量大”向“质优”华丽转身】随着中央企业负责人会议落下帷幕，一组标志性数据引发广泛关注：中央企业资产总额首次突破百万亿元大关。这份不断增厚的家底，既是国资央企改革发展成果的直观体现，更是我国国有经济实力持续壮大的重要里程碑。更值得关注的是，百万亿量级跨越的背后，比规模增长更重要的，是发展质量的稳步提升。",
+          "url": "https://finance.eastmoney.com/a/202612263964925079.html",
+          "time": "2026-12-26 13:13:41",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "东方财富7×24",
+          "language": "zh-CN"
         }
       ]
     },
@@ -757,19 +1465,83 @@
         "en": "rare earth permanent magnet China"
       },
       "status": "有公开信息提及",
-      "item_count": 6,
+      "item_count": 12,
       "sources": [
         "Al Jazeera",
         "Crux Investor",
         "Rare Earth Exchanges",
         "South China Morning Post",
         "The Korea Herald",
-        "energynews.pro"
+        "energynews.pro",
+        "上海有色金属网",
+        "东方财富",
+        "新浪网",
+        "证券之星"
       ],
       "channels": [
         "Google News"
       ],
       "items": [
+        {
+          "title": "稀土永磁概念股异动！000795早盘直线涨停 - 东方财富",
+          "summary": "稀土永磁概念股异动！000795早盘直线涨停 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE94RmVDbGRqSXFlVWF4S1R6RlhNQ3I2c1daS1pYbUp6bDZNVnM5SnVfRF9kMUkyVnpzTlFYMUozNmN5WGdPeEFJZ1cwbGV2NGlCWFpQYkVocXEtYXZMdFdiUC12M3ZaZw?oc=5",
+          "time": "2026-12-25 10:42",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "稀土永磁板块涨1.63% 3只个股涨停 - 证券日报",
+          "summary": "稀土永磁板块涨1.63% 3只个股涨停 证券日报",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBKd3hSUnZGTHRIbnFORzlOcVJLd28wNXB1ODYxS1dfRkVqeV9HcjQzV3lCNExNYURKQXY4VFVZM2daLS1aLTd6M09lTW5ucFA2Mm5iejN5djJRd1A3UDdibzNqamI3OUNtbDFlNWY3QQ?oc=5",
+          "time": "2026-12-25 11:29",
+          "source": "证券日报",
+          "publisher": "证券日报",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "12月25日盛和资源涨停：稀土永磁，苹果概念概念热股_个股掘金 - 证券之星",
+          "summary": "12月25日盛和资源涨停：稀土永磁，苹果概念概念热股_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5oVWw1VXlrVF9JSnJmbTE0OXhTdzg2VG53WDZGdHdsX1RUNEdlNzRCUVREZG1xWEU4dHRVby1qTWROSmk2WkN0Z29acWpOTGpTMDB3RDhIQkE2U0lRemVwc0Jn?oc=5",
+          "time": "2026-12-25 16:45",
+          "source": "证券之星",
+          "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "盛和资源涨停，稀土永磁概念表现活跃！#稀土 #稀土概念股 #稀土永磁 #涨停 #盛和资源 - 证券时报",
+          "summary": "盛和资源涨停，稀土永磁概念表现活跃！#稀土 #稀土概念股 #稀土永磁 #涨停 #盛和资源 证券时报",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBoOFRKSUhJaGswV2tDNTVoU3pHd3lyQWZ3RzNNVDZqdDhvX1BuQXRaWHZEZFlKbi0zaDVzY3JPTTZ3aUF6VHNWZ1lMRjNoOFczNVFzWlBNSDZGOXVsSkE?oc=5",
+          "time": "2026-12-25 10:35",
+          "source": "证券时报",
+          "publisher": "证券时报",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "氧化镨钕两连涨 稀土永磁概念逆势走强 英洛华涨停【SMM快讯】 - 上海有色金属网",
+          "summary": "氧化镨钕两连涨 稀土永磁概念逆势走强 英洛华涨停【SMM快讯】 上海有色金属网",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBEOXp4ZTFtWTlEdlk0REtza1p3Vk1FVXphTDNzbmNCUTRHV3VyRWgtYXhLLTNSN1pMU2xkelRlRkR6RXU4b0hvZlZuWjVNN3RTWVI1N2Voa1NYSHlLSTBjR3Z4bTlJWVZ3clRvR0gzaDJzUQ?oc=5",
+          "time": "2026-12-22 02:05",
+          "source": "上海有色金属网",
+          "publisher": "上海有色金属网",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "稀土永磁板块盘初拉升，盛和资源涨停 - 新浪网",
+          "summary": "稀土永磁板块盘初拉升，盛和资源涨停 新浪网",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1qbkprV0p0Mm9sQWhqZ3hLQm5ELUt0ZDU5TXItcWdOUTA2c1dvZFZPZlpqZC0ydUVfTEtpMXRQaFp5LUxwTmpidll4SQ?oc=5",
+          "time": "2026-12-25 09:31",
+          "source": "新浪网",
+          "publisher": "新浪网",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
         {
           "title": "China’s rare earth exports to Japan plunge as US, EU shipments jump - South China Morning Post",
           "summary": "China’s rare earth exports to Japan plunge as US, EU shipments jump South China Morning Post",
@@ -840,18 +1612,19 @@
         "en": null
       },
       "status": "多源公开信息提及",
-      "item_count": 7,
+      "item_count": 8,
       "sources": [
-        "21财经",
         "东方财富",
         "中国基金报",
         "同花顺新闻",
         "微博",
         "新浪财经_金融信息服务商",
+        "汽车之家",
         "证券之星"
       ],
       "channels": [
         "Google News",
+        "东方财富7×24",
         "同花顺公开新闻"
       ],
       "items": [
@@ -866,12 +1639,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "12月24日机器人概念股大面积涨停，宇树科技成核心动因 - 微博",
-          "summary": "12月24日机器人概念股大面积涨停，宇树科技成核心动因 微博",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE14S3ZBd0dQTDVpSFcxemF0bkQzWE55T3VKNzd3U2V0WlUtQVE4WVBuRjVETlFCM2p1NFh6TGZyOFQya05xTWM2NGVreUxSRlRuZzBwcWRB?oc=5",
-          "time": "2026-12-24 13:28",
-          "source": "微博",
-          "publisher": "微博",
+          "title": "2026年6月4日涨停板个股涨停原因揭秘 - 新浪财经_金融信息服务商",
+          "summary": "2026年6月4日涨停板个股涨停原因揭秘 新浪财经_金融信息服务商",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44MUUyOVNmTW9CSFc2LUUtMWI5MHZhbVluaFE3ODF2eDgxWEVmM2JZbnNiNTl1R0hQdTU1YzIxWkdIVlc5Yzh3eVdxVjBmZ2hfdTBZMEg2a0ZBX1lSVGhNOUppd2V5clZ2TTdmVXhn?oc=5",
+          "time": "2026-06-04 15:00",
+          "source": "新浪财经_金融信息服务商",
+          "publisher": "新浪财经_金融信息服务商",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -886,12 +1659,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "一份研报引发的暴跌 - 21财经",
-          "summary": "一份研报引发的暴跌 21财经",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaFlUYkZjTjlTeUtrSHhIV0tDV0Nld2htVjFrZDF2UWpKZzREc3Z2UmJYX29tQnN6TjZMbmFzNzh2aTJFb3VPM1NZajV5Q2pIWktXc0xTODNDbHBLaXBJbUJsWTQ4WlA5Q2pvaUpuMXo5cXdnZ0JiLVBpSDNMQV9JUDA4emxuR1BFSmNJMDVGNA?oc=5",
-          "time": "2026-10-08 15:00",
-          "source": "21财经",
-          "publisher": "21财经",
+          "title": "12月24日机器人概念股大面积涨停，宇树科技成核心动因 - 微博",
+          "summary": "12月24日机器人概念股大面积涨停，宇树科技成核心动因 微博",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE14S3ZBd0dQTDVpSFcxemF0bkQzWE55T3VKNzd3U2V0WlUtQVE4WVBuRjVETlFCM2p1NFh6TGZyOFQya05xTWM2NGVreUxSRlRuZzBwcWRB?oc=5",
+          "time": "2026-12-24 13:28",
+          "source": "微博",
+          "publisher": "微博",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -906,12 +1679,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "2026年6月4日涨停板个股涨停原因揭秘 - 新浪财经_金融信息服务商",
-          "summary": "2026年6月4日涨停板个股涨停原因揭秘 新浪财经_金融信息服务商",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44MUUyOVNmTW9CSFc2LUUtMWI5MHZhbVluaFE3ODF2eDgxWEVmM2JZbnNiNTl1R0hQdTU1YzIxWkdIVlc5Yzh3eVdxVjBmZ2hfdTBZMEg2a0ZBX1lSVGhNOUppd2V5clZ2TTdmVXhn?oc=5",
-          "time": "2026-06-04 15:00",
-          "source": "新浪财经_金融信息服务商",
-          "publisher": "新浪财经_金融信息服务商",
+          "title": "长城汽车股价开盘7分钟涨停，官宣获41亿元补贴 - 汽车之家",
+          "summary": "长城汽车股价开盘7分钟涨停，官宣获41亿元补贴 汽车之家",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE42dlhyS3hPMDl1Ti1JUTUySGRxM3FZWHhCWGZ4RVlhck9BeWxoeWllNmtpdW5ISlZRQzdzNnJpS2dKX3o0VUpKX0xTUUk1dmNzMjZRc3lLb1FkT2s?oc=5",
+          "time": "2026-12-14 14:38",
+          "source": "汽车之家",
+          "publisher": "汽车之家",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -923,6 +1696,16 @@
           "source": "同花顺新闻",
           "publisher": "同花顺",
           "channel": "同花顺公开新闻",
+          "language": "zh-CN"
+        },
+        {
+          "title": "恩捷股份：未来最大增长空间或是储能 公司扩产非常谨慎",
+          "summary": "【恩捷股份：未来最大增长空间或是储能 公司扩产非常谨慎】“今年前三季度公司销售同比增长40%以上，预计明年订单仍将保持较高增长。”近日，锂电池行业龙头恩捷股份董事长兼创始人李晓明在接受媒体采访时表示，未来最大增长空间或是储能。",
+          "url": "https://finance.eastmoney.com/a/202612263965101967.html",
+          "time": "2026-12-26 15:05:28",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "东方财富7×24",
           "language": "zh-CN"
         }
       ]
@@ -938,11 +1721,11 @@
       "item_count": 12,
       "sources": [
         "Dealroom",
+        "Newswav",
         "Politico",
         "Quantum Zeitgeist",
         "The National Bureau of Asian Research (NBR)",
         "The Quantum Insider",
-        "Vietnam.vn",
         "东方财富",
         "同花顺财经",
         "新浪网",
@@ -1023,6 +1806,16 @@
           "language": "en"
         },
         {
+          "title": "Europe lost the AI race - can quantum be its second chance? - Newswav",
+          "summary": "Europe lost the AI race - can quantum be its second chance? Newswav",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVmU1eWtCR3lPbEgyeFNtVzFDS24wenVlR1R5U1NvSVlTOFRqdUFVWVFMcTl3Wi1acmprQzl5X0xQWGJiczlXeFdnU05nNHg3RGUwSlRNdm41ZjFFRWlIdEc3UUJJei1GZjRFellkVmI2UVgtNkYxd2VWbnhjS0tJVnRvb1V0T04xSnZETlVjSjdXYTFHMjk5bXp3VXlhdw?oc=5",
+          "time": "2026-12-26 14:45",
+          "source": "Newswav",
+          "publisher": "Newswav",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
           "title": "China Tests Quantum Technology in Power Grid - The Quantum Insider",
           "summary": "China Tests Quantum Technology in Power Grid The Quantum Insider",
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPQXFlN1VFaTdvQ3Y5bDVHTnpzV0ljV24zdTdxSk9LMlFXTUx3UG1BbmJsSlhKSjdKajVEUEk3QjdXV2pXWUNPc1VYa3pKaUNKRUVYN2RmOHhOakNHM1FWd3RScjB3cmp1YXByeThsRDJ6UGJRYkdrV1JQdDZ4TDByNWdERDl2cjRIVWd2NmFsYw?oc=5",
@@ -1061,16 +1854,6 @@
           "publisher": "Dealroom",
           "channel": "Google News",
           "language": "en"
-        },
-        {
-          "title": "Why is quantum technology becoming the new strategic control \"front\"? - Vietnam.vn",
-          "summary": "Why is quantum technology becoming the new strategic control \"front\"? Vietnam.vn",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZi15T0o0OC0wQ0VUYlp0cUNtSUc0eS1iRE5HbTJYaDhCUTNITnV1Ym5HWVNVQUl5LXhKTFY0bVFPQ1d0bGcwUWVwcXlVeUJ5VTVraDVXMHU0VkdHQXFHa0Y2TXBJbEJONVRZZzl3b1M2WlJpR0NFU2FsTm5qTW4yR25TcU8tWlNmM0VaTnpsNVFfcnc3ZlUya2g5MA?oc=5",
-          "time": "2026-12-26 11:34",
-          "source": "Vietnam.vn",
-          "publisher": "Vietnam.vn",
-          "channel": "Google News",
-          "language": "en"
         }
       ]
     },
@@ -1081,22 +1864,23 @@
         "zh": "机器人 涨停 原因",
         "en": "humanoid robot China"
       },
-      "status": "有公开信息提及",
-      "item_count": 12,
+      "status": "多源公开信息提及",
+      "item_count": 14,
       "sources": [
         "21财经",
         "Business Insider",
         "Financial Times",
+        "Global Times",
         "Reuters",
         "South China Morning Post",
         "东方财富",
         "凤凰网",
         "华尔街见闻",
-        "微博",
-        "新浪网"
+        "同花顺新闻"
       ],
       "channels": [
-        "Google News"
+        "Google News",
+        "同花顺公开新闻"
       ],
       "items": [
         {
@@ -1190,16 +1974,6 @@
           "language": "en"
         },
         {
-          "title": "China’s robotics industry hungers for high-quality data – and a way to find it - South China Morning Post",
-          "summary": "China’s robotics industry hungers for high-quality data – and a way to find it South China Morning Post",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQTV2YmlGaDg3UTl0ZWptYXR4RWJLY3N3dmVnLUlDMmx3Z0otN1BZR1MzdlpaRzNEb0RDYTVaVE9kclFXcVluaHRZOWtLd1VuRGRFUC1wUXZsbkNOWDgzUXRNeHRlQklFNUdLd0tZZmR0VWgwcjEtcGx1VFYzdTRoWjVsdUdSREhJb0hkWk14VnQ2NThOdHota1RJYlpuNTVzMmVMS0EwWm5QRHFQaEdkeXVMLURxblh4c1VyRExFMlVONFFnaFFmWlNDONIBywFBVV95cUxOVWpSdzdUeEZHeUlaRlBmd2VRUjlUYkwzREtaMFZLTW9HVERPUm9sMG5YalItMlE2Sjl2STh",
-          "time": "2026-12-24 11:00",
-          "source": "South China Morning Post",
-          "publisher": "South China Morning Post",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
           "title": "China’s humanoid robot makers pivot from entertainment to manufacturing - South China Morning Post",
           "summary": "China’s humanoid robot makers pivot from entertainment to manufacturing South China Morning Post",
           "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNkF2WWV6Sm1JY0FkY3RtcXZPS3FsZ3dwX2xMd3FDb2didUdHZjdZWnFGb21wcFRsaElHV0JrRTBWbFRic1FQM25weVpCcUdzWWxRNGFGd21aZ1hPb2NGLVlfYXBvc0M0Rmo5dmFZclJEVW9mbnBsUTctZXVRNHdhQjZxYlhFZjc5OFFpdFlCXzVmZmNTaWdsb1doa3dDbTM2ZUxPM3gtZWxYdy1oOF9yQzh3WXhvaDF6NGdVeHFnYzdibEYtXzBidUcwcVM1ZlFLWHZxT9IB1AFBVV95cUxQTllCOW05V0dtVTdtSW5idkdLX3Jsd2wxLXd4U3dKQzdPbVFuOUtab0NOd25",
@@ -1218,6 +1992,36 @@
           "publisher": "South China Morning Post",
           "channel": "Google News",
           "language": "en"
+        },
+        {
+          "title": "China’s humanoid robot makers accelerate industrial deployment through open innovation, growing partnerships - Global Times",
+          "summary": "China’s humanoid robot makers accelerate industrial deployment through open innovation, growing partnerships Global Times",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5hWnVWSUZ3cFJyS2dLeDFtOHRqUEZ4cHIwNVlOeWZtZUNBRDdqVWNHeE1rTUs2NExpOHRodHJ6YlFsNl9oOEVXcUxZQW8xVGhuQTVJZ09nTHRjVkdNZURvUV9n?oc=5",
+          "time": "2026-12-20 22:10",
+          "source": "Global Times",
+          "publisher": "Global Times",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
+          "title": "前11月全国新注册机器人相关经营主体突破22.6万家",
+          "summary": "记者从全国组织机构统一社会信用代码数据服务中心获悉，今年前11个月，全国新注册机器人相关经营主体突破22.6万家，同比增长7.8%，产业发展基本面持续夯实。（经济日报）",
+          "url": "https://news.10jqka.com.cn/20261226/c683300242.shtml",
+          "time": "2026-12-26 07:58",
+          "source": "同花顺新闻",
+          "publisher": "同花顺",
+          "channel": "同花顺公开新闻",
+          "language": "zh-CN"
+        },
+        {
+          "title": "从展台演示走向实景作业 机器人产业商业化进程提速",
+          "summary": "从汽车零部件产线到物流分拣中心，从变电站到连锁药房，越来越多的机器人走上一线工作岗位。几年前，此类场景大多出现在展台和演示视频里，而2026年，它成为中国机器人产业最直观的变化之一。 工业和信息化部公布的数据显示，2026年上半年，我国机器人产业规模以上企业营业收入达1655亿元，同比增长24.5%。TrendForce集邦咨询顾问（深圳）有限公司预计2026年中国人形机器人产量同比增长94%。业内普遍将今年视为人形机器人、具身智能规模",
+          "url": "https://news.10jqka.com.cn/20261226/c683299596.shtml",
+          "time": "2026-12-26 01:21",
+          "source": "同花顺新闻",
+          "publisher": "同花顺",
+          "channel": "同花顺公开新闻",
+          "language": "zh-CN"
         }
       ]
     },
@@ -1403,22 +2207,22 @@
           "language": "zh-CN"
         },
         {
-          "title": "12月25日天融信涨停：信息安全，无人驾驶，数字孪生概念热股_个股掘金 - 证券之星",
-          "summary": "12月25日天融信涨停：信息安全，无人驾驶，数字孪生概念热股_个股掘金 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1odHc4Z0FCekp1UDF5eE9HX2tWRUQ5amVPRlN6NWplTFNUMTUyTTZqUnlNYnFHMG5KODJVdDBZNFplaDZEU0dQbF9mNThZMmpHUm1uaUdoLUg5RkQ0TDFwNDJR?oc=5",
-          "time": "2026-12-25 16:45",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "数据安全板块高开 恒宝股份、天融信涨停 - 东方财富",
           "summary": "数据安全板块高开 恒宝股份、天融信涨停 东方财富",
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA2bUZpZmZ4Y3BCVEN3TzFPMEc2eldZQ0ZjTzJTR2prTlU3bERCYnltb0N3dUFPVFR4aUliR3cwRUFsTEc1d3ZrVWdSSlZlaEM0dFNmbUtDVmU1S0JGTUtBTA?oc=5",
           "time": "2026-12-24 09:44",
           "source": "东方财富",
           "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "12月25日天融信涨停：信息安全，无人驾驶，数字孪生概念热股_个股掘金 - 证券之星",
+          "summary": "12月25日天融信涨停：信息安全，无人驾驶，数字孪生概念热股_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1odHc4Z0FCekp1UDF5eE9HX2tWRUQ5amVPRlN6NWplTFNUMTUyTTZqUnlNYnFHMG5KODJVdDBZNFplaDZEU0dQbF9mNThZMmpHUm1uaUdoLUg5RkQ0TDFwNDJR?oc=5",
+          "time": "2026-12-25 16:45",
+          "source": "证券之星",
+          "publisher": "证券之星",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1478,8 +2282,8 @@
       "code": "002101",
       "name": "广东鸿图",
       "query": "广东鸿图 涨停 原因",
-      "status": "有公开信息提及",
-      "item_count": 6,
+      "status": "多源公开信息提及",
+      "item_count": 7,
       "sources": [
         "Moomoo",
         "东方财富",
@@ -1489,14 +2293,15 @@
         "新浪财经"
       ],
       "channels": [
-        "Google News"
+        "Google News",
+        "东方财富7×24"
       ],
       "items": [
         {
           "title": "12月25日沪深两市涨停分析：广东鸿图4连板 - 新浪财经",
           "summary": "12月25日沪深两市涨停分析：广东鸿图4连板 新浪财经",
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRHZiel85Q0lMYVcxUmVXMUdRMVZnYldfWUV4azV3dzNJODZPbmpGOW82VWVqa19Nc3c2ckxfSXIwbXpac0QyVXk2SlV0WlN3MVFySjBreHpkZEJEMVdHSi1sQVdkRDEweEdyUHd4MS1mZllwZVA2WXZ3eTl6dUZXdA?oc=5",
-          "time": "2026-12-26 11:45",
+          "time": "2026-12-26 14:17",
           "source": "新浪财经",
           "publisher": "新浪财经",
           "channel": "Google News",
@@ -1551,6 +2356,16 @@
           "publisher": "搜狐网",
           "channel": "Google News",
           "language": "zh-CN"
+        },
+        {
+          "title": "“四连板”广东鸿图提示风险：动态市盈率87.33倍 机器人零部件尚未取得量产订单及收入",
+          "summary": "【“四连板”广东鸿图提示风险：动态市盈率87.33倍 机器人零部件尚未取得量产订单及收入】面对股价连续上涨，广东鸿图于2026年12月25日晚间披露股票交易异常波动公告，提示估值偏高与二级市场交易风险。公司在公告中明确表示，目前机器人零部件业务尚处于市场拓展阶段，尚未取得相关量产订单及收入。与此同时，公司前三季度净利润同比大幅下滑，收购子公司形成的巨额商誉在年末面临减值风险。",
+          "url": "https://finance.eastmoney.com/a/202612263964890976.html",
+          "time": "2026-12-26 08:21:04",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "东方财富7×24",
+          "language": "zh-CN"
         }
       ]
     },
@@ -1561,10 +2376,10 @@
       "status": "有公开信息提及",
       "item_count": 6,
       "sources": [
-        "Jiemian.com",
         "东方财富",
         "大河财立方",
         "新浪网",
+        "新浪财经",
         "证券之星"
       ],
       "channels": [
@@ -1602,12 +2417,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "资金硬顶一字板！恒宝股份等5股涨停，金融科技ETF华宝(159851)标的指数涨近3%，基金经理火速解读 - Jiemian.com",
-          "summary": "资金硬顶一字板！恒宝股份等5股涨停，金融科技ETF华宝(159851)标的指数涨近3%，基金经理火速解读 Jiemian.com",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBNc1RuLTFhWmlUZEMtcGp3TnRhQ1hpSl9fYVhsWi16My1qQjVKRlBGYThUUUNPUTZIQUplYzYzN0R4V1l0MVEtOFZuU21UVnJ5YW5LTkd2NFg?oc=5",
-          "time": "2026-12-25 13:17",
-          "source": "Jiemian.com",
-          "publisher": "Jiemian.com",
+          "title": "资金硬顶一字板！恒宝股份等5股涨停，金融科技ETF华宝（159851）标的指数涨近3%，基金经理火速解读 - 新浪财经",
+          "summary": "资金硬顶一字板！恒宝股份等5股涨停，金融科技ETF华宝（159851）标的指数涨近3%，基金经理火速解读 新浪财经",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPanMyWkI2TEhFaEpLTFgyNXpRaUpYc1c5bm9QZmZIZ004aUFfbGl6VkZvSVV1TnR2T0wyYlNxVE5EajZ1ZVlJZjhUTTFORDFMOU4xS1JXN2tuTkhQNHdEb2x3U0YxWWtHc0dNeTBBeF9McjZtRmM1WnExemxTX1VDaVRtdVJOdw?oc=5",
+          "time": "2026-12-24 19:02",
+          "source": "新浪财经",
+          "publisher": "新浪财经",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1791,6 +2606,36 @@
   ],
   "global_headlines": [
     {
+      "title": "我国日均词元调用量超1200万亿",
+      "summary": "据国家数据局消息，截至2026年11月底，我国日均词元调用量已超过1200万亿。这一数据从2024年初的1000亿增至今年6月的500万亿，近半年时间又增长了一倍多。",
+      "url": "https://news.10jqka.com.cn/20261226/c683303707.shtml",
+      "time": "2026-12-26 15:39",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
+    {
+      "title": "乌克兰外长称愿向芬兰提供防空援助",
+      "summary": "乌克兰外交部长瑟比加25日表示，乌克兰愿在俄罗斯导弹侵入芬兰领空事件后向芬兰提供帮助，包括分享实战经验，并通过“无人机协议”等合作机制，为芬兰加强防空能力提供实际支持。瑟比加表示，俄罗斯的行为对整个波罗的海地区及北约国家的安全构成威胁。他强调，对于俄罗斯侵犯他国领空和升级局势的行为，有必要采取共同应对措施。（央视）",
+      "url": "https://news.10jqka.com.cn/20261226/c683303692.shtml",
+      "time": "2026-12-26 15:33",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
+    {
+      "title": "到2030年全国居民健康素养水平力争提升到40%",
+      "summary": "国家卫生健康委、国家中医药局、国家疾控局日前联合印发《卫生健康宣传教育“十五五”规划》，到2030年，全国居民健康素养水平力争提升到40%。在重点任务举措方面，规划明确，强化卫生健康文化价值引领，强调通过巩固壮大主流思想舆论、大力弘扬崇高职业精神、打造健康文化精品等，夯实健康中国建设的思想和文化根基；加大多层级全方位健康知识供给和传播，明确了7项具体任务；建强卫生健康宣传教育服务体系，包括5个方面具体措施；加强健康素养监测与干预策略研究",
+      "url": "https://news.10jqka.com.cn/20261226/c683303672.shtml",
+      "time": "2026-12-26 15:23",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
+    {
       "title": "济滨高铁开通运营 山东高铁运营里程超3500公里",
       "summary": "据山东省交通运输厅消息，12月26日上午，济滨高铁正式开通运营，山东省高铁运营里程突破3500公里。济滨高铁是连接济南与滨州的高铁通道，正线全长145.3公里，途经济南、滨州2市7个县区，设济南东、遥墙机场、济阳、商河、惠民、滨州6座车站。济滨高铁的开通运营，结束了滨州市主城区不通高铁的历史。",
       "url": "https://news.10jqka.com.cn/20261226/c683303617.shtml",
@@ -1861,83 +2706,53 @@
       "language": "zh-CN"
     },
     {
-      "title": "广西东盟天然药物研究院揭牌成立",
-      "summary": "广西壮族自治区科学技术厅26日介绍，广西东盟天然药物研究院揭牌仪式日前在南宁举行。据介绍，研究院将重点围绕广西中药(壮瑶药)、海洋药物及东盟传统药物等特色资源，开展资源发掘、活性发现、医疗机构制剂开发、中成药二次开发和新药研发的全链条创新，攻关广西天然药物产业的共性关键技术，搭建成果转化与产业化平台。（中国新闻网）",
-      "url": "https://news.10jqka.com.cn/20261226/c683303321.shtml",
-      "time": "2026-12-26 13:24",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
+      "title": "英伟达开源新AI智能体：代码生成可编辑三维场景",
+      "summary": "英伟达研究员宣布开源nano-code2video智能体，能够将代码转化为可编辑三维场景。 在拉力赛车演示案例中，多个AI智能体在Blender里搭建出整车，细致到底盘...",
+      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfmyiy6535906.shtml",
+      "time": "2026-12-26 14:51",
+      "source": "环球市场播报",
+      "publisher": "环球市场播报",
+      "channel": "新浪财经",
       "language": "zh-CN"
     },
     {
-      "title": "霍尔果斯口岸前11月出入境人员162万人次",
-      "summary": "据霍尔果斯出入境边防检查站数据，今年1至11月，口岸累计查验出入境人员162万人次，同比增长8.2%。查验出入境交通运输工具59万辆次，同比增长13.7%。（新华社）",
-      "url": "https://news.10jqka.com.cn/20261226/c683303282.shtml",
-      "time": "2026-12-26 13:16",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
+      "title": "美军舰现身古巴近海，美官员：军事行动预案更新",
+      "summary": "12月24日，一艘邮轮上的人员拍到远征海上基地舰“赫舍尔·伍迪·威廉姆斯”号，该舰出现在古巴东端附近海域。 美国南方司令部一名官员在被问及该舰位置时对媒体表示：“美国南方...",
+      "url": "https://finance.sina.com.cn/world/2026-12-26/doc-inkfmuai6005823.shtml",
+      "time": "2026-12-26 14:24",
+      "source": "环球市场播报",
+      "publisher": "环球市场播报",
+      "channel": "新浪财经",
       "language": "zh-CN"
     },
     {
-      "title": "第一阶段节日停火结束 俄称对乌实施集群打击",
-      "summary": "当地时间12月26日，俄罗斯国防部通报称，随着停火期限结束，俄军当天凌晨使用陆基高精度武器对乌克兰实施了集群打击。俄国防部称，俄军打击了位于乌首都基辅、为乌军工企业提供能源保障的一座热电厂。此外，俄军还打击了一艘正在海上航行、向敖德萨港运送军用物资的干货船。另据总台记者消息，当地时间26日凌晨，乌克兰首都基辅响起爆炸声。俄罗斯和乌克兰此前达成协议，在2027年新年前后，实施三个时段停火，每次持续两天，其中第一阶段停火时间为莫斯科时间20",
-      "url": "https://news.10jqka.com.cn/20261226/c683303260.shtml",
-      "time": "2026-12-26 13:07",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
+      "title": "欧洲圣诞前天然气库存告急 储量较五年均值低25%",
+      "summary": "气体基础设施欧洲（GIE）数据，欧洲地下储气库（UGS）天然气已抽出约44%，导致圣诞节前储量较五年均值低25%。 截至12月23日天然气日，欧洲整体储气水平为54.77%...",
+      "url": "https://finance.sina.com.cn/world/2026-12-26/doc-inkfmtzu0461556.shtml",
+      "time": "2026-12-26 14:09",
+      "source": "环球市场播报",
+      "publisher": "环球市场播报",
+      "channel": "新浪财经",
       "language": "zh-CN"
     },
     {
-      "title": "厦门翔安国际机场完成第四次全流程综合演练",
-      "summary": "今天（12月26日），厦门翔安国际机场完成投运前第四次综合演练。经过四轮综合演练，机场对航班运行、旅客服务、口岸联检、综合交通和应急处置等环节进行了系统检验，为机场安全投运进行最后冲刺。本次演练围绕航班运行、旅客服务、口岸联检、中转换乘、综合交通、应急处置等重点环节，开展全流程、全要素检验，启用机场各运行区域及配套设施设备，共模拟航班78架次、进出港旅客1万人次、托运行李6800件次。此次还增加厦门至台北模拟航班，测试台胞出行便利性，检",
-      "url": "https://news.10jqka.com.cn/20261226/c683303230.shtml",
-      "time": "2026-12-26 12:52",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
+      "title": "印度央行就金价下跌征求黄金放贷机构纾困意见",
+      "summary": "知情人士称，印度央行正面向主营黄金贷款的大型非银行放贷机构征集意见，研讨可出台哪些监管举措，缓解金价下跌带来的冲击。",
+      "url": "https://finance.sina.com.cn/world/2026-12-26/doc-inkfmpum6056384.shtml",
+      "time": "2026-12-26 11:56",
+      "source": "环球市场播报",
+      "publisher": "环球市场播报",
+      "channel": "新浪财经",
       "language": "zh-CN"
     },
     {
-      "title": "日本防卫预算连续第15年创新高 分析称可持续性存疑",
-      "summary": "日本政府25日在内阁会议上通过2027财年预算案，其中防卫预算达到13.3891万亿日元，约合人民币5530亿元，连续第15年创下新高。对此，《东京新闻》发表社论指出，日本政府的预算支出空前扩张，却没有稳定的资金来源，只能依靠国债填补缺口，就像“在沙子上盖房”。日本2027财年的初始预算案总额与2026财年相比，增加了近30万亿日元，其中防卫预算甚至达到2026财年初始防卫预算的约1.5倍。文章指出，这份预算案的大幅膨胀，主要是为了迎合",
-      "url": "https://news.10jqka.com.cn/20261226/c683303220.shtml",
-      "time": "2026-12-26 12:48",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "遵义—吉安天然气管道开工建设 年输气能力达90亿立方米",
-      "summary": "今天（12月26日），国家“十五五”油气管道重点项目，遵义—吉安天然气管道在湖南开工建设。这条横跨黔、湘、赣三省的主干输气通道建成后，将进一步提升“全国一张网”的资源调配和应急保供能力。遵义—吉安天然气管道起自贵州遵义联络压气站，止于江西吉安，途经黔、湘、赣三省8市29个县（市、区），全长约1050公里，设计年输气能力90亿立方米。本次首段开工建设的怀化至衡阳段线路全长413.6公里，途经湖南怀化、邵阳、衡阳三市9县（市），将新建站场5",
-      "url": "https://news.10jqka.com.cn/20261226/c683303201.shtml",
-      "time": "2026-12-26 12:40",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "华为云通过国家首批智算云服务安全评估试点",
-      "summary": "据华为云消息，近日，由国家网信办牵头、四部委联合组织的智算云安全评估总结会召开，华为云试点通过首批智算云服务安全评估。（人民财讯）",
-      "url": "https://news.10jqka.com.cn/20261226/c683303176.shtml",
-      "time": "2026-12-26 12:31",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "国内多家金店金饰价格多数持稳，最高报1098元/克",
-      "summary": "据同花顺iFinD数据，今日国内黄金饰品价格对比显示，黄金珠宝品牌公布的境内足金首饰价格较昨日多数持稳，最高报1098元/克。",
-      "url": "https://news.10jqka.com.cn/20261226/c683303148.shtml",
-      "time": "2026-12-26 12:20",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
+      "title": "安踏官宣：杰伦·布朗出任安踏篮球首席创新官",
+      "summary": "安踏宣布，签约NBA全明星、总决赛MVP球员杰伦·布朗，其将以安踏篮球首席创新官的全新身份，深度参与产品从设计、研发到测试的全流程共创。",
+      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfmpup6609597.shtml",
+      "time": "2026-12-26 11:15",
+      "source": "环球市场播报",
+      "publisher": "环球市场播报",
+      "channel": "新浪财经",
       "language": "zh-CN"
     }
   ]
