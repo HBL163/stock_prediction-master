@@ -240,12 +240,25 @@ def main() -> None:
         return
     status, ok, detail = notify(message)
     print(f"[微信推送] 状态={status}：{detail}")
-    if status == "sent":
-        save_payload = {"last_trade_date": trade_date, "status": "sent", "channel": detail,
-                        "sent_at": __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds")}
-        state_path.parent.mkdir(parents=True, exist_ok=True)
-        state_path.write_text(json.dumps(save_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    elif status == "error":
+    # 无论成功/跳过/失败都记录状态（不含任何密钥），便于在仓库中排查推送问题
+    save_payload = {
+        "last_trade_date": trade_date,
+        "status": status,
+        "detail": detail,
+        "channel": detail if status == "sent" else None,
+        "attempted_at": __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds"),
+    }
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(json.dumps(save_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary = f"\n### 微信推送\n- 状态：{status}\n- 说明：{detail}\n"
+    step_summary = __import__("os").environ.get("GITHUB_STEP_SUMMARY")
+    if step_summary:
+        try:
+            with open(step_summary, "a", encoding="utf-8") as fh:
+                fh.write(summary)
+        except OSError:
+            pass
+    if status == "error":
         sys.exit(1)
 
 
