@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T16:01:57+08:00",
+    "generated_at": "2026-12-26T16:10:03+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
@@ -16,15 +16,7 @@
       "同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）"
     ],
     "source_errors": [
-      "Google News HTTP 429（en）",
-      "Google News HTTP 429（en）",
-      "Google News HTTP 429（zh-CN）",
-      "Google News HTTP 429（zh-CN）",
-      "Google News HTTP 429（en）",
-      "Google News HTTP 429（en）",
-      "问财新闻搜索失败（AI安全）: IwencaiQuotaError: news-search 问财当日调用额度已用完",
-      "Google News HTTP 429（zh-CN）",
-      "Google News HTTP 429（zh-CN）"
+      "问财新闻搜索失败（AI安全）: IwencaiQuotaError: news-search 问财当日调用额度已用完"
     ],
     "note": "同花顺提供初始涨停名单与原因标签；原因核实通过 Google News / 同花顺公开新闻 / 新浪财经多源检索，仅表示是否存在公开信息提及，不代表已证实因果关系，不构成投资建议。"
   },
@@ -313,6 +305,26 @@
         "publisher": "纽约时报政治",
         "channel": "Google News",
         "language": "en"
+      },
+      {
+        "title": "Three Ways the New Democratic Congress Could Constrain Trump on Foreign Policy - Carnegie Endowment for International Peace",
+        "summary": "Three Ways the New Democratic Congress Could Constrain Trump on Foreign Policy Carnegie Endowment for International Peace",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbEVwdWVrN3Y4OGpGbXhBYS1yZ2tMYXQyUlFUNzZkckdIcGQtaUlZV0R0dXZ4SkhmOGdnckZXYV9ubTdIUG11bjVlMnZVZ3p6VGQ2TDFzS1o5SGlFRlBPNFFJa0FTT0xRNmdUM1BkUTRmbS02UDBfSWxKQm5BNU8yQk5mNTc5TnVaMFFJQmdsZnFwdExNWHZocHlMTXY?oc=5",
+        "time": "2026-11-04 16:00",
+        "source": "Carnegie Endowment for International Peace",
+        "publisher": "Carnegie Endowment for International Peace",
+        "channel": "Google News 主题(美国政治)",
+        "language": "en"
+      },
+      {
+        "title": "Seven Solutions to Rein In Abuses of Executive Power - Brennan Center for Justice",
+        "summary": "Seven Solutions to Rein In Abuses of Executive Power Brennan Center for Justice",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNX2JPbXhZMFV5VE15VUNhenUzZUcwYUMzNENpdXM5YUlMczhGdEpTZVRsZzQ2c0dXai1obUNWa0tqa0RhOUFtU0xIX1hUOXhhTlZFRWMwczFwUXJkOXdHa0VQeUJJZ244emVWWW5GZHpUVnFTR0ZQLXd3V2VrRUNpaUtOMHNTN1NaQnNrRWxFQ0VrbDRhZXRSVkw5Zkk3UlJF?oc=5",
+        "time": "2026-10-22 15:00",
+        "source": "Brennan Center for Justice",
+        "publisher": "Brennan Center for Justice",
+        "channel": "Google News 主题(美国政治)",
+        "language": "en"
       }
     ],
     "china": [
@@ -397,23 +409,23 @@
         "language": "zh-CN"
       },
       {
-        "title": "报告：中国自动驾驶处于由制度与立法赋能向运营赋能过渡关键阶段",
-        "summary": "近日发布的《2026车路云一体化暨自动驾驶创新发展指数报告》称，当前，中国自动驾驶产业总体处于由制度与立法赋能向运营赋能过渡的关键阶段。面向未来，报告提出自动驾驶商业化发展的五大趋势：一是载物场景将继续引领城市商用扩张；二是扩张单元将由车辆投放转向运营网络；三是运营绩效将成为准入管理、路权调整和资源配置的重要依据；四是总量管控将由静态额度转向绩效约束下的动态扩容；五是运营主体和专业服务网络将重塑产业组织。 该报告认为，下一阶段，中国自动",
-        "url": "https://news.10jqka.com.cn/20261226/c683303747.shtml",
-        "time": "2026-12-26 15:54",
-        "source": "同花顺新闻",
-        "publisher": "同花顺",
-        "channel": "同花顺公开新闻",
+        "title": "焦点访谈｜政策“组合拳”精准发力 中国经济交出亮眼“成绩单” - 央视网",
+        "summary": "焦点访谈｜政策“组合拳”精准发力 中国经济交出亮眼“成绩单” 央视网",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBNYnFVeW8zcEZEZ0l3dFhSMWJvd0duTVJSZ1dURmNhX3A1NXNyQVM3SjBhNkhwY0NpUnpSRjd4RDVXckhwSkFUNFVoX1B1am1sYUE2VkRpNGJCcDgxOGR2b2JCVWl4eEs3M2pLRjh4OU1McENWeVVZZA?oc=5",
+        "time": "2026-12-09 16:00",
+        "source": "央视网",
+        "publisher": "央视网",
+        "channel": "Google News 主题(中国要闻)",
         "language": "zh-CN"
       },
       {
-        "title": "我国日均词元调用量超1200万亿",
-        "summary": "据国家数据局消息，截至2026年11月底，我国日均词元调用量已超过1200万亿。这一数据从2024年初的1000亿增至今年6月的500万亿，近半年时间又增长了一倍多。",
-        "url": "https://news.10jqka.com.cn/20261226/c683303707.shtml",
-        "time": "2026-12-26 15:39",
-        "source": "同花顺新闻",
-        "publisher": "同花顺",
-        "channel": "同花顺公开新闻",
+        "title": "国际锐评丨中国经济“任务书”为世界提供了“机遇清单” - 中国网新闻中心",
+        "summary": "国际锐评丨中国经济“任务书”为世界提供了“机遇清单” 中国网新闻中心",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1VWnZGODlXeUlVbXFkc0NySGg1eloxVE1ZQTUyOFJmUXBycGRueTM5Z1pHSldFNkZFcDVfcDRqR215M0hkR0dieXBLMWFOREhaN0RPeGhrNE1MdTkySlRHSFFRa2pBaXBIaGxj?oc=5",
+        "time": "2026-12-12 16:00",
+        "source": "中国网新闻中心",
+        "publisher": "中国网新闻中心",
+        "channel": "Google News 主题(中国要闻)",
         "language": "zh-CN"
       }
     ],
@@ -803,8 +815,8 @@
       "sources": [
         "Benzinga",
         "China Briefing",
+        "National Security Agency (NSA) (.gov)",
         "South China Morning Post",
-        "Staffing Industry Analysts",
         "Tom's Hardware",
         "TradingView",
         "同花顺",
@@ -929,12 +941,12 @@
           "language": "en"
         },
         {
-          "title": "Mercor confirms ending sales to China as well as cybersecurity breach - Staffing Industry Analysts",
-          "summary": "Mercor confirms ending sales to China as well as cybersecurity breach Staffing Industry Analysts",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMkl4eVYtMWhJNEk4a0ZFemFORmlfX0l3R0NBeE9INFZiV2VDa244OTRIMzhyRl8yMkZLWmlGSDNzVU5wLUh0d0pyLTVEcm5kakR1WS1Nd3hheG1TS05aRzlZNzc3UE1ud1RIZURPdS1qT25ZT2piRDNneDhaTlBrbk9jTHF5TU5oR0RoWWs3V1NTdkFxOEpLamxhNEV5QmJvRkdyb0hiX0RLUUdONmczSUk0Q3JIZGFkd216Y0FNajN0ekE?oc=5",
-          "time": "2026-12-19 06:02",
-          "source": "Staffing Industry Analysts",
-          "publisher": "Staffing Industry Analysts",
+          "title": "NSA and Others Warn China-Based AI Companies are Distilling U.S. Frontier AI Models - National Security Agency (NSA) (.gov)",
+          "summary": "NSA and Others Warn China-Based AI Companies are Distilling U.S. Frontier AI Models National Security Agency (NSA) (.gov)",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQbE80SEUzdlJMcDM2NEI3dFFreTJzNVdQeFlBenYybG5RekJvUFRldEtWd3NCZ0FJSG0wbjQ4SDgwM1BWWW55YTVvX0VEQV9yUzRNMk4wLXdPZDRVMEI3THAxSU9BRmNwMFJSNEltZk5Za28zS2ZjNFR3X2pfbzJrQnhjLUlVWVlCTXQ0X042cmhoR2loWjRUdnp0Yk1xYmVjMkR6RUxjZ295djlfOHlZemlMdEtXU01McndEdU9CVVhqOUNPMFR1TWRibmhJYXlJampGNzZzdlZDWF9TQm13eEswdFktM3VxY0tmcUJoQ012XzFMcVpNNm5kY09UQld1MlE?oc=5",
+          "time": "2026-09-08 15:00",
+          "source": "National Security Agency (NSA) (.gov)",
+          "publisher": "National Security Agency (NSA) (.gov)",
           "channel": "Google News",
           "language": "en"
         },
@@ -1087,22 +1099,22 @@
           "language": "en"
         },
         {
+          "title": "3 Stocks Retail Investors Are Watching After Anthropic Put Post Quantum Crypto In Focus - Yahoo Finance",
+          "summary": "3 Stocks Retail Investors Are Watching After Anthropic Put Post Quantum Crypto In Focus Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPX213ZnptODBiWExiQTN6OEk3T1Vfbnk0b2szZkxaeFdySmttRUhZb1liMFVjZXl3amxzamNKZmZ5RVpkX2E1dW9MallmWVotTjlZdFYwdWwtaEcxejFybTZZQ3JxZXhnQ2F3Tl9xM2o1ZDlRYkJBVUtpRTlJX0V0VWlEUm1XdDMzdlo0Y2ZJRDVvWTg0MlRIRWdSQUV5dEZh?oc=5",
+          "time": "2026-12-23 21:09",
+          "source": "Yahoo Finance",
+          "publisher": "Yahoo Finance",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
           "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts - Decrypt",
           "summary": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts Decrypt",
           "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMlQyOXpLMDNRWHZQODNoWnV5R0thcmtfUUpKWm5MWnVSSTVUMm40OFdDYjg3ZEN5YmNNZzctRzFTUE1UdU85SWJhVU05LTVKMkE0VlVuN1ROSWJWbHhEWGh2R1EtZFVpYUU1anZ5TUw4OWdkc1VQMUVubzlwRTk3S2YtQU05X0pfX3FrMTktTW1QaER3WEVQVXoxNjB6dFJwaENUbFdB?oc=5",
           "time": "2026-12-23 18:43",
           "source": "Decrypt",
           "publisher": "Decrypt",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Post-Quantum Cryptography Gains Urgency: 3 Stocks Poised to Benefit - Yahoo Finance",
-          "summary": "Post-Quantum Cryptography Gains Urgency: 3 Stocks Poised to Benefit Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb3FNaDRvd0JZZnRpS2s4cWFodWRvVlpUaEhfekNpOXVlMkJMSVB3bU05Z2ZHbnAwNXlwcFZjZ2FhLVBEeVdiRTBtaEprREI5cjRVbGJlQmNDUi1WUW54dlkzX2RjV0Y5RnZXSkpKVzBtV0oyOVRGNll2LWphdmwyVmRiWXBfaTFGV0lRdkloN1RCR3ZvUGhIZ3BnRS1wamw5bTRoZk1R?oc=5",
-          "time": "2026-12-23 03:00",
-          "source": "Yahoo Finance",
-          "publisher": "Yahoo Finance",
           "channel": "Google News",
           "language": "en"
         },
@@ -1600,10 +1612,11 @@
         "en": null
       },
       "status": "多源公开信息提及",
-      "item_count": 8,
+      "item_count": 9,
       "sources": [
         "东方财富",
         "中国基金报",
+        "华尔街见闻",
         "同花顺新闻",
         "微博",
         "新浪财经_金融信息服务商",
@@ -1613,6 +1626,7 @@
       "channels": [
         "Google News",
         "东方财富7×24",
+        "华尔街见闻",
         "同花顺公开新闻"
       ],
       "items": [
@@ -1695,6 +1709,16 @@
           "publisher": "东方财富",
           "channel": "东方财富7×24",
           "language": "zh-CN"
+        },
+        {
+          "title": "我国锂电池储能柜首次实现铁路运输",
+          "summary": "今天（26日）上午，一列搭载两台锂电池储能柜的列车从重庆长寿区渝巴铁路专用线驶往厦门，再换装海轮发往中东地区，这是锂电池储能柜首次在我国实现铁路运输。",
+          "url": "https://wallstreetcn.com/livenews/3221201",
+          "time": "2026-12-26 16:08",
+          "source": "华尔街见闻",
+          "publisher": "华尔街见闻",
+          "channel": "华尔街见闻",
+          "language": "zh-CN"
         }
       ]
     },
@@ -1708,7 +1732,7 @@
       "status": "有公开信息提及",
       "item_count": 12,
       "sources": [
-        "Caixin Global",
+        "Dealroom",
         "Newswav",
         "Politico",
         "Quantum Zeitgeist",
@@ -1834,12 +1858,12 @@
           "language": "en"
         },
         {
-          "title": "China Opposes Expanded U.S. Export Curbs on Quantum, Chip Technology - Caixin Global",
-          "summary": "China Opposes Expanded U.S. Export Curbs on Quantum, Chip Technology Caixin Global",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3pjVkZ5bDB4LTN0TVI1TnlFem5OcmZjTWNaX2JvQVh3eTNyM0xsYmhvVlJEem1TX001SE14aGNWaktsTlp2cTktTjVxVDBfR2ZDdTRnV0lTcktPYUMxWlllbXhIblY3ZVVSOE1ydUJlWklBdGNwMmI5YV9TdXlvOFNGMVFGZjFrVExJUXFybG5veDM4a1d1VEdZNnZVemMyREVkQmE3dG03NGdQTlQ0S1loT0dIVGJFMGx3MA?oc=5",
-          "time": "2026-12-15 16:21",
-          "source": "Caixin Global",
-          "publisher": "Caixin Global",
+          "title": "China's HYQ raises Series B for ion-trap quantum, delivers to China Mobile - Dealroom",
+          "summary": "China's HYQ raises Series B for ion-trap quantum, delivers to China Mobile Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMlJYWjRZdENHUHM1NTh0OHdvenROaXNPaDlETk8weEhiZmNmVWlXMTVXTXhHS1dfRkp1MHMtN1hfZEhWZkUtdzZGSGtqOU9jYlFaVndmQVlEUk82bmxBRWJxNXVaRU1DWmJmLWZUUklUVFcybWVUSXAtRXJPUGxDQUtaQTVPekVIU3NwZUJ5VHk2VHNhdFhQOWZDaTROcjNMWFNkWlhmN05IRHc?oc=5",
+          "time": "2026-12-21 20:48",
+          "source": "Dealroom",
+          "publisher": "Dealroom",
           "channel": "Google News",
           "language": "en"
         }
@@ -1952,6 +1976,16 @@
           "language": "en"
         },
         {
+          "title": "China Is Teaching Its Robot Workers to Make Copies of Themselves - Business Insider",
+          "summary": "China Is Teaching Its Robot Workers to Make Copies of Themselves Business Insider",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcGsyNU12ZG5lXzIyeUVRREJUbkNsdjJ0dzdpUGwtVVFnTXZLeDNVcElTbEJsLW81UFdRVW9kQkZlNmN3VnZQV1FEdFlkVFdIVkE3cC02dm42ck1LV08wWVZFV012dTQwSS1ycmpScHZxUHRiNVhrZ1VNcTVSbjE5bGt1RkxaT2w2dFZ1MjE1c3VDVDZwWmRUY0t1aG8yZXAtRXN0cGQ1LWVLY28?oc=5",
+          "time": "2026-12-22 15:29",
+          "source": "Business Insider",
+          "publisher": "Business Insider",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
           "title": "China’s humanoid robot makers pivot from entertainment to manufacturing - South China Morning Post",
           "summary": "China’s humanoid robot makers pivot from entertainment to manufacturing South China Morning Post",
           "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNkF2WWV6Sm1JY0FkY3RtcXZPS3FsZ3dwX2xMd3FDb2didUdHZjdZWnFGb21wcFRsaElHV0JrRTBWbFRic1FQM25weVpCcUdzWWxRNGFGd21aZ1hPb2NGLVlfYXBvc0M0Rmo5dmFZclJEVW9mbnBsUTctZXVRNHdhQjZxYlhFZjc5OFFpdFlCXzVmZmNTaWdsb1doa3dDbTM2ZUxPM3gtZWxYdy1oOF9yQzh3WXhvaDF6NGdVeHFnYzdibEYtXzBidUcwcVM1ZlFLWHZxT9IB1AFBVV95cUxQTllCOW05V0dtVTdtSW5idkdLX3Jsd2wxLXd4U3dKQzdPbVFuOUtab0NOd25",
@@ -1968,16 +2002,6 @@
           "time": "2026-12-23 09:00",
           "source": "South China Morning Post",
           "publisher": "South China Morning Post",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "China Is Teaching Its Robot Workers to Make Copies of Themselves - Business Insider",
-          "summary": "China Is Teaching Its Robot Workers to Make Copies of Themselves Business Insider",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcGsyNU12ZG5lXzIyeUVRREJUbkNsdjJ0dzdpUGwtVVFnTXZLeDNVcElTbEJsLW81UFdRVW9kQkZlNmN3VnZQV1FEdFlkVFdIVkE3cC02dm42ck1LV08wWVZFV012dTQwSS1ycmpScHZxUHRiNVhrZ1VNcTVSbjE5bGt1RkxaT2w2dFZ1MjE1c3VDVDZwWmRUY0t1aG8yZXAtRXN0cGQ1LWVLY28?oc=5",
-          "time": "2026-12-22 15:29",
-          "source": "Business Insider",
-          "publisher": "Business Insider",
           "channel": "Google News",
           "language": "en"
         },
@@ -2021,19 +2045,83 @@
         "en": "solid-state battery China"
       },
       "status": "有公开信息提及",
-      "item_count": 6,
+      "item_count": 12,
       "sources": [
         "CarBuzz",
         "CarNewsChina.com",
         "GlobalChinaEV",
         "InsideEVs",
         "Interesting Engineering",
-        "South China Morning Post"
+        "South China Morning Post",
+        "东方财富",
+        "中国基金报",
+        "搜狐网",
+        "证券之星"
       ],
       "channels": [
         "Google News"
       ],
       "items": [
+        {
+          "title": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 - 东方财富",
+          "summary": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9GTm4xQkdZTklKbDREZV85OEdhY3JoNC1ybXoyNVRLRElSOENFd1p0UDVCOWJnUmdNWTRoVjB0RDdRLU9kOTZRWnpBdUQ3bW0tazhsQjZPLWM2Z1pHN0NtTEU5THN5dw?oc=5",
+          "time": "2026-12-26 00:18",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "固态电池概念股拉升，科恒股份20cm涨停 - 中国基金报",
+          "summary": "固态电池概念股拉升，科恒股份20cm涨停 中国基金报",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE92LUJyaXc3VlJMMkh1ZmRWUGdPMzBsMHU0WlcxNXFWWVVhemtaODB5WjNPMGxZS090V2J4VjlZX0ctUlBzZTh5RWhRZ2RYZUV2RVA2SGJZdHdFOUdGZ3J4VEloVzlPLUJDMHE2dXZjYTFoNng4aXpPMHBR?oc=5",
+          "time": "2026-12-25 11:23",
+          "source": "中国基金报",
+          "publisher": "中国基金报",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "固态电池概念局部活跃 龙蟠科技涨停 - 证券之星",
+          "summary": "固态电池概念局部活跃 龙蟠科技涨停 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE13OEtkV29JZzA2ckRaUE1oQnBpUUFtcHE1c0lrbm9vV1lZYmZ5azh6NDEtR2I4cjFydUFibXpjZ3FEamxSUWk5WVlIR2dUUlNvc0s3Tlo0c2JQalJIZ2VZVA?oc=5",
+          "time": "2026-12-25 10:22",
+          "source": "证券之星",
+          "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "固态电池概念股，20CM涨停 - 搜狐网",
+          "summary": "固态电池概念股，20CM涨停 搜狐网",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNeWtESkNfckFmcU5GcUpaUmJXaXVuQktqMWk0VzgwbERwQkdnTkY1Z3dSMTJBbDExMEpKYjBaNVRieXRPSjJtVGR2dWRSQzh1eF91TGRyQnN5VXItclVJQWVjbXVlOE9nYXJOY1hkSHlfZHRNcDYtSlZpYWZzV2lONjZ5bmtJZXNsNjM2Ug?oc=5",
+          "time": "2026-12-25 12:18",
+          "source": "搜狐网",
+          "publisher": "搜狐网",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "固态电池概念震荡拉升 龙蟠科技逼近涨停 - 东方财富",
+          "summary": "固态电池概念震荡拉升 龙蟠科技逼近涨停 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBRQVBVeHAxY3JqTl9ZTmN6a1RpZzhlN00ycTFqV2ctejF0R0ZZVmU5UTFESzZJSk85QXpmQlJNY05ERV9ieUFGaEpwTUgyaHZ2YXRKckI1cHNNQmVrOGp6cTZUQlhzdw?oc=5",
+          "time": "2026-12-25 12:55",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "12月24日科森科技涨停：固态电池，消费电子概念，元宇宙概念概念热股_个股掘金 - 证券之星",
+          "summary": "12月24日科森科技涨停：固态电池，消费电子概念，元宇宙概念概念热股_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBGSFRhdWFzVzVRcjhaVmh3Q1BOa28wVmZEblBDcER3amZ4VVNvS2xCbHJwMGYtaEh1NDJCSjFBSDg5Y25VYzhMWl9vcmNJU0ZYLTZJNU9JS2Zkb011QnN4SW53?oc=5",
+          "time": "2026-12-24 16:42",
+          "source": "证券之星",
+          "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
         {
           "title": "China Wants Mass-Produced Solid-State Batteries By 2030. CATL Knows That's Hard - InsideEVs",
           "summary": "China Wants Mass-Produced Solid-State Batteries By 2030. CATL Knows That's Hard InsideEVs",
@@ -2213,8 +2301,7 @@
         "中金在线",
         "凤凰网财经",
         "搜狐网",
-        "新浪财经",
-        "证券之星"
+        "新浪财经"
       ],
       "channels": [
         "Google News",
@@ -2232,12 +2319,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 - 证券之星",
-          "summary": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1RbFJVYUlla1pOU2N3VVFsT2EtMmFTSHRCTjRuMEFEbjJ1a3RlTmM1MlUyTGlJd1lwd1NPYi1JTTBxQWhxdHdURkh0OXRRWS1WcEV4UlIzanhfMkJud09DRw?oc=5",
-          "time": "2026-12-25 18:47",
-          "source": "证券之星",
-          "publisher": "证券之星",
+          "title": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 - 东方财富",
+          "summary": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBscms3TlRScWlRTks4VnF3WUN0SmZ4dmEtOFZhMFc0OHZjYTBkWTlqNW9sbVBOWlptTkZ3V3o5anl5c2haUzgyWlY5OXFrcDh0aTdZLWRCTjhHNmN0Nk1PTg?oc=5",
+          "time": "2026-12-25 18:30",
+          "source": "东方财富",
+          "publisher": "东方财富",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -2300,10 +2387,10 @@
       "status": "有公开信息提及",
       "item_count": 6,
       "sources": [
+        "Jiemian.com",
         "东方财富",
         "大河财立方",
         "新浪网",
-        "新浪财经",
         "证券之星"
       ],
       "channels": [
@@ -2341,12 +2428,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "资金硬顶一字板！恒宝股份等5股涨停，金融科技ETF华宝（159851）标的指数涨近3%，基金经理火速解读 - 新浪财经",
-          "summary": "资金硬顶一字板！恒宝股份等5股涨停，金融科技ETF华宝（159851）标的指数涨近3%，基金经理火速解读 新浪财经",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPanMyWkI2TEhFaEpLTFgyNXpRaUpYc1c5bm9QZmZIZ004aUFfbGl6VkZvSVV1TnR2T0wyYlNxVE5EajZ1ZVlJZjhUTTFORDFMOU4xS1JXN2tuTkhQNHdEb2x3U0YxWWtHc0dNeTBBeF9McjZtRmM1WnExemxTX1VDaVRtdVJOdw?oc=5",
-          "time": "2026-12-24 19:02",
-          "source": "新浪财经",
-          "publisher": "新浪财经",
+          "title": "资金硬顶一字板！恒宝股份等5股涨停，金融科技ETF华宝(159851)标的指数涨近3%，基金经理火速解读 - Jiemian.com",
+          "summary": "资金硬顶一字板！恒宝股份等5股涨停，金融科技ETF华宝(159851)标的指数涨近3%，基金经理火速解读 Jiemian.com",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBNc1RuLTFhWmlUZEMtcGp3TnRhQ1hpSl9fYVhsWi16My1qQjVKRlBGYThUUUNPUTZIQUplYzYzN0R4V1l0MVEtOFZuU21UVnJ5YW5LTkd2NFg?oc=5",
+          "time": "2026-12-25 13:17",
+          "source": "Jiemian.com",
+          "publisher": "Jiemian.com",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -2454,14 +2541,101 @@
       "code": "000985",
       "name": "大庆华科",
       "query": "大庆华科 涨停 原因",
-      "status": "仅同花顺标签（未检索到公开信息）",
-      "item_count": 0,
-      "sources": [],
-      "channels": [],
-      "items": []
+      "status": "有公开信息提及",
+      "item_count": 6,
+      "sources": [
+        "www.9fzt.com",
+        "东方财富",
+        "证券之星"
+      ],
+      "channels": [
+        "Google News"
+      ],
+      "items": [
+        {
+          "title": "12月25日大庆华科涨停_个股掘金 - 证券之星",
+          "summary": "12月25日大庆华科涨停_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE02YVYyT0VyTm9PYUEzUmNiekpSVzY3QXdHNnUwcGczNXZZdkFvbWZlSnJHbzJRWjhONE5OU01PeVV3dDg2US1CNk84ajZEOVh2dWJhZXhlMXM2QzE5XzlVMFpR?oc=5",
+          "time": "2026-12-25 16:45",
+          "source": "证券之星",
+          "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "大庆华科录得4天3板 - 东方财富",
+          "summary": "大庆华科录得4天3板 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9wVGY4WnpHaGlObDVMME5XTUtIeVU3R3RjZUVtV21UNDBiQzdCTllDYU1RcC1pTFA4aVpyMDNqMU5Hbzl3a0JtSFFnSHZGMlhsWE55TlQxVWNyYm10MlJEQnVnQ2lvUQ?oc=5",
+          "time": "2026-12-25 10:07",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "12月24日大庆华科涨停_个股掘金 - 证券之星",
+          "summary": "12月24日大庆华科涨停_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9IdWpmUXpHSDlwVnpWc19XRG1mbEpOUHp3M3lhNEFzeldnWVE5ZGl3SmNINlF2alVWVnQ2TFhhQUtXRVJpYWpkNzFTak1lSE5CMUVPQlRXUkRhNzJ3UzZHTFhR?oc=5",
+          "time": "2026-12-24 16:41",
+          "source": "证券之星",
+          "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "12月22日大庆华科涨停_个股掘金 - 证券之星",
+          "summary": "12月22日大庆华科涨停_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9kdWJYYXpWYzl0cXBIV3NhRUk4R0s0YTFudlNrQXJ2dkNUekFEMW1XSkpsc0tFY2lhQmwwd2Zfd3NCUUVyS05KYmRCUElEN2FPNmx5VTNuT1V5Sl9GV0QyYnVn?oc=5",
+          "time": "2026-12-22 16:38",
+          "source": "证券之星",
+          "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "大庆华科录得4天3板 - 证券之星",
+          "summary": "大庆华科录得4天3板 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9LOGtVckJ0ajQxSm42emNPX200SXVXWHRTRHhKbHA0WVo0aHoyREJ0THB5ZnhDS2R1ZWxmMDhxSnBJYlktV3h0RkhwZmpPd2VCZ1V5dkZSTlQ4aEQ4M0Ffeg?oc=5",
+          "time": "2026-12-25 09:49",
+          "source": "证券之星",
+          "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "11月2日，大庆华科上涨0.90%，解码当前机构状态 - www.9fzt.com",
+          "summary": "11月2日，大庆华科上涨0.90%，解码当前机构状态 www.9fzt.com",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVy1qOHByNjVZSGl4cnhCRjRkQTFrVnMxV1REWm5OemZnQmJCRERKX1RPeVlJXzNhREJlMEtMQVBscXdNRGVOLU9RQV9YLVRhdG50M2JvRkR1MkxydXFxX0ZlOGdrMFY3S0dEamdFVUtDOENNX3lwS1JsYkNTbVNLY3pTMA?oc=5",
+          "time": "2026-12-22 04:13",
+          "source": "www.9fzt.com",
+          "publisher": "www.9fzt.com",
+          "channel": "Google News",
+          "language": "zh-CN"
+        }
+      ]
     }
   ],
   "global_headlines": [
+    {
+      "title": "美军军舰被拍摄到出现在古巴近海",
+      "summary": "在美方威胁对古巴采取军事行动之际，多家外媒25日报道称，有目击者24日拍摄到一艘美军军舰出现在古巴近海海域。 (新华社)",
+      "url": "https://news.10jqka.com.cn/20261226/c683303796.shtml",
+      "time": "2026-12-26 16:09",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
+    {
+      "title": "俄乌48小时停火结束基辅遭导弹袭击",
+      "summary": "北京时间今天（12月26日）5点01分，俄罗斯和乌克兰之间为期48 小时的阶段性停火结束。停火结束后不久，乌克兰首都基辅今天就拉响了防空警报并传出爆炸声。基辅市长称基辅遭遇了导弹袭击。俄罗斯国防部今天通报称，俄军当天凌晨使用陆基高精度武器对乌克兰实施了集群打击。俄军打击了位于乌克兰首都基辅、为乌军工企业提供能源保障的一座热电厂。此外，俄军还打击了一艘正在海上航行、向敖德萨港运送军用物资的干货船。（CCTV国际时讯）",
+      "url": "https://news.10jqka.com.cn/20261226/c683303775.shtml",
+      "time": "2026-12-26 16:04",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
     {
       "title": "报告：中国自动驾驶处于由制度与立法赋能向运营赋能过渡关键阶段",
       "summary": "近日发布的《2026车路云一体化暨自动驾驶创新发展指数报告》称，当前，中国自动驾驶产业总体处于由制度与立法赋能向运营赋能过渡的关键阶段。面向未来，报告提出自动驾驶商业化发展的五大趋势：一是载物场景将继续引领城市商用扩张；二是扩张单元将由车辆投放转向运营网络；三是运营绩效将成为准入管理、路权调整和资源配置的重要依据；四是总量管控将由静态额度转向绩效约束下的动态扩容；五是运营主体和专业服务网络将重塑产业组织。 该报告认为，下一阶段，中国自动",
@@ -2543,23 +2717,13 @@
       "language": "zh-CN"
     },
     {
-      "title": "工业和信息化部：将建立保持制造业合理比重投入机制",
-      "summary": "记者从今天（12月26日）在北京举行的全国工业和信息化工作会议上了解到，2027年，工业和信息化部将建立保持制造业合理比重投入机制，全力保持工业经济平稳增长。工业和信息化部相关负责人表示，2026年，我国工业经济运行总体平稳，产业科技创新能力不断提升，产业结构进一步优化，优质企业群体不断壮大，产业链供应链安全韧性不断增强，全年主要目标任务顺利完成，“十五五”实现良好开局。2027年，要加快发展新一代智能制造。推进“人工智能+制造”行动，",
-      "url": "https://news.10jqka.com.cn/20261226/c683303408.shtml",
-      "time": "2026-12-26 14:03",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "伊朗议长：美国已无力实现军事目标",
-      "summary": "伊朗议会议长卡利巴夫近日在接受采访时指出，如果美国能够通过军事手段解决问题，早就会毫不犹豫地再次发动战争。他称，美国目前没有发动全面军事战争，并非出于善意，而是因为其已无力通过军事手段实现预定目标。美国总统特朗普12月22日在会见以色列新任总理埃森科特后表示，目前没有立即对伊朗采取军事行动的计划。伊朗伊斯兰革命卫队发言人侯赛因·穆赫比12月25日警告美方称，如果美国针对伊朗发动任何攻击，该地区的石油和天然气出口将中断数年。他还警告称，美",
-      "url": "https://news.10jqka.com.cn/20261226/c683303397.shtml",
-      "time": "2026-12-26 13:56",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
+      "title": "唯特偶大股东及高管或“掐点”减持，套现近5亿元！昔日3倍牛股，收监管警示函",
+      "summary": "据上海证券报报道，近日，唯特偶（301319）收到深圳证监局出具的警示函。警示函称：经查，公司光模块、先进封装相关产品收入及在手订单规模较小...",
+      "url": "https://finance.sina.com.cn/stock/s/2026-12-26/doc-inkfmykf5931376.shtml",
+      "time": "2026-12-26 15:53",
+      "source": "21世纪经济报道",
+      "publisher": "21世纪经济报道",
+      "channel": "新浪财经",
       "language": "zh-CN"
     },
     {
@@ -2597,16 +2761,6 @@
       "summary": "知情人士称，印度央行正面向主营黄金贷款的大型非银行放贷机构征集意见，研讨可出台哪些监管举措，缓解金价下跌带来的冲击。",
       "url": "https://finance.sina.com.cn/world/2026-12-26/doc-inkfmpum6056384.shtml",
       "time": "2026-12-26 11:56",
-      "source": "环球市场播报",
-      "publisher": "环球市场播报",
-      "channel": "新浪财经",
-      "language": "zh-CN"
-    },
-    {
-      "title": "安踏官宣：杰伦·布朗出任安踏篮球首席创新官",
-      "summary": "安踏宣布，签约NBA全明星、总决赛MVP球员杰伦·布朗，其将以安踏篮球首席创新官的全新身份，深度参与产品从设计、研发到测试的全流程共创。",
-      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfmpup6609597.shtml",
-      "time": "2026-12-26 11:15",
       "source": "环球市场播报",
       "publisher": "环球市场播报",
       "channel": "新浪财经",
