@@ -1,12 +1,12 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T14:28:16+08:00",
-    "status": "skipped",
-    "error": "未配置 LLM_API_KEY / GITHUB_TOKEN，已跳过 LLM 分析",
+    "generated_at": "2026-12-26T14:30:01+08:00",
+    "status": "error",
+    "error": "LLM 请求失败: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
     "model": "openai/gpt-4o-mini",
     "endpoint": "https://models.github.ai/inference/chat/completions",
-    "news_count": 0,
+    "news_count": 4,
     "note": "LLM 分析仅基于当日同花顺涨停池、强相关板块估值快照、规则候选池、公开新闻标题与历史复盘反馈整理，不是预测，不构成投资建议。"
   },
   "analysis": null,
