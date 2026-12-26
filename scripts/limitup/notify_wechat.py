@@ -8,6 +8,7 @@
 - Server酱（个人微信，SENDKEY）：SERVERCHAN_SENDKEY
 
 未配置任何通道时只打印摘要并正常退出（不阻断工作流）。
+同一交易日只推送一次（状态记录在 data/limitup_notify_state.json，--force 可强制重发）。
 """
 from __future__ import annotations
 
@@ -207,24 +208,44 @@ def notify(message: str, env: dict[str, str] | None = None) -> tuple[str, bool, 
     return "error", False, "；".join(errors)
 
 
+def should_skip_send(state: dict[str, Any] | None, trade_date: str, force: bool = False) -> bool:
+    """同一交易日已成功推送过则跳过。"""
+    if force or not trade_date or not isinstance(state, dict):
+        return False
+    return state.get("last_trade_date") == trade_date and state.get("status") == "sent"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="推送每日涨停复盘摘要到微信/企业微信")
     parser.add_argument("--dir", default=str(Path(__file__).resolve().parents[2] / "site" / "limitup"), help="产物目录")
+    parser.add_argument("--state", default=str(Path(__file__).resolve().parents[2] / "data" / "limitup_notify_state.json"))
     parser.add_argument("--page-url", default=PAGE_URL)
     parser.add_argument("--dry-run", action="store_true", help="只打印推送内容，不实际发送")
+    parser.add_argument("--force", action="store_true", help="同一交易日已推送也强制重发")
     args = parser.parse_args()
 
     root = Path(args.dir)
     report = load_json(root / "limitup.json", {})
     related = load_json(root / "related.json", {})
     ai = load_json(root / "ai_analysis.json", {})
+    trade_date = str((report.get("meta") or {}).get("trade_date") or "")
+    state_path = Path(args.state)
+    state = load_json(state_path, {})
     message = build_message(report, related, ai, page_url=args.page_url)
     if args.dry_run:
         print(message)
         return
+    if should_skip_send(state, trade_date, force=args.force):
+        print(f"[微信推送] {trade_date} 已推送过，今日不再重复推送（--force 可强制）")
+        return
     status, ok, detail = notify(message)
     print(f"[微信推送] 状态={status}：{detail}")
-    if status == "error":
+    if status == "sent":
+        save_payload = {"last_trade_date": trade_date, "status": "sent", "channel": detail,
+                        "sent_at": __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds")}
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(json.dumps(save_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    elif status == "error":
         sys.exit(1)
 
 

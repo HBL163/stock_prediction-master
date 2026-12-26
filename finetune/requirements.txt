@@ -1,0 +1,7 @@
+torch>=2.2
+transformers>=4.45
+peft>=0.13
+datasets>=2.20
+accelerate>=0.34
+# 可选：4bit 量化训练（需 NVIDIA GPU）
+# bitsandbytes>=0.43

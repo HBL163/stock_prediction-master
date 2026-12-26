@@ -159,6 +159,7 @@ function renderAI(){
     html+='<div class="notice">LLM 分析未生成（状态：'+safe(m.status)+'）。'+(m.error?safe(m.error):'')+'\n当前页面仍展示规则汇总、强相关板块与观察池；配置 LLM_API_KEY（或启用 GitHub Models）后会在下次运行时自动生成 AI 深度分析。</div>';
   }else{
     if(a.market_overview)html+='<div class="ai-overview">'+safe(a.market_overview)+'</div>';
+    if(a.macro_summary)html+='<div class="ai-overview"><b>宏观环境：</b>'+safe(a.macro_summary)+'</div>';
     if((a.limit_up_logic||[]).length){
       html+='<h3>涨停原因深度解读</h3><div class="cards">'+a.limit_up_logic.map(x=>{
         const stocks=(x.stocks||[]).map(s=>'<span class="pill">'+safe(s)+'</span>').join('');
@@ -195,6 +196,9 @@ function renderNews(){
   function itemsHtml(items){return '<ul class="news-list">'+(items||[]).slice(0,8).map(it=>'<li><a href="'+safe(it.url||'#')+'" target="_blank" rel="noopener">'+safe(it.title||'')+'</a> <span class="muted">'+safe(it.source||'')+' · '+safe(it.time||'')+' · '+safe(it.channel||'')+(it.language?' · '+safe(it.language):'')+'</span></li>').join('')+'</ul>';}
   function statusCls(s){return s==='多源公开信息提及'?'status-multi':s&&s.indexOf('有公开')>=0?'status-has':'status-none';}
   let html='';
+  const macro=gnews.macro||{},mlabels=[['us_tech','美国科技'],['us_economy','美国经济'],['us_politics','美国政治'],['china','中国要闻'],['china_policy','中国官方/会议/政策'],['intl_media','国际媒体涉华']];
+  const macroHtml=mlabels.filter(x=>(macro[x[0]]||[]).length).map(x=>'<div class="news-card"><h4>'+x[1]+' <span class="pill">'+macro[x[0]].length+' 条</span></h4>'+itemsHtml(macro[x[0]])+'</div>').join('');
+  if(macroHtml){html+='<h3>宏观 / 科技 / 政治 / 中国要闻（每日摘要素材）</h3><div class="news-grid">'+macroHtml+'</div>';}
   if(themes.length){html+='<h3>题材原因核实（同花顺原因标签 × 全球多源新闻）</h3><div class="news-grid">'+themes.map(t=>'<div class="news-card"><h4>'+safe(t.keyword)+' <span class="pill '+statusCls(t.status)+'">'+safe(t.status||'—')+'</span> <span class="pill">'+t.item_count+' 条</span></h4>'+(t.sources&&t.sources.length?'<div class="meta-line">来源：'+safe(t.sources.slice(0,8).join('、'))+'</div>':'')+(t.items&&t.items.length?itemsHtml(t.items):'<div class="meta-line">未检索到公开信息，仅有同花顺原因标签，请谨慎对待</div>')+'</div>').join('')+'</div>';}
   if(stocks.length){html+='<h3>涨停股相关新闻（部分个股）</h3><div class="news-grid">'+stocks.map(s=>'<div class="news-card"><h4>'+safe(s.name)+' <span class="code">'+safe(s.code)+'</span> <span class="pill '+statusCls(s.status)+'">'+safe(s.status||'—')+'</span> <span class="pill">'+s.item_count+' 条</span></h4>'+(s.items&&s.items.length?itemsHtml(s.items):'<div class="meta-line">未检索到公开信息</div>')+'</div>').join('')+'</div>';}
   if(gm.source_errors&&gm.source_errors.length){html+='<div class="notice">部分来源检索失败：'+safe(gm.source_errors.slice(0,3).join('；'))+'</div>';}

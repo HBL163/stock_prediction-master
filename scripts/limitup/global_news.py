@@ -7,22 +7,32 @@
 - Google News RSS（中文简体 + 英文，覆盖全球媒体）
 - 同花顺公开新闻快讯
 - 新浪财经滚动新闻
+- 东方财富 7×24 快讯
+- 财联社电报
+- 华尔街见闻快讯
+- 同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）
+- 宏观/科技/政治：CNBC、纽约时报（科技/经济/政治）、BBC Business、The Verge、36氪、人民网 + Google News 主题检索
 按题材关键词（含英文对照）与当日涨停股名称过滤、去重，输出每条线索的来源、
 时间、链接与「是否有公开信息提及」的核实状态，供页面展示、LLM 提示词与
 垂直模型特征使用。仅做信息收集与交叉核实，不构成投资建议。
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
 import re
+import sys
+import time
+import warnings
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 import requests
 
@@ -34,6 +44,46 @@ UA = (
 GOOGLE_RSS = "https://news.google.com/rss/search"
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 SINA_ROLL_URL = "https://feed.mix.sina.com.cn/api/roll/get"
+EASTMONEY_FAST_URL = "https://np-weblist.eastmoney.com/comm/web/getFastNewsList"
+CLS_ROLL_URL = "https://www.cls.cn/v1/roll/get_roll_list"
+WSCN_LIVES_URL = "https://api-one-wscn.awtmt.com/apiv1/content/lives"
+
+# 美国总统/科技/经济/政治与中国要闻的固定 RSS 源
+MACRO_RSS_FEEDS = [
+    ("us_tech", "纽约时报科技", "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml", "en", 8),
+    ("us_tech", "The Verge", "https://www.theverge.com/rss/index.xml", "en", 8),
+    ("us_economy", "CNBC Top News", "https://www.cnbc.com/id/100003114/device/rss/rss.html", "en", 8),
+    ("us_economy", "纽约时报经济", "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml", "en", 8),
+    ("us_economy", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", "en", 8),
+    ("us_politics", "纽约时报政治", "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml", "en", 8),
+    ("china", "36氪", "https://36kr.com/feed", "zh-CN", 8),
+    ("china", "人民网时政", "http://www.people.com.cn/rss/politics.xml", "zh-CN", 8),
+    ("intl_media", "BBC China", "http://feeds.bbci.co.uk/news/world/asia/china/rss.xml", "en", 8),
+    ("intl_media", "South China Morning Post", "https://www.scmp.com/rss/4/feed", "en", 8),
+    ("intl_media", "Nikkei Asia", "https://asia.nikkei.com/rss/feed/nar", "en", 8),
+    ("intl_media", "Financial Times", "https://www.ft.com/?format=rss", "en", 8),
+]
+# Google News 主题检索（在 RSS 之外兜底/补充）
+MACRO_GOOGLE_QUERIES = [
+    ("us_tech", "US technology AI chips Big Tech", "en-US", "US", "US:en", "en"),
+    ("us_economy", "US economy Federal Reserve inflation stocks", "en-US", "US", "US:en", "en"),
+    ("us_politics", "US politics White House Congress policy", "en-US", "US", "US:en", "en"),
+    ("china", "中国经济 科技 政策 重要新闻", "zh-CN", "CN", "CN:zh-Hans", "zh-CN"),
+    ("china_policy", "国务院 常务会议 政治局会议 中央经济工作会议", "zh-CN", "CN", "CN:zh-Hans", "zh-CN"),
+    ("china_policy", "site:gov.cn 国务院 政策 通知 意见", "zh-CN", "CN", "CN:zh-Hans", "zh-CN"),
+    ("china_policy", "证监会 央行 发改委 工信部 财政部 政策 会议", "zh-CN", "CN", "CN:zh-Hans", "zh-CN"),
+    ("china_policy", "新华网 国务院 会议 政策", "zh-CN", "CN", "CN:zh-Hans", "zh-CN"),
+    ("intl_media", "China economy trade technology Reuters Bloomberg", "en-US", "US", "US:en", "en"),
+    ("intl_media", "China policy geopolitics FT SCMP Nikkei", "en-US", "US", "US:en", "en"),
+]
+MACRO_CATEGORY_LABELS = {
+    "us_tech": "美国科技",
+    "us_economy": "美国经济",
+    "us_politics": "美国政治",
+    "china": "中国要闻",
+    "china_policy": "中国官方/会议/政策",
+    "intl_media": "国际媒体涉华",
+}
 
 # 常见涨停题材的中英文对照，用于检索全球英文媒体
 THEME_EN_ALIASES = {
@@ -143,7 +193,7 @@ def _fmt_unix(value: Any) -> str:
     return datetime.fromtimestamp(ts, CN_TZ).strftime("%Y-%m-%d %H:%M")
 
 
-def parse_google_rss(xml_text: str | bytes, language: str, max_items: int = 8) -> list[dict[str, Any]]:
+def parse_rss_items(xml_text: str | bytes, language: str, max_items: int = 8, default_source: str = "") -> list[dict[str, Any]]:
     """解析 Google News RSS，返回统一结构的新闻条目。"""
     try:
         root = ET.fromstring(xml_text)
@@ -162,7 +212,7 @@ def parse_google_rss(xml_text: str | bytes, language: str, max_items: int = 8) -
                 time_text = _fmt_from_struct_time(parsedate_to_datetime(pub))
             except (TypeError, ValueError):
                 time_text = pub[:40]
-        source = _clean_text(node.findtext("source")) or "Google News"
+        source = _clean_text(node.findtext("source")) or default_source or "Google News"
         summary = _clean_text(node.findtext("description"))[:220]
         items.append(
             {
@@ -179,6 +229,9 @@ def parse_google_rss(xml_text: str | bytes, language: str, max_items: int = 8) -
         if len(items) >= max_items:
             break
     return items
+
+
+parse_google_rss = parse_rss_items
 
 
 def parse_ths_feed_json(payload: Any) -> list[dict[str, Any]]:
@@ -298,6 +351,157 @@ def _fetch_sina_feed(pages: int, timeout: float, session: requests.Session | Non
             errors.append(f"新浪财经请求失败: {type(exc).__name__}: {exc}")
             break
     return items, errors
+
+
+def parse_eastmoney_fast_json(payload: Any) -> list[dict[str, Any]]:
+    """解析东方财富 7×24 快讯。"""
+    lst = ((payload or {}).get("data") or {}).get("fastNewsList") if isinstance(payload, dict) else []
+    out = []
+    for raw in lst or []:
+        if not isinstance(raw, dict):
+            continue
+        title = _clean_text(raw.get("title") or raw.get("summary"))
+        if not title:
+            continue
+        code = str(raw.get("code") or "").strip()
+        out.append({"title": title[:200], "summary": _clean_text(raw.get("summary"))[:220],
+                    "url": f"https://finance.eastmoney.com/a/{code}.html" if code else "",
+                    "time": str(raw.get("showTime") or "")[:19], "source": "东方财富",
+                    "publisher": "东方财富", "channel": "东方财富7×24", "language": "zh-CN"})
+    return out
+
+
+def parse_cls_roll_json(payload: Any) -> list[dict[str, Any]]:
+    """解析财联社电报。"""
+    lst = ((payload or {}).get("data") or {}).get("roll_data") if isinstance(payload, dict) else []
+    out = []
+    for raw in lst or []:
+        if not isinstance(raw, dict):
+            continue
+        title = _clean_text(raw.get("title") or raw.get("content") or raw.get("brief"))
+        if not title:
+            continue
+        ident = str(raw.get("id") or "").strip()
+        out.append({"title": title[:200], "summary": _clean_text(raw.get("content") or raw.get("brief"))[:220],
+                    "url": f"https://www.cls.cn/detail/{ident}" if ident else "",
+                    "time": _fmt_unix(raw.get("ctime")), "source": "财联社", "publisher": "财联社",
+                    "channel": "财联社电报", "language": "zh-CN"})
+    return out
+
+
+def parse_wscn_lives_json(payload: Any) -> list[dict[str, Any]]:
+    """解析华尔街见闻快讯。"""
+    items = ((payload or {}).get("data") or {}).get("items") if isinstance(payload, dict) else []
+    out = []
+    for raw in items or []:
+        if not isinstance(raw, dict):
+            continue
+        title = _clean_text(raw.get("title") or raw.get("content_text") or raw.get("content"))
+        if not title:
+            continue
+        out.append({"title": title[:200], "summary": _clean_text(raw.get("content_text") or raw.get("content"))[:220],
+                    "url": str(raw.get("uri") or "")[:400], "time": _fmt_unix(raw.get("display_time")),
+                    "source": "华尔街见闻", "publisher": "华尔街见闻", "channel": "华尔街见闻", "language": "zh-CN"})
+    return out
+
+
+def _fetch_json_feed(url: str, params: dict[str, Any], headers: dict[str, str], timeout: float,
+                     session: requests.Session | None, label: str, parser: Any) -> tuple[list[dict[str, Any]], list[str]]:
+    getter = session.get if session is not None else requests.get
+    try:
+        resp = getter(url, params=params, headers=headers, timeout=timeout)
+        if resp.status_code != 200:
+            return [], [f"{label} HTTP {resp.status_code}"]
+        return parser(resp.json()), []
+    except Exception as exc:  # noqa: BLE001
+        return [], [f"{label}请求失败: {type(exc).__name__}: {exc}"]
+
+
+def _fetch_cls_feed(rn: int, timeout: float, session: requests.Session | None = None) -> tuple[list[dict[str, Any]], list[str]]:
+    params: dict[str, Any] = {"app": "CailianpressWeb", "category": "", "last_time": int(time.time()),
+                              "os": "web", "refresh_type": "1", "rn": str(rn), "sv": "8.4.6"}
+    params["sign"] = hashlib.md5(hashlib.sha1(urlencode(params).encode("utf-8")).hexdigest().encode("utf-8")).hexdigest()
+    return _fetch_json_feed(CLS_ROLL_URL, params, {"User-Agent": UA, "Referer": "https://www.cls.cn/telegraph"},
+                            timeout, session, "财联社", parse_cls_roll_json)
+
+
+def _extract_iwencai_list(payload: Any) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        return [x for x in payload if isinstance(x, dict)]
+    if not isinstance(payload, dict):
+        return []
+    for key in ("data", "result", "results", "list", "items", "news"):
+        if key in payload:
+            found = _extract_iwencai_list(payload[key])
+            if found:
+                return found
+    for val in payload.values():
+        if isinstance(val, list) and val and isinstance(val[0], dict):
+            return val
+    return []
+
+
+def _normalize_iwencai_items(payload: Any) -> list[dict[str, Any]]:
+    out = []
+    for raw in _extract_iwencai_list(payload):
+        title = _clean_text(raw.get("title") or raw.get("name"))
+        if not title:
+            continue
+        t = raw.get("publish_time") or raw.get("publishTime") or raw.get("time") or raw.get("date") or raw.get("ctime") or raw.get("rtime")
+        if t is not None and str(t).isdigit() and len(str(t)) >= 9:
+            t = _fmt_unix(str(t)[:10])
+        out.append({"title": title[:200], "summary": _clean_text(raw.get("summary") or raw.get("digest") or raw.get("content"))[:220],
+                    "url": str(raw.get("url") or raw.get("link") or raw.get("shareUrl") or "")[:400],
+                    "time": str(t or "")[:40], "source": str(raw.get("source") or raw.get("media") or "同花顺问财")[:40],
+                    "publisher": str(raw.get("source") or raw.get("media") or "同花顺问财")[:40],
+                    "channel": "同花顺问财新闻搜索", "language": "zh-CN"})
+    return out
+
+
+def _make_iwencai_client(env: dict[str, str]) -> Any:
+    if not (env.get("IWENCAI_API_KEY") or "").strip():
+        return None
+    try:
+        val_dir = str(Path(__file__).resolve().parents[1] / "valuation")
+        if val_dir not in sys.path:
+            sys.path.insert(0, val_dir)
+        warnings.filterwarnings("ignore")
+        import iwencai_data as iw  # noqa: E402
+        client = iw.IwencaiClient(max_calls=int(env.get("NEWS_IWENCAI_CALLS", "6") or 6))
+        return client if getattr(client, "available", False) else None
+    except Exception:
+        return None
+
+
+def _fetch_rss_feed(url: str, language: str, max_items: int, default_source: str,
+                    timeout: float, session: requests.Session | None = None) -> tuple[list[dict[str, Any]], list[str]]:
+    getter = session.get if session is not None else requests.get
+    try:
+        resp = getter(url, headers={"User-Agent": UA}, timeout=timeout)
+        if resp.status_code != 200:
+            return [], [f"{default_source} RSS HTTP {resp.status_code}"]
+        return parse_rss_items(resp.content, language, max_items=max_items, default_source=default_source), []
+    except Exception as exc:  # noqa: BLE001
+        return [], [f"{default_source} RSS 请求失败: {type(exc).__name__}: {exc}"]
+
+
+def flatten_macro_for_prompt(global_news: dict[str, Any] | None, per_category: int = 2) -> list[dict[str, Any]]:
+    """把宏观/科技/政治/中国要闻压平为提示词用的精简标题列表。"""
+    if not isinstance(global_news, dict):
+        return []
+    macro = global_news.get("macro") or {}
+    out = []
+    for cat, label in MACRO_CATEGORY_LABELS.items():
+        for item in (macro.get(cat) or [])[:per_category]:
+            out.append(
+                {
+                    "category": label,
+                    "title": item.get("title"),
+                    "source": item.get("source"),
+                    "time": item.get("time"),
+                }
+            )
+    return out
 
 
 def build_query_plan(
@@ -421,8 +625,19 @@ def collect_global_news(
     # 国内公开新闻源各抓一次，供所有题材/个股过滤复用
     ths_items, ths_err = _fetch_ths_feed(int(env.get("NEWS_THS_PAGES", "4") or 4), timeout, session)
     sina_items, sina_err = _fetch_sina_feed(int(env.get("NEWS_SINA_PAGES", "3") or 3), timeout, session)
-    errors.extend(ths_err + sina_err)
-    domestic_items = ths_items + sina_items
+    em_items, em_err = _fetch_json_feed(
+        EASTMONEY_FAST_URL, {"client": "web", "biz": "web_724", "fastColumn": "102", "sortEnd": "",
+                             "pageSize": 200, "req_trace": str(int(time.time() * 1000))},
+        {"User-Agent": UA, "Referer": "https://kuaixun.eastmoney.com/7_24.html"}, timeout, session,
+        "东方财富", parse_eastmoney_fast_json)
+    cls_items, cls_err = _fetch_cls_feed(100, timeout, session)
+    wscn_items, wscn_err = _fetch_json_feed(
+        WSCN_LIVES_URL, {"channel": "global-channel", "limit": 100},
+        {"User-Agent": UA, "Referer": "https://wallstreetcn.com/live/global"}, timeout, session,
+        "华尔街见闻", parse_wscn_lives_json)
+    errors.extend(ths_err + sina_err + em_err + cls_err + wscn_err)
+    domestic_items = ths_items + sina_items + em_items + cls_items + wscn_items
+    iw_client = _make_iwencai_client(env)
 
     reason_stock_names: dict[str, list[str]] = {}
     for s in report.get("stocks") or []:
@@ -442,6 +657,27 @@ def collect_global_news(
             errors.append(err)
         return rows
 
+    # 宏观/科技/政治/中国要闻（美国科技、经济、政治 + 中国各大网站）
+    macro: dict[str, list[dict[str, Any]]] = {k: [] for k in MACRO_CATEGORY_LABELS}
+    for cat, name, url, lang, limit in MACRO_RSS_FEEDS:
+        rows, err = _fetch_rss_feed(url, lang, limit, name, timeout, session)
+        if err:
+            errors.extend(err)
+        macro[cat].extend(rows)
+    for cat, query, hl, gl, ceid, lang in MACRO_GOOGLE_QUERIES:
+        rows = google(query, hl, gl, ceid, lang)
+        for row in rows[:6]:
+            row = dict(row)
+            row["channel"] = f"Google News 主题({MACRO_CATEGORY_LABELS[cat]})"
+            macro[cat].append(row)
+    # 中国要闻补充：同花顺/新浪/东方财富/财联社/华尔街见闻当日快讯
+    for row in (ths_items[:8] + sina_items[:8] + em_items[:8] + cls_items[:8] + wscn_items[:8]):
+        r = dict(row)
+        r["channel"] = f'{r.get("channel") or "中国财经"}'
+        macro["china"].append(r)
+    for cat in macro:
+        macro[cat] = _dedupe_items(macro[cat], limit=10)
+
     theme_results = []
     for theme in plan["themes"]:
         kw = theme["keyword"]
@@ -450,8 +686,14 @@ def collect_global_news(
         items.extend(google(theme["zh_query"], "zh-CN", "CN", "CN:zh-Hans", "zh-CN"))
         if theme.get("en_query"):
             items.extend(google(theme["en_query"], "en-US", "US", "US:en", "en"))
-        items.extend(_match_domestic(domestic_items, needles, max_items=6))
-        deduped = _dedupe_items(items, limit=12)
+        items.extend(_match_domestic(domestic_items, needles, max_items=8))
+        if iw_client is not None and getattr(iw_client, "available", False):
+            try:
+                resp = iw_client.search_news(f"{kw} 涨停 原因 最新消息", size=5, channel="news", skill_id="news-search")
+                items.extend(_normalize_iwencai_items(resp))
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"问财新闻搜索失败（{kw}）: {type(exc).__name__}: {exc}")
+        deduped = _dedupe_items(items, limit=14)
         channels = {i.get("channel") for i in deduped}
         theme_results.append(
             {
@@ -491,7 +733,7 @@ def collect_global_news(
         )
 
     # 全局市场新闻（不限定题材，用于捕捉宏观/全球背景）
-    global_items = _dedupe_items(ths_items[:15] + sina_items[:15], limit=20)
+    global_items = _dedupe_items(ths_items[:10] + sina_items[:10] + em_items[:10] + cls_items[:10] + wscn_items[:10], limit=20)
     return {
         "meta": {
             "trade_date": trade_date,
@@ -499,8 +741,15 @@ def collect_global_news(
             "initial_source": "同花顺涨停池（涨停名单与原因标签）",
             "verification_sources": [
                 "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
+                "宏观/科技/政治/中国要闻：CNBC / 纽约时报（科技、经济、政治）/ BBC Business / The Verge / 36氪 / 人民网 + Google News 主题检索",
+                "中国官方/会议/政策：新华网时政 RSS + Google News 检索国务院常务会议/政治局会议/中央经济工作会议/gov.cn/证监会/央行/发改委/工信部/财政部",
+                "国际媒体涉华：BBC China / South China Morning Post / Nikkei Asia / Financial Times + Google News 检索 Reuters/Bloomberg 等",
                 "同花顺公开新闻快讯",
                 "新浪财经滚动新闻",
+                "东方财富 7×24 快讯",
+                "财联社电报",
+                "华尔街见闻快讯",
+                "同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）",
             ],
             "source_errors": errors[:10],
             "note": (
@@ -508,6 +757,7 @@ def collect_global_news(
                 "仅表示是否存在公开信息提及，不代表已证实因果关系，不构成投资建议。"
             ),
         },
+        "macro": macro,
         "themes": theme_results,
         "stocks": stock_results,
         "global_headlines": global_items[:15],

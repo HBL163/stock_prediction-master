@@ -34,6 +34,7 @@ from limit_up import (  # noqa: E402
 )
 from global_news import (  # noqa: E402
     collect_global_news,
+    flatten_macro_for_prompt,
     flatten_news_for_prompt,
     verification_summary,
 )
@@ -310,8 +311,9 @@ def main() -> None:
             report,
             related_report,
             feedback,
-            flatten_news_for_prompt(global_news_report, max_items=30),
+            flatten_news_for_prompt(global_news_report, max_items=12),
             verification=verification_summary(global_news_report),
+            macro_headlines=flatten_macro_for_prompt(global_news_report, per_category=2),
         )
         if ai_result.get("analysis"):
             sft_response = json.dumps(ai_result["analysis"], ensure_ascii=False)

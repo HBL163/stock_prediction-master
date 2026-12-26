@@ -48,6 +48,8 @@ jobs:
           LLM_API_BASE: ${{ vars.LLM_API_BASE }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           LLM_TIMEOUT: "90"
+          IWENCAI_API_KEY: ${{ secrets.IWENCAI_API_KEY }}
+          NEWS_IWENCAI_CALLS: "6"
         run: python -u scripts/limitup/collect_limit_up.py --output site/limitup --history data/limitup_history.json
       - name: 校验涨停池数据完整性
         run: |
@@ -59,6 +61,9 @@ jobs:
               path = root / name
               if not path.exists() or path.stat().st_size < 20:
                   raise SystemExit(f"涨停池数据文件缺失或异常过小：{name}")
+          gn = json.loads((root / "global_news.json").read_text(encoding="utf-8"))
+          if not isinstance(gn.get("themes"), list) or not isinstance(gn.get("meta"), dict):
+              raise SystemExit("global_news.json 结构异常")
           data = json.loads((root / "limitup.json").read_text(encoding="utf-8"))
           if not isinstance(data.get("stocks"), list) or not data["stocks"]:
               raise SystemExit("涨停池 stocks 为空，阻止发布")
@@ -83,11 +88,18 @@ jobs:
         run: |
           mkdir -p site/limitup
           cp dashboard/limitup/index.html site/limitup/index.html
+      - name: 推送每日复盘摘要到微信（每交易日只推一次，未配置通道时自动跳过）
+        continue-on-error: true
+        env:
+          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+        run: python -u scripts/limitup/notify_wechat.py --dir site/limitup
       - name: 保存每日涨停历史快照
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- data/limitup_history.json data/limitup_ai_history.json data/limitup_model_samples.json data/limitup_sft.jsonl site/limitup/
+          git add -A -- data/limitup_history.json data/limitup_ai_history.json data/limitup_model_samples.json data/limitup_sft.jsonl data/limitup_notify_state.json site/limitup/
 
           if git diff --cached --quiet; then
             echo "涨停数据没有变化，无需提交。"
@@ -123,13 +135,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - name: 推送每日复盘摘要到微信（未配置通道时自动跳过）
-        continue-on-error: true
-        env:
-          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
-          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
-        run: python -u scripts/limitup/notify_wechat.py --dir site/limitup
 
   deploy:
     needs: collect-and-publish

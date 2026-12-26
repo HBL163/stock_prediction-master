@@ -26,7 +26,11 @@ from typing import Any
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from global_news import flatten_news_for_prompt, verification_summary  # noqa: E402
+from global_news import (  # noqa: E402
+    flatten_macro_for_prompt,
+    flatten_news_for_prompt,
+    verification_summary,
+)
 
 CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
@@ -189,6 +193,7 @@ def sanitize_analysis(
 
     return {
         "market_overview": _as_text(data.get("market_overview"), 1200),
+        "macro_summary": _as_text(data.get("macro_summary"), 400),
         "limit_up_logic": logic_items,
         "sector_analysis": sector_items,
         "watchlist": watchlist,
@@ -354,6 +359,7 @@ def build_messages(
     feedback: dict[str, Any],
     news: list[dict[str, Any]],
     verification: list[dict[str, Any]] | None = None,
+    macro_headlines: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, str]]:
     """把当日涨停/板块/候选/历史反馈/新闻压缩为 LLM 提示词。"""
     stats = report.get("stats") or {}
@@ -459,6 +465,7 @@ def build_messages(
         },
         "theme_news_verification": verification or [],
         "news_headlines": news,
+        "macro_headlines": macro_headlines or [],
     }
     system = (
         "你是A股涨停复盘的资料整理与研究助手。必须遵守：\n"
@@ -475,6 +482,7 @@ def build_messages(
         '  "limit_up_logic": [{"theme": "题材/主线名", "stocks": ["涨停股名称"], "logic": "为什么这些股票同属该逻辑（结合原因标签、连板结构、封单、多源新闻核实结果）", "catalysts": ["催化因素（必须引用 news_headlines 的标题+来源+时间；没有就写仅同花顺标签待核实）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到公开信息）", "sustainability": "高/中/低", "risk": "风险点"}],\n'
         '  "sector_analysis": [{"board": "强相关板块名", "analysis": "板块情况与涨停联动分析", "valuation_note": "结合PE/PB分位与盈利同比的估值说明", "focus": "后续跟踪要点"}],\n'
         '  "watchlist": [{"code": "候选代码", "name": "名称", "board": "所属强相关板块", "logic": "入选逻辑（仅基于给定数据）", "trigger": "后续观察条件", "risk": "风险"}],\n'
+        '  "macro_summary": "美国科技/经济/政治、中国官方会议/部门政策与国际媒体涉华要闻对今日涨停题材的潜在影响（≤150字，仅基于 macro_headlines 标题，不得编造）",\n'
         '  "review": "对 history_feedback 中上一交易日观察名单命中情况、涨停晋级率、题材延续性的复盘",\n'
         '  "lesson": "可供下一交易日复盘使用的一条简短经验（只基于本次数据能验证的规律）"\n'
         "}"
@@ -613,9 +621,11 @@ def run_ai_analysis(
 
     news: list[dict[str, Any]] = []
     verification: list[dict[str, Any]] = []
+    macro_headlines: list[dict[str, Any]] = []
     if global_news is not None:
-        news = flatten_news_for_prompt(global_news, max_items=14)
+        news = flatten_news_for_prompt(global_news, max_items=10)
         verification = verification_summary(global_news)
+        macro_headlines = flatten_macro_for_prompt(global_news, per_category=2)
     elif fetch_news and str(env.get("LLM_FETCH_NEWS", "1")) != "0":
         top_keywords = [t["keyword"] for t in (report.get("themes") or [])[:10]]
         names = [s["name"] for s in (report.get("stocks") or [])[:12]]
@@ -654,7 +664,8 @@ def run_ai_analysis(
             save_json(history_path, ai_history)
             return existing
 
-    messages = build_messages(trade_date, report, related_report, feedback, news, verification=verification)
+    messages = build_messages(trade_date, report, related_report, feedback, news,
+                              verification=verification, macro_headlines=macro_headlines)
     llm = call_llm(messages, env)
     now = datetime.now(CN_TZ).isoformat(timespec="seconds")
     status = "ok"
