@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T16:36:06+08:00",
+    "generated_at": "2026-12-26T16:38:05+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
@@ -16,7 +16,8 @@
       "同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）"
     ],
     "source_errors": [
-      "问财新闻搜索失败（AI安全）: IwencaiQuotaError: news-search 问财当日调用额度已用完"
+      "问财新闻搜索失败（AI安全）: IwencaiQuotaError: news-search 问财当日调用额度已用完",
+      "Google News HTTP 429（en）"
     ],
     "note": "同花顺提供初始涨停名单与原因标签；原因核实通过 Google News / 同花顺公开新闻 / 新浪财经多源检索，仅表示是否存在公开信息提及，不代表已证实因果关系，不构成投资建议。"
   },
@@ -481,12 +482,12 @@
         "language": "zh-CN"
       },
       {
-        "title": "南方基金：中央经济工作会议再发明确信号，资本市场稳市机制合力进一步增强 - 新浪财经",
-        "summary": "南方基金：中央经济工作会议再发明确信号，资本市场稳市机制合力进一步增强 新浪财经",
-        "url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxQTVBMWG5ERkNtTWFkTkhaMl9samMzSEFRQmxjOVhQM2IwVHFmQ0NVd2RjaDJsMW5ZOXFydFF3YXpIdUJuaVNhNjhySTZQWS1odkZPUDFiekxHQWVaVm9qWkNKSGxDcEloZHRxNVVwak1RaDZQSEU3dTVJekcxcEFZd0FpZGM0c3JqY2R4ZG9ZbkM4UFNWRE51bzhYRy0zY3dMZmdMRm4tTGxtTzVxMnZSeGVIMUQ2UGlEMnFYZGJLbFVXS19VRzdyZHQ2bE9HYWJ0QkdaYU1uRkMtbW9WOFE1cnhrQXdhSlh2dzFTbzlCWE5fRkNJZUZFQjg3eW5pZjQ5WTNFNG1LQ2d3ZkR",
+        "title": "中央经济工作会议再提“完善资本市场稳市机制”，专家详解后市影响 | 中央经济工作会议解读 - Jiemian.com",
+        "summary": "中央经济工作会议再提“完善资本市场稳市机制”，专家详解后市影响 | 中央经济工作会议解读 Jiemian.com",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE84T3hqT3JxdFgzMU9vb0xzdEZnWnZkX3VFOHlPN2xrNDA2VW05cDV3OUQzRkhMUWd5d2FHaXFvTncxbkFEYTRCSWpwbE9NbXA4dzhnSjNR?oc=5",
         "time": "2026-12-10 16:00",
-        "source": "新浪财经",
-        "publisher": "新浪财经",
+        "source": "Jiemian.com",
+        "publisher": "Jiemian.com",
         "channel": "Google News 主题(中国官方/会议/政策)",
         "language": "zh-CN"
       },
@@ -980,18 +981,15 @@
         "en": "post-quantum cryptography"
       },
       "status": "多源公开信息提及",
-      "item_count": 13,
+      "item_count": 7,
       "sources": [
         "21世纪经济报道",
-        "CoinDesk",
-        "Decrypt",
-        "The Hacker News",
-        "The Motley Fool",
-        "Yahoo Finance",
-        "Ynetnews",
         "东方财富网",
         "同花顺",
-        "同花顺财经"
+        "同花顺财经",
+        "搜狐网",
+        "证券之星",
+        "证券时报"
       ],
       "channels": [
         "Google News",
@@ -1059,66 +1057,6 @@
           "language": "zh-CN"
         },
         {
-          "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target - CoinDesk",
-          "summary": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target CoinDesk",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaHE4U1NnY2c4YjZTY2hMVWZqWVY3M0VHbkRnVmpNVmZYZmdGNjRrckFxY0JvN2N0NzlkWE93U3luLVVTUjhveDR2YmltYjc4cjNQQWhXd1gwX2VJRnBaMFN1aHcxNmFfSklQS3h4Q3BjUmNqbDZfOFpjanNFYXVMeGJJVS0zV3dZWk1xeTJxdmRuOGkwOGJlbDVVbGsydlhrVUlhRFRzajB4ZjBob0FvNHZiajFvQ2pkb1ppZEtR?oc=5",
-          "time": "2026-12-26 10:25",
-          "source": "CoinDesk",
-          "publisher": "CoinDesk",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "The quantum threat is approaching: WhatsApp upgrades your message security - Ynetnews",
-          "summary": "The quantum threat is approaching: WhatsApp upgrades your message security Ynetnews",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBKRnAwaU11U3hQY3BfeC04WEpZbnh6UzVJejVIMlpBR21uckxPZmdhay1YTV9COGlxekNrWV9ab2x5SHhSRGc3V0o4S2E4SFI1cUNEcVQ0UTlsTVplb3IycmFRRnNMbjN4d2ZEMjhB?oc=5",
-          "time": "2026-12-25 05:38",
-          "source": "Ynetnews",
-          "publisher": "Ynetnews",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats - The Hacker News",
-          "summary": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats The Hacker News",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPaExwQnJJUFhZS1k1SUVMZmNTSk5ERjRUUXV3NnptV3hoX3JnME5UVjlLZExfM2dNT3o2YmU4OGxEMHczcHJfRGR0VjRsV0QxQWlHYXQzUUhTVGRXYnNGa0RGYTlWWnhrM1ZPZDhhcVFxRUZuNFprY0JvZlJtZmU1WG5Tdks?oc=5",
-          "time": "2026-12-23 16:21",
-          "source": "The Hacker News",
-          "publisher": "The Hacker News",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Strategy's Michael Saylor Opposes a Mandatory Post-Quantum Upgrade For Bitcoin. Here's Why He's [Right/Wrong]. - The Motley Fool",
-          "summary": "Strategy's Michael Saylor Opposes a Mandatory Post-Quantum Upgrade For Bitcoin. Here's Why He's [Right/Wrong]. The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPX2NZUk9zLTl3YUxFSGVPdEJYRkVVU1luYXZYZ2xtSkVwcHBFLUY4UGNPR3RYdFJ6WjZySy1HR2lRcnJreHl0cEFjblc0eXNYSkRlazNsQXBsRDFTVGtCRWNOT1ZsWmxwZnVMdU1kVnVwOEpNbDFndmtCa0dJZkdNOENSVmpVRTVYcG5sdC12QmlOck1wOEEtRjBJeGRfSko3dVl4VnF1UnUwSkR3cVRBN2xfVjY3dEo3MFRLOUVyWmpUcXB6TE5xdWdqLUxRaW9YZElYRkVjdzF6TEhXSHhvUk9FUQ?oc=5",
-          "time": "2026-12-23 10:30",
-          "source": "The Motley Fool",
-          "publisher": "The Motley Fool",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "3 Stocks Retail Investors Are Watching After Anthropic Put Post Quantum Crypto In Focus - Yahoo Finance",
-          "summary": "3 Stocks Retail Investors Are Watching After Anthropic Put Post Quantum Crypto In Focus Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPX213ZnptODBiWExiQTN6OEk3T1Vfbnk0b2szZkxaeFdySmttRUhZb1liMFVjZXl3amxzamNKZmZ5RVpkX2E1dW9MallmWVotTjlZdFYwdWwtaEcxejFybTZZQ3JxZXhnQ2F3Tl9xM2o1ZDlRYkJBVUtpRTlJX0V0VWlEUm1XdDMzdlo0Y2ZJRDVvWTg0MlRIRWdSQUV5dEZh?oc=5",
-          "time": "2026-12-23 21:09",
-          "source": "Yahoo Finance",
-          "publisher": "Yahoo Finance",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts - Decrypt",
-          "summary": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts Decrypt",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMlQyOXpLMDNRWHZQODNoWnV5R0thcmtfUUpKWm5MWnVSSTVUMm40OFdDYjg3ZEN5YmNNZzctRzFTUE1UdU85SWJhVU05LTVKMkE0VlVuN1ROSWJWbHhEWGh2R1EtZFVpYUU1anZ5TUw4OWdkc1VQMUVubzlwRTk3S2YtQU05X0pfX3FrMTktTW1QaER3WEVQVXoxNjB6dFJwaENUbFdB?oc=5",
-          "time": "2026-12-23 18:43",
-          "source": "Decrypt",
-          "publisher": "Decrypt",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
           "title": "人气软件股突然爆发，尾盘30分钟猛拉涨停",
           "summary": "记者丨骆轶琪 编辑丨孔海丽，刘雪莹，强燕 12月25日，A股应用软件板块逆势走高，天融信8天4板，启明星辰、海量数据涨停。龙虎榜常客、人气股格尔软件尾盘突然爆发...",
           "url": "https://finance.sina.com.cn/stock/s/2026-12-25/doc-inkfivky7076677.shtml",
@@ -1158,22 +1096,22 @@
       ],
       "items": [
         {
-          "title": "网络安全板块掀涨停潮，背后原因有哪些？ - 财联社",
-          "summary": "网络安全板块掀涨停潮，背后原因有哪些？ 财联社",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9NWUhxeS1oUEd0UmdXN3VIbHJLVVVGTmY5cWVjOUp0UXozZS1Fa2xhMlY0NWtxYkZsa00zSWJnTEo3OHI1aWhYYw?oc=5",
-          "time": "2026-12-21 14:28",
-          "source": "财联社",
-          "publisher": "财联社",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "数据安全板块高开 恒宝股份、天融信涨停 - 东方财富",
           "summary": "数据安全板块高开 恒宝股份、天融信涨停 东方财富",
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA2bUZpZmZ4Y3BCVEN3TzFPMEc2eldZQ0ZjTzJTR2prTlU3bERCYnltb0N3dUFPVFR4aUliR3cwRUFsTEc1d3ZrVWdSSlZlaEM0dFNmbUtDVmU1S0JGTUtBTA?oc=5",
           "time": "2026-12-24 09:44",
           "source": "东方财富",
           "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "网络安全板块掀涨停潮，背后原因有哪些？ - 财联社",
+          "summary": "网络安全板块掀涨停潮，背后原因有哪些？ 财联社",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9NWUhxeS1oUEd0UmdXN3VIbHJLVVVGTmY5cWVjOUp0UXozZS1Fa2xhMlY0NWtxYkZsa00zSWJnTEo3OHI1aWhYYw?oc=5",
+          "time": "2026-12-21 14:28",
+          "source": "财联社",
+          "publisher": "财联社",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1614,10 +1552,10 @@
       "status": "多源公开信息提及",
       "item_count": 9,
       "sources": [
-        "21财经",
         "东方财富",
         "中国基金报",
         "同花顺新闻",
+        "微博",
         "新浪财经_金融信息服务商",
         "汽车之家",
         "证券之星"
@@ -1659,6 +1597,16 @@
           "language": "zh-CN"
         },
         {
+          "title": "12月24日机器人概念股大面积涨停，宇树科技成核心动因 - 微博",
+          "summary": "12月24日机器人概念股大面积涨停，宇树科技成核心动因 微博",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE14S3ZBd0dQTDVpSFcxemF0bkQzWE55T3VKNzd3U2V0WlUtQVE4WVBuRjVETlFCM2p1NFh6TGZyOFQya05xTWM2NGVreUxSRlRuZzBwcWRB?oc=5",
+          "time": "2026-12-24 13:28",
+          "source": "微博",
+          "publisher": "微博",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
           "title": "又大跌！三大原因找到_热门点击_热点报道 - 证券之星",
           "summary": "又大跌！三大原因找到_热门点击_热点报道 证券之星",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB0ekI2UTBlUWhkQW5XX3BOS1gyNFpERVlxY1llZ0NzVDRIWEZWdEYzNlZReXZPMi0xdXNJVV9VdU9aQlZQVlAwaVNXQW1QNlNLLUdHTTIya3ZaOTlLdXdsTzhB?oc=5",
@@ -1675,16 +1623,6 @@
           "time": "2026-12-14 14:38",
           "source": "汽车之家",
           "publisher": "汽车之家",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "一份研报引发的暴跌 - 21财经",
-          "summary": "一份研报引发的暴跌 21财经",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaFlUYkZjTjlTeUtrSHhIV0tDV0Nld2htVjFrZDF2UWpKZzREc3Z2UmJYX29tQnN6TjZMbmFzNzh2aTJFb3VPM1NZajV5Q2pIWktXc0xTODNDbHBLaXBJbUJsWTQ4WlA5Q2pvaUpuMXo5cXdnZ0JiLVBpSDNMQV9JUDA4emxuR1BFSmNJMDVGNA?oc=5",
-          "time": "2026-10-08 15:00",
-          "source": "21财经",
-          "publisher": "21财经",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1883,10 +1821,10 @@
         "Global Times",
         "Reuters",
         "South China Morning Post",
-        "东方财富",
-        "凤凰网",
+        "TradingView",
         "华尔街见闻",
-        "同花顺新闻"
+        "同花顺新闻",
+        "微博"
       ],
       "channels": [
         "Google News",
@@ -1905,32 +1843,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "批量涨停！这一板块，爆发 - 凤凰网",
-          "summary": "批量涨停！这一板块，爆发 凤凰网",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1jR3RQbnctOHdvRnZaUkl1cEt4bGZUbC1YUmdicDdJam1sWnFWUVhiU1NJX2N0enkzSGtZS01lSlMwYlRNekdVa25JY3M?oc=5",
-          "time": "2026-12-24 13:36",
-          "source": "凤凰网",
-          "publisher": "凤凰网",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "卖飞机器人又接回，跨年资金在等一个AI 的 DeepSeek 时刻|浙江大学|机器人|JEPA|世界模型|具身智能_新浪新闻 - 新浪网",
           "summary": "卖飞机器人又接回，跨年资金在等一个AI 的 DeepSeek 时刻|浙江大学|机器人|JEPA|世界模型|具身智能_新浪新闻 新浪网",
           "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1pLVBtSXlwdy1SaUZITWZqSEJsb1M5Y2pxdEc2SF9RdkdYMVRxRG5ucEpoZVNmS3NDT29WanAyODU4Yl9iMWRKeVFIdEp3Q0lpQll1S2RvWlk2NThmdzhVbnZUNA?oc=5",
           "time": "2026-12-24 14:27",
           "source": "新浪网",
           "publisher": "新浪网",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "地产股蹭上人形机器人概念，今日涨停、炸板又涨停，四天股价涨超46%；首开股份最新回应：与人形机器人关系很微弱，投资宇树份额极低 - 东方财富",
-          "summary": "地产股蹭上人形机器人概念，今日涨停、炸板又涨停，四天股价涨超46%；首开股份最新回应：与人形机器人关系很微弱，投资宇树份额极低 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5OWnNVQWkyZmNSZE1QbFVpUkhlTXE1WXFCS0Nqcjg0d2lJdXA0b0ZlUnR0NlQyc2FjWEJhb3ZiTWl3bENXUVlLeUc0MHA0N3QtTzFjZ0llSThueFQ5OWQxUw?oc=5",
-          "time": "2026-12-17 16:00",
-          "source": "东方财富",
-          "publisher": "东方财富",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1951,6 +1869,26 @@
           "time": "2026-09-24 15:00",
           "source": "华尔街见闻",
           "publisher": "华尔街见闻",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "暴力拉升！超10股涨停 - TradingView",
+          "summary": "暴力拉升！超10股涨停 TradingView",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5fdHNjNW5sUjNxZl9iRHByZVRMcXVwMFBhS3NjVjN2M2hWcXR0c1N3T05OclF0RjBKa2NCbWlDWVEyUnhwaFo2VFNkUGpneTBJQjJRTXRCTTVDVjFBVzl2NlppMUtsSlNGa3c?oc=5",
+          "time": "2026-12-08 15:10",
+          "source": "TradingView",
+          "publisher": "TradingView",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "#机器人概念股大面积涨停原因#不是之前跌狠了吗？ ​ - 新浪网",
+          "summary": "#机器人概念股大面积涨停原因#不是之前跌狠了吗？ ​ 新浪网",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBpdFFUY3ZTRm5TRzd3eU1paVA3RXBMbXNNaFhIY3hEczVsRVlsSkVxWmJjVzVrNkttVjdVOUU5Z0RrMm8wV1dXNFlhdWFWU2FIektDUDZNV0hzNVhFWWI3d3djQQ?oc=5",
+          "time": "2026-12-24 17:22",
+          "source": "新浪网",
+          "publisher": "新浪网",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -2062,16 +2000,6 @@
       ],
       "items": [
         {
-          "title": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 - 东方财富",
-          "summary": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1JX2J3NG9RZkxBWnE0UUxyc0hwbEU1TE9tNGxocmxrd1lnWEtZTHJ1a1ZzMWNPYm02ZWtOSktrZFBxVWgxaXhNMDF2R0NIODVuNUFETmc1Y2E4b1lWZ1VXNw?oc=5",
-          "time": "2026-12-26 02:41",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "固态电池概念股拉升，科恒股份20cm涨停 - 中国基金报",
           "summary": "固态电池概念股拉升，科恒股份20cm涨停 中国基金报",
           "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE92LUJyaXc3VlJMMkh1ZmRWUGdPMzBsMHU0WlcxNXFWWVVhemtaODB5WjNPMGxZS090V2J4VjlZX0ctUlBzZTh5RWhRZ2RYZUV2RVA2SGJZdHdFOUdGZ3J4VEloVzlPLUJDMHE2dXZjYTFoNng4aXpPMHBR?oc=5",
@@ -2088,6 +2016,16 @@
           "time": "2026-12-25 10:22",
           "source": "证券之星",
           "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 - 东方财富",
+          "summary": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9GTm4xQkdZTklKbDREZV85OEdhY3JoNC1ybXoyNVRLRElSOENFd1p0UDVCOWJnUmdNWTRoVjB0RDdRLU9kOTZRWnpBdUQ3bW0tazhsQjZPLWM2Z1pHN0NtTEU5THN5dw?oc=5",
+          "time": "2026-12-26 00:18",
+          "source": "东方财富",
+          "publisher": "东方财富",
           "channel": "Google News",
           "language": "zh-CN"
         },
