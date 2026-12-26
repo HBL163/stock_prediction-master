@@ -1,14 +1,18 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T14:42:42+08:00",
+    "generated_at": "2026-12-26T15:17:05+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
       "同花顺公开新闻快讯",
       "新浪财经滚动新闻"
     ],
-    "source_errors": [],
+    "source_errors": [
+      "Google News HTTP 429（en）",
+      "Google News HTTP 429（zh-CN）",
+      "Google News HTTP 429（en）"
+    ],
     "note": "同花顺提供初始涨停名单与原因标签；原因核实通过 Google News / 同花顺公开新闻 / 新浪财经多源检索，仅表示是否存在公开信息提及，不代表已证实因果关系，不构成投资建议。"
   },
   "themes": [
@@ -19,22 +23,22 @@
         "zh": "AI安全 涨停 原因",
         "en": "AI security"
       },
-      "status": "有公开信息提及",
-      "item_count": 12,
+      "status": "多源公开信息提及",
+      "item_count": 9,
       "sources": [
-        "BleepingComputer",
-        "CBC",
-        "CTech",
-        "K-12 Dive",
-        "Microsoft",
-        "NPR",
+        "21世纪经济报道",
         "东方财富",
-        "同花顺财经",
-        "四川新闻",
-        "新浪财经"
+        "同花顺",
+        "同花顺新闻",
+        "新浪财经_金融信息服务商",
+        "格隆汇",
+        "虎嗅网",
+        "财联社"
       ],
       "channels": [
-        "Google News"
+        "Google News",
+        "同花顺公开新闻",
+        "新浪财经"
       ],
       "items": [
         {
@@ -68,94 +72,64 @@
           "language": "zh-CN"
         },
         {
-          "title": "网络安全牛股急拉涨停，近一个月涨超97% - 同花顺财经",
-          "summary": "网络安全牛股急拉涨停，近一个月涨超97% 同花顺财经",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA2MkxfMUYyNHhUcktxWTJPcDJVZDdVVnY3UHhBVDRQOU1xUlFidVFtYW1SWUZOTmJkNkdpbTRoa0dmYVNBV3VzdzR3SVl5R092UWdsTWdqM2pLNmsxU0FtNg?oc=5",
+          "title": "网络安全奇迹日，AI应用集体狂飙，原因找到了 - 新浪财经_金融信息服务商",
+          "summary": "网络安全奇迹日，AI应用集体狂飙，原因找到了 新浪财经_金融信息服务商",
+          "url": "https://news.google.com/rss/articles/CBMi1gVBVV95cUxNX1FOZVBhSlgtb0pHM1dlZXlqQnpDcEo2VzJhRTl0dWhrdHp1ZVdqUWt5ZW9zNGxaZV9FWllteW1wQzlxWUJRYWpJdktIYjNfeGh1R19DblRPeWVfOVFxWl9SbFdETkRpM3BDSXlOTURaaUI0Wkx1RklvVjg2RDdzV0hHQjgtZGJGSzZtTHpVM2dBSUFGTXBROF81bVNaNGtibnFWcTh4NHBRcTRsVlRXUWpGeXNlcG1mTk9tek9JcXVSeUN5UlpOTENVUVkxbmE2V29sQ2Y4Y2VyWkd1YTZFQUlNUHBNekxSNHVyTEF4V3JISU1LSkREVEk2QTZaa1pRcWdwVlE2TmNGdGJ",
+          "time": "2026-12-21 23:10",
+          "source": "新浪财经_金融信息服务商",
+          "publisher": "新浪财经_金融信息服务商",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "网络安全牛股急拉涨停，近一个月涨超97% - 同花顺",
+          "summary": "网络安全牛股急拉涨停，近一个月涨超97% 同花顺",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBrWEd3czZxRXBhT0JZOWxVSVE2aHJ2U0gxRFdVQXNrRmMwZmQyVl9nTFNxNmd4eFBXakw0WHd5U3hhZHVKdkgxWHhKUkEySW1EdFZhTzdiRXVyV2llYU9OcUROdw?oc=5",
           "time": "2026-12-24 18:33",
-          "source": "同花顺财经",
-          "publisher": "同花顺财经",
+          "source": "同花顺",
+          "publisher": "同花顺",
           "channel": "Google News",
           "language": "zh-CN"
         },
         {
-          "title": "网络安全奇迹日，AI应用集体狂飙，原因找到了 - 新浪财经",
-          "summary": "网络安全奇迹日，AI应用集体狂飙，原因找到了 新浪财经",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBzaDZ4Z01Mc1UtTGdjWVkxeTJqVi10bTl0V0lUcWxwT0tEWVc4TzEybWlPSXdFM3hXU0c1WVEzSHpEVEFSSm8xSU1BQkNCbjREaGswdXMtczRwTXhyMHk4U3RzeW9ZYXR6QkkxUUs0OA?oc=5",
-          "time": "2026-12-21 17:00",
-          "source": "新浪财经",
-          "publisher": "新浪财经",
+          "title": "网络安全概念，批量涨停！ - 格隆汇",
+          "summary": "网络安全概念，批量涨停！ 格隆汇",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFByTDByektzNC1yOG9RTmgxZlFTS2Z4ZWJWLWdvT2F5R200TkpNVEpJX3ZOU2dsMWlvNWpVRzZGZG90VUJ6YWtPMQ?oc=5",
+          "time": "2026-12-21 10:49",
+          "source": "格隆汇",
+          "publisher": "格隆汇",
           "channel": "Google News",
           "language": "zh-CN"
         },
         {
-          "title": "一场“婚礼”，让A股这个板块集体涨停丨川观解盘 - 四川新闻",
-          "summary": "一场“婚礼”，让A股这个板块集体涨停丨川观解盘 四川新闻",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBVbndVS1hfUW1RUHRvR0xydHpjSTdPc01ZOTcweERqM1lqUlhhWHZESVpySmtsWjZGeE9MNGJnTW0xcmRiVjF1ZzlMbWwxWmFmYUt0Q0oxWnpzM1NfUnl2amNqcw?oc=5",
-          "time": "2026-12-21 18:11",
-          "source": "四川新闻",
-          "publisher": "四川新闻",
-          "channel": "Google News",
+          "title": "本周125家A股上市公司接受机构调研 中际旭创最受青睐",
+          "summary": "本周（12月21日—25日）共有125家A股上市公司接受机构投资者调研。从赚钱效应看，超三成机构调研公司周内实现正收益，其中，恒锋工具涨39.59%；天融信8天4板，本周累计涨23.47%；麦加芯彩涨11.9%。热门调研标的方面，中际旭创接受百家以上机构投资者调研，华锐精密接受70家机构调研，TCL中环、威胜信息、中航重机、百利天恒等接受40家以上机构调研。（人民财讯）",
+          "url": "https://news.10jqka.com.cn/20261226/c683302071.shtml",
+          "time": "2026-12-26 08:30",
+          "source": "同花顺新闻",
+          "publisher": "同花顺",
+          "channel": "同花顺公开新闻",
           "language": "zh-CN"
         },
         {
-          "title": "AI threatens security online, but these secret Cold War broadcasts remain uncrackable - NPR",
-          "summary": "AI threatens security online, but these secret Cold War broadcasts remain uncrackable NPR",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUHhBTVg0cktLOFFZWjc4UU80SXJkd3NoU3JhNTRSTTFtcFpwVVVHUnBiMld6SGdvNXNjcHVqQ3VKTURCVUFsSlI3NVl0ZkNsS29Eci14T2dYbnpacm1ZLVR3UF84VklPbzM3MVFkblM4SGhDeUFmZHA5cndYUVpadTBGUlA0cjBieVdHUjBGZmxta3BLbVYtN2hFTlg5Z3dPejV1V3lR?oc=5",
-          "time": "2026-12-24 18:00",
-          "source": "NPR",
-          "publisher": "NPR",
-          "channel": "Google News",
-          "language": "en"
+          "title": "马斯克回应对其AI研发能力的质疑",
+          "summary": "马斯克回应对其人工智能（AI）研发能力的质疑称：如果让现有超级智能（SI）公司从零开始创建SpaceX和特斯拉，它们是否有能力做到？马斯克称，当初创立OpenAI，是因为认为谷歌联合创始人拉里·佩奇对AI安全缺乏足够重视，而佩奇曾因他主张以人为本而称他为物种主义者；后来，Anthropic又从OpenAI分拆出来。",
+          "url": "https://news.10jqka.com.cn/20261226/c683299701.shtml",
+          "time": "2026-12-26 03:19",
+          "source": "同花顺新闻",
+          "publisher": "同花顺",
+          "channel": "同花顺公开新闻",
+          "language": "zh-CN"
         },
         {
-          "title": "ServiceNow warns of AI Platform zero-day exploited in attacks - BleepingComputer",
-          "summary": "ServiceNow warns of AI Platform zero-day exploited in attacks BleepingComputer",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNeEZ2bF85M25wQXBsWHBQWjZfTm14bHpRTTh1LUlKTXEtSURXdy1EZkl1Yldpa20wTjcyd3l0Z3BNUy1WZnJwWi1xSmc2R1ZoLXRCMDV6bFdlY0ljUGs0ekpCWWFnSnJzdjRGZTJ0WFJJUFd5LXlKZHpPVkVTeG90aUxrbzItWUJCQ1VqYmNZWjdTaGhBZEktZ2liZU1seWZ6Y1dPWWNacXk0a0pBOXfSAbMBQVVfeXFMT0xic3JKVnBab0l1QmUzQklmc21PRUNCTXRYOC1nbnBUdEMzcmEwT3lhaUI1ODBVZV9NOVVHWFV5dTNpcHZkdnQ0V1oxTllSY05XZEg0bWF6bkx",
-          "time": "2026-12-23 17:34",
-          "source": "BleepingComputer",
-          "publisher": "BleepingComputer",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Behind the prompts: What agentic attackers’ own conversations reveal - Microsoft",
-          "summary": "Behind the prompts: What agentic attackers’ own conversations reveal Microsoft",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRVZNZVR0NHk3NEo2SHNDZ1BkYWNwWmZpTzhERC10bVduT0xtQTRqdmxQbkEydjB2UVFpM05FbW1tZmN6MUt3c2NKQXk3ZWhRYzd1SzdkTGV5S0pCdnMydFBKUE1SVmwwU1Fub0NncWdLRzNyUG04V1RDVW9aX2NXeFd6VzQ3c19zR1V1amNWQ21XSUFnVjRVaWVCOFRwcUliRmVmem9WcjRPbFF4UHFhYm9Ld3dLRE5wXzRhbG90OEhvQQ?oc=5",
-          "time": "2026-12-24 06:22",
-          "source": "Microsoft",
-          "publisher": "Microsoft",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Why 'neuralese' has AI safety experts so worried - CBC",
-          "summary": "Why 'neuralese' has AI safety experts so worried CBC",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9veUJzMkFob3U0MkNjRXJ5SmVlNjlEempBNzBid3lCcWVSOVZIVU1KdTh4SGREYkV6ZjVjX1JmTXlQTnFzVl9mUkpBY0hvR18yRTJMVkRiVWNLWDlkZWkteDk1RFlZeVZVNk1FQmVWOFFwZw?oc=5",
-          "time": "2026-12-25 17:03",
-          "source": "CBC",
-          "publisher": "CBC",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Palo Alto to acquire two-year-old Israeli AI cyber startup Terra for $550 million - CTech",
-          "summary": "Palo Alto to acquire two-year-old Israeli AI cyber startup Terra for $550 million CTech",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1kU2cwU2JGWDYwZnBqaUFJbHpUQ01MalM3Q2Z0cWFCdUFCd0hHdmxSZVRRX04tNndKSEx1MlR0NWdIa1FYd2JqZXZvd3ZIOWk4LUhiSHZJcjR6YkxHVVJsN1BBa2d0Q0k?oc=5",
-          "time": "2026-12-23 22:30",
-          "source": "CTech",
-          "publisher": "CTech",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "MagicSchool AI’s ‘security incident’ and what it means for ed tech ahead - K-12 Dive",
-          "summary": "MagicSchool AI’s ‘security incident’ and what it means for ed tech ahead K-12 Dive",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObmNHWkFJU2dFdWhLME5La3ZzQVhHWVRaWWhreTRDU2c5cGVtcmF4b1BjQWE4d1BRN3l3U2JqWklYMGxJTlNHX2lKbmlNRnBPUmZZRzBDeHpDUnlJdGtBdG41cm5vVHV6WFpKS0xlS19tMUpRMGFWZ1N0ek15aDBwVnpQei14UHcteFpsOHZsNGdxMFdLcjNkN09DZ044RFRkMzdIQWp3dmE2Zw?oc=5",
-          "time": "2026-12-23 07:09",
-          "source": "K-12 Dive",
-          "publisher": "K-12 Dive",
-          "channel": "Google News",
-          "language": "en"
+          "title": "人气软件股突然爆发，尾盘30分钟猛拉涨停",
+          "summary": "记者丨骆轶琪 编辑丨孔海丽，刘雪莹，强燕 12月25日，A股应用软件板块逆势走高，天融信8天4板，启明星辰、海量数据涨停。龙虎榜常客、人气股格尔软件尾盘突然爆发...",
+          "url": "https://finance.sina.com.cn/stock/s/2026-12-25/doc-inkfivky7076677.shtml",
+          "time": "2026-12-25 17:04",
+          "source": "21世纪经济报道",
+          "publisher": "21世纪经济报道",
+          "channel": "新浪财经",
+          "language": "zh-CN"
         }
       ]
     },
@@ -195,22 +169,22 @@
           "language": "zh-CN"
         },
         {
-          "title": "网络安全牛股急拉涨停，近一个月涨超97% - 同花顺",
-          "summary": "网络安全牛股急拉涨停，近一个月涨超97% 同花顺",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBrWEd3czZxRXBhT0JZOWxVSVE2aHJ2U0gxRFdVQXNrRmMwZmQyVl9nTFNxNmd4eFBXakw0WHd5U3hhZHVKdkgxWHhKUkEySW1EdFZhTzdiRXVyV2llYU9OcUROdw?oc=5",
-          "time": "2026-12-24 18:33",
-          "source": "同花顺",
-          "publisher": "同花顺",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "AI辅助网络攻击激增引发全球网络安全担忧，网络安全股被视为AI领域下一个风口 - 虎嗅网",
           "summary": "AI辅助网络攻击激增引发全球网络安全担忧，网络安全股被视为AI领域下一个风口 虎嗅网",
           "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9yTTVVUWRyQnJsMFdOYUxqZ2NCSUxEUk8tdjVMXzhWMm1WN1kwR3o0THk5NE1wakUxa2dld0d2VUdpSlN1R0psb0RfMlo5MDJZNzY3Mw?oc=5",
           "time": "2026-12-23 13:52",
           "source": "虎嗅网",
           "publisher": "虎嗅网",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "网络安全牛股急拉涨停，近一个月涨超97% - 同花顺",
+          "summary": "网络安全牛股急拉涨停，近一个月涨超97% 同花顺",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBrWEd3czZxRXBhT0JZOWxVSVE2aHJ2U0gxRFdVQXNrRmMwZmQyVl9nTFNxNmd4eFBXakw0WHd5U3hhZHVKdkgxWHhKUkEySW1EdFZhTzdiRXVyV2llYU9OcUROdw?oc=5",
+          "time": "2026-12-24 18:33",
+          "source": "同花顺",
+          "publisher": "同花顺",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -314,142 +288,23 @@
         "en": "post-quantum cryptography"
       },
       "status": "有公开信息提及",
-      "item_count": 12,
+      "item_count": 1,
       "sources": [
-        "CoinDesk",
-        "Decrypt",
-        "The Hacker News",
-        "The Motley Fool",
-        "Yahoo Finance",
-        "Ynetnews",
-        "东方财富网",
-        "同花顺",
-        "搜狐网",
-        "新浪财经"
+        "21世纪经济报道"
       ],
       "channels": [
-        "Google News"
+        "新浪财经"
       ],
       "items": [
         {
-          "title": "抗量子密码概念涨停 五家公司称尚无规模收入 - 同花顺",
-          "summary": "抗量子密码概念涨停 五家公司称尚无规模收入 同花顺",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xeUxTZldyeWw4dGh0QlNRMHp3T29QTTB6UkJla2hoYUJ0VENEZHlNS2xXLTE2YWQ5b3BjS19nRnRYUXdBQWpZMVk1RGY1dmRzdXROU2U5VDVkUkdaMFNydA?oc=5",
-          "time": "2026-12-22 07:16",
-          "source": "同花顺",
-          "publisher": "同花顺",
-          "channel": "Google News",
+          "title": "人气软件股突然爆发，尾盘30分钟猛拉涨停",
+          "summary": "记者丨骆轶琪 编辑丨孔海丽，刘雪莹，强燕 12月25日，A股应用软件板块逆势走高，天融信8天4板，启明星辰、海量数据涨停。龙虎榜常客、人气股格尔软件尾盘突然爆发...",
+          "url": "https://finance.sina.com.cn/stock/s/2026-12-25/doc-inkfivky7076677.shtml",
+          "time": "2026-12-25 17:04",
+          "source": "21世纪经济报道",
+          "publisher": "21世纪经济报道",
+          "channel": "新浪财经",
           "language": "zh-CN"
-        },
-        {
-          "title": "网安与抗量子密码概念股盘中走强安恒信息等多股20CM涨停_公司新闻 - 证券之星",
-          "summary": "网安与抗量子密码概念股盘中走强安恒信息等多股20CM涨停_公司新闻 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZZkVQRExEWTA2X2p6SWlEeFViaDdHU2w5ZHZnZDYwMkI2Sl9TaEx3SDdYeFhJUWZfbS1CLVZnMDB3QnozNzR6eW0xa1lHNUNtZGdTVkxVZVVTSlF6U2RDaTFDZnM?oc=5",
-          "time": "2026-12-21 11:00",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "半两财经｜抗量子密码迁移提速，A股公司加速布局多个环节 - 搜狐网",
-          "summary": "半两财经｜抗量子密码迁移提速，A股公司加速布局多个环节 搜狐网",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTmdXVGpNQmFqTjgwMzB1OUpQLWJVMFlhWE9kZWhXeERxejRaNnNUOEJXczE2QmNyenhib3RmVFJBUXE1QWJMMXBWaDVSQmstMVJNZzFJTTNHNzJZa3lXcGhfMEhraFV3ZVFqTEFPRWdsNENwd3NwY2s2Y1RFQjNpTG90WDdNY0k5V2dlME5ubm5FazZrMFl3ci1fYkxBVnli?oc=5",
-          "time": "2026-12-22 16:38",
-          "source": "搜狐网",
-          "publisher": "搜狐网",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "龙头股瞬间拉涨停，抗量子密码概念火了，这些A股公司有布局（名单） - 证券时报",
-          "summary": "龙头股瞬间拉涨停，抗量子密码概念火了，这些A股公司有布局（名单） 证券时报",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5lbmFWRXh6RTdzWW0zUS1fU01ZREJwNURfR1R1MXZOT3dnOGdzQm1kLTJlVlluUjE2WDRrNUUxRVFfQUcwUk1uVGJNSkhqc2VTMmk0VWlSVzkzeUpC?oc=5",
-          "time": "2026-12-03 13:24",
-          "source": "证券时报",
-          "publisher": "证券时报",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "没有在手订单！“抗量子密码”大热 神州信息又涨停 走出9天5板后再回应 - 东方财富网",
-          "summary": "没有在手订单！“抗量子密码”大热 神州信息又涨停 走出9天5板后再回应 东方财富网",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5WOWJVdTVrOXNKWFkxZXNVN1pmcTdVMzgzZjdVU0c4bXRCLVpVOG5nOVVUc19nN0dleFgzMVRLZFVlWWRZTFBlQWJ1SFJjZUF1TVBJOXVDRWxQV2dVaWZMMA?oc=5",
-          "time": "2026-12-10 15:14",
-          "source": "东方财富网",
-          "publisher": "东方财富网",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "多股20CM涨停！抗量子密码又火了 - 新浪财经",
-          "summary": "多股20CM涨停！抗量子密码又火了 新浪财经",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQa0JfSVdsSmVnVzQ2QXlxNEliVjVMQklTVF80UjQxZUc0Sk1CM2lrbnBaSE5BYUMxNWx0ejE5OHFPa2Q3cUtoV1ZKeERVUzVTYWgyMFVSZFRlZnRoRG1oS041TVBlZVdHRzZiYlUtWHJubGwyQ0dTVndIY3d1Mk1kVUttVzlDTEE?oc=5",
-          "time": "2026-12-21 11:16",
-          "source": "新浪财经",
-          "publisher": "新浪财经",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target - CoinDesk",
-          "summary": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target CoinDesk",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaHE4U1NnY2c4YjZTY2hMVWZqWVY3M0VHbkRnVmpNVmZYZmdGNjRrckFxY0JvN2N0NzlkWE93U3luLVVTUjhveDR2YmltYjc4cjNQQWhXd1gwX2VJRnBaMFN1aHcxNmFfSklQS3h4Q3BjUmNqbDZfOFpjanNFYXVMeGJJVS0zV3dZWk1xeTJxdmRuOGkwOGJlbDVVbGsydlhrVUlhRFRzajB4ZjBob0FvNHZiajFvQ2pkb1ppZEtR?oc=5",
-          "time": "2026-12-26 10:25",
-          "source": "CoinDesk",
-          "publisher": "CoinDesk",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "The quantum threat is approaching: WhatsApp upgrades your message security - Ynetnews",
-          "summary": "The quantum threat is approaching: WhatsApp upgrades your message security Ynetnews",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBKRnAwaU11U3hQY3BfeC04WEpZbnh6UzVJejVIMlpBR21uckxPZmdhay1YTV9COGlxekNrWV9ab2x5SHhSRGc3V0o4S2E4SFI1cUNEcVQ0UTlsTVplb3IycmFRRnNMbjN4d2ZEMjhB?oc=5",
-          "time": "2026-12-25 05:38",
-          "source": "Ynetnews",
-          "publisher": "Ynetnews",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats - The Hacker News",
-          "summary": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats The Hacker News",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPaExwQnJJUFhZS1k1SUVMZmNTSk5ERjRUUXV3NnptV3hoX3JnME5UVjlLZExfM2dNT3o2YmU4OGxEMHczcHJfRGR0VjRsV0QxQWlHYXQzUUhTVGRXYnNGa0RGYTlWWnhrM1ZPZDhhcVFxRUZuNFprY0JvZlJtZmU1WG5Tdks?oc=5",
-          "time": "2026-12-23 16:21",
-          "source": "The Hacker News",
-          "publisher": "The Hacker News",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Strategy's Michael Saylor Opposes a Mandatory Post-Quantum Upgrade For Bitcoin. Here's Why He's [Right/Wrong]. - The Motley Fool",
-          "summary": "Strategy's Michael Saylor Opposes a Mandatory Post-Quantum Upgrade For Bitcoin. Here's Why He's [Right/Wrong]. The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPX2NZUk9zLTl3YUxFSGVPdEJYRkVVU1luYXZYZ2xtSkVwcHBFLUY4UGNPR3RYdFJ6WjZySy1HR2lRcnJreHl0cEFjblc0eXNYSkRlazNsQXBsRDFTVGtCRWNOT1ZsWmxwZnVMdU1kVnVwOEpNbDFndmtCa0dJZkdNOENSVmpVRTVYcG5sdC12QmlOck1wOEEtRjBJeGRfSko3dVl4VnF1UnUwSkR3cVRBN2xfVjY3dEo3MFRLOUVyWmpUcXB6TE5xdWdqLUxRaW9YZElYRkVjdzF6TEhXSHhvUk9FUQ?oc=5",
-          "time": "2026-12-23 10:30",
-          "source": "The Motley Fool",
-          "publisher": "The Motley Fool",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts - Decrypt",
-          "summary": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts Decrypt",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMlQyOXpLMDNRWHZQODNoWnV5R0thcmtfUUpKWm5MWnVSSTVUMm40OFdDYjg3ZEN5YmNNZzctRzFTUE1UdU85SWJhVU05LTVKMkE0VlVuN1ROSWJWbHhEWGh2R1EtZFVpYUU1anZ5TUw4OWdkc1VQMUVubzlwRTk3S2YtQU05X0pfX3FrMTktTW1QaER3WEVQVXoxNjB6dFJwaENUbFdB?oc=5",
-          "time": "2026-12-23 18:43",
-          "source": "Decrypt",
-          "publisher": "Decrypt",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Post-Quantum Cryptography Gains Urgency: 3 Stocks Poised to Benefit - Yahoo Finance",
-          "summary": "Post-Quantum Cryptography Gains Urgency: 3 Stocks Poised to Benefit Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb3FNaDRvd0JZZnRpS2s4cWFodWRvVlpUaEhfekNpOXVlMkJMSVB3bU05Z2ZHbnAwNXlwcFZjZ2FhLVBEeVdiRTBtaEprREI5cjRVbGJlQmNDUi1WUW54dlkzX2RjV0Y5RnZXSkpKVzBtV0oyOVRGNll2LWphdmwyVmRiWXBfaTFGV0lRdkloN1RCR3ZvUGhIZ3BnRS1wamw5bTRoZk1R?oc=5",
-          "time": "2026-12-23 03:00",
-          "source": "Yahoo Finance",
-          "publisher": "Yahoo Finance",
-          "channel": "Google News",
-          "language": "en"
         }
       ]
     },
@@ -561,7 +416,7 @@
         {
           "title": "China's Trip.com privacy advisers discuss targeted ads, AI data security - MLex",
           "summary": "China's Trip.com privacy advisers discuss targeted ads, AI data security MLex",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSi1EdmNUcFdBa0V1aHJpWnc5N3dlX0E3cjVBaGk0UVF4Zno4MVNqOC1mb2dYU20tdUIxRXR3LThEYTVTYnBmQ1RJRFBIUXJfUjF5U3hIV2RFZF9aeExBRmdIbG5DZE1DYmtRYjE4M1JrYlh1QTNkcC1PMGtlTVJjYmZ5ZW1KZUloMVlnTm55a2xTb1FoS3BkQkQ3XzZpaWE4MERIdnBsc2xsUEk0cE5ETkhqaXHSAVpBVV95cUxNaEtoeE1PREk5SUtIZE0tZU0wWTJLT1NpaWpVUWxNVU9WUW5uXzRvQ3Z5SXEwRkVzaEJKOWJzWHlsaUJWMm42WG9mdk5hMVJ2Mk16Z1V",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaWVZb0dTU204OUMxUWpFWmhPNHhuc2pjSG9ZOFlNQlA1MmhHOWJKLWcyNXlLOHBlS29QZHpXRGlWd0pTZ3RGMk1oUFZ3S1RrdVRodFZYOWRkaEFBSC0zSTVpelYweVczek02emQwRWhpTW1iNWN6WTI2NnFIWTR4cDhaWlRobGpydEVCV2k3UVUxQUtYekJJZHVlRC1jV2pQbndybU1PUFlEQm1xSDBYSmJTZnl0YWZReW5rV2Zvck9lU0x2TzNPNmNrdUw0Zk9CT2fSAVpBVV95cUxNaEtoeE1PREk5SUtIZE0tZU0wWTJLT1NpaWpVUWxNVU9WUW5uXzRvQ3Z5SXEwRkV",
           "time": "2026-12-24 12:01",
           "source": "MLex",
           "publisher": "MLex",
@@ -611,7 +466,7 @@
       "item_count": 12,
       "sources": [
         "21财经",
-        "AgWeb",
+        "Africa Center for Strategic Studies",
         "China Daily",
         "European Coatings",
         "Nikkei Asia",
@@ -666,22 +521,22 @@
           "language": "zh-CN"
         },
         {
+          "title": "一周股评｜A股触底反弹？！原因竟是这个…… - 维科号",
+          "summary": "一周股评｜A股触底反弹？！原因竟是这个…… 维科号",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9KM2JoZkNaNGFOQk9pODVxdVNWOFl0RG41ZnA2MFo3TEJ1cEo1VkQwRWNLTVVRa0hSRmRjUUdqc21Sd1M3YWJEOEc2OFNQQ21qbHc?oc=5",
+          "time": "2024-01-29 16:00",
+          "source": "维科号",
+          "publisher": "维科号",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
           "title": "8月30日涨停板个股涨停原因揭秘 - 凤凰网",
           "summary": "8月30日涨停板个股涨停原因揭秘 凤凰网",
           "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1HNUw2T3ZWTlNZMTZaLWEwTFZHS0JjVHhHV2JkblRmYmlObXFETERyb3Bhdk1KY1dmMGR4a2NJMHhxWm9vMnpFeA?oc=5",
           "time": "2021-08-30 15:00",
           "source": "凤凰网",
           "publisher": "凤凰网",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "为什么如此看好低估值受益于军工中航电测重组的中航产融 - 雪球",
-          "summary": "为什么如此看好低估值受益于军工中航电测重组的中航产融 雪球",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAxanVBNlZwcWpPb0gwNUt6SGYwQ1ktd0dTVEZWUHl4bWk0cFZscDdjU1hVb3ZEVWJYcFRFX2tBVV84NnY2LV9KZjg1cExxVm9O?oc=5",
-          "time": "2023-01-13 14:40",
-          "source": "雪球",
-          "publisher": "雪球",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -702,6 +557,16 @@
           "time": "2026-12-24 07:06",
           "source": "Nikkei Asia",
           "publisher": "Nikkei Asia",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
+          "title": "Chinese State-Owned Enterprises and Market Capture in Africa - Africa Center for Strategic Studies",
+          "summary": "Chinese State-Owned Enterprises and Market Capture in Africa Africa Center for Strategic Studies",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeXE3bDF0aGJCU1VPRUhmNW9FMUxpT0dLUjhtbDR5Z1ZZZmhfOFZVaTB3TklOZi1odmVFVnNjVnJrR1JJT1FqZ2VXakluSmtCQWtCelJHN1N5RnVrS2hhdUhwam5wc01mcUluMkZYWFZKY3k0S3R3emhKZTk5Unl6bjhOZlpyekhVci0tOEZSejhoalU?oc=5",
+          "time": "2026-03-17 15:00",
+          "source": "Africa Center for Strategic Studies",
+          "publisher": "Africa Center for Strategic Studies",
           "channel": "Google News",
           "language": "en"
         },
@@ -732,16 +597,6 @@
           "time": "2026-12-21 17:23",
           "source": "European Coatings",
           "publisher": "European Coatings",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Does the New Farm Bill Stop China From Buying U.S. Farmland? Here's What It Really Does - AgWeb",
-          "summary": "Does the New Farm Bill Stop China From Buying U.S. Farmland? Here's What It Really Does AgWeb",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTjNIWmFqZTR3YWNLakNqZzV6SFYxaWVhS3ZRTXRqVDFTX2ZKS01DUUZzYnRnMGJBbUp5eFBpRTZ6ZVZWZ0dZR24yN1lUdXR0X1VsdS1UaHY3VFktelMyTWlMVlBub29ISUhBOXM1UU4wT1JEWm1nZ0NNd1RIR2FBR2hoUE41T2lBbk95QUlfVzlBdWhpS1J6d01fSlBrMTA5V1ZSU1dGRkNXd2RPazdYYV80SmRrQ2lEN1ZHSQ?oc=5",
-          "time": "2026-12-24 03:31",
-          "source": "AgWeb",
-          "publisher": "AgWeb",
           "channel": "Google News",
           "language": "en"
         }
@@ -1035,6 +890,16 @@
           "language": "zh-CN"
         },
         {
+          "title": "12月25日浙江东方涨停：量子科技，创投概念概念热股_个股掘金 - 证券之星",
+          "summary": "12月25日浙江东方涨停：量子科技，创投概念概念热股_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xcG9DYUgxM3F0NlVoRFMxemxlSHBmSU56MkxqQVItWWVfdmptLVFub1JEMzdPUEtCQjFZNHB6Rm9uWEpnM2NaV3k4N2hWRFlEX3ZqMW9CWWczOUFkb0dibw?oc=5",
+          "time": "2026-12-25 16:44",
+          "source": "证券之星",
+          "publisher": "证券之星",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
           "title": "量子科技概念午后再度拉升 恒宝股份涨停 - 东方财富",
           "summary": "量子科技概念午后再度拉升 恒宝股份涨停 东方财富",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01WWpEbUVfMGZNU1ktODF2VXhYdDl2c19JWDYxVXI0VlI4cm5wdmJoSGtYak85MzByWng3QjBRSW15S1pRQlYxVmxIaC16YmZfUmxKSFRIZ1BEUXRwQ2ZYRnVGSC1IQQ?oc=5",
@@ -1045,32 +910,22 @@
           "language": "zh-CN"
         },
         {
-          "title": "量子科技人气股一字涨停，斩获3连板 - 同花顺财经",
-          "summary": "量子科技人气股一字涨停，斩获3连板 同花顺财经",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VWTR3RWN4dUV2cGg1aXpuelk3bkFhRHJuSkpSaXY2RWM3ekZmTy1Hanl6T2lldzktMW1aT1pnYmtsM0ZVdW42NTExUE5uRTVJZ3RXamZvNHRkYkZYWUE?oc=5",
-          "time": "2026-12-21 12:32",
-          "source": "同花顺财经",
-          "publisher": "同花顺财经",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "12月23日恒宝股份涨停：电子身份证，量子科技，人工智能概念热股_个股掘金 - 证券之星",
-          "summary": "12月23日恒宝股份涨停：电子身份证，量子科技，人工智能概念热股_个股掘金 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1uc2VPdnVpSXFDeFEzYjRvc3B3NVoyZThTem5IMEU5SjNjaGowbGxvOVRXWjBNNDhiWmJvT3BlVnVzT3hzX3MxNlQ3SzVDWUo2bHJBTkxzZkZ5NEpvSXJkYg?oc=5",
-          "time": "2026-12-23 16:42",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "量子科技延续强势 天融信、恒宝股份双双涨停 - 新浪网",
           "summary": "量子科技延续强势 天融信、恒宝股份双双涨停 新浪网",
           "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9yTzI1MXNESnRDcURwNXlzeHFtTzdaUC1hRXdhaGhuSlBkalhya0dSeFBaYzB3RG5PUkxUTlZoT2pjSXNKNlpBNXFEOA?oc=5",
           "time": "2026-12-25 09:32",
           "source": "新浪网",
           "publisher": "新浪网",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "多股直线涨停，量子科技概念拉升 - 同花顺财经",
+          "summary": "多股直线涨停，量子科技概念拉升 同花顺财经",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YRWRpbUwxNWZ2OGRKRV9sbmVoV28zZEwyWmV1cnNoV3hFUHIwVk1aZV96ZWV6ZF96RXZqck0zQXVoMkZoZW9vWFpnRTRJSXhIQm1CcFZRZ1RRd1VCczFFM2JRUQ?oc=5",
+          "time": "2026-12-09 18:49",
+          "source": "同花顺财经",
+          "publisher": "同花顺财经",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1115,22 +970,22 @@
           "language": "en"
         },
         {
-          "title": "Why is quantum technology becoming the new strategic control \"front\"? - Vietnam.vn",
-          "summary": "Why is quantum technology becoming the new strategic control \"front\"? Vietnam.vn",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZi15T0o0OC0wQ0VUYlp0cUNtSUc0eS1iRE5HbTJYaDhCUTNITnV1Ym5HWVNVQUl5LXhKTFY0bVFPQ1d0bGcwUWVwcXlVeUJ5VTVraDVXMHU0VkdHQXFHa0Y2TXBJbEJONVRZZzl3b1M2WlJpR0NFU2FsTm5qTW4yR25TcU8tWlNmM0VaTnpsNVFfcnc3ZlUya2g5MA?oc=5",
-          "time": "2026-12-26 11:34",
-          "source": "Vietnam.vn",
-          "publisher": "Vietnam.vn",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
           "title": "China's HYQ raises Series B for ion-trap quantum, delivers to China Mobile - Dealroom",
           "summary": "China's HYQ raises Series B for ion-trap quantum, delivers to China Mobile Dealroom",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMlJYWjRZdENHUHM1NTh0OHdvenROaXNPaDlETk8weEhiZmNmVWlXMTVXTXhHS1dfRkp1MHMtN1hfZEhWZkUtdzZGSGtqOU9jYlFaVndmQVlEUk82bmxBRWJxNXVaRU1DWmJmLWZUUklUVFcybWVUSXAtRXJPUGxDQUtaQTVPekVIU3NwZUJ5VHk2VHNhdFhQOWZDaTROcjNMWFNkWlhmN05IRHc?oc=5",
           "time": "2026-12-21 20:48",
           "source": "Dealroom",
           "publisher": "Dealroom",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
+          "title": "Why is quantum technology becoming the new strategic control \"front\"? - Vietnam.vn",
+          "summary": "Why is quantum technology becoming the new strategic control \"front\"? Vietnam.vn",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZi15T0o0OC0wQ0VUYlp0cUNtSUc0eS1iRE5HbTJYaDhCUTNITnV1Ym5HWVNVQUl5LXhKTFY0bVFPQ1d0bGcwUWVwcXlVeUJ5VTVraDVXMHU0VkdHQXFHa0Y2TXBJbEJONVRZZzl3b1M2WlJpR0NFU2FsTm5qTW4yR25TcU8tWlNmM0VaTnpsNVFfcnc3ZlUya2g5MA?oc=5",
+          "time": "2026-12-26 11:34",
+          "source": "Vietnam.vn",
+          "publisher": "Vietnam.vn",
           "channel": "Google News",
           "language": "en"
         }
@@ -1252,20 +1107,20 @@
           "language": "en"
         },
         {
-          "title": "China’s humanoid robot makers pivot from entertainment to manufacturing - South China Morning Post",
-          "summary": "China’s humanoid robot makers pivot from entertainment to manufacturing South China Morning Post",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNkF2WWV6Sm1JY0FkY3RtcXZPS3FsZ3dwX2xMd3FDb2didUdHZjdZWnFGb21wcFRsaElHV0JrRTBWbFRic1FQM25weVpCcUdzWWxRNGFGd21aZ1hPb2NGLVlfYXBvc0M0Rmo5dmFZclJEVW9mbnBsUTctZXVRNHdhQjZxYlhFZjc5OFFpdFlCXzVmZmNTaWdsb1doa3dDbTM2ZUxPM3gtZWxYdy1oOF9yQzh3WXhvaDF6NGdVeHFnYzdibEYtXzBidUcwcVM1ZlFLWHZxT9IB1AFBVV95cUxQTllCOW05V0dtVTdtSW5idkdLX3Jsd2wxLXd4U3dKQzdPbVFuOUtab0NOd25",
-          "time": "2026-12-24 21:00",
+          "title": "China’s robotics industry hungers for high-quality data – and a way to find it - South China Morning Post",
+          "summary": "China’s robotics industry hungers for high-quality data – and a way to find it South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQTV2YmlGaDg3UTl0ZWptYXR4RWJLY3N3dmVnLUlDMmx3Z0otN1BZR1MzdlpaRzNEb0RDYTVaVE9kclFXcVluaHRZOWtLd1VuRGRFUC1wUXZsbkNOWDgzUXRNeHRlQklFNUdLd0tZZmR0VWgwcjEtcGx1VFYzdTRoWjVsdUdSREhJb0hkWk14VnQ2NThOdHota1RJYlpuNTVzMmVMS0EwWm5QRHFQaEdkeXVMLURxblh4c1VyRExFMlVONFFnaFFmWlNDONIBywFBVV95cUxOVWpSdzdUeEZHeUlaRlBmd2VRUjlUYkwzREtaMFZLTW9HVERPUm9sMG5YalItMlE2Sjl2STh",
+          "time": "2026-12-24 11:00",
           "source": "South China Morning Post",
           "publisher": "South China Morning Post",
           "channel": "Google News",
           "language": "en"
         },
         {
-          "title": "China’s robotics industry hungers for high-quality data – and a way to find it - South China Morning Post",
-          "summary": "China’s robotics industry hungers for high-quality data – and a way to find it South China Morning Post",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQTV2YmlGaDg3UTl0ZWptYXR4RWJLY3N3dmVnLUlDMmx3Z0otN1BZR1MzdlpaRzNEb0RDYTVaVE9kclFXcVluaHRZOWtLd1VuRGRFUC1wUXZsbkNOWDgzUXRNeHRlQklFNUdLd0tZZmR0VWgwcjEtcGx1VFYzdTRoWjVsdUdSREhJb0hkWk14VnQ2NThOdHota1RJYlpuNTVzMmVMS0EwWm5QRHFQaEdkeXVMLURxblh4c1VyRExFMlVONFFnaFFmWlNDONIBywFBVV95cUxOVWpSdzdUeEZHeUlaRlBmd2VRUjlUYkwzREtaMFZLTW9HVERPUm9sMG5YalItMlE2Sjl2STh",
-          "time": "2026-12-24 11:00",
+          "title": "China’s humanoid robot makers pivot from entertainment to manufacturing - South China Morning Post",
+          "summary": "China’s humanoid robot makers pivot from entertainment to manufacturing South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNkF2WWV6Sm1JY0FkY3RtcXZPS3FsZ3dwX2xMd3FDb2didUdHZjdZWnFGb21wcFRsaElHV0JrRTBWbFRic1FQM25weVpCcUdzWWxRNGFGd21aZ1hPb2NGLVlfYXBvc0M0Rmo5dmFZclJEVW9mbnBsUTctZXVRNHdhQjZxYlhFZjc5OFFpdFlCXzVmZmNTaWdsb1doa3dDbTM2ZUxPM3gtZWxYdy1oOF9yQzh3WXhvaDF6NGdVeHFnYzdibEYtXzBidUcwcVM1ZlFLWHZxT9IB1AFBVV95cUxQTllCOW05V0dtVTdtSW5idkdLX3Jsd2wxLXd4U3dKQzdPbVFuOUtab0NOd25",
+          "time": "2026-12-24 21:00",
           "source": "South China Morning Post",
           "publisher": "South China Morning Post",
           "channel": "Google News",
@@ -1293,11 +1148,11 @@
       "status": "有公开信息提及",
       "item_count": 12,
       "sources": [
+        "CarBuzz",
         "CarNewsChina.com",
         "GlobalChinaEV",
         "InsideEVs",
         "Interesting Engineering",
-        "Motor1.com",
         "South China Morning Post",
         "东方财富",
         "中国基金报",
@@ -1379,6 +1234,16 @@
           "language": "en"
         },
         {
+          "title": "GAC gives no new date for small-batch solid-state battery trials - GlobalChinaEV",
+          "summary": "GAC gives no new date for small-batch solid-state battery trials GlobalChinaEV",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMGd6SEktMDB4UnJfcXhLRWhzWjdvRkljQ3V5d1hRS0swTzBwQXRSUENIQkNtM1NxUldfZWpiVTBEVDI4RDBYZHpfWDNGc25CTHVpRVNiZ1FvZGMtUE1PaWxPZThaSS1QWFhrVUJacVJ2eFlGbG5iOXdHZlB1MnFFdkhhRGVvR2pCTnBBU3UxTTJ0ZWowNU92NzRrS3NaQUxZ?oc=5",
+          "time": "2026-12-26 14:41",
+          "source": "GlobalChinaEV",
+          "publisher": "GlobalChinaEV",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
           "title": "China's GAC builds 60Ah solid-state cells amid EV testing delay - Interesting Engineering",
           "summary": "China's GAC builds 60Ah solid-state cells amid EV testing delay Interesting Engineering",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUktMcmQzNlZ5QXlTeTVQdmFrcXA4V2lUdTQ2Mm10N0FCNWlpS0NUYWZZd2pOaHhCTmFnaF9hSzA3c25UcmlIZVM1UUl3MENxTDFFdEllTF9keDlsM1lpUVR3aUVQaGZTeEF0QURDZFQ4ODY1MkJvdEx3NE1oZ0xpRkJUOTdkMm8?oc=5",
@@ -1399,16 +1264,6 @@
           "language": "en"
         },
         {
-          "title": "How Toyota's sulfide solid-state battery works, and how China's 2027 plans compare - GlobalChinaEV",
-          "summary": "How Toyota's sulfide solid-state battery works, and how China's 2027 plans compare GlobalChinaEV",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMGt0bElJRGxhRWpBTFlLVmpZVTV4U2otMjQ5cThXMkk0SUxvdFBLWjBCeThwX0tPMEIwM0tyb2RZNWNlcmQ2UFFFVThLVXV2Q214a1RtSXVYZmdwVnNDbjVIYjNNbEw4cl9fdm1zVW5Gejc3T3lUZlBQemNFRFZwY3ZsRndzcEZPdzA5d1l3X2FJV21sQkVzeXhVd1VzMF92VFFxbjdLdWJ4STNHTUxhVUpDOUU?oc=5",
-          "time": "2026-12-24 23:42",
-          "source": "GlobalChinaEV",
-          "publisher": "GlobalChinaEV",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
           "title": "Beijing proposes world’s first 60-minute post-crash fire ban on EV batteries - South China Morning Post",
           "summary": "Beijing proposes world’s first 60-minute post-crash fire ban on EV batteries South China Morning Post",
           "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOblI1NDRLbjFyUlVieEhhN213SDEwaTdQWjktTlpFaHE2SmxZajd1YWlINi0zZWhKTms4RElBOE1wZzd3ZUZtenY4djhHUnM5enFrVmQ4MHNYSDlfS0JBS3JuQVp5Y2tXUTEzTGViUFJtVlk4UFVFSHhqYVZHWlJxY2tyYWJBWTBwMXp6MUN5MEdybzk4MEs2bjZLcUF0Vkc1cUlpU2pNRkFGTGtfN3NLU3FqOEhtV0ZxN1hCMHdUQ1NrYzFlUkZmREpXS0lRUi00UWdRNjBR?oc=5",
@@ -1419,12 +1274,12 @@
           "language": "en"
         },
         {
-          "title": "Chinese Car Boss Says Europe And Japan 'Have Already Lost' - Motor1.com",
-          "summary": "Chinese Car Boss Says Europe And Japan 'Have Already Lost' Motor1.com",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1FbzFqWENjM2ZkN1ZVNEdJR3JfOHVaV2ctR0tPeWVVTnBPU1E2WGh4cm1zUEh1b0VJaFF3eGxmNk1iUG55MDlDZG45dlA2Y0hqS0JYX0ExOFh1MG1EOWxpNlZ1OVZfY3pIUHR6bW1kdE9pMG95Y0NLMmd3?oc=5",
-          "time": "2026-12-26 04:46",
-          "source": "Motor1.com",
-          "publisher": "Motor1.com",
+          "title": "China's New Solid-State Battery Could Crash The Resale Value Of Your Electric Vehicle - CarBuzz",
+          "summary": "China's New Solid-State Battery Could Crash The Resale Value Of Your Electric Vehicle CarBuzz",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZTdyRHQ0ZDAtZTlDbnlUVHcxbFc4cGlHYXlVRkRoTEN3b290eS1hX3NlNjRZV0sxRzB4YXNVdTg1TmtmeW9WMERjQU44eXZsZl9OX2Q2SUhiZ0p6TUhvSFdFOXBpYkt3XzVsNVAybnRmM0NNLXNNUnlsX19nSWhKaU5XalYwd0p2OVFBU1JpX1ZaMlRpRVc2WExrRjFfUQ?oc=5",
+          "time": "2026-07-22 15:00",
+          "source": "CarBuzz",
+          "publisher": "CarBuzz",
           "channel": "Google News",
           "language": "en"
         }
@@ -1455,22 +1310,22 @@
       ],
       "items": [
         {
-          "title": "12月25日天融信涨停：信息安全，无人驾驶，数字孪生概念热股_个股掘金 - 证券之星",
-          "summary": "12月25日天融信涨停：信息安全，无人驾驶，数字孪生概念热股_个股掘金 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1odHc4Z0FCekp1UDF5eE9HX2tWRUQ5amVPRlN6NWplTFNUMTUyTTZqUnlNYnFHMG5KODJVdDBZNFplaDZEU0dQbF9mNThZMmpHUm1uaUdoLUg5RkQ0TDFwNDJR?oc=5",
-          "time": "2026-12-25 16:45",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "秒涨停，天融信8天4板 - 凤凰网财经",
           "summary": "秒涨停，天融信8天4板 凤凰网财经",
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA4akpTODFob1FqTnJ6WENxVWpKWlk3a2Vkb3pNek9ldnROTWRuVmdMQmhXTDNJdFdmbkstdzNTZXIxSi1Pb3Vud3RFSklCR0Q0?oc=5",
           "time": "2026-12-25 10:29",
           "source": "凤凰网财经",
           "publisher": "凤凰网财经",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "12月25日天融信涨停：信息安全，无人驾驶，数字孪生概念热股_个股掘金 - 证券之星",
+          "summary": "12月25日天融信涨停：信息安全，无人驾驶，数字孪生概念热股_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1odHc4Z0FCekp1UDF5eE9HX2tWRUQ5amVPRlN6NWplTFNUMTUyTTZqUnlNYnFHMG5KODJVdDBZNFplaDZEU0dQbF9mNThZMmpHUm1uaUdoLUg5RkQ0TDFwNDJR?oc=5",
+          "time": "2026-12-25 16:45",
+          "source": "证券之星",
+          "publisher": "证券之星",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1541,28 +1396,19 @@
       "name": "广东鸿图",
       "query": "广东鸿图 涨停 原因",
       "status": "有公开信息提及",
-      "item_count": 5,
+      "item_count": 6,
       "sources": [
+        "Moomoo",
         "东方财富",
-        "凤凰网",
-        "同花顺",
-        "新浪财经",
-        "证券之星"
+        "中金在线",
+        "凤凰网财经",
+        "搜狐网",
+        "新浪财经"
       ],
       "channels": [
         "Google News"
       ],
       "items": [
-        {
-          "title": "12月25日涨停复盘：29只股涨停 广东鸿图4连板 - 东方财富",
-          "summary": "12月25日涨停复盘：29只股涨停 广东鸿图4连板 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE00ZzBjNncyVXVnUHNrVm1LMkdvZDNhN2xtWmMtbG5ad1ZIWVFmamp2OTFCMVdYTTNLbVZ0YURXWG5OU2ZCQ3NzTW5rQ2ZaWFpEbWNFbS1tVUdnYi1HMmNOR1E5dWdtUQ?oc=5",
-          "time": "2026-12-25 23:13",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
         {
           "title": "12月25日沪深两市涨停分析：广东鸿图4连板 - 新浪财经",
           "summary": "12月25日沪深两市涨停分析：广东鸿图4连板 新浪财经",
@@ -1574,32 +1420,52 @@
           "language": "zh-CN"
         },
         {
-          "title": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 - 证券之星",
-          "summary": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1RbFJVYUlla1pOU2N3VVFsT2EtMmFTSHRCTjRuMEFEbjJ1a3RlTmM1MlUyTGlJd1lwd1NPYi1JTTBxQWhxdHdURkh0OXRRWS1WcEV4UlIzanhfMkJud09DRw?oc=5",
-          "time": "2026-12-25 18:47",
-          "source": "证券之星",
-          "publisher": "证券之星",
+          "title": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 - 东方财富",
+          "summary": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBscms3TlRScWlRTks4VnF3WUN0SmZ4dmEtOFZhMFc0OHZjYTBkWTlqNW9sbVBOWlptTkZ3V3o5anl5c2haUzgyWlY5OXFrcDh0aTdZLWRCTjhHNmN0Nk1PTg?oc=5",
+          "time": "2026-12-25 18:30",
+          "source": "东方财富",
+          "publisher": "东方财富",
           "channel": "Google News",
           "language": "zh-CN"
         },
         {
-          "title": "4连板！002101，一字涨停，超40万手封单！ - 同花顺",
-          "summary": "4连板！002101，一字涨停，超40万手封单！ 同花顺",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1KOG9ZS1ZGYUdYeFlpYmYwUW9zN1lVMmJHRTlTUjdCY1RjVTF5TlBjM2pvX2o0VWRQZUZfV1BFYzhaOHhYRVdrYWlZVVNSS2ZoalNTb3pMdXBCMjliQm9NWQ?oc=5",
-          "time": "2026-12-25 11:57",
-          "source": "同花顺",
-          "publisher": "同花顺",
+          "title": "广东鸿图四连涨停！汽车零部件逾140亿资金流入 - Moomoo",
+          "summary": "广东鸿图四连涨停！汽车零部件逾140亿资金流入 Moomoo",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQeTJOOFoxUjd5SkxrMEQ0NjNBWkx1cDNvYjJuUk5kMWtxRkdieEZVS1BpbGpFQWJBYmo3SVNCcjMyd1pYTGEzNmExc1pCaC1MdnZuX2Z2WmctRjdn?oc=5",
+          "time": "2026-12-26 05:35",
+          "source": "Moomoo",
+          "publisher": "Moomoo",
           "channel": "Google News",
           "language": "zh-CN"
         },
         {
-          "title": "4连板，002101一字涨停，超40万手封单 - 凤凰网",
-          "summary": "4连板，002101一字涨停，超40万手封单 凤凰网",
+          "title": "12月25日涨停复盘：29只股涨停 广东鸿图4连板 - 中金在线",
+          "summary": "12月25日涨停复盘：29只股涨停 广东鸿图4连板 中金在线",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1ITHV3aEl2Y0VJYW1oOGpncFJlMFBESnFNRVVJSFJYMTVZUlI1TnlVMDluZ2lLaGg2U29QUW1JQXVkS2VEWkJ4by1KdEdUVTY5LTR1QWtuVzNPRU41SmpmYTBaQWYtZ0pFSGc?oc=5",
+          "time": "2026-12-25 16:04",
+          "source": "中金在线",
+          "publisher": "中金在线",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "4连板，002101一字涨停，超40万手封单 - 凤凰网财经",
+          "summary": "4连板，002101一字涨停，超40万手封单 凤凰网财经",
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBselRORWYtTEVYLTVxWV9Bb2QtY3dJYkttTmVxclRCQjluN3F5b2RNWUdJV0pPbWRNNWdQY1BkNklaTjFVdWoySXRObENWSTJQ?oc=5",
           "time": "2026-12-25 10:22",
-          "source": "凤凰网",
-          "publisher": "凤凰网",
+          "source": "凤凰网财经",
+          "publisher": "凤凰网财经",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "1分钟涨停！002101实现“3连板” - 搜狐网",
+          "summary": "1分钟涨停！002101实现“3连板” 搜狐网",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNeTNpNnI1dXozYTdoeWNscmZoSXpFaWpnRFdFNUFBUTdaQmNpc1QxWUMwdnpVdjVRT1d4WWR6M0t2SzRIMkY0Vy1IeW1zX1M4OE9WTEZEQ0xwTW5IbFFBZ1JwTTVNaWNQTnJIcUlUR2NPWWxiYjV4eVV6dlZJN2ZpdTJsODdPSUQ3?oc=5",
+          "time": "2026-12-24 13:27",
+          "source": "搜狐网",
+          "publisher": "搜狐网",
           "channel": "Google News",
           "language": "zh-CN"
         }
@@ -1623,22 +1489,22 @@
       ],
       "items": [
         {
-          "title": "恒宝股份涨停，机构龙虎榜净卖出3689.43万元 - 证券之星",
-          "summary": "恒宝股份涨停，机构龙虎榜净卖出3689.43万元 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LdUNwQ3BuUlJPd2RCTWdYclY5Nlgzdm5RakRva0xUV1AxZGx5cmtuWWpZcEIzSy1XQThzblBWRTZMN1FEbFh3T0dVYTc4ckd6ZXZ3ZGtyR3dTY19kWks3Sg?oc=5",
-          "time": "2026-12-25 16:58",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "恒宝股份涨停走出3连板 - 东方财富",
           "summary": "恒宝股份涨停走出3连板 东方财富",
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBTcUpQbnR5TlBmcU85b0ZieXV4YU9RVE9tckxLLUpwc1dMbUxCY2FDQWpiTFpDbE96aWF3U0ZIQnVLalBVbXNrc1JiNVhPZklmdG9OUmYxWGpXbEh1MGdENA?oc=5",
           "time": "2026-12-25 13:19",
           "source": "东方财富",
           "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "恒宝股份涨停，机构龙虎榜净卖出3689.43万元 - 证券之星",
+          "summary": "恒宝股份涨停，机构龙虎榜净卖出3689.43万元 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LdUNwQ3BuUlJPd2RCTWdYclY5Nlgzdm5RakRva0xUV1AxZGx5cmtuWWpZcEIzSy1XQThzblBWRTZMN1FEbFh3T0dVYTc4ckd6ZXZ3ZGtyR3dTY19kWks3Sg?oc=5",
+          "time": "2026-12-25 16:58",
+          "source": "证券之星",
+          "publisher": "证券之星",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1842,6 +1708,36 @@
   ],
   "global_headlines": [
     {
+      "title": "济滨高铁开通运营 山东高铁运营里程超3500公里",
+      "summary": "据山东省交通运输厅消息，12月26日上午，济滨高铁正式开通运营，山东省高铁运营里程突破3500公里。济滨高铁是连接济南与滨州的高铁通道，正线全长145.3公里，途经济南、滨州2市7个县区，设济南东、遥墙机场、济阳、商河、惠民、滨州6座车站。济滨高铁的开通运营，结束了滨州市主城区不通高铁的历史。",
+      "url": "https://news.10jqka.com.cn/20261226/c683303617.shtml",
+      "time": "2026-12-26 15:11",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
+    {
+      "title": "2026贺岁档总票房破16亿",
+      "summary": "据灯塔专业版，截至12月26日，2026年贺岁档（11月27日—12月31日）档期总票房（含预售）突破16亿，《复仇者联盟5》《王俊凯“当·潮汐漫溢”演唱会》《悲惨世界》暂列档期票房前三。",
+      "url": "https://news.10jqka.com.cn/20261226/c683303576.shtml",
+      "time": "2026-12-26 14:58",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
+    {
+      "title": "韩国出版文化协会：近1/4受访的韩国出版社收到疑似AI训练“焚书”大单",
+      "summary": "大量购买实体图书，将书页切割下来逐一扫描，用于人工智能（AI）模型训练，随后将原书销毁——美国AI公司Anthropic的这一做法正持续引发争议。据韩联社报道，受Anthropic“巴拿马计划”的影响，韩国出版文化协会近日针对AI企业大规模采购韩国图书的情况展开调查，发现近1/4的受访出版社曾收到疑似用于AI训练的大宗图书订单。（环球时报）",
+      "url": "https://news.10jqka.com.cn/20261226/c683303556.shtml",
+      "time": "2026-12-26 14:51",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
+    {
       "title": "大唐发电：潮州三期项目全容量投产",
       "summary": "据大唐发电消息，12月25日，潮州发电公司三期2×100万千瓦扩建工程项目6号机组顺利通过168小时满负荷试运行，正式移交生产并投入商业运营。继11月28日5号机组投运后，该项目实现“年内双投”，标志着三期项目全容量投产。至此，该公司在役总装机容量达到526万千瓦，成为中国大唐在南方区域装机规模最大的火力发电企业。（人民财讯）",
       "url": "https://news.10jqka.com.cn/20261226/c683303519.shtml",
@@ -1956,36 +1852,6 @@
       "summary": "据同花顺iFinD数据，今日国内黄金饰品价格对比显示，黄金珠宝品牌公布的境内足金首饰价格较昨日多数持稳，最高报1098元/克。",
       "url": "https://news.10jqka.com.cn/20261226/c683303148.shtml",
       "time": "2026-12-26 12:20",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "印度东北部一煤矿爆炸 至少5人死亡",
-      "summary": "据印度方面25日消息，该国东北部梅加拉亚邦一处煤矿24日发生爆炸，造成至少5人死亡，另有多人被困。当地官员和警方说，涉事煤矿位于东杰因蒂亚丘陵地区，为非法经营的所谓“鼠洞矿”。有关方面已展开搜寻和救援工作，并正设法确认被困人员的具体数量。（央视新闻）",
-      "url": "https://news.10jqka.com.cn/20261226/c683303147.shtml",
-      "time": "2026-12-26 12:20",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "蚂蚁发布并开源Ling-3.3-flash模型，同步适配平头哥芯片",
-      "summary": "蚂蚁百灵今日发布并开源新一代Flash模型Ling-3.3-flash。该模型延续上一代560B总参数、25B激活参数的规模，支持1M Token上下文。定价方面，Ling-3.3-flash每百万Token输入2.2元、输出8.8元，缓存命中0.22元。记者获悉，Ling-3.3-flash已完成对平头哥真武系列AI芯片的适配。目前，真武AI芯片已在蚂蚁阿福、灵光等核心C端产品中实现规模化部署，在高并发的真实生产环境中支撑用户请求。（",
-      "url": "https://news.10jqka.com.cn/20261226/c683303073.shtml",
-      "time": "2026-12-26 12:10",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "寒潮大风双预警 浙江99条水上客运航线停航",
-      "summary": "中央气象台今天（26日）继续发布寒潮蓝色预警、大风蓝色预警。根据中国气象局与交通运输部联合发布的全国主要公路气象预报，从昨天20时至今天20时，新疆、西藏、山东等地有雪。受大到暴雪影响的主要路段有：荣乌高速山东威海境内路段；219国道新疆提热艾力—赛图拉段；309国道山东荣成境内路段；314国道新疆达布达尔—红其拉甫口岸段。此外，受强冷空气影响，浙江沿海出现大风降温天气。截至今天11时，浙江99条水上客运航线停航，沿海水工项目全部停工。",
-      "url": "https://news.10jqka.com.cn/20261226/c683303061.shtml",
-      "time": "2026-12-26 12:09",
       "source": "同花顺新闻",
       "publisher": "同花顺",
       "channel": "同花顺公开新闻",

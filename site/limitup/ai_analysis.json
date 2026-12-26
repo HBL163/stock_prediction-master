@@ -1,9 +1,9 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T14:42:42+08:00",
-    "status": "skipped",
-    "error": "未配置 LLM_API_KEY，已跳过 LLM 分析",
+    "generated_at": "2026-12-26T15:17:21+08:00",
+    "status": "error",
+    "error": "LLM 返回内容无法解析为 JSON",
     "model": "deepseek-chat",
     "endpoint": "https://api.deepseek.com/v1/chat/completions",
     "news_count": 30,
