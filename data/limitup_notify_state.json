@@ -1,7 +1,7 @@
 {
   "last_trade_date": "2026-12-25",
-  "status": "skipped",
-  "detail": "未配置 WECHAT_WEBHOOK_URL / PUSHPLUS_TOKEN / SERVERCHAN_SENDKEY，跳过微信推送",
+  "status": "error",
+  "detail": "code=905 msg=账户未进行实名认证",
   "channel": null,
-  "attempted_at": "2026-12-26T07:59:55+00:00"
+  "attempted_at": "2026-12-26T08:01:59+00:00"
 }

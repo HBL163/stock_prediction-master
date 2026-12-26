@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T15:59:54+08:00",
+    "generated_at": "2026-12-26T16:01:57+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
@@ -16,7 +16,15 @@
       "同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）"
     ],
     "source_errors": [
-      "问财新闻搜索失败（AI安全）: IwencaiQuotaError: news-search 问财当日调用额度已用完"
+      "Google News HTTP 429（en）",
+      "Google News HTTP 429（en）",
+      "Google News HTTP 429（zh-CN）",
+      "Google News HTTP 429（zh-CN）",
+      "Google News HTTP 429（en）",
+      "Google News HTTP 429（en）",
+      "问财新闻搜索失败（AI安全）: IwencaiQuotaError: news-search 问财当日调用额度已用完",
+      "Google News HTTP 429（zh-CN）",
+      "Google News HTTP 429（zh-CN）"
     ],
     "note": "同花顺提供初始涨停名单与原因标签；原因核实通过 Google News / 同花顺公开新闻 / 新浪财经多源检索，仅表示是否存在公开信息提及，不代表已证实因果关系，不构成投资建议。"
   },
@@ -305,26 +313,6 @@
         "publisher": "纽约时报政治",
         "channel": "Google News",
         "language": "en"
-      },
-      {
-        "title": "Three Ways the New Democratic Congress Could Constrain Trump on Foreign Policy - Carnegie Endowment for International Peace",
-        "summary": "Three Ways the New Democratic Congress Could Constrain Trump on Foreign Policy Carnegie Endowment for International Peace",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbEVwdWVrN3Y4OGpGbXhBYS1yZ2tMYXQyUlFUNzZkckdIcGQtaUlZV0R0dXZ4SkhmOGdnckZXYV9ubTdIUG11bjVlMnZVZ3p6VGQ2TDFzS1o5SGlFRlBPNFFJa0FTT0xRNmdUM1BkUTRmbS02UDBfSWxKQm5BNU8yQk5mNTc5TnVaMFFJQmdsZnFwdExNWHZocHlMTXY?oc=5",
-        "time": "2026-11-04 16:00",
-        "source": "Carnegie Endowment for International Peace",
-        "publisher": "Carnegie Endowment for International Peace",
-        "channel": "Google News 主题(美国政治)",
-        "language": "en"
-      },
-      {
-        "title": "Seven Solutions to Rein In Abuses of Executive Power - Brennan Center for Justice",
-        "summary": "Seven Solutions to Rein In Abuses of Executive Power Brennan Center for Justice",
-        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNX2JPbXhZMFV5VE15VUNhenUzZUcwYUMzNENpdXM5YUlMczhGdEpTZVRsZzQ2c0dXai1obUNWa0tqa0RhOUFtU0xIX1hUOXhhTlZFRWMwczFwUXJkOXdHa0VQeUJJZ244emVWWW5GZHpUVnFTR0ZQLXd3V2VrRUNpaUtOMHNTN1NaQnNrRWxFQ0VrbDRhZXRSVkw5Zkk3UlJF?oc=5",
-        "time": "2026-10-22 15:00",
-        "source": "Brennan Center for Justice",
-        "publisher": "Brennan Center for Justice",
-        "channel": "Google News 主题(美国政治)",
-        "language": "en"
       }
     ],
     "china": [
@@ -409,23 +397,23 @@
         "language": "zh-CN"
       },
       {
-        "title": "焦点访谈｜政策“组合拳”精准发力 中国经济交出亮眼“成绩单” - 央视网",
-        "summary": "焦点访谈｜政策“组合拳”精准发力 中国经济交出亮眼“成绩单” 央视网",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBNYnFVeW8zcEZEZ0l3dFhSMWJvd0duTVJSZ1dURmNhX3A1NXNyQVM3SjBhNkhwY0NpUnpSRjd4RDVXckhwSkFUNFVoX1B1am1sYUE2VkRpNGJCcDgxOGR2b2JCVWl4eEs3M2pLRjh4OU1McENWeVVZZA?oc=5",
-        "time": "2026-12-09 16:00",
-        "source": "央视网",
-        "publisher": "央视网",
-        "channel": "Google News 主题(中国要闻)",
+        "title": "报告：中国自动驾驶处于由制度与立法赋能向运营赋能过渡关键阶段",
+        "summary": "近日发布的《2026车路云一体化暨自动驾驶创新发展指数报告》称，当前，中国自动驾驶产业总体处于由制度与立法赋能向运营赋能过渡的关键阶段。面向未来，报告提出自动驾驶商业化发展的五大趋势：一是载物场景将继续引领城市商用扩张；二是扩张单元将由车辆投放转向运营网络；三是运营绩效将成为准入管理、路权调整和资源配置的重要依据；四是总量管控将由静态额度转向绩效约束下的动态扩容；五是运营主体和专业服务网络将重塑产业组织。 该报告认为，下一阶段，中国自动",
+        "url": "https://news.10jqka.com.cn/20261226/c683303747.shtml",
+        "time": "2026-12-26 15:54",
+        "source": "同花顺新闻",
+        "publisher": "同花顺",
+        "channel": "同花顺公开新闻",
         "language": "zh-CN"
       },
       {
-        "title": "国际锐评丨中国经济“任务书”为世界提供了“机遇清单” - 中国网新闻中心",
-        "summary": "国际锐评丨中国经济“任务书”为世界提供了“机遇清单” 中国网新闻中心",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1VWnZGODlXeUlVbXFkc0NySGg1eloxVE1ZQTUyOFJmUXBycGRueTM5Z1pHSldFNkZFcDVfcDRqR215M0hkR0dieXBLMWFOREhaN0RPeGhrNE1MdTkySlRHSFFRa2pBaXBIaGxj?oc=5",
-        "time": "2026-12-12 16:00",
-        "source": "中国网新闻中心",
-        "publisher": "中国网新闻中心",
-        "channel": "Google News 主题(中国要闻)",
+        "title": "我国日均词元调用量超1200万亿",
+        "summary": "据国家数据局消息，截至2026年11月底，我国日均词元调用量已超过1200万亿。这一数据从2024年初的1000亿增至今年6月的500万亿，近半年时间又增长了一倍多。",
+        "url": "https://news.10jqka.com.cn/20261226/c683303707.shtml",
+        "time": "2026-12-26 15:39",
+        "source": "同花顺新闻",
+        "publisher": "同花顺",
+        "channel": "同花顺公开新闻",
         "language": "zh-CN"
       }
     ],
@@ -1964,16 +1952,6 @@
           "language": "en"
         },
         {
-          "title": "China Is Teaching Its Robot Workers to Make Copies of Themselves - Business Insider",
-          "summary": "China Is Teaching Its Robot Workers to Make Copies of Themselves Business Insider",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcGsyNU12ZG5lXzIyeUVRREJUbkNsdjJ0dzdpUGwtVVFnTXZLeDNVcElTbEJsLW81UFdRVW9kQkZlNmN3VnZQV1FEdFlkVFdIVkE3cC02dm42ck1LV08wWVZFV012dTQwSS1ycmpScHZxUHRiNVhrZ1VNcTVSbjE5bGt1RkxaT2w2dFZ1MjE1c3VDVDZwWmRUY0t1aG8yZXAtRXN0cGQ1LWVLY28?oc=5",
-          "time": "2026-12-22 15:29",
-          "source": "Business Insider",
-          "publisher": "Business Insider",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
           "title": "China’s humanoid robot makers pivot from entertainment to manufacturing - South China Morning Post",
           "summary": "China’s humanoid robot makers pivot from entertainment to manufacturing South China Morning Post",
           "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNkF2WWV6Sm1JY0FkY3RtcXZPS3FsZ3dwX2xMd3FDb2didUdHZjdZWnFGb21wcFRsaElHV0JrRTBWbFRic1FQM25weVpCcUdzWWxRNGFGd21aZ1hPb2NGLVlfYXBvc0M0Rmo5dmFZclJEVW9mbnBsUTctZXVRNHdhQjZxYlhFZjc5OFFpdFlCXzVmZmNTaWdsb1doa3dDbTM2ZUxPM3gtZWxYdy1oOF9yQzh3WXhvaDF6NGdVeHFnYzdibEYtXzBidUcwcVM1ZlFLWHZxT9IB1AFBVV95cUxQTllCOW05V0dtVTdtSW5idkdLX3Jsd2wxLXd4U3dKQzdPbVFuOUtab0NOd25",
@@ -1990,6 +1968,16 @@
           "time": "2026-12-23 09:00",
           "source": "South China Morning Post",
           "publisher": "South China Morning Post",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
+          "title": "China Is Teaching Its Robot Workers to Make Copies of Themselves - Business Insider",
+          "summary": "China Is Teaching Its Robot Workers to Make Copies of Themselves Business Insider",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcGsyNU12ZG5lXzIyeUVRREJUbkNsdjJ0dzdpUGwtVVFnTXZLeDNVcElTbEJsLW81UFdRVW9kQkZlNmN3VnZQV1FEdFlkVFdIVkE3cC02dm42ck1LV08wWVZFV012dTQwSS1ycmpScHZxUHRiNVhrZ1VNcTVSbjE5bGt1RkxaT2w2dFZ1MjE1c3VDVDZwWmRUY0t1aG8yZXAtRXN0cGQ1LWVLY28?oc=5",
+          "time": "2026-12-22 15:29",
+          "source": "Business Insider",
+          "publisher": "Business Insider",
           "channel": "Google News",
           "language": "en"
         },
@@ -2033,83 +2021,19 @@
         "en": "solid-state battery China"
       },
       "status": "有公开信息提及",
-      "item_count": 12,
+      "item_count": 6,
       "sources": [
         "CarBuzz",
         "CarNewsChina.com",
         "GlobalChinaEV",
         "InsideEVs",
         "Interesting Engineering",
-        "South China Morning Post",
-        "东方财富",
-        "中国基金报",
-        "搜狐网",
-        "证券之星"
+        "South China Morning Post"
       ],
       "channels": [
         "Google News"
       ],
       "items": [
-        {
-          "title": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 - 东方财富",
-          "summary": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9GTm4xQkdZTklKbDREZV85OEdhY3JoNC1ybXoyNVRLRElSOENFd1p0UDVCOWJnUmdNWTRoVjB0RDdRLU9kOTZRWnpBdUQ3bW0tazhsQjZPLWM2Z1pHN0NtTEU5THN5dw?oc=5",
-          "time": "2026-12-26 00:18",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "固态电池概念股拉升，科恒股份20cm涨停 - 中国基金报",
-          "summary": "固态电池概念股拉升，科恒股份20cm涨停 中国基金报",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE92LUJyaXc3VlJMMkh1ZmRWUGdPMzBsMHU0WlcxNXFWWVVhemtaODB5WjNPMGxZS090V2J4VjlZX0ctUlBzZTh5RWhRZ2RYZUV2RVA2SGJZdHdFOUdGZ3J4VEloVzlPLUJDMHE2dXZjYTFoNng4aXpPMHBR?oc=5",
-          "time": "2026-12-25 11:23",
-          "source": "中国基金报",
-          "publisher": "中国基金报",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "固态电池概念局部活跃 龙蟠科技涨停 - 证券之星",
-          "summary": "固态电池概念局部活跃 龙蟠科技涨停 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE13OEtkV29JZzA2ckRaUE1oQnBpUUFtcHE1c0lrbm9vV1lZYmZ5azh6NDEtR2I4cjFydUFibXpjZ3FEamxSUWk5WVlIR2dUUlNvc0s3Tlo0c2JQalJIZ2VZVA?oc=5",
-          "time": "2026-12-25 10:22",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "固态电池概念股，20CM涨停 - 搜狐网",
-          "summary": "固态电池概念股，20CM涨停 搜狐网",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNeWtESkNfckFmcU5GcUpaUmJXaXVuQktqMWk0VzgwbERwQkdnTkY1Z3dSMTJBbDExMEpKYjBaNVRieXRPSjJtVGR2dWRSQzh1eF91TGRyQnN5VXItclVJQWVjbXVlOE9nYXJOY1hkSHlfZHRNcDYtSlZpYWZzV2lONjZ5bmtJZXNsNjM2Ug?oc=5",
-          "time": "2026-12-25 12:18",
-          "source": "搜狐网",
-          "publisher": "搜狐网",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "固态电池概念震荡拉升 龙蟠科技逼近涨停 - 东方财富",
-          "summary": "固态电池概念震荡拉升 龙蟠科技逼近涨停 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBRQVBVeHAxY3JqTl9ZTmN6a1RpZzhlN00ycTFqV2ctejF0R0ZZVmU5UTFESzZJSk85QXpmQlJNY05ERV9ieUFGaEpwTUgyaHZ2YXRKckI1cHNNQmVrOGp6cTZUQlhzdw?oc=5",
-          "time": "2026-12-25 12:55",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "12月24日科森科技涨停：固态电池，消费电子概念，元宇宙概念概念热股_个股掘金 - 证券之星",
-          "summary": "12月24日科森科技涨停：固态电池，消费电子概念，元宇宙概念概念热股_个股掘金 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBGSFRhdWFzVzVRcjhaVmh3Q1BOa28wVmZEblBDcER3amZ4VVNvS2xCbHJwMGYtaEh1NDJCSjFBSDg5Y25VYzhMWl9vcmNJU0ZYLTZJNU9JS2Zkb011QnN4SW53?oc=5",
-          "time": "2026-12-24 16:42",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
         {
           "title": "China Wants Mass-Produced Solid-State Batteries By 2030. CATL Knows That's Hard - InsideEVs",
           "summary": "China Wants Mass-Produced Solid-State Batteries By 2030. CATL Knows That's Hard InsideEVs",
@@ -2289,7 +2213,8 @@
         "中金在线",
         "凤凰网财经",
         "搜狐网",
-        "新浪财经"
+        "新浪财经",
+        "证券之星"
       ],
       "channels": [
         "Google News",
@@ -2307,12 +2232,12 @@
           "language": "zh-CN"
         },
         {
-          "title": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 - 东方财富",
-          "summary": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBscms3TlRScWlRTks4VnF3WUN0SmZ4dmEtOFZhMFc0OHZjYTBkWTlqNW9sbVBOWlptTkZ3V3o5anl5c2haUzgyWlY5OXFrcDh0aTdZLWRCTjhHNmN0Nk1PTg?oc=5",
-          "time": "2026-12-25 18:30",
-          "source": "东方财富",
-          "publisher": "东方财富",
+          "title": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 - 证券之星",
+          "summary": "广东鸿图四连涨停！这一板块，逾140亿元资金流入 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1RbFJVYUlla1pOU2N3VVFsT2EtMmFTSHRCTjRuMEFEbjJ1a3RlTmM1MlUyTGlJd1lwd1NPYi1JTTBxQWhxdHdURkh0OXRRWS1WcEV4UlIzanhfMkJud09DRw?oc=5",
+          "time": "2026-12-25 18:47",
+          "source": "证券之星",
+          "publisher": "证券之星",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -2529,78 +2454,11 @@
       "code": "000985",
       "name": "大庆华科",
       "query": "大庆华科 涨停 原因",
-      "status": "有公开信息提及",
-      "item_count": 6,
-      "sources": [
-        "www.9fzt.com",
-        "东方财富",
-        "证券之星"
-      ],
-      "channels": [
-        "Google News"
-      ],
-      "items": [
-        {
-          "title": "12月25日大庆华科涨停_个股掘金 - 证券之星",
-          "summary": "12月25日大庆华科涨停_个股掘金 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE02YVYyT0VyTm9PYUEzUmNiekpSVzY3QXdHNnUwcGczNXZZdkFvbWZlSnJHbzJRWjhONE5OU01PeVV3dDg2US1CNk84ajZEOVh2dWJhZXhlMXM2QzE5XzlVMFpR?oc=5",
-          "time": "2026-12-25 16:45",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "大庆华科录得4天3板 - 东方财富",
-          "summary": "大庆华科录得4天3板 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9wVGY4WnpHaGlObDVMME5XTUtIeVU3R3RjZUVtV21UNDBiQzdCTllDYU1RcC1pTFA4aVpyMDNqMU5Hbzl3a0JtSFFnSHZGMlhsWE55TlQxVWNyYm10MlJEQnVnQ2lvUQ?oc=5",
-          "time": "2026-12-25 10:07",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "12月24日大庆华科涨停_个股掘金 - 证券之星",
-          "summary": "12月24日大庆华科涨停_个股掘金 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9IdWpmUXpHSDlwVnpWc19XRG1mbEpOUHp3M3lhNEFzeldnWVE5ZGl3SmNINlF2alVWVnQ2TFhhQUtXRVJpYWpkNzFTak1lSE5CMUVPQlRXUkRhNzJ3UzZHTFhR?oc=5",
-          "time": "2026-12-24 16:41",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "12月22日大庆华科涨停_个股掘金 - 证券之星",
-          "summary": "12月22日大庆华科涨停_个股掘金 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9kdWJYYXpWYzl0cXBIV3NhRUk4R0s0YTFudlNrQXJ2dkNUekFEMW1XSkpsc0tFY2lhQmwwd2Zfd3NCUUVyS05KYmRCUElEN2FPNmx5VTNuT1V5Sl9GV0QyYnVn?oc=5",
-          "time": "2026-12-22 16:38",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "大庆华科录得4天3板 - 证券之星",
-          "summary": "大庆华科录得4天3板 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9LOGtVckJ0ajQxSm42emNPX200SXVXWHRTRHhKbHA0WVo0aHoyREJ0THB5ZnhDS2R1ZWxmMDhxSnBJYlktV3h0RkhwZmpPd2VCZ1V5dkZSTlQ4aEQ4M0Ffeg?oc=5",
-          "time": "2026-12-25 09:49",
-          "source": "证券之星",
-          "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "11月2日，大庆华科上涨0.90%，解码当前机构状态 - www.9fzt.com",
-          "summary": "11月2日，大庆华科上涨0.90%，解码当前机构状态 www.9fzt.com",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVy1qOHByNjVZSGl4cnhCRjRkQTFrVnMxV1REWm5OemZnQmJCRERKX1RPeVlJXzNhREJlMEtMQVBscXdNRGVOLU9RQV9YLVRhdG50M2JvRkR1MkxydXFxX0ZlOGdrMFY3S0dEamdFVUtDOENNX3lwS1JsYkNTbVNLY3pTMA?oc=5",
-          "time": "2026-12-22 04:13",
-          "source": "www.9fzt.com",
-          "publisher": "www.9fzt.com",
-          "channel": "Google News",
-          "language": "zh-CN"
-        }
-      ]
+      "status": "仅同花顺标签（未检索到公开信息）",
+      "item_count": 0,
+      "sources": [],
+      "channels": [],
+      "items": []
     }
   ],
   "global_headlines": [
