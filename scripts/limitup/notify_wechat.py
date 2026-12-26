@@ -3,8 +3,10 @@
 """把每日涨停复盘摘要推送到微信 / 企业微信。
 
 支持的推送通道（按环境变量自动选择，配置任意一个即可）：
+- 微信公众号测试号模板消息（自己申请，直接推到个人微信，无需第三方）：
+  WECHAT_MP_APPID + WECHAT_MP_SECRET + WECHAT_MP_OPENID + WECHAT_MP_TEMPLATE_ID
 - 企业微信群机器人 Webhook：WECHAT_WEBHOOK_URL（或 WECOM_WEBHOOK_URL）
-- PushPlus（个人微信，扫码关注公众号后获取 token）：PUSHPLUS_TOKEN
+- PushPlus（个人微信，扫码关注公众号后获取 token）：PUSHPLUS_TOKEN（或 HBL）
 - Server酱（个人微信，SENDKEY）：SERVERCHAN_SENDKEY
 
 未配置任何通道时只打印摘要并正常退出（不阻断工作流）。
@@ -127,6 +129,70 @@ def build_message(
     return _truncate_bytes("\n".join(lines), MAX_MESSAGE_BYTES)
 
 
+def build_mp_summary(report: dict[str, Any], related: dict[str, Any], ai: dict[str, Any]) -> str:
+    """微信公众号模板消息的精简摘要（字段长度受限，完整内容走页面链接）。"""
+    report = report or {}
+    stats = report.get("stats") or {}
+    related = related or {}
+    parts = []
+    if stats.get("total") is not None:
+        parts.append(
+            f"涨停{stats.get('total')}只(首板{stats.get('first_board', 0)}/连板{stats.get('multi_board', 0)})，最高{stats.get('max_board', 0)}板"
+        )
+    themes = (report.get("themes") or [])[:3]
+    if themes:
+        parts.append("主线：" + "、".join(f"{t['keyword']}{t['count']}只" for t in themes))
+    boards = (related.get("boards") or [])[:3]
+    if boards:
+        parts.append("强相关板块：" + "、".join(b["name"] for b in boards))
+    cands = (related.get("candidates") or [])[:3]
+    if cands:
+        parts.append("观察池：" + "、".join(
+            f"{c['name']}({c.get('change_pct'):.2f}%)" if c.get("change_pct") is not None else c["name"] for c in cands
+        ))
+    text = "；".join(parts) or "涨停复盘已更新"
+    return text[:170]
+
+
+def build_mp_payload(touser: str, template_id: str, url: str, date: str, title: str, content: str, remark: str) -> dict[str, Any]:
+    return {
+        "touser": touser,
+        "template_id": template_id,
+        "url": url,
+        "data": {
+            "date": {"value": str(date or "")[:40]},
+            "title": {"value": str(title or "")[:60]},
+            "content": {"value": str(content or "")[:180]},
+            "remark": {"value": str(remark or "")[:120]},
+        },
+    }
+
+
+def send_wechat_mp(appid: str, secret: str, openid: str, template_id: str, mp_fields: dict[str, Any], timeout: float = 15) -> tuple[bool, str]:
+    """微信公众号测试号模板消息：直接调用微信官方 API 推送到个人微信。"""
+    token_resp = requests.get(
+        "https://api.weixin.qq.com/cgi-bin/token",
+        params={"grant_type": "client_credential", "appid": appid, "secret": secret},
+        timeout=timeout,
+    )
+    token_data = token_resp.json() if token_resp.content else {}
+    access_token = token_data.get("access_token")
+    if not access_token:
+        return False, f"获取 access_token 失败: errcode={token_data.get('errcode')} errmsg={token_data.get('errmsg')}"
+    payload = build_mp_payload(
+        openid, template_id, mp_fields.get("url") or PAGE_URL, mp_fields.get("date") or "",
+        mp_fields.get("title") or "涨停复盘", mp_fields.get("content") or "", mp_fields.get("remark") or "",
+    )
+    resp = requests.post(
+        "https://api.weixin.qq.com/cgi-bin/message/template/send",
+        params={"access_token": access_token}, json=payload, timeout=timeout,
+    )
+    data = resp.json() if resp.content else {}
+    if data.get("errcode") == 0:
+        return True, "微信公众号测试号模板消息"
+    return False, f"微信公众号模板消息失败: errcode={data.get('errcode')} errmsg={data.get('errmsg')}"
+
+
 def build_wecom_payload(message: str) -> dict[str, Any]:
     return {"msgtype": "markdown", "markdown": {"content": message}}
 
@@ -177,7 +243,7 @@ def send_serverchan(sendkey: str, title: str, message: str, timeout: float = 15)
     return True, "Server酱"
 
 
-def notify(message: str, env: dict[str, str] | None = None) -> tuple[str, bool, str]:
+def notify(message: str, env: dict[str, str] | None = None, mp_fields: dict[str, Any] | None = None) -> tuple[str, bool, str]:
     """按环境变量选择通道推送；返回 (状态, 是否成功, 说明)。"""
     env = env if env is not None else os.environ
     title = "每日涨停复盘"
@@ -188,6 +254,12 @@ def notify(message: str, env: dict[str, str] | None = None) -> tuple[str, bool, 
     webhook = (env.get("WECHAT_WEBHOOK_URL") or env.get("WECOM_WEBHOOK_URL") or "").strip()
     if webhook:
         attempts.append(("wecom", lambda: send_wecom(webhook, message)))
+    mp_appid = (env.get("WECHAT_MP_APPID") or "").strip()
+    mp_secret = (env.get("WECHAT_MP_SECRET") or "").strip()
+    mp_openid = (env.get("WECHAT_MP_OPENID") or "").strip()
+    mp_template = (env.get("WECHAT_MP_TEMPLATE_ID") or "").strip()
+    if mp_appid and mp_secret and mp_openid and mp_template and mp_fields:
+        attempts.append(("wechat_mp", lambda: send_wechat_mp(mp_appid, mp_secret, mp_openid, mp_template, mp_fields)))
     token = (env.get("PUSHPLUS_TOKEN") or env.get("HBL") or "").strip()
     if token:
         attempts.append(("pushplus", lambda: send_pushplus(token, title, message)))
@@ -195,7 +267,7 @@ def notify(message: str, env: dict[str, str] | None = None) -> tuple[str, bool, 
     if sendkey:
         attempts.append(("serverchan", lambda: send_serverchan(sendkey, title, message)))
     if not attempts:
-        return "skipped", False, "未配置 WECHAT_WEBHOOK_URL / PUSHPLUS_TOKEN / SERVERCHAN_SENDKEY，跳过微信推送"
+        return "skipped", False, "未配置微信推送通道（WECHAT_MP_* 测试号 / WECHAT_WEBHOOK_URL / PUSHPLUS_TOKEN / SERVERCHAN_SENDKEY），跳过推送"
     errors = []
     for _name, func in attempts:
         try:
@@ -238,7 +310,14 @@ def main() -> None:
     if should_skip_send(state, trade_date, force=args.force):
         print(f"[微信推送] {trade_date} 已推送过，今日不再重复推送（--force 可强制）")
         return
-    status, ok, detail = notify(message)
+    mp_fields = {
+        "date": trade_date,
+        "title": "涨停复盘",
+        "content": build_mp_summary(report, related, ai),
+        "remark": "完整内容见页面；仅供研究，不构成投资建议",
+        "url": args.page_url,
+    }
+    status, ok, detail = notify(message, mp_fields=mp_fields)
     print(f"[微信推送] 状态={status}：{detail}")
     # 无论成功/跳过/失败都记录状态（不含任何密钥），便于在仓库中排查推送问题
     save_payload = {

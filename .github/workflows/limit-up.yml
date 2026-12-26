@@ -91,6 +91,10 @@ jobs:
       - name: 推送每日复盘摘要到微信（每交易日只推一次，未配置通道时自动跳过）
         continue-on-error: true
         env:
+          WECHAT_MP_APPID: ${{ secrets.WECHAT_MP_APPID }}
+          WECHAT_MP_SECRET: ${{ secrets.WECHAT_MP_SECRET }}
+          WECHAT_MP_OPENID: ${{ secrets.WECHAT_MP_OPENID }}
+          WECHAT_MP_TEMPLATE_ID: ${{ secrets.WECHAT_MP_TEMPLATE_ID }}
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN || secrets.HBL }}
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
