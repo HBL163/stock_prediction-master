@@ -2,6 +2,19 @@
 
 遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本（SemVer）。
 
+## [Unreleased] - 2026-12-26
+### Added
+- 新增「上一交易日涨停复盘」：`scripts/limitup/` 采集同花顺涨停池（`limit_up.py` 解析/汇总，`collect_limit_up.py` 命令行），输出 `site/limitup/limitup.json`、`site/limitup/limitup.csv` 与 `data/limitup_history.json`（保留最近 60 个交易日）。
+- 新增涨停逻辑规则汇总：连板梯队、涨停原因/题材关键词统计、封板强度排名（封单额、封单/流通市值）、一字板/早盘封板/开板回封数量、与上一交易日涨停家数对比。
+- 新增涨停复盘页面 `dashboard/limitup/index.html`（发布到 `site/limitup/`），`site/index.html` 改为「行业估值监控 / 上一交易日涨停复盘」入口页，估值页面增加涨停复盘链接；`sector-valuation.yml` 增加涨停池采集、校验与发布步骤。
+- 新增 `docs/limit_up_review.md`、`tests/test_limitup.py`。
+
+### Removed
+- 删除所有预测相关内容，仓库仅保留 A 股全市场信息监控（估值与涨停复盘，均为信息收集与规则汇总）。
+- 移除旧版 PyTorch 深度学习预测代码（`src/`、`legacy_backup/`、训练/推理脚本、模型测试、相关文档与图片）、`install_files/`、`config/` 训练配置。
+- 移除在线 scikit-learn 预测流水线（`online_system.py`、`news_research.py`、`scripts/online_analyze.py`、`site/forecast.json`、`site/report.md`）、相关测试与文档，以及 `ci.yml`、`stock-analysis.yml`、`deploy-dashboard.yml` 工作流。
+- 重写 `README.md`、`ASSUMPTIONS.md`、`Makefile` 与 `requirements.txt`，仅保留估值监控与涨停复盘说明及依赖。
+
 ## [Unreleased] - 2026-12-20（全板块详情与每日大涨分析）
 ### Added
 - 全部同花顺行业/概念板块（465 个）统一生成与证券板块同结构的详情页：扣非净利润口径、毛利率/销售净利率、龙头股、成分股明细、官方估值分位、近10年指数日线、PE/PB 估值历史与估值通道。

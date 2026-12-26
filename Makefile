@@ -1,65 +1,57 @@
 PYTHON ?= python
 PIP ?= pip
 
-.PHONY: setup fmt lint test run build ci clean help
+.PHONY: setup test collect-universe collect-board-map collect-board-index collect-iwencai collect-valuation collect-hot collect-history collect-leaders collect-limitup clean help
 
 help:
 	@echo "Available commands:"
-	@echo "  setup          Install dependencies"
-	@echo "  test           Run all tests"
-	@echo "  test-quick     Run quick tests only"
-	@echo "  run-train      Start model training"
-	@echo "  run-getdata    Get stock data"
-	@echo "  run-preprocess Preprocess data"
-	@echo "  bert-train      Run BERT training"
-	@echo "  bert-prep       Run BERT data preprocess"
-	@echo "  bert-getdata    Download BERT datasets"
-	@echo "  clean          Clean generated files"
-	@echo "  ci             Run CI pipeline"
+	@echo "  setup               Install dependencies"
+	@echo "  test                Run unit tests"
+	@echo "  collect-universe    Collect THS board catalogue"
+	@echo "  collect-board-map   Collect THS board index code map"
+	@echo "  collect-board-index Collect THS board index daily history"
+	@echo "  collect-iwencai     Collect THS iwencai official valuation history"
+	@echo "  collect-valuation   Collect THS board valuation snapshot"
+	@echo "  collect-hot         Collect daily hot sectors analysis"
+	@echo "  collect-history     Collect recent THS board daily history"
+	@echo "  collect-leaders     Collect THS leader financial history"
+	@echo "  collect-limitup     Collect previous trading day limit-up pool"
+	@echo "  clean               Clean generated files"
 
 setup:
 	$(PIP) install -r requirements.txt
-	@echo "Setup completed. Recommend using conda environment: stock_prediction"
-
-fmt:
-	@echo "Code formatting (placeholder - add black/ruff if needed)"
-
-lint:
-	@echo "Code linting (placeholder - add ruff/mypy if needed)"
 
 test:
 	$(PYTHON) -m pytest -v
 
-test-quick:
-	$(PYTHON) -m pytest tests/test_import.py tests/test_config.py -v
+collect-universe:
+	$(PYTHON) scripts/valuation/collect_board_universe.py
 
-run-train:
-	$(PYTHON) scripts/predict.py --mode train --model transformer --epochs 5
+collect-board-map:
+	$(PYTHON) scripts/valuation/collect_board_code_map.py
 
-run-getdata:
-	$(PYTHON) scripts/getdata.py --api akshare --code ""
+collect-board-index:
+	$(PYTHON) scripts/valuation/collect_board_index_history.py
 
-run-preprocess:
-	$(PYTHON) scripts/data_preprocess.py --pklname train.pkl
+collect-iwencai:
+	$(PYTHON) scripts/valuation/collect_iwencai_valuations.py
 
-# BERT related helpers
-bert-train:
-	$(PYTHON) bert_train.py --batch_size 8 --nepoch 3
+collect-valuation:
+	$(PYTHON) scripts/valuation/collect_valuation.py
 
-bert-prep:
-	$(PYTHON) bert_data_preprocess.py
+collect-hot:
+	$(PYTHON) scripts/valuation/collect_hot_sectors.py
 
-bert-getdata:
-	$(PYTHON) get_bert_data.py
+collect-history:
+	$(PYTHON) scripts/valuation/collect_ths_board_history.py
 
-build:
-	@echo "No build step required for pure Python project"
+collect-leaders:
+	$(PYTHON) scripts/valuation/collect_leader_financial_history.py
+
+collect-limitup:
+	$(PYTHON) scripts/limitup/collect_limit_up.py
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 	find . -type f -name "*.pyc" -delete 2>/dev/null || true
-	find . -type f -name "*.pyo" -delete 2>/dev/null || true
-	find . -type d -name "*.egg-info" -exec rm -rf {} + 2>/dev/null || true
-
-ci: fmt lint test build
-	@echo "CI pipeline completed successfully"
+	find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true

@@ -1,9 +1,0 @@
-# Python 3.11 online research pipeline (does not install the legacy torch stack)
-akshare>=1.16,<2
-numpy>=1.26,<2
-pandas>=2.2,<3
-scikit-learn>=1.5,<2
-matplotlib>=3.8,<4
-py-mini-racer>=0.6
-beautifulsoup4>=4.12
-lxml>=5

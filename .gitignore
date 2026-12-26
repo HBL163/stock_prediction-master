@@ -1,7 +1,4 @@
-stock_daily/
-pkl_handle/
-models/
-output/
 __pycache__/
-*.pkl
+*.pyc
 *.log
+.pytest_cache/

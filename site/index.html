@@ -3,12 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=./valuation/">
-  <title>A股全行业估值监控</title>
-  <link rel="canonical" href="./valuation/">
-  <script>window.location.replace(new URL('./valuation/', window.location.href).href);</script>
+  <title>A股市场信息监控</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--line:#263852;--text:#edf3fb;--muted:#91a4bd;--cyan:#67c7e8}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 15% 0%,#142640 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,"Microsoft YaHei",sans-serif}
+    main{width:min(880px,92vw);padding:40px 0}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:700}h1{font-size:30px;margin:6px 0 8px}.sub{color:var(--muted);margin-bottom:26px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+    a.card{display:block;text-decoration:none;color:inherit;background:linear-gradient(145deg,rgba(22,36,58,.96),rgba(14,24,40,.96));border:1px solid var(--line);border-radius:15px;padding:20px;transition:border-color .15s}
+    a.card:hover{border-color:var(--cyan)}a.card h2{font-size:18px;margin:0 0 6px;color:var(--cyan)}a.card p{margin:0;color:var(--muted);font-size:13px}
+  </style>
 </head>
 <body>
-  <p>正在进入 <a href="./valuation/">A股全行业估值监控</a>…</p>
+<main>
+  <div class="eyebrow">A-SHARE INFORMATION MONITOR</div>
+  <h1>A股市场信息监控</h1>
+  <div class="sub">信息收集与规则汇总，不含预测，不构成投资建议。</div>
+  <div class="cards">
+    <a class="card" href="./valuation/">
+      <h2>行业估值监控 →</h2>
+      <p>同花顺行业/概念板块 PE、PB 中位数与历史分位、龙头股财务曲线、估值与盈利背离筛查。</p>
+    </a>
+    <a class="card" href="./limitup/">
+      <h2>上一交易日涨停复盘 →</h2>
+      <p>同花顺涨停池名单、涨停原因 / 题材统计、连板梯队与封单强度汇总。</p>
+    </a>
+  </div>
+</main>
 </body>
 </html>

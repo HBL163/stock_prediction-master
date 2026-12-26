@@ -6,9 +6,12 @@ on:
     paths:
       - ".github/workflows/sector-valuation.yml"
       - "scripts/valuation/**"
+      - "scripts/limitup/**"
       - "site/valuation/index.html"
+      - "site/limitup/index.html"
       - "site/index.html"
       - "dashboard/valuation/index.html"
+      - "dashboard/limitup/index.html"
   schedule:
     - cron: "30 8 * * *" # 北京时间每天 16:30 自动更新（收盘后）；非交易日自动沿用最近交易日数据
     - cron: "10 16 * * *" # 北京时间每天 00:10 自动更新（利用新一天问财额度补充官方分位与历史序列）
@@ -98,6 +101,9 @@ jobs:
         run: python -u scripts/valuation/collect_valuation.py
       - name: 生成每日大涨板块分析（原因线索 + 最相关5个标的）
         run: python -u scripts/valuation/collect_hot_sectors.py
+      - name: 采集上一交易日涨停池与涨停逻辑
+        continue-on-error: true # 同花顺接口失败时保留已有快照，页面会显示数据交易日
+        run: python -u scripts/limitup/collect_limit_up.py --output site/limitup --history data/limitup_history.json
       - name: 校验发布数据完整性（禁止发布空文件或错误结构）
         run: |
           python - <<'PY'
@@ -129,23 +135,33 @@ jobs:
           success = sum(1 for r in valuation["rows"] if r.get("collection_status") == "success")
           print("校验通过：", len(boards), "个板块目录；", len(valuation["rows"]), "条估值记录；成功", success,
                 "；详情", len(boards) - len(missing_detail), "；指数日线", len(index_files))
+          limitup_path = Path("site/limitup/limitup.json")
+          if not limitup_path.exists() or limitup_path.stat().st_size < 20:
+              raise SystemExit("涨停池数据文件缺失或异常过小：site/limitup/limitup.json")
+          limitup = json.loads(limitup_path.read_text(encoding="utf-8"))
+          if not isinstance(limitup.get("stocks"), list):
+              raise SystemExit("涨停池数据结构异常：stocks 不是列表")
+          if not (limitup.get("meta") or {}).get("trade_date"):
+              raise SystemExit("涨停池数据缺少 trade_date")
+          print("涨停池校验通过：", limitup["meta"]["trade_date"], len(limitup["stocks"]), "只")
           PY
-      - name: 安装最终估值监控前端
+      - name: 安装最终前端页面
         run: |
-          mkdir -p site/valuation
+          mkdir -p site/valuation site/limitup
           cp dashboard/valuation/index.html site/valuation/index.html
+          cp dashboard/limitup/index.html site/limitup/index.html
       - name: 保存每日历史快照与板块详情
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- data/ site/valuation/
+          git add -A -- data/ site/valuation/ site/limitup/
 
           if git diff --cached --quiet; then
-            echo "估值数据没有变化，无需提交。"
+            echo "估值/涨停数据没有变化，无需提交。"
             exit 0
           fi
 
-          git commit -m "data: update A-share all-sector THS valuation snapshot"
+          git commit -m "data: update A-share all-sector THS valuation and limit-up snapshot"
 
           # 采集期间用户或其他工作流可能更新了 master，导致生成文件冲突。
           # 本提交只包含自动生成的数据/页面文件；rebase 时优先保留本次新采集结果，

@@ -1,35 +1,5 @@
 # 假设与权衡
 
-- Python 版本保持在 3.10 及以上，可使用 `match-case`、类型联合等语法。
-- 默认在 `conda activate stock_prediction` 环境内运行，依赖统一由 `requirements.txt` 锁定。
-- 暂时保留 `init.py` 中的全局常量、队列与设备设定，后续重构再拆分为模块化配置。
-- `feature_engineering.py` 假设行情数据包含 `trade_date`（八位字符串）与 `ts_code` 字段，外生特征放在 `config/external/` 并需在 `config/config.yaml` 的 `features.external_sources` 白名单显式启用。
-- 默认窗口特征维度为 30（`INPUT_DIMENSION=30`），特征工程自动补齐或截断；新增模型需确保输入列数匹配。
-- 训练/对比绘图假定数据按日期倒序存储（最新样本在顶部），直接截取即可与模型输出对齐。
-- `Trainer` 假设批量数据结构为 `(inputs, targets)`，遇到 `None` 批次会跳过；训练曲线基于批次级损失。
-- `metrics.py` 假设 `y_true`、`y_pred` 为数值数组，可计算 RMSE/MAPE/VaR/CVaR 等指标；VaR/CVaR 默认分位点 5%。
-- 股票嵌入容量默认 4096，可通过 `SYMBOL_EMBED_MAX` 调整；嵌入维度由 `features.symbol_embedding_dim` 控制。
-- `HybridLoss` 默认激活振幅/极值/均值/收益约束：`volatility_weight=0.12`、`extreme_weight=0.02`、`mean_weight=0.05`、`return_weight=0.08`，如需关闭可在训练脚本中设置为 0。
-- `branch_config` 支持 bool/float/dict 三种形式；当提供 `{"enabled": bool, "weight": float}` 时会转换为门控先验（log-scale），默认权重为 1。
-- Hybrid 门控温度通过软正则控制，如需固定可在训练脚本中手动调整。
-
-## Symbol Embedding 一致性假设（2025-10-20）
-- 训练与推理必须使用一致的 symbol embedding 配置；若训练阶段启用 `use_symbol_embedding`，推理阶段必须提供有效的 `symbol_index`，以保证输入维度一致（原始特征 + 嵌入维度）。
-- Symbol 映射由训练数据动态构建，假设训练数据覆盖所有推理股票；缺失股票默认映射到 ID 0，可能影响嵌入质量。
-- 若加载旧模型需要调整输入维度，会随机初始化新增权重，预测精度可能下降，建议重新训练。
-
-## 归一化一致性假设（2025-10-21 更新）
-- 训练与推理必须共用同一套归一化统计：`Stock_Data(mode=0)` 计算的 `mean_list/std_list` 会在推理前自动加载，确保反归一化尺度一致。
-- 模型保存的 `*_norm_params*.json` 会包含 `per_symbol` 映射（键为零填充 6 位的 `ts_code`），推理阶段优先按该映射加载；若缺失才回退全局统计。
-- `config.yaml` 的 `enable_symbol_normalization` 保持为 `false`，避免特征工程与 `Stock_Data` 重复标准化导致尺度错误。
-- `scripts/verify_normalization.py` 已支持 `--stock_code/--ts_code` 与 `--norm_file` 参数，可对指定股票进行训练/测试/持久化三方校验。
-- Hybrid 模型使用自适应配置，按样本量自动选择 tiny/small/medium/large/full，避免小样本过拟合；也可通过 `--hybrid_size` 手动覆盖。
-- 训练结束的自检目标：`contrast_lines()` 复现训练阶段 RMSE < 5%，并确保 `scripts/verify_normalization.py` 针对目标股票校验通过。
-
-## 工具与脚本假设（2025-10-22）
-- 新增 `scripts/analyze_predictions.py` 用于批量诊断 png/test、png/predict 中的 CSV，默认阈值 `std_ratio<0.8`、`|bias|>0.5`。
-- 诊断输出依赖 `distribution_report`，脚本要求 CSV 提供 `Date`、`Actual`、`Forecast` 三列。
-
 ## 估值模块同花顺单一数据源假设（2026-12-20）
 - 板块目录、成分股、现价、市盈率、流通市值、财务指标、板块历史日线全部来自同花顺，不混用东方财富、腾讯、申万口径。
 - PB 由同花顺板块成分股页面现价 ÷ 同花顺 F10 最新报告期每股净资产（MRQ）计算；停牌、无现价或每股净资产 ≤ 0 的股票不计入 PB 样本。
@@ -37,3 +7,16 @@
 - 5年/10年估值分位仅基于本工作流每日留存的同花顺真实快照（`data/valuation_history_ths.json`），有效样本不足 20 个时为空，不伪造历史。
 - 同花顺轻量财务接口不提供应收账款余额，龙头股财务曲线中的 `accounts_receivable` 保留为空。
 - 板块名单以 `site/valuation/board_universe.json` 同花顺目录为准；目录为空或缺失时阻断估值发布。
+
+## 涨停复盘假设（2026-12-26）
+- 涨停名单与涨停原因全部来自同花顺涨停池公开接口（`data.10jqka.com.cn/dataapi/limit_up/limit_up_pool`），不混用东方财富涨停池或其他数据源。
+- 默认采集同花顺最新有数据的交易日（不传 date 参数）；周末/节假日运行得到上一交易日；可用 `--date YYYYMMDD` 指定交易日。交易日期由首次封板时间戳按北京时间（UTC+8）推断。
+- 涨停原因使用同花顺 `reason_type` 标签，以 `+` 拆分为关键词后精确统计；不做同义词合并，也不对原因标签做主观核实；同一只股票命中多个关键词时分别计数。
+- 「几天几板」按 `high_days` 文本解析板数（如「5天4板」取 4 板）用于连板梯队排序；首板计 1 板。
+- 封单/流通市值 = `order_amount ÷ currency_value`（封单额 ÷ 流通市值）；开盘次数取 `open_num`（>0 记为盘中开板后回封）；10:00 前首次封板使用北京时间 `first_limit_up_time` 判断。
+- 历史摘要 `data/limitup_history.json` 保留最近 60 个交易日；与上一交易日的涨停家数对比读取该文件中严格早于当前交易日的最近一条记录。
+- 本模块只做信息收集与规则汇总，不含预测；同花顺接口失败时保留已有快照，页面显示快照对应的交易日。
+
+## 环境假设
+- Python 3.11 及以上，依赖统一由 `requirements.txt` 锁定。
+- 采集脚本仅依赖同花顺公开接口，无需 API Token；`THS_MIN_INTERVAL`、`THS_CIRCUIT_THRESHOLD` 可通过环境变量调整请求间隔与熔断阈值。

@@ -1,0 +1,1892 @@
+{
+  "meta": {
+    "trade_date": "2026-12-25",
+    "source": "同花顺涨停池公开接口",
+    "generated_at": "2026-12-26T14:00:19+08:00",
+    "note": "涨停原因来自同花顺公开标签（reason_type），按“+”拆分后精确统计；本页只做信息收集与规则汇总，不含预测，不构成投资建议。"
+  },
+  "stats": {
+    "total": 24,
+    "first_board": 16,
+    "multi_board": 8,
+    "max_board": 4,
+    "limit_up_type_counts": {
+      "T字板": 3,
+      "一字板": 1,
+      "换手板": 20
+    },
+    "yizi_count": 1,
+    "early_seal_count": 15,
+    "reopened_count": 14,
+    "seal_amount_total": 2098640689.0,
+    "theme_count": 73,
+    "main_theme_count": 6,
+    "comparison": {
+      "prev_trade_date": "2026-12-24",
+      "prev_total": 62,
+      "delta": -38
+    }
+  },
+  "summary": [
+    "2026-12-25 同花顺涨停池共 24 只个股涨停：首板 16 只，连板 8 只，最高 4 板（天融信、广东鸿图、恒宝股份、爱丽家居）。",
+    "出现 2 只及以上的涨停原因关键词：AI安全（3只）、网络安全（2只）、抗量子密码（2只）、数据安全（2只）、央企（2只）、稀土永磁（2只）。",
+    "封单额最高：大庆华科（3.37亿）。",
+    "封单额/流通市值最高：大庆华科（14.01%）。",
+    "涨停类型：换手板 20 只、T字板 3 只、一字板 1 只；10:00 前首次封板 15 只；盘中开板后回封（开板次数>0）14 只。",
+    "与上一交易日（2026-12-24，62 只）相比，涨停家数减少 38 只。",
+    "以上为同花顺公开涨停原因标签与盘口字段的规则汇总，不含预测，不构成投资建议。"
+  ],
+  "themes": [
+    {
+      "keyword": "AI安全",
+      "count": 3,
+      "seal_amount_sum": 432451532.0,
+      "stocks": [
+        {
+          "code": "002212",
+          "name": "天融信",
+          "high_days": "8天4板"
+        },
+        {
+          "code": "002439",
+          "name": "启明星辰",
+          "high_days": "首板"
+        },
+        {
+          "code": "603232",
+          "name": "格尔软件",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "网络安全",
+      "count": 2,
+      "seal_amount_sum": 371450757.0,
+      "stocks": [
+        {
+          "code": "002212",
+          "name": "天融信",
+          "high_days": "8天4板"
+        },
+        {
+          "code": "603232",
+          "name": "格尔软件",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "抗量子密码",
+      "count": 2,
+      "seal_amount_sum": 262867217.0,
+      "stocks": [
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "high_days": "5天4板"
+        },
+        {
+          "code": "603232",
+          "name": "格尔软件",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "数据安全",
+      "count": 2,
+      "seal_amount_sum": 139274072.0,
+      "stocks": [
+        {
+          "code": "002439",
+          "name": "启明星辰",
+          "high_days": "首板"
+        },
+        {
+          "code": "603138",
+          "name": "海量数据",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "央企",
+      "count": 2,
+      "seal_amount_sum": 99665991.0,
+      "stocks": [
+        {
+          "code": "600579",
+          "name": "中化装备",
+          "high_days": "2天2板"
+        },
+        {
+          "code": "600058",
+          "name": "五矿发展",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "稀土永磁",
+      "count": 2,
+      "seal_amount_sum": 84191009.0,
+      "stocks": [
+        {
+          "code": "002645",
+          "name": "华宏科技",
+          "high_days": "首板"
+        },
+        {
+          "code": "300340",
+          "name": "科恒股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "央企背景",
+      "count": 1,
+      "seal_amount_sum": 336811460.0,
+      "stocks": [
+        {
+          "code": "000985",
+          "name": "大庆华科",
+          "high_days": "4天3板"
+        }
+      ]
+    },
+    {
+      "keyword": "石油树脂",
+      "count": 1,
+      "seal_amount_sum": 336811460.0,
+      "stocks": [
+        {
+          "code": "000985",
+          "name": "大庆华科",
+          "high_days": "4天3板"
+        }
+      ]
+    },
+    {
+      "keyword": "聚丙烯",
+      "count": 1,
+      "seal_amount_sum": 336811460.0,
+      "stocks": [
+        {
+          "code": "000985",
+          "name": "大庆华科",
+          "high_days": "4天3板"
+        }
+      ]
+    },
+    {
+      "keyword": "智算云",
+      "count": 1,
+      "seal_amount_sum": 265188080.0,
+      "stocks": [
+        {
+          "code": "002212",
+          "name": "天融信",
+          "high_days": "8天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "低空经济",
+      "count": 1,
+      "seal_amount_sum": 219323270.0,
+      "stocks": [
+        {
+          "code": "002101",
+          "name": "广东鸿图",
+          "high_days": "4天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "创新基金",
+      "count": 1,
+      "seal_amount_sum": 219323270.0,
+      "stocks": [
+        {
+          "code": "002101",
+          "name": "广东鸿图",
+          "high_days": "4天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "机器人关节模组壳体",
+      "count": 1,
+      "seal_amount_sum": 219323270.0,
+      "stocks": [
+        {
+          "code": "002101",
+          "name": "广东鸿图",
+          "high_days": "4天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "稀土",
+      "count": 1,
+      "seal_amount_sum": 169923290.0,
+      "stocks": [
+        {
+          "code": "600392",
+          "name": "盛和资源",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "股权转让",
+      "count": 1,
+      "seal_amount_sum": 169923290.0,
+      "stocks": [
+        {
+          "code": "600392",
+          "name": "盛和资源",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "财政部实控",
+      "count": 1,
+      "seal_amount_sum": 169923290.0,
+      "stocks": [
+        {
+          "code": "600392",
+          "name": "盛和资源",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "eSIM",
+      "count": 1,
+      "seal_amount_sum": 156604540.0,
+      "stocks": [
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "high_days": "5天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "数字人民币",
+      "count": 1,
+      "seal_amount_sum": 156604540.0,
+      "stocks": [
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "high_days": "5天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "量子安全",
+      "count": 1,
+      "seal_amount_sum": 156604540.0,
+      "stocks": [
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "high_days": "5天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "彩票印制",
+      "count": 1,
+      "seal_amount_sum": 82400971.0,
+      "stocks": [
+        {
+          "code": "002235",
+          "name": "安妮股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "控制权变更",
+      "count": 1,
+      "seal_amount_sum": 82400971.0,
+      "stocks": [
+        {
+          "code": "002235",
+          "name": "安妮股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "数据确权",
+      "count": 1,
+      "seal_amount_sum": 82400971.0,
+      "stocks": [
+        {
+          "code": "002235",
+          "name": "安妮股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "防伪溯源",
+      "count": 1,
+      "seal_amount_sum": 82400971.0,
+      "stocks": [
+        {
+          "code": "002235",
+          "name": "安妮股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "并购重组",
+      "count": 1,
+      "seal_amount_sum": 80186355.0,
+      "stocks": [
+        {
+          "code": "600579",
+          "name": "中化装备",
+          "high_days": "2天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "机器人概念",
+      "count": 1,
+      "seal_amount_sum": 80186355.0,
+      "stocks": [
+        {
+          "code": "600579",
+          "name": "中化装备",
+          "high_days": "2天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "熔盐储能",
+      "count": 1,
+      "seal_amount_sum": 80186355.0,
+      "stocks": [
+        {
+          "code": "600579",
+          "name": "中化装备",
+          "high_days": "2天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "定增募投",
+      "count": 1,
+      "seal_amount_sum": 78273297.0,
+      "stocks": [
+        {
+          "code": "603138",
+          "name": "海量数据",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "数据库",
+      "count": 1,
+      "seal_amount_sum": 78273297.0,
+      "stocks": [
+        {
+          "code": "603138",
+          "name": "海量数据",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "机器人",
+      "count": 1,
+      "seal_amount_sum": 67146228.0,
+      "stocks": [
+        {
+          "code": "002645",
+          "name": "华宏科技",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "稀土氧化物",
+      "count": 1,
+      "seal_amount_sum": 67146228.0,
+      "stocks": [
+        {
+          "code": "002645",
+          "name": "华宏科技",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "固态电池材料",
+      "count": 1,
+      "seal_amount_sum": 66056012.0,
+      "stocks": [
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "宁德时代产业链",
+      "count": 1,
+      "seal_amount_sum": 66056012.0,
+      "stocks": [
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "磷酸铁锂",
+      "count": 1,
+      "seal_amount_sum": 66056012.0,
+      "stocks": [
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "前三季度扭亏",
+      "count": 1,
+      "seal_amount_sum": 61000775.0,
+      "stocks": [
+        {
+          "code": "002439",
+          "name": "启明星辰",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "浙江国资",
+      "count": 1,
+      "seal_amount_sum": 55457389.0,
+      "stocks": [
+        {
+          "code": "600120",
+          "name": "浙江东方",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "量子科技",
+      "count": 1,
+      "seal_amount_sum": 55457389.0,
+      "stocks": [
+        {
+          "code": "600120",
+          "name": "浙江东方",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "金融控股",
+      "count": 1,
+      "seal_amount_sum": 55457389.0,
+      "stocks": [
+        {
+          "code": "600120",
+          "name": "浙江东方",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "信创政务",
+      "count": 1,
+      "seal_amount_sum": 51149358.0,
+      "stocks": [
+        {
+          "code": "002474",
+          "name": "榕基软件",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "信息安全",
+      "count": 1,
+      "seal_amount_sum": 51149358.0,
+      "stocks": [
+        {
+          "code": "002474",
+          "name": "榕基软件",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "华为合作",
+      "count": 1,
+      "seal_amount_sum": 51149358.0,
+      "stocks": [
+        {
+          "code": "002474",
+          "name": "榕基软件",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "智能政务一体机",
+      "count": 1,
+      "seal_amount_sum": 51149358.0,
+      "stocks": [
+        {
+          "code": "002474",
+          "name": "榕基软件",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "浮法玻璃",
+      "count": 1,
+      "seal_amount_sum": 47372187.0,
+      "stocks": [
+        {
+          "code": "600293",
+          "name": "三峡新材",
+          "high_days": "2天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "赛纬重组",
+      "count": 1,
+      "seal_amount_sum": 47372187.0,
+      "stocks": [
+        {
+          "code": "600293",
+          "name": "三峡新材",
+          "high_days": "2天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "重组方案调整",
+      "count": 1,
+      "seal_amount_sum": 47372187.0,
+      "stocks": [
+        {
+          "code": "600293",
+          "name": "三峡新材",
+          "high_days": "2天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "锂电电解液",
+      "count": 1,
+      "seal_amount_sum": 47372187.0,
+      "stocks": [
+        {
+          "code": "600293",
+          "name": "三峡新材",
+          "high_days": "2天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "光刻机保税维修",
+      "count": 1,
+      "seal_amount_sum": 46506491.0,
+      "stocks": [
+        {
+          "code": "002889",
+          "name": "东方嘉盛",
+          "high_days": "3天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "半导体供应链",
+      "count": 1,
+      "seal_amount_sum": 46506491.0,
+      "stocks": [
+        {
+          "code": "002889",
+          "name": "东方嘉盛",
+          "high_days": "3天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "智慧仓",
+      "count": 1,
+      "seal_amount_sum": 46506491.0,
+      "stocks": [
+        {
+          "code": "002889",
+          "name": "东方嘉盛",
+          "high_days": "3天2板"
+        }
+      ]
+    },
+    {
+      "keyword": "BPO",
+      "count": 1,
+      "seal_amount_sum": 38919526.0,
+      "stocks": [
+        {
+          "code": "600868",
+          "name": "梅雁吉祥",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "水电",
+      "count": 1,
+      "seal_amount_sum": 38919526.0,
+      "stocks": [
+        {
+          "code": "600868",
+          "name": "梅雁吉祥",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "锑银矿开采过审",
+      "count": 1,
+      "seal_amount_sum": 38919526.0,
+      "stocks": [
+        {
+          "code": "600868",
+          "name": "梅雁吉祥",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "大消费",
+      "count": 1,
+      "seal_amount_sum": 34107007.0,
+      "stocks": [
+        {
+          "code": "002702",
+          "name": "海欣食品",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "山姆渠道",
+      "count": 1,
+      "seal_amount_sum": 34107007.0,
+      "stocks": [
+        {
+          "code": "002702",
+          "name": "海欣食品",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "速冻食品",
+      "count": 1,
+      "seal_amount_sum": 34107007.0,
+      "stocks": [
+        {
+          "code": "002702",
+          "name": "海欣食品",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "PVC地板",
+      "count": 1,
+      "seal_amount_sum": 32591571.0,
+      "stocks": [
+        {
+          "code": "603221",
+          "name": "爱丽家居",
+          "high_days": "5天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "存储测试",
+      "count": 1,
+      "seal_amount_sum": 32591571.0,
+      "stocks": [
+        {
+          "code": "603221",
+          "name": "爱丽家居",
+          "high_days": "5天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "拟收购欧康诺",
+      "count": 1,
+      "seal_amount_sum": 32591571.0,
+      "stocks": [
+        {
+          "code": "603221",
+          "name": "爱丽家居",
+          "high_days": "5天4板"
+        }
+      ]
+    },
+    {
+      "keyword": "以纸代塑",
+      "count": 1,
+      "seal_amount_sum": 29038650.0,
+      "stocks": [
+        {
+          "code": "002012",
+          "name": "凯恩股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "海外拓展",
+      "count": 1,
+      "seal_amount_sum": 29038650.0,
+      "stocks": [
+        {
+          "code": "002012",
+          "name": "凯恩股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "烟用接装纸原纸",
+      "count": 1,
+      "seal_amount_sum": 29038650.0,
+      "stocks": [
+        {
+          "code": "002012",
+          "name": "凯恩股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "特种纸",
+      "count": 1,
+      "seal_amount_sum": 29038650.0,
+      "stocks": [
+        {
+          "code": "002012",
+          "name": "凯恩股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "3GWh项目",
+      "count": 1,
+      "seal_amount_sum": 26635518.0,
+      "stocks": [
+        {
+          "code": "600152",
+          "name": "维科技术",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "消费电池",
+      "count": 1,
+      "seal_amount_sum": 26635518.0,
+      "stocks": [
+        {
+          "code": "600152",
+          "name": "维科技术",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "电子烟概念",
+      "count": 1,
+      "seal_amount_sum": 26635518.0,
+      "stocks": [
+        {
+          "code": "600152",
+          "name": "维科技术",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "钠离子储能",
+      "count": 1,
+      "seal_amount_sum": 26635518.0,
+      "stocks": [
+        {
+          "code": "600152",
+          "name": "维科技术",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "金属贸易",
+      "count": 1,
+      "seal_amount_sum": 19479636.0,
+      "stocks": [
+        {
+          "code": "600058",
+          "name": "五矿发展",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "铁矿资产注入",
+      "count": 1,
+      "seal_amount_sum": 19479636.0,
+      "stocks": [
+        {
+          "code": "600058",
+          "name": "五矿发展",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "固态电池装备",
+      "count": 1,
+      "seal_amount_sum": 17044781.0,
+      "stocks": [
+        {
+          "code": "300340",
+          "name": "科恒股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "珠海国资",
+      "count": 1,
+      "seal_amount_sum": 17044781.0,
+      "stocks": [
+        {
+          "code": "300340",
+          "name": "科恒股份",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "固态电池",
+      "count": 1,
+      "seal_amount_sum": 11161620.0,
+      "stocks": [
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "机器人电池",
+      "count": 1,
+      "seal_amount_sum": 11161620.0,
+      "stocks": [
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "电线电缆",
+      "count": 1,
+      "seal_amount_sum": 11161620.0,
+      "stocks": [
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "high_days": "首板"
+        }
+      ]
+    },
+    {
+      "keyword": "电解质",
+      "count": 1,
+      "seal_amount_sum": 11161620.0,
+      "stocks": [
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "high_days": "首板"
+        }
+      ]
+    }
+  ],
+  "ladder": [
+    {
+      "height": 4,
+      "label": "4板",
+      "count": 4,
+      "stocks": [
+        {
+          "code": "002212",
+          "name": "天融信",
+          "high_days": "8天4板",
+          "reason": "AI安全+网络安全+智算云"
+        },
+        {
+          "code": "002101",
+          "name": "广东鸿图",
+          "high_days": "4天4板",
+          "reason": "机器人关节模组壳体+低空经济+创新基金"
+        },
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "high_days": "5天4板",
+          "reason": "抗量子密码+量子安全+数字人民币+eSIM"
+        },
+        {
+          "code": "603221",
+          "name": "爱丽家居",
+          "high_days": "5天4板",
+          "reason": "拟收购欧康诺+存储测试+PVC地板"
+        }
+      ]
+    },
+    {
+      "height": 3,
+      "label": "3板",
+      "count": 1,
+      "stocks": [
+        {
+          "code": "000985",
+          "name": "大庆华科",
+          "high_days": "4天3板",
+          "reason": "石油树脂+聚丙烯+央企背景"
+        }
+      ]
+    },
+    {
+      "height": 2,
+      "label": "2板",
+      "count": 3,
+      "stocks": [
+        {
+          "code": "600579",
+          "name": "中化装备",
+          "high_days": "2天2板",
+          "reason": "机器人概念+熔盐储能+并购重组+央企"
+        },
+        {
+          "code": "600293",
+          "name": "三峡新材",
+          "high_days": "2天2板",
+          "reason": "重组方案调整+赛纬重组+锂电电解液+浮法玻璃"
+        },
+        {
+          "code": "002889",
+          "name": "东方嘉盛",
+          "high_days": "3天2板",
+          "reason": "光刻机保税维修+半导体供应链+智慧仓"
+        }
+      ]
+    },
+    {
+      "height": 1,
+      "label": "首板",
+      "count": 16,
+      "stocks": [
+        {
+          "code": "600392",
+          "name": "盛和资源",
+          "high_days": "首板",
+          "reason": "稀土+股权转让+财政部实控"
+        },
+        {
+          "code": "603232",
+          "name": "格尔软件",
+          "high_days": "首板",
+          "reason": "抗量子密码+AI安全+网络安全"
+        },
+        {
+          "code": "002235",
+          "name": "安妮股份",
+          "high_days": "首板",
+          "reason": "彩票印制+数据确权+防伪溯源+控制权变更"
+        },
+        {
+          "code": "603138",
+          "name": "海量数据",
+          "high_days": "首板",
+          "reason": "数据安全+定增募投+数据库"
+        },
+        {
+          "code": "002645",
+          "name": "华宏科技",
+          "high_days": "首板",
+          "reason": "稀土永磁+稀土氧化物+机器人"
+        },
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "high_days": "首板",
+          "reason": "磷酸铁锂+宁德时代产业链+固态电池材料"
+        },
+        {
+          "code": "002439",
+          "name": "启明星辰",
+          "high_days": "首板",
+          "reason": "AI安全+数据安全+前三季度扭亏"
+        },
+        {
+          "code": "600120",
+          "name": "浙江东方",
+          "high_days": "首板",
+          "reason": "量子科技+金融控股+浙江国资"
+        },
+        {
+          "code": "002474",
+          "name": "榕基软件",
+          "high_days": "首板",
+          "reason": "信息安全+智能政务一体机+华为合作+信创政务"
+        },
+        {
+          "code": "600868",
+          "name": "梅雁吉祥",
+          "high_days": "首板",
+          "reason": "锑银矿开采过审+水电+BPO"
+        },
+        {
+          "code": "002702",
+          "name": "海欣食品",
+          "high_days": "首板",
+          "reason": "大消费+速冻食品+山姆渠道"
+        },
+        {
+          "code": "002012",
+          "name": "凯恩股份",
+          "high_days": "首板",
+          "reason": "特种纸+烟用接装纸原纸+以纸代塑+海外拓展"
+        },
+        {
+          "code": "600152",
+          "name": "维科技术",
+          "high_days": "首板",
+          "reason": "钠离子储能+3GWh项目+消费电池+电子烟概念"
+        },
+        {
+          "code": "600058",
+          "name": "五矿发展",
+          "high_days": "首板",
+          "reason": "金属贸易+铁矿资产注入+央企"
+        },
+        {
+          "code": "300340",
+          "name": "科恒股份",
+          "high_days": "首板",
+          "reason": "固态电池装备+稀土永磁+珠海国资"
+        },
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "high_days": "首板",
+          "reason": "固态电池+电解质+机器人电池+电线电缆"
+        }
+      ]
+    }
+  ],
+  "top_seal_amount": [
+    {
+      "code": "000985",
+      "name": "大庆华科",
+      "high_days": "4天3板",
+      "boards": 3,
+      "limit_up_type": "换手板",
+      "seal_amount": 336811460.0,
+      "seal_to_cap_pct": 14.01,
+      "reason": "石油树脂+聚丙烯+央企背景"
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "high_days": "8天4板",
+      "boards": 4,
+      "limit_up_type": "T字板",
+      "seal_amount": 265188080.0,
+      "seal_to_cap_pct": 2.68,
+      "reason": "AI安全+网络安全+智算云"
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "high_days": "4天4板",
+      "boards": 4,
+      "limit_up_type": "一字板",
+      "seal_amount": 219323270.0,
+      "seal_to_cap_pct": 3.11,
+      "reason": "机器人关节模组壳体+低空经济+创新基金"
+    },
+    {
+      "code": "600392",
+      "name": "盛和资源",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 169923290.0,
+      "seal_to_cap_pct": 0.62,
+      "reason": "稀土+股权转让+财政部实控"
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "high_days": "5天4板",
+      "boards": 4,
+      "limit_up_type": "T字板",
+      "seal_amount": 156604540.0,
+      "seal_to_cap_pct": 1.92,
+      "reason": "抗量子密码+量子安全+数字人民币+eSIM"
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 106262677.0,
+      "seal_to_cap_pct": 1.87,
+      "reason": "抗量子密码+AI安全+网络安全"
+    },
+    {
+      "code": "002235",
+      "name": "安妮股份",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 82400971.0,
+      "seal_to_cap_pct": 2.05,
+      "reason": "彩票印制+数据确权+防伪溯源+控制权变更"
+    },
+    {
+      "code": "600579",
+      "name": "中化装备",
+      "high_days": "2天2板",
+      "boards": 2,
+      "limit_up_type": "换手板",
+      "seal_amount": 80186355.0,
+      "seal_to_cap_pct": 2.23,
+      "reason": "机器人概念+熔盐储能+并购重组+央企"
+    },
+    {
+      "code": "603138",
+      "name": "海量数据",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 78273297.0,
+      "seal_to_cap_pct": 1.86,
+      "reason": "数据安全+定增募投+数据库"
+    },
+    {
+      "code": "002645",
+      "name": "华宏科技",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 67146228.0,
+      "seal_to_cap_pct": 0.73,
+      "reason": "稀土永磁+稀土氧化物+机器人"
+    }
+  ],
+  "top_seal_ratio": [
+    {
+      "code": "000985",
+      "name": "大庆华科",
+      "high_days": "4天3板",
+      "boards": 3,
+      "limit_up_type": "换手板",
+      "seal_amount": 336811460.0,
+      "seal_to_cap_pct": 14.01,
+      "reason": "石油树脂+聚丙烯+央企背景"
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "high_days": "4天4板",
+      "boards": 4,
+      "limit_up_type": "一字板",
+      "seal_amount": 219323270.0,
+      "seal_to_cap_pct": 3.11,
+      "reason": "机器人关节模组壳体+低空经济+创新基金"
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "high_days": "8天4板",
+      "boards": 4,
+      "limit_up_type": "T字板",
+      "seal_amount": 265188080.0,
+      "seal_to_cap_pct": 2.68,
+      "reason": "AI安全+网络安全+智算云"
+    },
+    {
+      "code": "600579",
+      "name": "中化装备",
+      "high_days": "2天2板",
+      "boards": 2,
+      "limit_up_type": "换手板",
+      "seal_amount": 80186355.0,
+      "seal_to_cap_pct": 2.23,
+      "reason": "机器人概念+熔盐储能+并购重组+央企"
+    },
+    {
+      "code": "002235",
+      "name": "安妮股份",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 82400971.0,
+      "seal_to_cap_pct": 2.05,
+      "reason": "彩票印制+数据确权+防伪溯源+控制权变更"
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "high_days": "5天4板",
+      "boards": 4,
+      "limit_up_type": "T字板",
+      "seal_amount": 156604540.0,
+      "seal_to_cap_pct": 1.92,
+      "reason": "抗量子密码+量子安全+数字人民币+eSIM"
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 106262677.0,
+      "seal_to_cap_pct": 1.87,
+      "reason": "抗量子密码+AI安全+网络安全"
+    },
+    {
+      "code": "603138",
+      "name": "海量数据",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 78273297.0,
+      "seal_to_cap_pct": 1.86,
+      "reason": "数据安全+定增募投+数据库"
+    },
+    {
+      "code": "002474",
+      "name": "榕基软件",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 51149358.0,
+      "seal_to_cap_pct": 1.51,
+      "reason": "信息安全+智能政务一体机+华为合作+信创政务"
+    },
+    {
+      "code": "002702",
+      "name": "海欣食品",
+      "high_days": "首板",
+      "boards": 1,
+      "limit_up_type": "换手板",
+      "seal_amount": 34107007.0,
+      "seal_to_cap_pct": 1.44,
+      "reason": "大消费+速冻食品+山姆渠道"
+    }
+  ],
+  "stocks": [
+    {
+      "code": "002212",
+      "name": "天融信",
+      "price": 8.47,
+      "change_pct": 10.0,
+      "turnover_rate": 9.484,
+      "float_market_cap": 9883212600.0,
+      "seal_amount": 265188080.0,
+      "seal_to_cap_pct": 2.68,
+      "first_limit_up_time": "09:30:15",
+      "last_limit_up_time": "09:30:15",
+      "open_times": 0,
+      "limit_up_type": "T字板",
+      "high_days": "8天4板",
+      "boards": 4,
+      "reason": "AI安全+网络安全+智算云",
+      "reasons": [
+        "AI安全",
+        "网络安全",
+        "智算云"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "price": 10.66,
+      "change_pct": 10.0103,
+      "turnover_rate": 2.2064,
+      "float_market_cap": 7059182000.0,
+      "seal_amount": 219323270.0,
+      "seal_to_cap_pct": 3.11,
+      "first_limit_up_time": "09:25:00",
+      "last_limit_up_time": "09:25:00",
+      "open_times": 0,
+      "limit_up_type": "一字板",
+      "high_days": "4天4板",
+      "boards": 4,
+      "reason": "机器人关节模组壳体+低空经济+创新基金",
+      "reasons": [
+        "机器人关节模组壳体",
+        "低空经济",
+        "创新基金"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "price": 13.43,
+      "change_pct": 9.9918,
+      "turnover_rate": 25.6562,
+      "float_market_cap": 8160358700.0,
+      "seal_amount": 156604540.0,
+      "seal_to_cap_pct": 1.92,
+      "first_limit_up_time": "09:25:00",
+      "last_limit_up_time": "09:42:33",
+      "open_times": 2,
+      "limit_up_type": "T字板",
+      "high_days": "5天4板",
+      "boards": 4,
+      "reason": "抗量子密码+量子安全+数字人民币+eSIM",
+      "reasons": [
+        "抗量子密码",
+        "量子安全",
+        "数字人民币",
+        "eSIM"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "603221",
+      "name": "爱丽家居",
+      "price": 18.77,
+      "change_pct": 10.0234,
+      "turnover_rate": 11.5529,
+      "float_market_cap": 4547407900.0,
+      "seal_amount": 32591571.0,
+      "seal_to_cap_pct": 0.72,
+      "first_limit_up_time": "09:35:33",
+      "last_limit_up_time": "09:57:24",
+      "open_times": 2,
+      "limit_up_type": "换手板",
+      "high_days": "5天4板",
+      "boards": 4,
+      "reason": "拟收购欧康诺+存储测试+PVC地板",
+      "reasons": [
+        "拟收购欧康诺",
+        "存储测试",
+        "PVC地板"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "000985",
+      "name": "大庆华科",
+      "price": 18.55,
+      "change_pct": 10.0237,
+      "turnover_rate": 10.8959,
+      "float_market_cap": 2404812700.0,
+      "seal_amount": 336811460.0,
+      "seal_to_cap_pct": 14.01,
+      "first_limit_up_time": "09:30:00",
+      "last_limit_up_time": "09:30:48",
+      "open_times": 1,
+      "limit_up_type": "换手板",
+      "high_days": "4天3板",
+      "boards": 3,
+      "reason": "石油树脂+聚丙烯+央企背景",
+      "reasons": [
+        "石油树脂",
+        "聚丙烯",
+        "央企背景"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "600579",
+      "name": "中化装备",
+      "price": 7.29,
+      "change_pct": 9.9548,
+      "turnover_rate": 7.408,
+      "float_market_cap": 3587975100.0,
+      "seal_amount": 80186355.0,
+      "seal_to_cap_pct": 2.23,
+      "first_limit_up_time": "14:13:44",
+      "last_limit_up_time": "14:13:44",
+      "open_times": 0,
+      "limit_up_type": "换手板",
+      "high_days": "2天2板",
+      "boards": 2,
+      "reason": "机器人概念+熔盐储能+并购重组+央企",
+      "reasons": [
+        "机器人概念",
+        "熔盐储能",
+        "并购重组",
+        "央企"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "600293",
+      "name": "三峡新材",
+      "price": 3.33,
+      "change_pct": 9.901,
+      "turnover_rate": 8.7902,
+      "float_market_cap": 3863283000.0,
+      "seal_amount": 47372187.0,
+      "seal_to_cap_pct": 1.23,
+      "first_limit_up_time": "09:32:02",
+      "last_limit_up_time": "09:32:02",
+      "open_times": 0,
+      "limit_up_type": "换手板",
+      "high_days": "2天2板",
+      "boards": 2,
+      "reason": "重组方案调整+赛纬重组+锂电电解液+浮法玻璃",
+      "reasons": [
+        "重组方案调整",
+        "赛纬重组",
+        "锂电电解液",
+        "浮法玻璃"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002889",
+      "name": "东方嘉盛",
+      "price": 18.33,
+      "change_pct": 10.024,
+      "turnover_rate": 16.5335,
+      "float_market_cap": 4606045900.0,
+      "seal_amount": 46506491.0,
+      "seal_to_cap_pct": 1.01,
+      "first_limit_up_time": "09:25:00",
+      "last_limit_up_time": "09:37:42",
+      "open_times": 2,
+      "limit_up_type": "T字板",
+      "high_days": "3天2板",
+      "boards": 2,
+      "reason": "光刻机保税维修+半导体供应链+智慧仓",
+      "reasons": [
+        "光刻机保税维修",
+        "半导体供应链",
+        "智慧仓"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "600392",
+      "name": "盛和资源",
+      "price": 15.65,
+      "change_pct": 9.9789,
+      "turnover_rate": 5.4791,
+      "float_market_cap": 27431736000.0,
+      "seal_amount": 169923290.0,
+      "seal_to_cap_pct": 0.62,
+      "first_limit_up_time": "09:30:27",
+      "last_limit_up_time": "10:03:30",
+      "open_times": 2,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "稀土+股权转让+财政部实控",
+      "reasons": [
+        "稀土",
+        "股权转让",
+        "财政部实控"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "price": 24.62,
+      "change_pct": 10.0089,
+      "turnover_rate": 30.7361,
+      "float_market_cap": 5694605900.0,
+      "seal_amount": 106262677.0,
+      "seal_to_cap_pct": 1.87,
+      "first_limit_up_time": "14:30:12",
+      "last_limit_up_time": "14:30:12",
+      "open_times": 0,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "抗量子密码+AI安全+网络安全",
+      "reasons": [
+        "抗量子密码",
+        "AI安全",
+        "网络安全"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002235",
+      "name": "安妮股份",
+      "price": 7.26,
+      "change_pct": 10.0,
+      "turnover_rate": 15.7808,
+      "float_market_cap": 4018978500.0,
+      "seal_amount": 82400971.0,
+      "seal_to_cap_pct": 2.05,
+      "first_limit_up_time": "10:27:33",
+      "last_limit_up_time": "13:42:15",
+      "open_times": 0,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "彩票印制+数据确权+防伪溯源+控制权变更",
+      "reasons": [
+        "彩票印制",
+        "数据确权",
+        "防伪溯源",
+        "控制权变更"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "603138",
+      "name": "海量数据",
+      "price": 14.33,
+      "change_pct": 9.977,
+      "turnover_rate": 6.2965,
+      "float_market_cap": 4205263300.0,
+      "seal_amount": 78273297.0,
+      "seal_to_cap_pct": 1.86,
+      "first_limit_up_time": "09:31:07",
+      "last_limit_up_time": "09:38:37",
+      "open_times": 1,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "数据安全+定增募投+数据库",
+      "reasons": [
+        "数据安全",
+        "定增募投",
+        "数据库"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002645",
+      "name": "华宏科技",
+      "price": 13.54,
+      "change_pct": 9.9919,
+      "turnover_rate": 9.3199,
+      "float_market_cap": 9210090600.0,
+      "seal_amount": 67146228.0,
+      "seal_to_cap_pct": 0.73,
+      "first_limit_up_time": "10:46:15",
+      "last_limit_up_time": "13:00:15",
+      "open_times": 0,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "稀土永磁+稀土氧化物+机器人",
+      "reasons": [
+        "稀土永磁",
+        "稀土氧化物",
+        "机器人"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "603906",
+      "name": "龙蟠科技",
+      "price": 14.91,
+      "change_pct": 10.0369,
+      "turnover_rate": 8.214,
+      "float_market_cap": 9782628500.0,
+      "seal_amount": 66056012.0,
+      "seal_to_cap_pct": 0.68,
+      "first_limit_up_time": "10:13:06",
+      "last_limit_up_time": "10:17:18",
+      "open_times": 1,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "磷酸铁锂+宁德时代产业链+固态电池材料",
+      "reasons": [
+        "磷酸铁锂",
+        "宁德时代产业链",
+        "固态电池材料"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002439",
+      "name": "启明星辰",
+      "price": 17.41,
+      "change_pct": 9.981,
+      "turnover_rate": 18.4829,
+      "float_market_cap": 12684205800.0,
+      "seal_amount": 61000775.0,
+      "seal_to_cap_pct": 0.48,
+      "first_limit_up_time": "09:51:27",
+      "last_limit_up_time": "13:51:39",
+      "open_times": 4,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "AI安全+数据安全+前三季度扭亏",
+      "reasons": [
+        "AI安全",
+        "数据安全",
+        "前三季度扭亏"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "600120",
+      "name": "浙江东方",
+      "price": 4.77,
+      "change_pct": 9.9078,
+      "turnover_rate": 6.4024,
+      "float_market_cap": 16291370000.0,
+      "seal_amount": 55457389.0,
+      "seal_to_cap_pct": 0.34,
+      "first_limit_up_time": "10:34:06",
+      "last_limit_up_time": "13:08:00",
+      "open_times": 1,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "量子科技+金融控股+浙江国资",
+      "reasons": [
+        "量子科技",
+        "金融控股",
+        "浙江国资"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002474",
+      "name": "榕基软件",
+      "price": 6.31,
+      "change_pct": 9.9303,
+      "turnover_rate": 19.5783,
+      "float_market_cap": 3389892500.0,
+      "seal_amount": 51149358.0,
+      "seal_to_cap_pct": 1.51,
+      "first_limit_up_time": "09:46:39",
+      "last_limit_up_time": "10:16:06",
+      "open_times": 2,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "信息安全+智能政务一体机+华为合作+信创政务",
+      "reasons": [
+        "信息安全",
+        "智能政务一体机",
+        "华为合作",
+        "信创政务"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "600868",
+      "name": "梅雁吉祥",
+      "price": 2.63,
+      "change_pct": 10.0418,
+      "turnover_rate": 6.6573,
+      "float_market_cap": 4992131000.0,
+      "seal_amount": 38919526.0,
+      "seal_to_cap_pct": 0.78,
+      "first_limit_up_time": "09:30:02",
+      "last_limit_up_time": "10:01:20",
+      "open_times": 1,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "锑银矿开采过审+水电+BPO",
+      "reasons": [
+        "锑银矿开采过审",
+        "水电",
+        "BPO"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002702",
+      "name": "海欣食品",
+      "price": 5.17,
+      "change_pct": 10.0,
+      "turnover_rate": 15.5806,
+      "float_market_cap": 2371705200.0,
+      "seal_amount": 34107007.0,
+      "seal_to_cap_pct": 1.44,
+      "first_limit_up_time": "09:33:06",
+      "last_limit_up_time": "10:23:54",
+      "open_times": 2,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "大消费+速冻食品+山姆渠道",
+      "reasons": [
+        "大消费",
+        "速冻食品",
+        "山姆渠道"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002012",
+      "name": "凯恩股份",
+      "price": 5.7,
+      "change_pct": 10.0386,
+      "turnover_rate": 2.2525,
+      "float_market_cap": 2665465200.0,
+      "seal_amount": 29038650.0,
+      "seal_to_cap_pct": 1.09,
+      "first_limit_up_time": "09:46:12",
+      "last_limit_up_time": "09:46:12",
+      "open_times": 0,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "特种纸+烟用接装纸原纸+以纸代塑+海外拓展",
+      "reasons": [
+        "特种纸",
+        "烟用接装纸原纸",
+        "以纸代塑",
+        "海外拓展"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "600152",
+      "name": "维科技术",
+      "price": 7.07,
+      "change_pct": 9.9533,
+      "turnover_rate": 15.4467,
+      "float_market_cap": 3740591200.0,
+      "seal_amount": 26635518.0,
+      "seal_to_cap_pct": 0.71,
+      "first_limit_up_time": "11:04:35",
+      "last_limit_up_time": "11:04:35",
+      "open_times": 0,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "钠离子储能+3GWh项目+消费电池+电子烟概念",
+      "reasons": [
+        "钠离子储能",
+        "3GWh项目",
+        "消费电池",
+        "电子烟概念"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "600058",
+      "name": "五矿发展",
+      "price": 8.36,
+      "change_pct": 10.0,
+      "turnover_rate": 1.9134,
+      "float_market_cap": 8961173500.0,
+      "seal_amount": 19479636.0,
+      "seal_to_cap_pct": 0.22,
+      "first_limit_up_time": "09:32:58",
+      "last_limit_up_time": "10:07:52",
+      "open_times": 2,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "金属贸易+铁矿资产注入+央企",
+      "reasons": [
+        "金属贸易",
+        "铁矿资产注入",
+        "央企"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "300340",
+      "name": "科恒股份",
+      "price": 8.21,
+      "change_pct": 20.0292,
+      "turnover_rate": 15.6949,
+      "float_market_cap": 2239408100.0,
+      "seal_amount": 17044781.0,
+      "seal_to_cap_pct": 0.76,
+      "first_limit_up_time": "10:55:06",
+      "last_limit_up_time": "11:00:06",
+      "open_times": 3,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "固态电池装备+稀土永磁+珠海国资",
+      "reasons": [
+        "固态电池装备",
+        "稀土永磁",
+        "珠海国资"
+      ],
+      "is_new": false
+    },
+    {
+      "code": "002882",
+      "name": "金龙羽",
+      "price": 21.02,
+      "change_pct": 9.9948,
+      "turnover_rate": 6.7619,
+      "float_market_cap": 5191730600.0,
+      "seal_amount": 11161620.0,
+      "seal_to_cap_pct": 0.21,
+      "first_limit_up_time": "10:46:42",
+      "last_limit_up_time": "10:46:42",
+      "open_times": 0,
+      "limit_up_type": "换手板",
+      "high_days": "首板",
+      "boards": 1,
+      "reason": "固态电池+电解质+机器人电池+电线电缆",
+      "reasons": [
+        "固态电池",
+        "电解质",
+        "机器人电池",
+        "电线电缆"
+      ],
+      "is_new": false
+    }
+  ]
+}
