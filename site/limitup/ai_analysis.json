@@ -1,12 +1,12 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T15:17:21+08:00",
+    "generated_at": "2026-12-26T15:19:19+08:00",
     "status": "error",
     "error": "LLM 返回内容无法解析为 JSON",
     "model": "deepseek-chat",
     "endpoint": "https://api.deepseek.com/v1/chat/completions",
-    "news_count": 30,
+    "news_count": 14,
     "verification_count": 10,
     "note": "LLM 分析仅基于当日同花顺涨停池、强相关板块估值快照、规则候选池、公开新闻标题与历史复盘反馈整理，不是预测，不构成投资建议。"
   },
