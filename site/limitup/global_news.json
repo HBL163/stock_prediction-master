@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T16:21:50+08:00",
+    "generated_at": "2026-12-26T16:32:49+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
@@ -175,20 +175,20 @@
         "language": "en"
       },
       {
-        "title": "12 anonymous executives predict the events that will shake up sports and media in 2027",
-        "summary": "12 anonymous media and sports executives each make one bold industry prediction for the new year.",
-        "url": "https://www.cnbc.com/2026/12/24/12-executives-predict-events-that-will-shake-up-sports-media-in-2027.html",
-        "time": "2026-12-24 22:18",
+        "title": "Copper faces a $332 billion mining investment gap even as prices slide",
+        "summary": "Copper hit a one-year low in mid-December. $332 billion in new mine investment is needed to close a projected supply gap by 2050.",
+        "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+        "time": "2026-12-25 10:26",
         "source": "CNBC Top News",
         "publisher": "CNBC Top News",
         "channel": "Google News",
         "language": "en"
       },
       {
-        "title": "Business is booming in the year-round Christmas town",
-        "summary": "Business owners have leaned into Christmas to drive tourism in Frankenmuth, Michigan. Now, the town wants to be a year-around destination.",
-        "url": "https://www.cnbc.com/2026/12/24/frankenmuth-michigan-christmas-tourism.html",
-        "time": "2026-12-25 06:35",
+        "title": "12 anonymous executives predict the events that will shake up sports and media in 2027",
+        "summary": "12 anonymous media and sports executives each make one bold industry prediction for the new year.",
+        "url": "https://www.cnbc.com/2026/12/24/12-executives-predict-events-that-will-shake-up-sports-media-in-2027.html",
+        "time": "2026-12-24 22:18",
         "source": "CNBC Top News",
         "publisher": "CNBC Top News",
         "channel": "Google News",
@@ -815,14 +815,14 @@
       "sources": [
         "Benzinga",
         "China Briefing",
-        "Cybersecurity Dive",
+        "National Security Agency (NSA) (.gov)",
         "South China Morning Post",
         "Tom's Hardware",
         "TradingView",
-        "凤凰网",
         "同花顺",
         "同花顺新闻",
-        "新浪财经_金融信息服务商"
+        "新浪财经_金融信息服务商",
+        "格隆汇"
       ],
       "channels": [
         "Google News",
@@ -871,22 +871,22 @@
           "language": "zh-CN"
         },
         {
-          "title": "网络安全概念拉升，2股一字涨停 - 凤凰网",
-          "summary": "网络安全概念拉升，2股一字涨停 凤凰网",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56NDVXYjNab3hPRUwtRmk5d2Z5a0F5RF9HVUppdWYzQzZySllRTXpKOE5QX2xGWWtDeXA4ODF5YVlTWU1Ob0hwWU82dFA?oc=5",
-          "time": "2026-12-24 10:34",
-          "source": "凤凰网",
-          "publisher": "凤凰网",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "网络安全奇迹日，AI应用集体狂飙，原因找到了 - 新浪财经_金融信息服务商",
           "summary": "网络安全奇迹日，AI应用集体狂飙，原因找到了 新浪财经_金融信息服务商",
           "url": "https://news.google.com/rss/articles/CBMi1gVBVV95cUxNX1FOZVBhSlgtb0pHM1dlZXlqQnpDcEo2VzJhRTl0dWhrdHp1ZVdqUWt5ZW9zNGxaZV9FWllteW1wQzlxWUJRYWpJdktIYjNfeGh1R19DblRPeWVfOVFxWl9SbFdETkRpM3BDSXlOTURaaUI0Wkx1RklvVjg2RDdzV0hHQjgtZGJGSzZtTHpVM2dBSUFGTXBROF81bVNaNGtibnFWcTh4NHBRcTRsVlRXUWpGeXNlcG1mTk9tek9JcXVSeUN5UlpOTENVUVkxbmE2V29sQ2Y4Y2VyWkd1YTZFQUlNUHBNekxSNHVyTEF4V3JISU1LSkREVEk2QTZaa1pRcWdwVlE2TmNGdGJ",
           "time": "2026-12-21 23:10",
           "source": "新浪财经_金融信息服务商",
           "publisher": "新浪财经_金融信息服务商",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "AI安全催化网络安全板块爆发，三六零等13只成分股涨停 - 虎嗅网",
+          "summary": "AI安全催化网络安全板块爆发，三六零等13只成分股涨停 虎嗅网",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MTk1YQTFFR0ZIcDNpc28tMW50bFUyVGFjN1RNcnlYVVdrWnBnYllKbXQzNklxYk5GZS1QRjV2clk3NldxYTRJZDZ2dW5kMFJpanFsNg?oc=5",
+          "time": "2026-12-21 19:23",
+          "source": "虎嗅网",
+          "publisher": "虎嗅网",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -941,12 +941,12 @@
           "language": "en"
         },
         {
-          "title": "China-nexus actor linked to attack on ConnectWise Cloud Backup - Cybersecurity Dive",
-          "summary": "China-nexus actor linked to attack on ConnectWise Cloud Backup Cybersecurity Dive",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWk1UeURGYmZqNk91NlBsWkVxMXFHUGRhNngyVksyUXlzR08ycVBTTzZ5SjZWLTBnU01NX0RvTzAtSllFdjdKdGdZRVVnVHlVS1dZeHBaTFhvNWs2M1Z0dTc1UmJVSWVuSlNUN3I5TUprMmJrLW83S0lnVnA3czhpN09TMi16NDdsRlk4RnM2Y09Pazd0VXZmZE5NTEk?oc=5",
-          "time": "2026-10-22 15:00",
-          "source": "Cybersecurity Dive",
-          "publisher": "Cybersecurity Dive",
+          "title": "NSA and Others Warn China-Based AI Companies are Distilling U.S. Frontier AI Models - National Security Agency (NSA) (.gov)",
+          "summary": "NSA and Others Warn China-Based AI Companies are Distilling U.S. Frontier AI Models National Security Agency (NSA) (.gov)",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQbE80SEUzdlJMcDM2NEI3dFFreTJzNVdQeFlBenYybG5RekJvUFRldEtWd3NCZ0FJSG0wbjQ4SDgwM1BWWW55YTVvX0VEQV9yUzRNMk4wLXdPZDRVMEI3THAxSU9BRmNwMFJSNEltZk5Za28zS2ZjNFR3X2pfbzJrQnhjLUlVWVlCTXQ0X042cmhoR2loWjRUdnp0Yk1xYmVjMkR6RUxjZ295djlfOHlZemlMdEtXU01McndEdU9CVVhqOUNPMFR1TWRibmhJYXlJampGNzZzdlZDWF9TQm13eEswdFktM3VxY0tmcUJoQ012XzFMcVpNNm5kY09UQld1MlE?oc=5",
+          "time": "2026-09-08 15:00",
+          "source": "National Security Agency (NSA) (.gov)",
+          "publisher": "National Security Agency (NSA) (.gov)",
           "channel": "Google News",
           "language": "en"
         },
@@ -1366,22 +1366,22 @@
           "language": "zh-CN"
         },
         {
-          "title": "一周股评｜A股触底反弹？！原因竟是这个…… - 维科号",
-          "summary": "一周股评｜A股触底反弹？！原因竟是这个…… 维科号",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9KM2JoZkNaNGFOQk9pODVxdVNWOFl0RG41ZnA2MFo3TEJ1cEo1VkQwRWNLTVVRa0hSRmRjUUdqc21Sd1M3YWJEOEc2OFNQQ21qbHc?oc=5",
-          "time": "2024-01-29 16:00",
-          "source": "维科号",
-          "publisher": "维科号",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "8月30日涨停板个股涨停原因揭秘 - 凤凰网",
           "summary": "8月30日涨停板个股涨停原因揭秘 凤凰网",
           "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1HNUw2T3ZWTlNZMTZaLWEwTFZHS0JjVHhHV2JkblRmYmlObXFETERyb3Bhdk1KY1dmMGR4a2NJMHhxWm9vMnpFeA?oc=5",
           "time": "2021-08-30 15:00",
           "source": "凤凰网",
           "publisher": "凤凰网",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "为什么如此看好低估值受益于军工中航电测重组的中航产融 - 雪球",
+          "summary": "为什么如此看好低估值受益于军工中航电测重组的中航产融 雪球",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAxanVBNlZwcWpPb0gwNUt6SGYwQ1ktd0dTVEZWUHl4bWk0cFZscDdjU1hVb3ZEVWJYcFRFX2tBVV84NnY2LV9KZjg1cExxVm9O?oc=5",
+          "time": "2023-01-13 14:40",
+          "source": "雪球",
+          "publisher": "雪球",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1616,7 +1616,6 @@
       "sources": [
         "东方财富",
         "中国基金报",
-        "华尔街见闻",
         "同花顺新闻",
         "微博",
         "新浪财经_金融信息服务商",
@@ -1626,7 +1625,6 @@
       "channels": [
         "Google News",
         "东方财富7×24",
-        "华尔街见闻",
         "同花顺公开新闻"
       ],
       "items": [
@@ -1701,6 +1699,16 @@
           "language": "zh-CN"
         },
         {
+          "title": "我国锂电池储能柜首次实现铁路运输",
+          "summary": "【我国锂电池储能柜首次实现铁路运输】今天（26日）上午，一列搭载两台锂电池储能柜的列车从重庆长寿区渝巴铁路专用线驶往厦门，再换装海轮发往中东地区，这是锂电池储能柜首次在我国实现铁路运输。",
+          "url": "https://finance.eastmoney.com/a/202612263965110062.html",
+          "time": "2026-12-26 16:25:04",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "东方财富7×24",
+          "language": "zh-CN"
+        },
+        {
           "title": "恩捷股份：未来最大增长空间或是储能 公司扩产非常谨慎",
           "summary": "【恩捷股份：未来最大增长空间或是储能 公司扩产非常谨慎】“今年前三季度公司销售同比增长40%以上，预计明年订单仍将保持较高增长。”近日，锂电池行业龙头恩捷股份董事长兼创始人李晓明在接受媒体采访时表示，未来最大增长空间或是储能。",
           "url": "https://finance.eastmoney.com/a/202612263965101967.html",
@@ -1708,16 +1716,6 @@
           "source": "东方财富",
           "publisher": "东方财富",
           "channel": "东方财富7×24",
-          "language": "zh-CN"
-        },
-        {
-          "title": "我国锂电池储能柜首次实现铁路运输",
-          "summary": "今天（26日）上午，一列搭载两台锂电池储能柜的列车从重庆长寿区渝巴铁路专用线驶往厦门，再换装海轮发往中东地区，这是锂电池储能柜首次在我国实现铁路运输。",
-          "url": "https://wallstreetcn.com/livenews/3221201",
-          "time": "2026-12-26 16:08",
-          "source": "华尔街见闻",
-          "publisher": "华尔街见闻",
-          "channel": "华尔街见闻",
           "language": "zh-CN"
         }
       ]
@@ -1732,7 +1730,7 @@
       "status": "有公开信息提及",
       "item_count": 12,
       "sources": [
-        "Caixin Global",
+        "Dealroom",
         "Newswav",
         "Politico",
         "Quantum Zeitgeist",
@@ -1778,20 +1776,10 @@
           "language": "zh-CN"
         },
         {
-          "title": "量子科技人气股一字涨停，斩获3连板 - 同花顺财经",
-          "summary": "量子科技人气股一字涨停，斩获3连板 同花顺财经",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VWTR3RWN4dUV2cGg1aXpuelk3bkFhRHJuSkpSaXY2RWM3ekZmTy1Hanl6T2lldzktMW1aT1pnYmtsM0ZVdW42NTExUE5uRTVJZ3RXamZvNHRkYkZYWUE?oc=5",
-          "time": "2026-12-21 12:32",
-          "source": "同花顺财经",
-          "publisher": "同花顺财经",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "12月23日恒宝股份涨停：电子身份证，量子科技，人工智能概念热股_个股掘金 - 证券之星",
-          "summary": "12月23日恒宝股份涨停：电子身份证，量子科技，人工智能概念热股_个股掘金 证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1uc2VPdnVpSXFDeFEzYjRvc3B3NVoyZThTem5IMEU5SjNjaGowbGxvOVRXWjBNNDhiWmJvT3BlVnVzT3hzX3MxNlQ3SzVDWUo2bHJBTkxzZkZ5NEpvSXJkYg?oc=5",
-          "time": "2026-12-23 16:42",
+          "title": "12月25日浙江东方涨停：量子科技，创投概念概念热股_个股掘金 - 证券之星",
+          "summary": "12月25日浙江东方涨停：量子科技，创投概念概念热股_个股掘金 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xcG9DYUgxM3F0NlVoRFMxemxlSHBmSU56MkxqQVItWWVfdmptLVFub1JEMzdPUEtCQjFZNHB6Rm9uWEpnM2NaV3k4N2hWRFlEX3ZqMW9CWWczOUFkb0dibw?oc=5",
+          "time": "2026-12-25 16:44",
           "source": "证券之星",
           "publisher": "证券之星",
           "channel": "Google News",
@@ -1804,6 +1792,16 @@
           "time": "2026-12-25 09:32",
           "source": "新浪网",
           "publisher": "新浪网",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "多股直线涨停，量子科技概念拉升 - 同花顺财经",
+          "summary": "多股直线涨停，量子科技概念拉升 同花顺财经",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YRWRpbUwxNWZ2OGRKRV9sbmVoV28zZEwyWmV1cnNoV3hFUHIwVk1aZV96ZWV6ZF96RXZqck0zQXVoMkZoZW9vWFpnRTRJSXhIQm1CcFZRZ1RRd1VCczFFM2JRUQ?oc=5",
+          "time": "2026-12-09 18:49",
+          "source": "同花顺财经",
+          "publisher": "同花顺财经",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1858,12 +1856,12 @@
           "language": "en"
         },
         {
-          "title": "China Opposes Expanded U.S. Export Curbs on Quantum, Chip Technology - Caixin Global",
-          "summary": "China Opposes Expanded U.S. Export Curbs on Quantum, Chip Technology Caixin Global",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3pjVkZ5bDB4LTN0TVI1TnlFem5OcmZjTWNaX2JvQVh3eTNyM0xsYmhvVlJEem1TX001SE14aGNWaktsTlp2cTktTjVxVDBfR2ZDdTRnV0lTcktPYUMxWlllbXhIblY3ZVVSOE1ydUJlWklBdGNwMmI5YV9TdXlvOFNGMVFGZjFrVExJUXFybG5veDM4a1d1VEdZNnZVemMyREVkQmE3dG03NGdQTlQ0S1loT0dIVGJFMGx3MA?oc=5",
-          "time": "2026-12-15 16:21",
-          "source": "Caixin Global",
-          "publisher": "Caixin Global",
+          "title": "China's HYQ raises Series B for ion-trap quantum, delivers to China Mobile - Dealroom",
+          "summary": "China's HYQ raises Series B for ion-trap quantum, delivers to China Mobile Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMlJYWjRZdENHUHM1NTh0OHdvenROaXNPaDlETk8weEhiZmNmVWlXMTVXTXhHS1dfRkp1MHMtN1hfZEhWZkUtdzZGSGtqOU9jYlFaVndmQVlEUk82bmxBRWJxNXVaRU1DWmJmLWZUUklUVFcybWVUSXAtRXJPUGxDQUtaQTVPekVIU3NwZUJ5VHk2VHNhdFhQOWZDaTROcjNMWFNkWlhmN05IRHc?oc=5",
+          "time": "2026-12-21 20:48",
+          "source": "Dealroom",
+          "publisher": "Dealroom",
           "channel": "Google News",
           "language": "en"
         }
@@ -1885,14 +1883,15 @@
         "Global Times",
         "Reuters",
         "South China Morning Post",
+        "TradingView",
         "东方财富",
-        "凤凰网",
         "华尔街见闻",
         "同花顺新闻"
       ],
       "channels": [
         "Google News",
-        "同花顺公开新闻"
+        "同花顺公开新闻",
+        "新浪财经"
       ],
       "items": [
         {
@@ -1902,16 +1901,6 @@
           "time": "2026-12-24 22:53",
           "source": "微博",
           "publisher": "微博",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "批量涨停！这一板块，爆发 - 凤凰网",
-          "summary": "批量涨停！这一板块，爆发 凤凰网",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1jR3RQbnctOHdvRnZaUkl1cEt4bGZUbC1YUmdicDdJam1sWnFWUVhiU1NJX2N0enkzSGtZS01lSlMwYlRNekdVa25JY3M?oc=5",
-          "time": "2026-12-24 13:36",
-          "source": "凤凰网",
-          "publisher": "凤凰网",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1952,6 +1941,16 @@
           "time": "2026-09-24 15:00",
           "source": "华尔街见闻",
           "publisher": "华尔街见闻",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "暴力拉升！超10股涨停 - TradingView",
+          "summary": "暴力拉升！超10股涨停 TradingView",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5fdHNjNW5sUjNxZl9iRHByZVRMcXVwMFBhS3NjVjN2M2hWcXR0c1N3T05OclF0RjBKa2NCbWlDWVEyUnhwaFo2VFNkUGpneTBJQjJRTXRCTTVDVjFBVzl2NlppMUtsSlNGa3c?oc=5",
+          "time": "2026-12-08 15:10",
+          "source": "TradingView",
+          "publisher": "TradingView",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -2026,13 +2025,13 @@
           "language": "zh-CN"
         },
         {
-          "title": "从展台演示走向实景作业 机器人产业商业化进程提速",
-          "summary": "从汽车零部件产线到物流分拣中心，从变电站到连锁药房，越来越多的机器人走上一线工作岗位。几年前，此类场景大多出现在展台和演示视频里，而2026年，它成为中国机器人产业最直观的变化之一。 工业和信息化部公布的数据显示，2026年上半年，我国机器人产业规模以上企业营业收入达1655亿元，同比增长24.5%。TrendForce集邦咨询顾问（深圳）有限公司预计2026年中国人形机器人产量同比增长94%。业内普遍将今年视为人形机器人、具身智能规模",
-          "url": "https://news.10jqka.com.cn/20261226/c683299596.shtml",
-          "time": "2026-12-26 01:21",
-          "source": "同花顺新闻",
-          "publisher": "同花顺",
-          "channel": "同花顺公开新闻",
+          "title": "亚马逊正洽谈接入Meta与OpenAI的AI智能代理",
+          "summary": "本月，亚马逊一改长期抵制智能代理（AI agents）的立场，首次允许自主机器人接入其平台，试探性拥抱这项可能冲击其高利润广告业务的技术。",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfizsw7042914.shtml",
+          "time": "2026-12-25 19:10",
+          "source": "环球市场播报",
+          "publisher": "环球市场播报",
+          "channel": "新浪财经",
           "language": "zh-CN"
         }
       ]
@@ -2618,6 +2617,16 @@
   ],
   "global_headlines": [
     {
+      "title": "广西横钦高速通车 打造零碳货运廊道",
+      "summary": "12月26日，由中国能建葛洲坝集团投资建设的鹿寨至钦州港公路(横县至钦州港段)(简称“横钦高速”)正式通车。据介绍，不同于单纯追求通行效率，横钦高速项目坚持绿色低碳与创新驱动双轮并进，同步建设交能融合项目，是一个集零碳公路、零碳能源、生态碳汇于一体的绿色低碳交通示范工程。沿线布局总装机容量约7.17兆瓦分布式光伏电站，配套储能系统、智能微电网，在服务区布设重卡快充站、兆瓦级超充桩与重卡换电站，并以林业碳汇、红树林碳汇全额抵消运营期碳排放",
+      "url": "https://news.10jqka.com.cn/20261226/c683303864.shtml",
+      "time": "2026-12-26 16:31",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
+    {
       "title": "美军军舰被拍摄到出现在古巴近海",
       "summary": "在美方威胁对古巴采取军事行动之际，多家外媒25日报道称，有目击者24日拍摄到一艘美军军舰出现在古巴近海海域。 (新华社)",
       "url": "https://news.10jqka.com.cn/20261226/c683303796.shtml",
@@ -2702,16 +2711,6 @@
       "summary": "大量购买实体图书，将书页切割下来逐一扫描，用于人工智能（AI）模型训练，随后将原书销毁——美国AI公司Anthropic的这一做法正持续引发争议。据韩联社报道，受Anthropic“巴拿马计划”的影响，韩国出版文化协会近日针对AI企业大规模采购韩国图书的情况展开调查，发现近1/4的受访出版社曾收到疑似用于AI训练的大宗图书订单。（环球时报）",
       "url": "https://news.10jqka.com.cn/20261226/c683303556.shtml",
       "time": "2026-12-26 14:51",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "大唐发电：潮州三期项目全容量投产",
-      "summary": "据大唐发电消息，12月25日，潮州发电公司三期2×100万千瓦扩建工程项目6号机组顺利通过168小时满负荷试运行，正式移交生产并投入商业运营。继11月28日5号机组投运后，该项目实现“年内双投”，标志着三期项目全容量投产。至此，该公司在役总装机容量达到526万千瓦，成为中国大唐在南方区域装机规模最大的火力发电企业。（人民财讯）",
-      "url": "https://news.10jqka.com.cn/20261226/c683303519.shtml",
-      "time": "2026-12-26 14:38",
       "source": "同花顺新闻",
       "publisher": "同花顺",
       "channel": "同花顺公开新闻",
