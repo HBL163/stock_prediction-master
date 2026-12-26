@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """涨停复盘 LLM 深度分析与每日复盘记忆（OpenAI 兼容接口）。
 
-- 通过环境变量配置：LLM_API_KEY（缺省回退 GITHUB_TOKEN）、LLM_API_BASE
-  （默认 GitHub Models https://models.github.ai/inference）、LLM_MODEL
-  （默认 openai/gpt-4o-mini）、LLM_TIMEOUT（默认 90 秒）。
+- 通过环境变量配置：LLM_API_KEY（必需，未配置时安全跳过）、LLM_API_BASE
+  （默认 DeepSeek https://api.deepseek.com/v1，可换成任意 OpenAI 兼容服务）、LLM_MODEL
+  （默认 deepseek-chat）、LLM_TIMEOUT（默认 90 秒）。
 - 输出 JSON：市场概览、涨停原因解读、强相关板块分析、观察池推荐（只能从规则
   候选池中选，防止编造股票）、复盘与经验。
 - 每日结果写入 data/limitup_ai_history.json，并在下一交易日自动核对前一日观察
@@ -25,8 +25,8 @@ from typing import Any
 import requests
 
 CN_TZ = timezone(timedelta(hours=8))
-DEFAULT_API_BASE = "https://models.github.ai/inference"
-DEFAULT_MODEL = "openai/gpt-4o-mini"
+DEFAULT_API_BASE = "https://api.deepseek.com/v1"
+DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
@@ -473,7 +473,7 @@ def build_messages(
 def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) -> dict[str, Any]:
     """调用 OpenAI 兼容的 chat completions 接口；未配置密钥时安全跳过。"""
     env = env if env is not None else os.environ
-    api_key = (env.get("LLM_API_KEY") or "").strip() or (env.get("GITHUB_TOKEN") or "").strip()
+    api_key = (env.get("LLM_API_KEY") or "").strip()
     base = (env.get("LLM_API_BASE") or "").strip() or DEFAULT_API_BASE
     model = (env.get("LLM_MODEL") or "").strip() or DEFAULT_MODEL
     if base.endswith("/chat/completions"):
@@ -484,7 +484,7 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
         return {
             "ok": False,
             "skipped": True,
-            "error": "未配置 LLM_API_KEY / GITHUB_TOKEN，已跳过 LLM 分析",
+            "error": "未配置 LLM_API_KEY，已跳过 LLM 分析",
             "model": model,
             "endpoint": url,
             "content": "",
@@ -521,7 +521,18 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
                 "endpoint": url,
                 "content": "",
             }
-        data = resp.json()
+        try:
+            data = resp.json()
+        except ValueError:
+            body = resp.text[:200].replace("\n", " ")
+            return {
+                "ok": False,
+                "skipped": False,
+                "error": f"LLM 接口返回非 JSON（HTTP {resp.status_code}）: {body}",
+                "model": model,
+                "endpoint": url,
+                "content": "",
+            }
         content = (
             (((data.get("choices") or [{}])[0]).get("message") or {}).get("content")
             if isinstance(data, dict)

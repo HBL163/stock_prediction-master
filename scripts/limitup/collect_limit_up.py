@@ -32,7 +32,8 @@ from limit_up import (  # noqa: E402
     write_csv,
     write_json,
 )
-from llm_analysis import run_ai_analysis  # noqa: E402
+from llm_analysis import build_messages, run_ai_analysis  # noqa: E402
+from model import append_sft_record, train_models, update_samples  # noqa: E402
 from related import (  # noqa: E402
     DEFAULT_CANDIDATE_TOP,
     DEFAULT_RELATED_TOP,
@@ -281,6 +282,36 @@ def main() -> None:
         fetch_news=not args.no_news,
     )
 
+    # ---------------- 每个交易日收盘后更新的轻量垂直模型 ----------------
+    samples_path = ROOT / "data" / "limitup_model_samples.json"
+    samples = load_json_file(samples_path, {"meta": {}, "days": {}})
+    samples = update_samples(samples, trade_date, report, related_report, history)
+    samples_path.write_text(json.dumps(samples, ensure_ascii=False) + "\n", encoding="utf-8")
+    model_report = train_models(samples, trade_date)
+    write_json(model_report, output_dir / "model.json")
+
+    # 导出 JSONL 数据集，供后续在 GPU 环境微调垂直 LLM
+    try:
+        feedback = ai_result.get("feedback") or {}
+        sft_messages = build_messages(trade_date, report, related_report, feedback, [])
+        if ai_result.get("analysis"):
+            sft_response = json.dumps(ai_result["analysis"], ensure_ascii=False)
+        else:
+            sft_response = build_markdown(report)
+        append_sft_record(
+            ROOT / "data" / "limitup_sft.jsonl",
+            trade_date,
+            sft_messages,
+            sft_response,
+            meta={
+                "llm_status": (ai_result.get("meta") or {}).get("status"),
+                "model": (ai_result.get("meta") or {}).get("model"),
+                "promotion_model_status": (model_report.get("promotion_model") or {}).get("status"),
+            },
+        )
+    except Exception as exc:  # noqa: BLE001 - 数据集导出失败不阻断主流程
+        print(f"[SFT 导出] 失败（不影响发布）: {type(exc).__name__}: {exc}")
+
     print(build_markdown(report))
     top_boards = "、".join(f"{b['name']}（评分{b['score']}）" for b in related_report["boards"][:5])
     print(f"\n## 强相关板块（Top {len(related_report['boards'])}）\n\n- {top_boards or '无'}")
@@ -288,6 +319,10 @@ def main() -> None:
     print(f"- 未涨停观察池候选：{len(related_report['candidates'])} 只")
     ai_meta = ai_result.get("meta") or {}
     print(f"- LLM 分析状态：{ai_meta.get('status')}（模型 {ai_meta.get('model')}）" + (f"，{ai_meta.get('error')}" if ai_meta.get("error") else ""))
+    pm = model_report.get("promotion_model") or {}
+    wm = model_report.get("watchlist_model") or {}
+    print(f"- 连板晋级模型：{pm.get('status')}（已标注 {pm.get('metrics', {}).get('labeled_samples')} 条，正样本 {pm.get('metrics', {}).get('positives')} 条）")
+    print(f"- 观察池模型：{wm.get('status')}（已标注 {wm.get('metrics', {}).get('labeled_samples')} 条，正样本 {wm.get('metrics', {}).get('positives')} 条）")
 
 
 if __name__ == "__main__":

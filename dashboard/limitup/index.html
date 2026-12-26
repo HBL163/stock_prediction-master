@@ -38,12 +38,15 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <section class="panel" id="aiPanel"><div class="panel-head"><h2>AI 深度复盘（LLM）</h2><span class="muted" id="aiMeta">—</span></div>
 <div id="aiBody"><div class="empty">加载中…</div></div></section>
 
+<section class="panel" id="modelPanel"><div class="panel-head"><h2>每日更新模型（轻量垂直模型）</h2><span class="muted" id="modelMeta">—</span></div>
+<div id="modelBody"><div class="empty">加载中…</div></div></section>
+
 <section class="panel" id="relatedPanel"><div class="panel-head"><h2>强相关板块</h2><span class="muted" id="relatedMeta">—</span></div>
 <div id="relatedBody"><div class="empty">加载中…</div></div></section>
 
 <section class="panel" id="candidatesPanel"><div class="panel-head"><h2>同板块未涨停观察池（规则筛选）</h2><span class="muted" id="candidateCount">—</span></div>
 <div class="notice">筛选规则：属于上方强相关板块、当日上涨且未涨停、涨幅居前（同花顺板块详情页按涨跌幅排序），剔除 ST 与流通市值 &lt; 30 亿；排序为“所属强相关板块评分之和 → 当日涨幅”，表格中只展示最强相关板块。仅为信息汇总与观察名单，<b>不是预测，不构成投资建议</b>。</div>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>代码</th><th>名称</th><th>当日涨幅</th><th>换手率</th><th>流通市值</th><th>PE</th><th>PB</th><th>净利同比</th><th>最强相关板块</th><th>板块涨停数</th></tr></thead><tbody id="candidateRows"><tr><td colspan="11" class="empty">加载中…</td></tr></tbody></table></div></section>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>代码</th><th>名称</th><th>当日涨幅</th><th>换手率</th><th>流通市值</th><th>PE</th><th>PB</th><th>净利同比</th><th>模型概率</th><th>最强相关板块</th><th>板块涨停数</th></tr></thead><tbody id="candidateRows"><tr><td colspan="12" class="empty">加载中…</td></tr></tbody></table></div></section>
 
 <div class="layout">
   <section class="panel"><div class="panel-head"><h2>涨停原因 / 题材统计</h2><span class="muted" id="themeCount">—</span></div><div class="themes" id="themes"><div class="empty">加载中…</div></div></section>
@@ -61,7 +64,7 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
     <option value="name">按名称</option>
   </select>
 </div>
-<div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>连板</th><th>涨停类型</th><th>首次封板</th><th>开板次数</th><th>封单额</th><th>封单/流通市值</th><th>换手率</th><th>涨跌幅</th><th>最强相关板块</th><th>涨停原因</th></tr></thead><tbody id="rows"><tr><td colspan="12" class="empty">加载中…</td></tr></tbody></table></div></section>
+<div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>连板</th><th>涨停类型</th><th>首次封板</th><th>开板次数</th><th>封单额</th><th>封单/流通市值</th><th>换手率</th><th>涨跌幅</th><th>模型晋级概率</th><th>最强相关板块</th><th>涨停原因</th></tr></thead><tbody id="rows"><tr><td colspan="13" class="empty">加载中…</td></tr></tbody></table></div></section>
 <div class="note" id="method">口径说明：数据来自同花顺涨停池公开接口；涨停原因按同花顺 reason_type 标签以“+”拆分后统计。强相关板块与观察池为规则筛选；LLM 分析由模型基于给定数据整理。本页仅做信息收集与规则汇总，不含预测，不构成投资建议。</div>
 </main>
 <script>
@@ -70,7 +73,7 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const fmtNum=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(n);
 const pct=v=>v==null?'—':fmtNum(v,2)+'%';
 function fmtAmount(v){if(v==null)return '—';const n=Number(v);if(Math.abs(n)>=1e8)return (n/1e8).toFixed(2)+'亿';if(Math.abs(n)>=1e4)return (n/1e4).toFixed(0)+'万';return n.toFixed(0);}
-let report=null,related=null,ai=null;
+let report=null,related=null,ai=null,model=null;
 function renderThemes(){
   const themes=report.themes||[];
   $('themeCount').textContent='共 '+themes.length+' 个关键词（出现 2 只及以上 '+report.stats.main_theme_count+' 个）';
@@ -90,6 +93,7 @@ function renderTable(){
   if(!report)return;
   const q=$('search').value.trim().toLowerCase(),sortKey=$('sort').value;
   const primary=(related&&related.stock_primary_boards)||{};
+  const modelScores=(model&&model.scores&&model.scores.limitup)||{};
   let rows=(report.stocks||[]).filter(s=>!q||[s.code,s.name,s.reason,s.high_days,s.limit_up_type].join(' ').toLowerCase().includes(q));
   const num=v=>v==null?-Infinity:Number(v);
   rows.sort((a,b)=>{
@@ -101,16 +105,18 @@ function renderTable(){
     return (b.boards||0)-(a.boards||0)||num(b.seal_amount)-num(a.seal_amount)||a.code.localeCompare(b.code);
   });
   $('stockCount').textContent=rows.length+' 只';
-  if(!rows.length){$('rows').innerHTML='<tr><td colspan="12" class="empty">没有匹配的股票</td></tr>';return;}
+  if(!rows.length){$('rows').innerHTML='<tr><td colspan="13" class="empty">没有匹配的股票</td></tr>';return;}
   $('rows').innerHTML=rows.map(s=>{
     const typeCls=s.limit_up_type==='一字板'?'type-yizi':s.limit_up_type==='T字板'?'type-t':'';
     const pinfo=primary[s.code];
     const pboard=pinfo?safe(pinfo.board)+(pinfo.via?' <span class="pill">'+safe(pinfo.via)+'</span>':''):'—';
-    return '<tr><td class="code">'+safe(s.code)+'</td><td><b>'+safe(s.name)+'</b></td><td>'+safe(s.high_days||'—')+'</td><td class="'+typeCls+'">'+safe(s.limit_up_type||'—')+'</td><td class="num">'+safe(s.first_limit_up_time||'—')+'</td><td class="num">'+s.open_times+'</td><td class="num">'+fmtAmount(s.seal_amount)+'</td><td class="num">'+pct(s.seal_to_cap_pct)+'</td><td class="num">'+pct(s.turnover_rate)+'</td><td class="num up">'+pct(s.change_pct)+'</td><td class="reason-cell" style="min-width:130px">'+pboard+'</td><td class="reason-cell">'+safe(s.reason||'—')+'</td></tr>';
+    const mp=modelScores[s.code];
+    const mpTxt=mp!=null?fmtNum(mp*100,1)+'%':'—';
+    return '<tr><td class="code">'+safe(s.code)+'</td><td><b>'+safe(s.name)+'</b></td><td>'+safe(s.high_days||'—')+'</td><td class="'+typeCls+'">'+safe(s.limit_up_type||'—')+'</td><td class="num">'+safe(s.first_limit_up_time||'—')+'</td><td class="num">'+s.open_times+'</td><td class="num">'+fmtAmount(s.seal_amount)+'</td><td class="num">'+pct(s.seal_to_cap_pct)+'</td><td class="num">'+pct(s.turnover_rate)+'</td><td class="num up">'+pct(s.change_pct)+'</td><td class="num">'+mpTxt+'</td><td class="reason-cell" style="min-width:130px">'+pboard+'</td><td class="reason-cell">'+safe(s.reason||'—')+'</td></tr>';
   }).join('');
 }
 function renderRelated(){
-  if(!related){$('relatedMeta').textContent='未生成';$('relatedBody').innerHTML='<div class="empty">未找到 related.json（强相关板块与观察池）</div>';$('candidateCount').textContent='—';$('candidateRows').innerHTML='<tr><td colspan="11" class="empty">未找到 related.json</td></tr>';return;}
+  if(!related){$('relatedMeta').textContent='未生成';$('relatedBody').innerHTML='<div class="empty">未找到 related.json（强相关板块与观察池）</div>';$('candidateCount').textContent='—';$('candidateRows').innerHTML='<tr><td colspan="12" class="empty">未找到 related.json</td></tr>';return;}
   const rm=related.meta||{},boards=related.boards||[];
   $('relatedMeta').textContent='行情来源：'+(rm.live_status||'—')+' · 交易日 '+(rm.trade_date||'—')+' · 估值快照 '+(rm.valuation_data_date||rm.stocks_meta_generated_at||'—');
   if(!boards.length){$('relatedBody').innerHTML='<div class="empty">未识别到强相关板块</div>';}else{
@@ -136,8 +142,9 @@ function renderRelated(){
   }
   const cands=related.candidates||[];
   $('candidateCount').textContent=cands.length+' 只';
-  if(!cands.length){$('candidateRows').innerHTML='<tr><td colspan="11" class="empty">暂无符合条件的未涨停候选</td></tr>';return;}
-  $('candidateRows').innerHTML=cands.map(c=>'<tr><td>'+c.rank+'</td><td class="code">'+safe(c.code)+'</td><td><b>'+safe(c.name)+'</b></td><td class="num up">'+pct(c.change_pct)+'</td><td class="num">'+pct(c.turnover_pct)+'</td><td class="num">'+(c.float_market_cap_100m!=null?fmtNum(c.float_market_cap_100m)+'亿':'—')+'</td><td class="num">'+fmtNum(c.pe)+'</td><td class="num">'+fmtNum(c.pb)+'</td><td class="num">'+fmtNum(c.net_profit_yoy_pct)+'%</td><td class="reason-cell">'+safe(c.primary_board||'—')+'</td><td class="num">'+c.board_limitup_count+'</td></tr>').join('');
+  if(!cands.length){$('candidateRows').innerHTML='<tr><td colspan="12" class="empty">暂无符合条件的未涨停候选</td></tr>';return;}
+  const candScores=(model&&model.scores&&model.scores.candidates)||{};
+  $('candidateRows').innerHTML=cands.map(c=>{const cp=candScores[c.code];const cpTxt=cp!=null?fmtNum(cp*100,1)+'%':'—';return '<tr><td>'+c.rank+'</td><td class="code">'+safe(c.code)+'</td><td><b>'+safe(c.name)+'</b></td><td class="num up">'+pct(c.change_pct)+'</td><td class="num">'+pct(c.turnover_pct)+'</td><td class="num">'+(c.float_market_cap_100m!=null?fmtNum(c.float_market_cap_100m)+'亿':'—')+'</td><td class="num">'+fmtNum(c.pe)+'</td><td class="num">'+fmtNum(c.pb)+'</td><td class="num">'+fmtNum(c.net_profit_yoy_pct)+'%</td><td class="num">'+cpTxt+'</td><td class="reason-cell">'+safe(c.primary_board||'—')+'</td><td class="num">'+c.board_limitup_count+'</td></tr>';}).join('');
 }
 function renderAI(){
   if(!ai){$('aiMeta').textContent='未运行';$('aiBody').innerHTML='<div class="empty">未找到 ai_analysis.json（LLM 深度分析）</div>';return;}
@@ -176,6 +183,20 @@ function renderAI(){
   }
   $('aiBody').innerHTML=html;
 }
+function renderModel(){
+  if(!model){$('modelMeta').textContent='未生成';$('modelBody').innerHTML='<div class="empty">未找到 model.json（每日更新模型）</div>';return;}
+  const m=model.meta||{},pm=model.promotion_model||{},wm=model.watchlist_model||{},pmM=pm.metrics||{},wmM=wm.metrics||{};
+  $('modelMeta').textContent='交易日 '+(m.trade_date||'—')+' · 训练时间 '+String(m.generated_at||'').replace('T',' ').slice(0,19);
+  let html='<p class="muted" style="margin:0 0 8px">'+safe(m.note||'')+'</p>';
+  html+='<div class="cards"><div class="ai-card"><h4>连板晋级模型（涨停股 → 次日继续涨停概率）</h4><p>状态：<b>'+safe(pm.status||'—')+'</b> · 已标注样本 '+pmM.labeled_samples+' 条 · 正样本（晋级）'+pmM.positives+' 条 · 基础晋级率 '+fmtNum(pmM.base_rate_pct,1)+'%'+(pmM.train_accuracy_pct!=null?' · 训练集准确率 '+fmtNum(pmM.train_accuracy_pct,1)+'%':'')+'</p>';
+  if(pmM.validation){const v=pmM.validation;html+='<p class="muted">时间外验证（'+safe(v.validation_date)+'）：准确率 '+fmtNum(v.validation_accuracy_pct,1)+'%（基线晋级率 '+fmtNum(v.validation_base_rate_pct,1)+'%，样本 '+v.validation_samples+' 条）</p>';}
+  if((model.promotion_feature_weights||[]).length){html+='<div class="tag-row">'+model.promotion_feature_weights.map(x=>'<span class="pill">'+safe(x.feature)+' '+fmtNum(x.weight,3)+'</span>').join('')+'</div>';}
+  if(pm.note)html+='<div class="meta-line">'+safe(pm.note)+'</div>';
+  html+='</div><div class="ai-card"><h4>观察池模型（候选股 → 次日涨停概率）</h4><p>状态：<b>'+safe(wm.status||'—')+'</b> · 已标注样本 '+wmM.labeled_samples+' 条 · 正样本 '+wmM.positives+' 条</p>'+(wm.note?'<div class="meta-line">'+safe(wm.note)+'</div>':'')+'</div></div>';
+  const themes=model.theme_promotion||[];
+  if(themes.length){html+='<h3>题材历史晋级率（同花顺涨停原因关键词，基于已标注历史样本）</h3><div class="table-wrap"><table><thead><tr><th>关键词</th><th>历史涨停样本</th><th>次日晋级</th><th>晋级率</th></tr></thead><tbody>'+themes.slice(0,12).map(t=>'<tr><td>'+safe(t.keyword)+'</td><td class="num">'+t.total+'</td><td class="num">'+t.promoted+'</td><td class="num">'+fmtNum(t.rate_pct,1)+'%</td></tr>').join('')+'</tbody></table></div>';}
+  $('modelBody').innerHTML=html;
+}
 function render(){
   const m=report.meta,st=report.stats;
   $('stamp').textContent='交易日 '+(m.trade_date||'—')+' · 生成 '+String(m.generated_at||'').replace('T',' ').slice(0,19);
@@ -189,7 +210,7 @@ function render(){
   $('mYiziSub').textContent='早盘封板 '+st.early_seal_count+' · 开板回封 '+st.reopened_count;
   $('summary').innerHTML=(report.summary||[]).map(x=>'<li>'+safe(x)+'</li>').join('');
   $('method').textContent=m.note||$('method').textContent;
-  renderThemes();renderLadder();renderTable();renderRelated();renderAI();
+  renderThemes();renderLadder();renderTable();renderRelated();renderModel();renderAI();
 }
 $('search').addEventListener('input',renderTable);
 $('sort').addEventListener('change',renderTable);
@@ -198,14 +219,14 @@ async function load(){
   try{
     report=await loadOne('./limitup.json');
     if(!report)throw Error('limitup.json 读取失败');
-    [related,ai]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json')]);
+    [related,ai,model]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json')]);
     render();
   }catch(e){
     $('stamp').textContent='数据加载失败：'+e.message;
     $('summary').innerHTML='<li>数据文件读取失败，请检查 Actions 是否已生成 limitup.json</li>';
     $('themes').innerHTML='<div class="empty">数据加载失败</div>';
     $('ladder').innerHTML='<div class="empty">数据加载失败</div>';
-    $('rows').innerHTML='<tr><td colspan="12" class="empty">数据文件读取失败</td></tr>';
+    $('rows').innerHTML='<tr><td colspan="13" class="empty">数据文件读取失败</td></tr>';
   }
 }
 load();

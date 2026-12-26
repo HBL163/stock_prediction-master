@@ -34,9 +34,17 @@
 - 每只涨停股的「最强相关板块」：优先选择原因命中的板块（再比板块评分），其次板块成分命中，最后兜底同花顺所属行业板块；只保留一个。
 - 观察池排序 = 所属强相关板块评分之和 → 当日涨幅；仅保留当日上涨且未涨停、非 ST、流通市值 ≥ 30 亿的个股。板块详情页不可用时使用 `site/valuation/stocks.json` 缓存行情并在 `meta.live_status` 标明 fallback。
 
+## 每日收盘后更新的轻量垂直模型
+- 每个交易日收盘后，采集脚本用当日数据 + 历史已标注样本重新训练（纯 Python 逻辑回归，CPU 秒级，GitHub Actions 直接完成，不训练 LLM 权重）。
+- **连板晋级模型**：输入涨停股特征（连板数、封单/流通市值、封单额、首封时间、开板次数、换手率、一字板/T字板、原因数量、题材热度、最强相关板块评分），标签为次日是否继续涨停；至少 20 条已标注样本且正负样本都存在后才输出概率，有 2 个以上已标注交易日时输出时间外验证准确率。
+- **观察池模型**：输入候选股特征（涨幅、换手、流通市值、PE、PB、净利同比、所属板块评分、板块涨停数等），标签为次日是否涨停；从每日保存的候选样本开始积累，样本不足时状态为 `insufficient_samples`，页面显示“样本积累中”。
+- **题材历史晋级率**：按同花顺涨停原因关键词统计已标注历史样本的次日晋级率。
+- 输出 `site/limitup/model.json`，样本保存在 `data/limitup_model_samples.json`（保留 120 个交易日）。
+- 每日事实+分析导出到 `data/limitup_sft.jsonl`；积累足够交易日后，可在 GPU 环境用该数据集 LoRA 微调开源 LLM，GitHub Actions 本身不做 LLM 权重训练。
+
 ## LLM 深度复盘配置
-- 环境变量：`LLM_API_KEY`（缺省回退 `GITHUB_TOKEN`）、`LLM_API_BASE`（默认 `https://models.github.ai/inference`，即 GitHub Models）、`LLM_MODEL`（默认 `openai/gpt-4o-mini`）、`LLM_TIMEOUT`（默认 90 秒）。
-- 工作流已声明 `models: read` 权限，默认尝试用 `GITHUB_TOKEN` 调用 GitHub Models；也可在仓库 Secrets 配置 `LLM_API_KEY`，在 Vars 配置 `LLM_API_BASE`/`LLM_MODEL` 使用其他 OpenAI 兼容服务（如 DeepSeek：`LLM_API_BASE=https://api.deepseek.com/v1`、`LLM_MODEL=deepseek-chat`）。
+- 环境变量：`LLM_API_KEY`（必需，配置在仓库 Secrets）、`LLM_API_BASE`（默认 `https://api.deepseek.com/v1`）、`LLM_MODEL`（默认 `deepseek-chat`）、`LLM_TIMEOUT`（默认 90 秒）。
+- 默认调用 DeepSeek 的 OpenAI 兼容接口；也可在 Vars 配置 `LLM_API_BASE`/`LLM_MODEL` 切换其他 OpenAI 兼容服务。注：GitHub Models 默认端点实测返回纯文本 OK，已不作为默认。
 - 未配置或调用失败时 `ai_analysis.json` 的 `meta.status` 为 `skipped`/`error`，页面照常展示规则汇总、强相关板块与观察池。
 - LLM 只能从规则候选池选择观察名单代码，板块分析只能引用强相关板块；编造的代码会被丢弃。提示词事实包括当日涨停池、强相关板块、候选池、同花顺公开新闻标题与历史反馈。
 - 复盘记忆：`data/limitup_ai_history.json` 每日记录观察名单与题材；下一交易日自动验证前一日观察名单是否涨停、主线题材是否延续，并计算相邻交易日涨停晋级率，写入下一次提示词（属于记忆反馈，不是训练模型权重）。

@@ -12,7 +12,8 @@ A股市场信息监控（信息收集与汇总）：**A股全板块估值监控*
 - **估值与盈利背离筛查**：低估值但盈利负增长、高估值且盈利负增长、低估值且盈利增长。
 - **涨停复盘**：采集上一交易日同花顺涨停池，输出涨停名单（连板、涨停类型、封板时间、开板次数、封单额、换手率、涨停原因、**最强相关板块**），并汇总连板梯队、涨停原因/题材统计、封板强度与前一交易日对比。
 - **强相关板块与同板块未涨停观察池**：按涨停原因关键词匹配同花顺板块名 + 板块内涨停数打分，给出强相关板块（估值分位、净利同比、指数、涨停股、领涨股）；每只涨停股只归属一个最强相关板块；同板块当日上涨且未涨停、涨幅居前的个股进入规则观察池。
-- **LLM 深度复盘**：调用 OpenAI 兼容接口（默认 GitHub Models + GITHUB_TOKEN，可改用 LLM_API_KEY/LLM_API_BASE/LLM_MODEL）生成涨停原因深度解读、重点板块分析、观察名单（只能从规则候选池中选）与复盘经验；每日结果写入 `data/limitup_ai_history.json`，次日自动核对观察名单是否涨停、题材是否延续，形成复盘记忆。
+- **LLM 深度复盘**：调用 OpenAI 兼容接口（默认 DeepSeek `https://api.deepseek.com/v1` + `deepseek-chat`，通过仓库 Secret `LLM_API_KEY` 配置密钥，可用 Vars `LLM_API_BASE`/`LLM_MODEL` 切换其他兼容服务）生成涨停原因深度解读、重点板块分析、观察名单（只能从规则候选池中选）与复盘经验；每日结果写入 `data/limitup_ai_history.json`，次日自动核对观察名单是否涨停、题材是否延续，形成复盘记忆。未配置密钥时状态为 skipped，规则汇总/强相关板块/观察池/轻量模型照常生成。
+- **每日收盘后训练的轻量垂直模型**：纯 Python 逻辑回归，每个交易日用新增样本重新训练：连板晋级模型（涨停股→次日继续涨停概率）、观察池模型（候选股→次日涨停概率，样本不足时显示“样本积累中”）、题材历史晋级率统计；同时把每日事实与分析导出 `data/limitup_sft.jsonl`，供后续在 GPU 环境微调垂直 LLM。
 - **微信推送**：可选通过企业微信群机器人 Webhook / PushPlus / Server酱 在每个交易日推送复盘摘要；未配置密钥时自动跳过。
 - **自动发布**：估值监控每天北京时间 16:30 与次日 00:10 自动运行；涨停复盘每个交易日北京时间 16:35 自动运行（两个独立工作流，均可在 Actions 手动触发），HTML/CSV/JSON 同步发布到 GitHub Pages。
 
@@ -74,7 +75,7 @@ pytest -q
 
 ## 文档索引
 - `docs/sector_valuation_monitor.md`：估值监控功能、数据来源、口径限制与本地运行说明
-- `docs/limit_up_review.md`：涨停复盘功能、字段口径、方法边界与本地运行说明
+- `docs/limit_up_review.md`：涨停复盘功能、字段口径、每日模型、LLM 配置、微信推送、方法边界与本地运行说明
 - `ASSUMPTIONS.md`：假设与权衡
 - `CHANGELOG.md`：变更记录
 
@@ -94,5 +95,5 @@ pytest -q
 | 涨停页数据不是今天 | 页面显示的是同花顺最新有数据的交易日；周末/节假日为上一交易日 |
 | 涨停原因关键词家数之和大于涨停家数 | 同一只股票可命中多个同花顺涨停原因标签，统计按关键词精确计数 |
 | 同花顺接口失败 | 公开接口可能限流或改字段，采集失败会保留错误日志与已有快照，不会把缺失值补成 0 |
-| AI 深度分析显示 skipped/error | 未配置 LLM_API_KEY 且 GitHub Models 不可用；在仓库 Secrets 配置 `LLM_API_KEY`（可选 Vars 配置 `LLM_API_BASE`、`LLM_MODEL`）后下次运行自动生成 |
+| AI 深度分析显示 skipped/error | 未配置 `LLM_API_KEY`；在仓库 Secrets 配置 `LLM_API_KEY`（默认调用 DeepSeek `deepseek-chat`，可选 Vars 配置 `LLM_API_BASE`、`LLM_MODEL` 使用其他 OpenAI 兼容服务）后下次运行自动生成 |
 | 没有收到微信推送 | 在仓库 Secrets 配置 `WECHAT_WEBHOOK_URL`（企业微信群机器人）、`PUSHPLUS_TOKEN`（个人微信）或 `SERVERCHAN_SENDKEY` 任意一个；GitHub Actions 定时任务可能因平台负载延迟数分钟 |
