@@ -8,6 +8,11 @@
 - 新增涨停逻辑规则汇总：连板梯队、涨停原因/题材关键词统计、封板强度排名（封单额、封单/流通市值）、一字板/早盘封板/开板回封数量、与上一交易日涨停家数对比。
 - 新增涨停复盘页面 `dashboard/limitup/index.html`（发布到 `site/limitup/`），`site/index.html` 改为「行业估值监控 / 上一交易日涨停复盘」入口页，估值页面增加涨停复盘链接；新增独立工作流 `.github/workflows/limit-up.yml`（每个交易日北京时间 16:35 自动运行，不依赖估值采集流水线）。
 - 新增 `docs/limit_up_review.md`、`tests/test_limitup.py`。
+- 新增强相关板块与最强相关板块归属：按涨停原因关键词匹配同花顺板块名 + 板块内涨停股数打分，每只涨停股只保留一个最强相关板块（原因命中优先，兜底所属行业）；输出 `site/limitup/related.json`、`related_boards.csv`、`related_candidates.csv`，`limitup.csv` 增加「最强相关板块」列。
+- 新增同板块未涨停观察池：强相关板块中当日上涨且未涨停、涨幅居前的个股（同花顺板块详情页实时行情，失败回退估值快照缓存），剔除 ST 与流通市值 < 30 亿。
+- 新增 LLM 深度复盘 `scripts/limitup/llm_analysis.py`：OpenAI 兼容接口（默认 GitHub Models + GITHUB_TOKEN），输出市场概览、涨停原因深度解读、重点板块分析、观察名单（仅限规则候选池）与复盘经验；`data/limitup_ai_history.json` 保存每日分析与次日验证反馈（晋级率、观察名单涨停命中、题材延续性）。
+- 新增微信推送 `scripts/limitup/notify_wechat.py`：支持企业微信群机器人 Webhook / PushPlus / Server酱，未配置密钥时自动跳过。
+- 前端 `dashboard/limitup/index.html` 新增 AI 深度复盘、强相关板块、未涨停观察池、最强相关板块列与复盘记忆展示；`limit-up.yml` 增加 `models: read` 权限、LLM 环境变量、校验与推送步骤；新增 `tests/test_limitup_related.py`。
 
 ### Removed
 - 删除所有预测相关内容，仓库仅保留 A 股全市场信息监控（估值与涨停复盘，均为信息收集与规则汇总）。

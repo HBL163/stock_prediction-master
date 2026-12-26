@@ -2,9 +2,14 @@
 
 ## 功能
 - 采集上一交易日同花顺涨停池（`https://data.10jqka.com.cn/dataapi/limit_up/limit_up_pool`），生成涨停股票名单。
-- 输出每只股票的连板高度、涨停类型（换手板/一字板/T字板）、首次/最后封板时间、开板次数、封单额、封单额占流通市值比例、换手率、涨跌幅、涨停原因标签。
+- 输出每只股票的连板高度、涨停类型（换手板/一字板/T字板）、首次/最后封板时间、开板次数、封单额、封单额占流通市值比例、换手率、涨跌幅、涨停原因标签、**最强相关板块**。
 - 规则化汇总「涨停逻辑」：连板梯队、涨停原因/题材关键词统计、封板强度排名、一字板/早盘封板/开板回封数量、与上一交易日涨停家数对比。
-- 输出 `site/limitup/limitup.json`、`site/limitup/limitup.csv`，并更新 `data/limitup_history.json`（保留最近 60 个交易日摘要）。
+- **强相关板块**：按涨停原因关键词匹配同花顺板块名 + 板块内涨停股数打分，补充估值分位、净利同比、板块指数、涨停股与涨幅居前的未涨停股。
+- **最强相关板块**：每只涨停股只输出一个最强相关板块（原因命中优先，其次板块评分/涨停数，兜底同花顺所属行业）。
+- **同板块未涨停观察池**：强相关板块中当日上涨且未涨停、涨幅居前的个股（实时抓取同花顺板块详情页涨幅排序前 3 页，失败回退估值快照缓存），剔除 ST、流通市值 < 30 亿。
+- **LLM 深度复盘**：调用 OpenAI 兼容接口生成市场概览、涨停原因深度解读、重点板块分析、观察名单（只能从规则候选池中选）与复盘经验；每日记忆写入 `data/limitup_ai_history.json`，次日自动核对观察名单涨停命中与题材延续性。
+- **微信推送**：可选推送到企业微信群机器人 / PushPlus / Server酱。
+- 输出 `site/limitup/limitup.json`、`limitup.csv`、`related.json`、`related_boards.csv`、`related_candidates.csv`、`ai_analysis.json`，并更新 `data/limitup_history.json`、`data/limitup_ai_history.json`（均保留最近 60 个交易日）。
 - GitHub Pages 页面：`https://hbl163.github.io/stock_prediction-master/limitup/`，首页 `site/index.html` 提供估值监控与涨停复盘入口。
 
 ## 交易日口径
@@ -23,8 +28,28 @@
   - `first_limit_up_time` / `last_limit_up_time`：首次 / 最后封板时间（北京时间）。
 - 所有阈值（10:00 前封板、2 只及以上题材）都是展示用规则，不代表因果结论。
 
+## 强相关板块与最强相关板块口径
+- 评分 = 2 × 原因命中涨停股数 + 板块内涨停股数；剔除融资融券、深股通、沪股通、专精特新等交易属性板块。
+- 原因关键词与板块名做精确/包含匹配；少量透明同义映射：AI安全→数据安全/网络安全、抗量子密码/量子安全→量子科技、智算云/智能算力→东数西算(算力)、数字人民币→数字货币。
+- 每只涨停股的「最强相关板块」：优先选择原因命中的板块（再比板块评分），其次板块成分命中，最后兜底同花顺所属行业板块；只保留一个。
+- 观察池排序 = 所属强相关板块评分之和 → 当日涨幅；仅保留当日上涨且未涨停、非 ST、流通市值 ≥ 30 亿的个股。板块详情页不可用时使用 `site/valuation/stocks.json` 缓存行情并在 `meta.live_status` 标明 fallback。
+
+## LLM 深度复盘配置
+- 环境变量：`LLM_API_KEY`（缺省回退 `GITHUB_TOKEN`）、`LLM_API_BASE`（默认 `https://models.github.ai/inference`，即 GitHub Models）、`LLM_MODEL`（默认 `openai/gpt-4o-mini`）、`LLM_TIMEOUT`（默认 90 秒）。
+- 工作流已声明 `models: read` 权限，默认尝试用 `GITHUB_TOKEN` 调用 GitHub Models；也可在仓库 Secrets 配置 `LLM_API_KEY`，在 Vars 配置 `LLM_API_BASE`/`LLM_MODEL` 使用其他 OpenAI 兼容服务（如 DeepSeek：`LLM_API_BASE=https://api.deepseek.com/v1`、`LLM_MODEL=deepseek-chat`）。
+- 未配置或调用失败时 `ai_analysis.json` 的 `meta.status` 为 `skipped`/`error`，页面照常展示规则汇总、强相关板块与观察池。
+- LLM 只能从规则候选池选择观察名单代码，板块分析只能引用强相关板块；编造的代码会被丢弃。提示词事实包括当日涨停池、强相关板块、候选池、同花顺公开新闻标题与历史反馈。
+- 复盘记忆：`data/limitup_ai_history.json` 每日记录观察名单与题材；下一交易日自动验证前一日观察名单是否涨停、主线题材是否延续，并计算相邻交易日涨停晋级率，写入下一次提示词（属于记忆反馈，不是训练模型权重）。
+
+## 微信推送配置
+- 推荐企业微信群机器人：在企业微信群中添加机器人，复制 Webhook 地址，配置到仓库 Secret `WECHAT_WEBHOOK_URL`。
+- 个人微信可选：PushPlus（`PUSHPLUS_TOKEN`）或 Server酱（`SERVERCHAN_SENDKEY`）。
+- 工作流在采集发布后执行 `scripts/limitup/notify_wechat.py`，推送交易日、涨停/连板数、主线原因、强相关板块、部分涨停股的最强相关板块、观察池 Top5、AI 摘要/观察名单与页面链接；未配置任何通道时自动跳过。
+- 本地预览：`python scripts/limitup/notify_wechat.py --dry-run`。
+- 注意：GitHub Actions 定时任务在整点繁忙时可能延迟数分钟，无法保证精确到分钟。
+
 ## 方法边界
-- 本模块只做信息收集与规则汇总，**不包含任何预测**，不构成投资建议。
+- 本模块做信息收集、规则汇总与 LLM 资料整理，**不构成预测或投资建议**；观察池与 AI 观察名单只是研究用跟踪清单。
 - 涨停原因标签由同花顺提供，本仓库不做核实；同花顺公开接口可能限流、改字段或临时不可用，采集失败保留已有快照，页面会显示快照对应的交易日。
 - 未建模滑点、涨跌停可成交性、停牌、税费等交易约束。
 - 同花顺行业/概念口径与申万等分类不同，不做跨源混用。
@@ -38,4 +63,4 @@ pytest -q tests/test_limitup.py
 ```
 
 ## 自动运行
-`.github/workflows/limit-up.yml` 独立运行：每个交易日北京时间 16:35 自动采集、运行单元测试、校验后提交 `data/limitup_history.json` 与 `site/limitup/` 到 `master` 并发布到 GitHub Pages；与估值采集工作流互不阻塞，也可在 Actions 页面手动触发。
+`.github/workflows/limit-up.yml` 独立运行：每个交易日北京时间 16:35 自动采集、运行单元测试、校验后提交 `data/` 快照与 `site/limitup/` 到 `master`、发布到 GitHub Pages 并推送微信摘要（如已配置）；与估值采集工作流互不阻塞，也可在 Actions 页面手动触发。

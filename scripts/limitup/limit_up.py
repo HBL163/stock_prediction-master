@@ -20,7 +20,7 @@ CN_TZ = timezone(timedelta(hours=8))
 CSV_COLUMNS = [
     "代码", "名称", "最新价", "涨跌幅(%)", "换手率(%)", "流通市值(元)",
     "封单额(元)", "封单/流通市值(%)", "首次封板时间", "最后封板时间",
-    "开板次数", "涨停类型", "连板", "涨停原因",
+    "开板次数", "涨停类型", "连板", "涨停原因", "最强相关板块",
 ]
 
 HISTORY_KEEP_DAYS = 60
@@ -405,7 +405,12 @@ def update_history(history: dict[str, Any], report: dict[str, Any]) -> dict[str,
     return history
 
 
-def write_csv(stocks: list[dict[str, Any]], path: Path) -> None:
+def write_csv(
+    stocks: list[dict[str, Any]],
+    path: Path,
+    primary_boards: dict[str, str] | None = None,
+) -> None:
+    primary_boards = primary_boards or {}
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8-sig", newline="") as fh:
         writer = csv.writer(fh)
@@ -427,6 +432,7 @@ def write_csv(stocks: list[dict[str, Any]], path: Path) -> None:
                     s["limit_up_type"],
                     s["high_days"],
                     s["reason"],
+                    primary_boards.get(s["code"], ""),
                 ]
             )
 

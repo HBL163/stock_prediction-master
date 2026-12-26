@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""采集上一交易日同花顺涨停池，生成涨停逻辑汇总与名单。
+"""采集上一交易日同花顺涨停池，生成涨停逻辑汇总、强相关板块与 LLM 深度分析。
 
 默认不传 --date：请求同花顺涨停池最新一个交易日的数据（周末/节假日自动
 回退到上一交易日）。传入 --date YYYYMMDD 可指定交易日。
@@ -9,7 +9,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import random
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -29,11 +32,31 @@ from limit_up import (  # noqa: E402
     write_csv,
     write_json,
 )
+from llm_analysis import run_ai_analysis  # noqa: E402
+from related import (  # noqa: E402
+    DEFAULT_CANDIDATE_TOP,
+    DEFAULT_RELATED_TOP,
+    LIVE_TOP_PAGES,
+    build_related_report,
+    enrich_related_boards,
+    find_related_boards,
+    write_candidates_csv,
+    write_related_boards_csv,
+)
 
 LIMIT_UP_API = "https://data.10jqka.com.cn/dataapi/limit_up/limit_up_pool"
 LIMIT_UP_FIELDS = "199112,10,9001,330323,330324,330325,9002,330329,133971,133970,1968584,3475914,9003,9004"
 PAGE_SIZE = 100
 MAX_PAGES = 20
+
+
+def load_json_file(path: Path, default: Any) -> Any:
+    try:
+        if not path.exists():
+            return default
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
 
 
 def fetch_limit_up_pool(date: str | None = None) -> list[dict[str, Any]]:
@@ -73,6 +96,57 @@ def fetch_limit_up_pool(date: str | None = None) -> list[dict[str, Any]]:
     return all_info
 
 
+def fetch_live_board_rows(board: dict[str, Any], max_pages: int = LIVE_TOP_PAGES) -> list[dict[str, Any]]:
+    """抓取同花顺板块详情页前几页（按涨跌幅排序），失败抛异常由调用方回退缓存。"""
+    kind = "concept" if "概念" in str(board.get("category") or "") else "industry"
+    rows: list[dict[str, Any]] = []
+    total_pages = max_pages
+    for page in range(1, max_pages + 1):
+        page_rows, pages = ths_data.fetch_board_page(kind, str(board["code"]), page)
+        if page == 1:
+            total_pages = pages
+        if not page_rows:
+            break
+        for row in page_rows:
+            row["_source"] = "ths_board_detail_page"
+        rows.extend(page_rows)
+        if page >= total_pages:
+            break
+        time.sleep(0.35 + random.random() * 0.2)
+    return rows
+
+
+def fallback_board_rows(
+    board_key: str,
+    constituents_by_key: dict[str, Any],
+    stocks_data: dict[str, Any],
+    limit: int = 30,
+) -> list[dict[str, Any]]:
+    """板块详情页不可用时，用估值快照缓存行情构造回退候选（日期以缓存为准）。"""
+    entry = constituents_by_key.get(board_key) or {}
+    rows: list[dict[str, Any]] = []
+    for item in entry.get("constituents") or []:
+        if not isinstance(item, dict):
+            continue
+        code = str(item.get("code") or "").zfill(6)
+        meta = stocks_data.get(code) or {}
+        cap_100m = meta.get("float_market_cap_100m")
+        rows.append(
+            {
+                "code": code,
+                "name": item.get("name") or meta.get("name") or "",
+                "price": meta.get("price"),
+                "change_pct": meta.get("change_pct"),
+                "turnover_pct": None,
+                "float_market_cap": float(cap_100m) * 1e8 if cap_100m is not None else None,
+                "pe": meta.get("pe_dynamic"),
+                "_source": "cached_stocks_json",
+            }
+        )
+    rows.sort(key=lambda r: (r.get("change_pct") is None, -(r.get("change_pct") or 0), r["code"]))
+    return rows[:limit]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="采集上一交易日同花顺涨停池并生成涨停逻辑汇总")
     parser.add_argument("--date", default="", help="指定交易日 YYYYMMDD（默认取同花顺最新交易日）")
@@ -82,6 +156,11 @@ def main() -> None:
         default=str(ROOT / "data" / "limitup_history.json"),
         help="历史摘要文件（默认 data/limitup_history.json）",
     )
+    parser.add_argument("--related-top", type=int, default=DEFAULT_RELATED_TOP, help="强相关板块数量")
+    parser.add_argument("--candidate-top", type=int, default=DEFAULT_CANDIDATE_TOP, help="观察池候选数量")
+    parser.add_argument("--skip-live", action="store_true", help="跳过实时抓取板块详情页，直接用缓存行情")
+    parser.add_argument("--no-llm", action="store_true", help="跳过 LLM 分析（保留复盘记忆更新）")
+    parser.add_argument("--no-news", action="store_true", help="不抓取同花顺公开新闻标题")
     args = parser.parse_args()
 
     date_arg = args.date.strip()
@@ -107,12 +186,108 @@ def main() -> None:
 
     output_dir = Path(args.output)
     write_json(report, output_dir / "limitup.json")
-    write_csv(stocks, output_dir / "limitup.csv")
     update_history(history, report)
     history_path.parent.mkdir(parents=True, exist_ok=True)
     history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    # ---------------- 强相关板块与同板块未涨停观察池 ----------------
+    board_catalog = (load_json_file(ROOT / "site" / "valuation" / "board_universe.json", {}) or {}).get("boards") or []
+    constituents_by_key = (load_json_file(ROOT / "data" / "ths_board_constituents.json", {}) or {}).get("boards") or {}
+    valuation_payload = load_json_file(ROOT / "site" / "valuation" / "valuation.json", {}) or {}
+    valuation_rows = valuation_payload.get("rows") or []
+    stocks_payload = load_json_file(ROOT / "site" / "valuation" / "stocks.json", {}) or {}
+    stocks_data = stocks_payload.get("stocks") if isinstance(stocks_payload.get("stocks"), dict) else {}
+    stocks_meta = dict(stocks_payload.get("meta") or {})
+    stocks_meta["valuation_data_date"] = (valuation_payload.get("meta") or {}).get("data_date")
+
+    def index_loader(code: str) -> Any:
+        return load_json_file(ROOT / "site" / "valuation" / "board_index" / f"{code}.json", None)
+
+    related_preview = find_related_boards(stocks, board_catalog, constituents_by_key, top_n=args.related_top)
+    enrich_related_boards(related_preview, valuation_rows, index_loader)
+
+    rows_by_board: dict[str, list[dict[str, Any]]] = {}
+    live_boards = 0
+    fallback_boards = 0
+    live_error = ""
+    live_enabled = not args.skip_live
+    for board in related_preview:
+        rows: list[dict[str, Any]] = []
+        if live_enabled:
+            try:
+                rows = fetch_live_board_rows(board)
+            except (ths_data.ThsCaptchaError, ths_data.ThsCircuitOpenError) as exc:
+                live_error = f"{type(exc).__name__}: {exc}"
+                live_enabled = False
+                rows = []
+            except Exception as exc:  # noqa: BLE001 - 单个板块失败继续，后面回退缓存
+                live_error = f"{type(exc).__name__}: {exc}"
+                rows = []
+        if rows:
+            live_boards += 1
+            rows_by_board[board["key"]] = rows
+        else:
+            fallback_boards += 1
+            rows_by_board[board["key"]] = fallback_board_rows(board["key"], constituents_by_key, stocks_data)
+    if fallback_boards == 0:
+        live_status = "live"
+        live_note = "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）"
+    elif live_boards == 0:
+        live_status = "fallback"
+        live_note = "同花顺板块详情页不可用，观察池使用估值快照缓存行情（日期见 stocks_meta_generated_at）"
+    else:
+        live_status = "partial"
+        live_note = "部分强相关板块行情来自同花顺板块详情页，其余使用估值快照缓存行情"
+    if live_error:
+        live_note += f"；最近一次抓取错误：{live_error[:200]}"
+
+    related_report = build_related_report(
+        stocks,
+        trade_date,
+        board_catalog,
+        constituents_by_key,
+        valuation_rows,
+        stocks_meta,
+        stocks_data,
+        rows_by_board,
+        index_loader=index_loader,
+        live_status=live_status,
+        live_note=live_note,
+        top_n=args.related_top,
+        candidate_top_n=args.candidate_top,
+    )
+    primary_board_map = {
+        code: (info or {}).get("board", "")
+        for code, info in (related_report.get("stock_primary_boards") or {}).items()
+    }
+    write_csv(stocks, output_dir / "limitup.csv", primary_boards=primary_board_map)
+    write_json(related_report, output_dir / "related.json")
+    write_related_boards_csv(related_report["boards"], output_dir / "related_boards.csv")
+    write_candidates_csv(related_report["candidates"], output_dir / "related_candidates.csv")
+
+    # ---------------- LLM 深度分析与每日复盘记忆 ----------------
+    env = dict(os.environ)
+    if args.no_llm:
+        env["LLM_API_KEY"] = ""
+        env["GITHUB_TOKEN"] = ""
+    ai_result = run_ai_analysis(
+        trade_date,
+        report,
+        related_report,
+        history_path=ROOT / "data" / "limitup_ai_history.json",
+        limitup_history_path=history_path,
+        output_path=output_dir / "ai_analysis.json",
+        env=env,
+        fetch_news=not args.no_news,
+    )
+
     print(build_markdown(report))
+    top_boards = "、".join(f"{b['name']}（评分{b['score']}）" for b in related_report["boards"][:5])
+    print(f"\n## 强相关板块（Top {len(related_report['boards'])}）\n\n- {top_boards or '无'}")
+    print(f"- 板块行情来源：{live_status}（实时 {live_boards} 个，缓存回退 {fallback_boards} 个）")
+    print(f"- 未涨停观察池候选：{len(related_report['candidates'])} 只")
+    ai_meta = ai_result.get("meta") or {}
+    print(f"- LLM 分析状态：{ai_meta.get('status')}（模型 {ai_meta.get('model')}）" + (f"，{ai_meta.get('error')}" if ai_meta.get("error") else ""))
 
 
 if __name__ == "__main__":

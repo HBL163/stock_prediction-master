@@ -6,7 +6,7 @@ on:
     paths:
       - ".github/workflows/limit-up.yml"
       - "scripts/limitup/**"
-      - "tests/test_limitup.py"
+      - "tests/test_limitup*.py"
       - "dashboard/limitup/**"
       - "site/limitup/**"
   schedule:
@@ -17,6 +17,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  models: read
 
 concurrency:
   group: limit-up-pages
@@ -41,8 +42,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install "akshare>=1.16,<2" "pandas>=2.2,<3" "requests>=2.28" "beautifulsoup4>=4.12" "lxml>=5" "py-mini-racer>=0.6" "pytest>=8"
       - name: 运行涨停复盘单元测试
-        run: python -m pytest -q tests/test_limitup.py
-      - name: 采集上一交易日涨停池与涨停逻辑
+        run: python -m pytest -q tests/test_limitup.py tests/test_limitup_related.py
+      - name: 采集上一交易日涨停池、强相关板块、观察池与 LLM 深度分析
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_BASE: ${{ vars.LLM_API_BASE }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_TIMEOUT: "90"
         run: python -u scripts/limitup/collect_limit_up.py --output site/limitup --history data/limitup_history.json
       - name: 校验涨停池数据完整性
         run: |
@@ -59,7 +66,16 @@ jobs:
               raise SystemExit("涨停池 stocks 为空，阻止发布")
           if not (data.get("meta") or {}).get("trade_date"):
               raise SystemExit("涨停池数据缺少 trade_date")
-          print("校验通过：", data["meta"]["trade_date"], len(data["stocks"]), "只涨停")
+          related = json.loads((root / "related.json").read_text(encoding="utf-8"))
+          if not isinstance(related.get("boards"), list) or not isinstance(related.get("candidates"), list):
+              raise SystemExit("强相关板块 related.json 结构异常")
+          if not isinstance(related.get("stock_primary_boards"), dict):
+              raise SystemExit("强相关板块缺少 stock_primary_boards")
+          ai = json.loads((root / "ai_analysis.json").read_text(encoding="utf-8"))
+          if not isinstance(ai.get("meta"), dict):
+              raise SystemExit("ai_analysis.json 缺少 meta")
+          print("校验通过：", data["meta"]["trade_date"], len(data["stocks"]), "只涨停；强相关板块",
+                len(related["boards"]), "个；观察池", len(related["candidates"]), "只；AI 状态", ai["meta"].get("status"))
           PY
       - name: 安装最终前端页面
         run: |
@@ -69,7 +85,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- data/limitup_history.json site/limitup/
+          git add -A -- data/limitup_history.json data/limitup_ai_history.json site/limitup/
 
           if git diff --cached --quiet; then
             echo "涨停数据没有变化，无需提交。"
@@ -105,6 +121,13 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: 推送每日复盘摘要到微信（未配置通道时自动跳过）
+        continue-on-error: true
+        env:
+          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+        run: python -u scripts/limitup/notify_wechat.py --dir site/limitup
 
   deploy:
     needs: collect-and-publish

@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "trade_date": "2026-12-25",
+    "generated_at": "2026-12-26T14:28:16+08:00",
+    "status": "skipped",
+    "error": "未配置 LLM_API_KEY / GITHUB_TOKEN，已跳过 LLM 分析",
+    "model": "openai/gpt-4o-mini",
+    "endpoint": "https://models.github.ai/inference/chat/completions",
+    "news_count": 0,
+    "note": "LLM 分析仅基于当日同花顺涨停池、强相关板块估值快照、规则候选池、公开新闻标题与历史复盘反馈整理，不是预测，不构成投资建议。"
+  },
+  "analysis": null,
+  "feedback": {
+    "promotions": [
+      {
+        "prev_date": "2026-12-24",
+        "date": "2026-12-25",
+        "prev_total": 62,
+        "promoted_count": 7,
+        "promotion_rate_pct": 11.3,
+        "promoted": [
+          {
+            "code": "002104",
+            "name": "恒宝股份"
+          },
+          {
+            "code": "002212",
+            "name": "天融信"
+          },
+          {
+            "code": "002101",
+            "name": "广东鸿图"
+          },
+          {
+            "code": "603221",
+            "name": "爱丽家居"
+          },
+          {
+            "code": "000985",
+            "name": "大庆华科"
+          },
+          {
+            "code": "600293",
+            "name": "三峡新材"
+          },
+          {
+            "code": "600579",
+            "name": "中化装备"
+          }
+        ]
+      }
+    ],
+    "ai_watchlist_reviews": [],
+    "previous_lesson": ""
+  }
+}
