@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T15:50:51+08:00",
+    "generated_at": "2026-12-26T15:59:54+08:00",
     "note": "轻量垂直模型在每个交易日收盘后用新增样本重新训练（纯 Python 逻辑回归，CPU 秒级完成），不是 LLM 权重训练；模型概率仅供研究参考，不构成投资建议。"
   },
   "promotion_model": {
@@ -20,7 +20,7 @@
       "primary_board_score",
       "news_hits"
     ],
-    "trained_at": "2026-12-26T15:50:51+08:00",
+    "trained_at": "2026-12-26T15:59:54+08:00",
     "metrics": {
       "labeled_samples": 62,
       "positives": 7,
@@ -138,7 +138,7 @@
       "primary_member_limitup_count",
       "n_boards"
     ],
-    "trained_at": "2026-12-26T15:50:51+08:00",
+    "trained_at": "2026-12-26T15:59:54+08:00",
     "metrics": {
       "labeled_samples": 0,
       "positives": 0,

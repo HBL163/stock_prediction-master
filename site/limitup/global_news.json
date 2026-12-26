@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T15:50:41+08:00",
+    "generated_at": "2026-12-26T15:59:54+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
@@ -16,7 +16,6 @@
       "同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）"
     ],
     "source_errors": [
-      "东方财富请求失败: ConnectionError: HTTPSConnectionPool(host='np-weblist.eastmoney.com', port=443): Read timed out.",
       "问财新闻搜索失败（AI安全）: IwencaiQuotaError: news-search 问财当日调用额度已用完"
     ],
     "note": "同花顺提供初始涨停名单与原因标签；原因核实通过 Google News / 同花顺公开新闻 / 新浪财经多源检索，仅表示是否存在公开信息提及，不代表已证实因果关系，不构成投资建议。"
@@ -814,10 +813,10 @@
       "status": "多源公开信息提及",
       "item_count": 14,
       "sources": [
+        "Benzinga",
         "China Briefing",
         "South China Morning Post",
         "Staffing Industry Analysts",
-        "The New York Times",
         "Tom's Hardware",
         "TradingView",
         "同花顺",
@@ -912,6 +911,16 @@
           "language": "en"
         },
         {
+          "title": "Reid Hoffman Warns AI Could Trigger Cybersecurity Crisis by 2027 - Benzinga",
+          "summary": "Reid Hoffman Warns AI Could Trigger Cybersecurity Crisis by 2027 Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdXF0VmptRHpaZXFsTVd0RWV3V0ZRT0NheTZKX0NuOFBsUTdFLW9LX2ZEcFdwNmc1NWtOREFWWXp4Z2hqVXg2SHZOZEdvWmt2alVxOG5ObUhrVFI0bjVxdGtmVm1IRC1pcmxINTB4SkN2NUpwYWtJVURKMXZNdUJwcDVseTJSdmxGVVF1NlNsQS1nMUxfdWFJcHpGd3R2MFBYTlE?oc=5",
+          "time": "2026-12-26 14:07",
+          "source": "Benzinga",
+          "publisher": "Benzinga",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
           "title": "China-aligned hacking group reportedly deploys agentic AI attacks against chipmakers and government agencies in the US — ARTEX pentesting tool exploits poor security policies to gain access at a range",
           "summary": "China-aligned hacking group reportedly deploys agentic AI attacks against chipmakers and government agencies in the US — ARTEX pentesting tool exploits poor security policies to gain access at a range of institutions Tom",
           "url": "https://news.google.com/rss/articles/CBMihwNBVV95cUxOQ3QzUTV6M0I2ZHVmaTlIMWdwNWNqMUtlNVhHQ3FDTHM0QU45bFpNTmdrd0FoMzVSeURVSHpER3haRGxSakYxV0dTWkJSVWw2SW9hQjM5SlZSSTI1ZjJDVGZMeUx0d0lPUlJKZlQtcnpMOWNHcExwNFl2WkhKN3N4a2w2OHBZTlg0WjdZUFJSY0dGcm1JR1RjcThoUUdjRy1FempiTDBJcHlfTktmemtuWGs3aXREZ0FSX0RBSHR5OHdoTE9CSDFUNWhWZDBJLWxYU19aZzhSNDZvSk5iZlcwM0I4bm5LbVhicm5jaFB2aG5mck9Xc2FqYWlwVTA5dnN1d0QtaEFRdXpXRWM",
@@ -938,16 +947,6 @@
           "time": "2026-12-19 06:02",
           "source": "Staffing Industry Analysts",
           "publisher": "Staffing Industry Analysts",
-          "channel": "Google News",
-          "language": "en"
-        },
-        {
-          "title": "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies - The New York Times",
-          "summary": "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPYVhFc3pYa2VIbFBTbEZDcm14dzBjZC1haDBGMGZpLWZnWkN3dFBDc21Vb1p4aEJnUlZ2T19LUnVXd2JCVm92N1FIdFFGMS10S1RkVmxzdHZycHNSY1VqdDVwT1l4T2V3SXpLa1RuZWJaOU9ZRm5aaUxmNjRVaG1aZzdHTWU?oc=5",
-          "time": "2026-12-04 16:00",
-          "source": "The New York Times",
-          "publisher": "The New York Times",
           "channel": "Google News",
           "language": "en"
         },
@@ -1241,7 +1240,7 @@
         {
           "title": "China's Trip.com privacy advisers discuss targeted ads, AI data security - MLex",
           "summary": "China's Trip.com privacy advisers discuss targeted ads, AI data security MLex",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaWVZb0dTU204OUMxUWpFWmhPNHhuc2pjSG9ZOFlNQlA1MmhHOWJKLWcyNXlLOHBlS29QZHpXRGlWd0pTZ3RGMk1oUFZ3S1RrdVRodFZYOWRkaEFBSC0zSTVpelYweVczek02emQwRWhpTW1iNWN6WTI2NnFIWTR4cDhaWlRobGpydEVCV2k3UVUxQUtYekJJZHVlRC1jV2pQbndybU1PUFlEQm1xSDBYSmJTZnl0YWZReW5rV2Zvck9lU0x2TzNPNmNrdUw0Zk9CT2fSAVpBVV95cUxNaEtoeE1PREk5SUtIZE0tZU0wWTJLT1NpaWpVUWxNVU9WUW5uXzRvQ3Z5SXEwRkV",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSi1EdmNUcFdBa0V1aHJpWnc5N3dlX0E3cjVBaGk0UVF4Zno4MVNqOC1mb2dYU20tdUIxRXR3LThEYTVTYnBmQ1RJRFBIUXJfUjF5U3hIV2RFZF9aeExBRmdIbG5DZE1DYmtRYjE4M1JrYlh1QTNkcC1PMGtlTVJjYmZ5ZW1KZUloMVlnTm55a2xTb1FoS3BkQkQ3XzZpaWE4MERIdnBsc2xsUEk0cE5ETkhqaXHSAVpBVV95cUxNaEtoeE1PREk5SUtIZE0tZU0wWTJLT1NpaWpVUWxNVU9WUW5uXzRvQ3Z5SXEwRkVzaEJKOWJzWHlsaUJWMm42WG9mdk5hMVJ2Mk16Z1V",
           "time": "2026-12-24 12:01",
           "source": "MLex",
           "publisher": "MLex",
@@ -1311,7 +1310,7 @@
       "item_count": 13,
       "sources": [
         "21财经",
-        "AgWeb",
+        "Al-Monitor",
         "China Daily",
         "European Coatings",
         "Nikkei Asia",
@@ -1387,6 +1386,16 @@
           "language": "zh-CN"
         },
         {
+          "title": "As Saudi Arabia, Iraq gain in China's oil market, can they outlast Iran? - Al-Monitor",
+          "summary": "As Saudi Arabia, Iraq gain in China's oil market, can they outlast Iran? Al-Monitor",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQN1pLbmFfaXdpOVJuQlJ6TWd3ZndqckV4TXZZeklKZlFqa2t3RThZX2RBV05Kd044Q3I3V3MxMTlzWkYwZjMxQWVDZ0JFeVF3LXA4RG9xakNYSEJ2QkVVTEc4c3V6SzBzRDEtODhwaWQya21PSTdNZ0x0OUtqRUhick5scGxJNWY2bkQzR0MxQ3J5cDRwclQyd2Znc2ktTlJfcUw1Y3UzUE1wQU0?oc=5",
+          "time": "2026-12-26 15:27",
+          "source": "Al-Monitor",
+          "publisher": "Al-Monitor",
+          "channel": "Google News",
+          "language": "en"
+        },
+        {
           "title": "Central SOEs' assets top 100t yuan - China Daily",
           "summary": "Central SOEs' assets top 100t yuan China Daily",
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE81M0g0RGtSdHVKNVJlNWJ6M3VQSUdmc2lvUldCaU02dnlHMHlWSmpFazdhaE80dngwOGx6ZklMQW5lRzM4Z2lYcFd1X2lIeldSX3hCLUUwblR1VUZGdnpGOGRrWEdpSkVWUWJodEp3V0xDNGM0VkhyMHctVktmQQ?oc=5",
@@ -1437,14 +1446,14 @@
           "language": "en"
         },
         {
-          "title": "Does the New Farm Bill Stop China From Buying U.S. Farmland? Here's What It Really Does - AgWeb",
-          "summary": "Does the New Farm Bill Stop China From Buying U.S. Farmland? Here's What It Really Does AgWeb",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTjNIWmFqZTR3YWNLakNqZzV6SFYxaWVhS3ZRTXRqVDFTX2ZKS01DUUZzYnRnMGJBbUp5eFBpRTZ6ZVZWZ0dZR24yN1lUdXR0X1VsdS1UaHY3VFktelMyTWlMVlBub29ISUhBOXM1UU4wT1JEWm1nZ0NNd1RIR2FBR2hoUE41T2lBbk95QUlfVzlBdWhpS1J6d01fSlBrMTA5V1ZSU1dGRkNXd2RPazdYYV80SmRrQ2lEN1ZHSQ?oc=5",
-          "time": "2026-12-24 03:31",
-          "source": "AgWeb",
-          "publisher": "AgWeb",
-          "channel": "Google News",
-          "language": "en"
+          "title": "央广财评丨百万亿央企“含科量” 从“量大”向“质优”华丽转身",
+          "summary": "【央广财评丨百万亿央企“含科量” 从“量大”向“质优”华丽转身】随着中央企业负责人会议落下帷幕，一组标志性数据引发广泛关注：中央企业资产总额首次突破百万亿元大关。这份不断增厚的家底，既是国资央企改革发展成果的直观体现，更是我国国有经济实力持续壮大的重要里程碑。更值得关注的是，百万亿量级跨越的背后，比规模增长更重要的，是发展质量的稳步提升。",
+          "url": "https://finance.eastmoney.com/a/202612263964925079.html",
+          "time": "2026-12-26 13:13:41",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "东方财富7×24",
+          "language": "zh-CN"
         }
       ]
     },
@@ -1466,13 +1475,23 @@
         "energynews.pro",
         "上海有色金属网",
         "东方财富",
-        "新浪网",
-        "证券之星"
+        "证券之星",
+        "证券日报"
       ],
       "channels": [
         "Google News"
       ],
       "items": [
+        {
+          "title": "午间涨跌停股分析：26只涨停股、37只跌停股，稀土永磁概念走强，盛和资源、华宏科技等涨停 - 东方财富",
+          "summary": "午间涨跌停股分析：26只涨停股、37只跌停股，稀土永磁概念走强，盛和资源、华宏科技等涨停 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5EN1h4LXRZTi0wR1BrUFh5RG9CRVcyeTB2ZWswZTFoSERFV3RUYzZoaTFwb3p3YVp6MGNPRVRMRW44dml1NXg1Z0l4d2F6NHlzM0FyWDdiQmc5bVNuZkVXWDUyanA4UQ?oc=5",
+          "time": "2026-12-26 03:03",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
         {
           "title": "稀土永磁板块涨1.63% 3只个股涨停 - 证券日报",
           "summary": "稀土永磁板块涨1.63% 3只个股涨停 证券日报",
@@ -1520,16 +1539,6 @@
           "time": "2026-12-25 10:42",
           "source": "东方财富",
           "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "稀土永磁板块盘初拉升，盛和资源涨停 - 新浪网",
-          "summary": "稀土永磁板块盘初拉升，盛和资源涨停 新浪网",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1qbkprV0p0Mm9sQWhqZ3hLQm5ELUt0ZDU5TXItcWdOUTA2c1dvZFZPZlpqZC0ydUVfTEtpMXRQaFp5LUxwTmpidll4SQ?oc=5",
-          "time": "2026-12-25 09:31",
-          "source": "新浪网",
-          "publisher": "新浪网",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -1711,7 +1720,7 @@
       "status": "有公开信息提及",
       "item_count": 12,
       "sources": [
-        "Dealroom",
+        "Caixin Global",
         "Newswav",
         "Politico",
         "Quantum Zeitgeist",
@@ -1837,12 +1846,12 @@
           "language": "en"
         },
         {
-          "title": "China's HYQ raises Series B for ion-trap quantum, delivers to China Mobile - Dealroom",
-          "summary": "China's HYQ raises Series B for ion-trap quantum, delivers to China Mobile Dealroom",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMlJYWjRZdENHUHM1NTh0OHdvenROaXNPaDlETk8weEhiZmNmVWlXMTVXTXhHS1dfRkp1MHMtN1hfZEhWZkUtdzZGSGtqOU9jYlFaVndmQVlEUk82bmxBRWJxNXVaRU1DWmJmLWZUUklUVFcybWVUSXAtRXJPUGxDQUtaQTVPekVIU3NwZUJ5VHk2VHNhdFhQOWZDaTROcjNMWFNkWlhmN05IRHc?oc=5",
-          "time": "2026-12-21 20:48",
-          "source": "Dealroom",
-          "publisher": "Dealroom",
+          "title": "China Opposes Expanded U.S. Export Curbs on Quantum, Chip Technology - Caixin Global",
+          "summary": "China Opposes Expanded U.S. Export Curbs on Quantum, Chip Technology Caixin Global",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3pjVkZ5bDB4LTN0TVI1TnlFem5OcmZjTWNaX2JvQVh3eTNyM0xsYmhvVlJEem1TX001SE14aGNWaktsTlp2cTktTjVxVDBfR2ZDdTRnV0lTcktPYUMxWlllbXhIblY3ZVVSOE1ydUJlWklBdGNwMmI5YV9TdXlvOFNGMVFGZjFrVExJUXFybG5veDM4a1d1VEdZNnZVemMyREVkQmE3dG03NGdQTlQ0S1loT0dIVGJFMGx3MA?oc=5",
+          "time": "2026-12-15 16:21",
+          "source": "Caixin Global",
+          "publisher": "Caixin Global",
           "channel": "Google News",
           "language": "en"
         }
@@ -2026,7 +2035,6 @@
       "status": "有公开信息提及",
       "item_count": 12,
       "sources": [
-        "21财经",
         "CarBuzz",
         "CarNewsChina.com",
         "GlobalChinaEV",
@@ -2035,7 +2043,8 @@
         "South China Morning Post",
         "东方财富",
         "中国基金报",
-        "搜狐网"
+        "搜狐网",
+        "证券之星"
       ],
       "channels": [
         "Google News"
@@ -2044,8 +2053,8 @@
         {
           "title": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 - 东方财富",
           "summary": "丰田披露固态电池新进度，龙蟠科技等多股涨停，关注产业链受益股 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1JX2J3NG9RZkxBWnE0UUxyc0hwbEU1TE9tNGxocmxrd1lnWEtZTHJ1a1ZzMWNPYm02ZWtOSktrZFBxVWgxaXhNMDF2R0NIODVuNUFETmc1Y2E4b1lWZ1VXNw?oc=5",
-          "time": "2026-12-26 02:41",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9GTm4xQkdZTklKbDREZV85OEdhY3JoNC1ybXoyNVRLRElSOENFd1p0UDVCOWJnUmdNWTRoVjB0RDdRLU9kOTZRWnpBdUQ3bW0tazhsQjZPLWM2Z1pHN0NtTEU5THN5dw?oc=5",
+          "time": "2026-12-26 00:18",
           "source": "东方财富",
           "publisher": "东方财富",
           "channel": "Google News",
@@ -2082,22 +2091,22 @@
           "language": "zh-CN"
         },
         {
+          "title": "固态电池概念震荡拉升 龙蟠科技逼近涨停 - 东方财富",
+          "summary": "固态电池概念震荡拉升 龙蟠科技逼近涨停 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBRQVBVeHAxY3JqTl9ZTmN6a1RpZzhlN00ycTFqV2ctejF0R0ZZVmU5UTFESzZJSk85QXpmQlJNY05ERV9ieUFGaEpwTUgyaHZ2YXRKckI1cHNNQmVrOGp6cTZUQlhzdw?oc=5",
+          "time": "2026-12-25 12:55",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
           "title": "12月24日科森科技涨停：固态电池，消费电子概念，元宇宙概念概念热股_个股掘金 - 证券之星",
           "summary": "12月24日科森科技涨停：固态电池，消费电子概念，元宇宙概念概念热股_个股掘金 证券之星",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBGSFRhdWFzVzVRcjhaVmh3Q1BOa28wVmZEblBDcER3amZ4VVNvS2xCbHJwMGYtaEh1NDJCSjFBSDg5Y25VYzhMWl9vcmNJU0ZYLTZJNU9JS2Zkb011QnN4SW53?oc=5",
           "time": "2026-12-24 16:42",
           "source": "证券之星",
           "publisher": "证券之星",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
-          "title": "北京绿色低碳产业总规模将达万亿级！固态电池拉升，紫竹高科涨停 - 21财经",
-          "summary": "北京绿色低碳产业总规模将达万亿级！固态电池拉升，紫竹高科涨停 21财经",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeFBrQy1KQVRTVFJPNXVKVF9lRERVYy1iX213UDFZeDktZk1EUmZOOHl0Uk13NUd2bXdJXzl6V0xWQWFOZG52SXpEM2MxNWprcHMwTGU1QnNuLV9vaHpzUG8tYUJ4Z3YtMk4xOURNcUxoQzNiYjVLS05taTU5VUI3eVJzMm91YUNCT2pBQmNGaw?oc=5",
-          "time": "2026-12-03 11:38",
-          "source": "21财经",
-          "publisher": "21财经",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -2276,7 +2285,6 @@
       "status": "多源公开信息提及",
       "item_count": 7,
       "sources": [
-        "Moomoo",
         "东方财富",
         "中金在线",
         "凤凰网财经",
@@ -2309,16 +2317,6 @@
           "language": "zh-CN"
         },
         {
-          "title": "广东鸿图四连涨停！汽车零部件逾140亿资金流入 - Moomoo",
-          "summary": "广东鸿图四连涨停！汽车零部件逾140亿资金流入 Moomoo",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQeTJOOFoxUjd5SkxrMEQ0NjNBWkx1cDNvYjJuUk5kMWtxRkdieEZVS1BpbGpFQWJBYmo3SVNCcjMyd1pYTGEzNmExc1pCaC1MdnZuX2Z2WmctRjdn?oc=5",
-          "time": "2026-12-26 05:35",
-          "source": "Moomoo",
-          "publisher": "Moomoo",
-          "channel": "Google News",
-          "language": "zh-CN"
-        },
-        {
           "title": "12月25日涨停复盘：29只股涨停 广东鸿图4连板 - 中金在线",
           "summary": "12月25日涨停复盘：29只股涨停 广东鸿图4连板 中金在线",
           "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1ITHV3aEl2Y0VJYW1oOGpncFJlMFBESnFNRVVJSFJYMTVZUlI1TnlVMDluZ2lLaGg2U29QUW1JQXVkS2VEWkJ4by1KdEdUVTY5LTR1QWtuVzNPRU41SmpmYTBaQWYtZ0pFSGc?oc=5",
@@ -2345,6 +2343,16 @@
           "time": "2026-12-24 13:27",
           "source": "搜狐网",
           "publisher": "搜狐网",
+          "channel": "Google News",
+          "language": "zh-CN"
+        },
+        {
+          "title": "广东鸿图涨停走出3连板 - 东方财富",
+          "summary": "广东鸿图涨停走出3连板 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBwa2hnTjF0VDhPSTdIWXNXWEY0ckhmTWo1a0h4ak1McEZTWndleVVCYXBPQlJzTHliNHl0d1NJTjFtSjU5YkI4ckRwRDVHSm5aQWo4bXlfRlJRNU5zWlJPeg?oc=5",
+          "time": "2026-12-24 12:32",
+          "source": "东方财富",
+          "publisher": "东方财富",
           "channel": "Google News",
           "language": "zh-CN"
         },
@@ -2597,6 +2605,16 @@
   ],
   "global_headlines": [
     {
+      "title": "报告：中国自动驾驶处于由制度与立法赋能向运营赋能过渡关键阶段",
+      "summary": "近日发布的《2026车路云一体化暨自动驾驶创新发展指数报告》称，当前，中国自动驾驶产业总体处于由制度与立法赋能向运营赋能过渡的关键阶段。面向未来，报告提出自动驾驶商业化发展的五大趋势：一是载物场景将继续引领城市商用扩张；二是扩张单元将由车辆投放转向运营网络；三是运营绩效将成为准入管理、路权调整和资源配置的重要依据；四是总量管控将由静态额度转向绩效约束下的动态扩容；五是运营主体和专业服务网络将重塑产业组织。 该报告认为，下一阶段，中国自动",
+      "url": "https://news.10jqka.com.cn/20261226/c683303747.shtml",
+      "time": "2026-12-26 15:54",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
+    {
       "title": "我国日均词元调用量超1200万亿",
       "summary": "据国家数据局消息，截至2026年11月底，我国日均词元调用量已超过1200万亿。这一数据从2024年初的1000亿增至今年6月的500万亿，近半年时间又增长了一倍多。",
       "url": "https://news.10jqka.com.cn/20261226/c683303707.shtml",
@@ -2681,16 +2699,6 @@
       "summary": "伊朗议会议长卡利巴夫近日在接受采访时指出，如果美国能够通过军事手段解决问题，早就会毫不犹豫地再次发动战争。他称，美国目前没有发动全面军事战争，并非出于善意，而是因为其已无力通过军事手段实现预定目标。美国总统特朗普12月22日在会见以色列新任总理埃森科特后表示，目前没有立即对伊朗采取军事行动的计划。伊朗伊斯兰革命卫队发言人侯赛因·穆赫比12月25日警告美方称，如果美国针对伊朗发动任何攻击，该地区的石油和天然气出口将中断数年。他还警告称，美",
       "url": "https://news.10jqka.com.cn/20261226/c683303397.shtml",
       "time": "2026-12-26 13:56",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "中信证券：维持对信息安全行业景气度持续上行的判断",
-      "summary": "中信证券认为，AI不仅加速网络攻防迭代，更通过改变企业网络架构及业务交互模式，持续催生身份管理、网络访问、应用防护及安全运营等新增需求。预算供给方面，常规IT预算向安全领域倾斜、AI专项预算增加及存量安全服务支出向软件产品转移，将共同支撑行业增长。此外，随着安全需求由集中漏洞排查向持续防护及自动化处置延伸，具备完善产品矩阵、丰富安全数据及深度模型合作能力的头部厂商有望获取更多增量价值。展望2027年，中信证券维持对信息安全行业景气度持续",
-      "url": "https://news.10jqka.com.cn/20261226/c683303363.shtml",
-      "time": "2026-12-26 13:43",
       "source": "同花顺新闻",
       "publisher": "同花顺",
       "channel": "同花顺公开新闻",
