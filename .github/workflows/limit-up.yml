@@ -1,0 +1,121 @@
+name: 上一交易日涨停复盘
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/limit-up.yml"
+      - "scripts/limitup/**"
+      - "tests/test_limitup.py"
+      - "dashboard/limitup/**"
+      - "site/limitup/**"
+  schedule:
+    - cron: "35 8 * * 1-5" # 北京时间交易日 16:35，收盘后采集最新交易日涨停池
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: limit-up-pages
+  cancel-in-progress: false
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install "akshare>=1.16,<2" "pandas>=2.2,<3" "requests>=2.28" "beautifulsoup4>=4.12" "lxml>=5" "py-mini-racer>=0.6" "pytest>=8"
+      - name: 运行涨停复盘单元测试
+        run: python -m pytest -q tests/test_limitup.py
+      - name: 采集上一交易日涨停池与涨停逻辑
+        run: python -u scripts/limitup/collect_limit_up.py --output site/limitup --history data/limitup_history.json
+      - name: 校验涨停池数据完整性
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("site/limitup")
+          for name in ["limitup.json", "limitup.csv"]:
+              path = root / name
+              if not path.exists() or path.stat().st_size < 20:
+                  raise SystemExit(f"涨停池数据文件缺失或异常过小：{name}")
+          data = json.loads((root / "limitup.json").read_text(encoding="utf-8"))
+          if not isinstance(data.get("stocks"), list) or not data["stocks"]:
+              raise SystemExit("涨停池 stocks 为空，阻止发布")
+          if not (data.get("meta") or {}).get("trade_date"):
+              raise SystemExit("涨停池数据缺少 trade_date")
+          print("校验通过：", data["meta"]["trade_date"], len(data["stocks"]), "只涨停")
+          PY
+      - name: 安装最终前端页面
+        run: |
+          mkdir -p site/limitup
+          cp dashboard/limitup/index.html site/limitup/index.html
+      - name: 保存每日涨停历史快照
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- data/limitup_history.json site/limitup/
+
+          if git diff --cached --quiet; then
+            echo "涨停数据没有变化，无需提交。"
+            exit 0
+          fi
+
+          git commit -m "data: update A-share limit-up review snapshot"
+
+          for attempt in 1 2 3 4 5; do
+            echo "同步并发布快照，第 ${attempt}/5 次尝试"
+            git fetch origin master
+            if ! git rebase -X theirs origin/master; then
+              echo "Rebase 失败，终止本次快照发布，避免错误覆盖远程内容。"
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:master; then
+              echo "快照已成功推送到 master。"
+              exit 0
+            fi
+            echo "远程 master 又有新提交，稍后重新同步。"
+            git rebase --abort || true
+            sleep $((attempt * 5))
+          done
+
+          echo "重试 5 次后仍无法推送快照。"
+          exit 1
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: 上传完整站点
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: collect-and-publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: 发布 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

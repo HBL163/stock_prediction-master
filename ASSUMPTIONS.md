@@ -16,6 +16,7 @@
 - 封单/流通市值 = `order_amount ÷ currency_value`（封单额 ÷ 流通市值）；开盘次数取 `open_num`（>0 记为盘中开板后回封）；10:00 前首次封板使用北京时间 `first_limit_up_time` 判断。
 - 历史摘要 `data/limitup_history.json` 保留最近 60 个交易日；与上一交易日的涨停家数对比读取该文件中严格早于当前交易日的最近一条记录。
 - 本模块只做信息收集与规则汇总，不含预测；同花顺接口失败时保留已有快照，页面显示快照对应的交易日。
+- 涨停复盘由独立工作流 `.github/workflows/limit-up.yml` 运行与发布，不依赖估值采集流水线是否成功。
 
 ## 环境假设
 - Python 3.11 及以上，依赖统一由 `requirements.txt` 锁定。

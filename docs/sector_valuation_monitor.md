@@ -35,7 +35,9 @@
 
 ## 页面
 发布后访问：
-`https://hbl163.github.io/stock_prediction-master/valuation/`
+- 首页：`https://hbl163.github.io/stock_prediction-master/`
+- 全板块估值监控：`https://hbl163.github.io/stock_prediction-master/valuation/`
+- 上一交易日涨停复盘（独立工作流发布）：`https://hbl163.github.io/stock_prediction-master/limitup/`
 
 ## 本地运行
 ```bash

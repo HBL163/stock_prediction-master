@@ -6,7 +6,7 @@
 ### Added
 - 新增「上一交易日涨停复盘」：`scripts/limitup/` 采集同花顺涨停池（`limit_up.py` 解析/汇总，`collect_limit_up.py` 命令行），输出 `site/limitup/limitup.json`、`site/limitup/limitup.csv` 与 `data/limitup_history.json`（保留最近 60 个交易日）。
 - 新增涨停逻辑规则汇总：连板梯队、涨停原因/题材关键词统计、封板强度排名（封单额、封单/流通市值）、一字板/早盘封板/开板回封数量、与上一交易日涨停家数对比。
-- 新增涨停复盘页面 `dashboard/limitup/index.html`（发布到 `site/limitup/`），`site/index.html` 改为「行业估值监控 / 上一交易日涨停复盘」入口页，估值页面增加涨停复盘链接；`sector-valuation.yml` 增加涨停池采集、校验与发布步骤。
+- 新增涨停复盘页面 `dashboard/limitup/index.html`（发布到 `site/limitup/`），`site/index.html` 改为「行业估值监控 / 上一交易日涨停复盘」入口页，估值页面增加涨停复盘链接；新增独立工作流 `.github/workflows/limit-up.yml`（每个交易日北京时间 16:35 自动运行，不依赖估值采集流水线）。
 - 新增 `docs/limit_up_review.md`、`tests/test_limitup.py`。
 
 ### Removed

@@ -38,4 +38,4 @@ pytest -q tests/test_limitup.py
 ```
 
 ## 自动运行
-`.github/workflows/sector-valuation.yml` 每个交易日北京时间 16:30 在估值采集之后顺带执行涨停池采集，校验后随估值数据一起提交到 `master` 并发布到 GitHub Pages；也可在 Actions 页面手动触发。
+`.github/workflows/limit-up.yml` 独立运行：每个交易日北京时间 16:35 自动采集、运行单元测试、校验后提交 `data/limitup_history.json` 与 `site/limitup/` 到 `master` 并发布到 GitHub Pages；与估值采集工作流互不阻塞，也可在 Actions 页面手动触发。
