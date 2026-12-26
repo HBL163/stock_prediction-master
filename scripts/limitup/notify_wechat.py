@@ -280,6 +280,18 @@ def notify(message: str, env: dict[str, str] | None = None, mp_fields: dict[str,
     return "error", False, "；".join(errors)
 
 
+ENV_KEYS = [
+    "WECHAT_MP_APPID", "WECHAT_MP_SECRET", "WECHAT_MP_OPENID", "WECHAT_MP_TEMPLATE_ID",
+    "WECHAT_WEBHOOK_URL", "PUSHPLUS_TOKEN", "HBL", "SERVERCHAN_SENDKEY",
+]
+
+
+def env_presence(env: dict[str, str] | None = None) -> dict[str, bool]:
+    """只记录各推送 Secret 是否存在（不记录值），便于排查配置缺失。"""
+    env = env if env is not None else os.environ
+    return {k: bool(str(env.get(k) or "").strip()) for k in ENV_KEYS}
+
+
 def should_skip_send(state: dict[str, Any] | None, trade_date: str, force: bool = False) -> bool:
     """同一交易日已成功推送过则跳过。"""
     if force or not trade_date or not isinstance(state, dict):
@@ -325,6 +337,7 @@ def main() -> None:
         "status": status,
         "detail": detail,
         "channel": detail if status == "sent" else None,
+        "env_present": env_presence(os.environ),
         "attempted_at": __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds"),
     }
     state_path.parent.mkdir(parents=True, exist_ok=True)
