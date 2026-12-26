@@ -358,35 +358,36 @@ def build_messages(
     """把当日涨停/板块/候选/历史反馈/新闻压缩为 LLM 提示词。"""
     stats = report.get("stats") or {}
     primary_map = related_report.get("stock_primary_boards") or {}
+    all_stocks = sorted(
+        report.get("stocks") or [],
+        key=lambda s: (-(s.get("boards") or 0), -(s.get("seal_amount") or 0), s.get("code") or ""),
+    )
     stocks_fact = [
         {
             "code": s["code"],
             "name": s["name"],
             "high_days": s.get("high_days"),
-            "limit_up_type": s.get("limit_up_type"),
-            "first_limit_up_time": s.get("first_limit_up_time"),
-            "open_times": s.get("open_times"),
-            "seal_amount_yi": round((s.get("seal_amount") or 0) / 1e8, 2) if s.get("seal_amount") is not None else None,
-            "seal_to_cap_pct": s.get("seal_to_cap_pct"),
-            "turnover_rate": s.get("turnover_rate"),
+            "type": s.get("limit_up_type"),
+            "first": s.get("first_limit_up_time"),
+            "seal_cap_pct": s.get("seal_to_cap_pct"),
             "reason": s.get("reason"),
-            "reasons": s.get("reasons"),
-            "primary_board": (primary_map.get(s["code"]) or {}).get("board"),
+            "board": (primary_map.get(s["code"]) or {}).get("board"),
         }
-        for s in report.get("stocks") or []
+        for s in all_stocks[:25]
     ]
+    if len(all_stocks) > 25:
+        stocks_fact.append({"_note": f"其余 {len(all_stocks) - 25} 只未列出，统计数字已含全部涨停股"})
     themes_fact = [
         {
             "keyword": t["keyword"],
             "count": t["count"],
-            "stocks": [x.get("name") for x in t.get("stocks") or []],
+            "stocks": [x.get("name") for x in (t.get("stocks") or [])[:6]],
         }
-        for t in (report.get("themes") or [])[:15]
+        for t in (report.get("themes") or [])[:10]
     ]
     boards_fact = []
-    for b in (related_report.get("boards") or []):
+    for b in (related_report.get("boards") or [])[:6]:
         val = b.get("valuation") or {}
-        idx = b.get("index") or {}
         boards_fact.append(
             {
                 "name": b.get("name") or "",
@@ -394,27 +395,20 @@ def build_messages(
                 "score": b.get("score", 0),
                 "reason_score": b.get("reason_score", 0),
                 "matched_keywords": b.get("matched_keywords"),
-                "reason_matched_stocks": [x.get("name") for x in b.get("reason_matched_stocks") or []],
                 "member_limitup_count": b.get("member_limitup_count", 0),
-                "member_limitup_stocks": [x.get("name") for x in b.get("member_limitup_stocks") or []],
+                "member_limitup_stocks": [x.get("name") for x in (b.get("member_limitup_stocks") or [])[:6]],
                 "constituents_count": b.get("constituents_count"),
                 "valuation": {
                     k: val.get(k)
                     for k in (
                         "pe_dynamic_median", "pb_median", "pe_percentile_5y", "pb_percentile_5y",
-                        "pe_percentile_10y", "pb_percentile_10y", "profit_yoy_median_pct",
-                        "divergence", "date",
+                        "profit_yoy_median_pct", "divergence", "date",
                     )
-                },
-                "index": {
-                    "latest_date": idx.get("latest_date"),
-                    "change_pct": idx.get("change_pct"),
                 },
                 "top_gainers_not_limitup": [
                     {"name": x.get("name"), "change_pct": x.get("change_pct")}
-                    for x in b.get("top_gainers") or []
+                    for x in (b.get("top_gainers") or [])[:3]
                 ],
-                "leaders": [x.get("name") for x in b.get("leaders") or []],
             }
         )
     candidates_fact = [
@@ -428,11 +422,9 @@ def build_messages(
             "pe": c.get("pe"),
             "pb": c.get("pb"),
             "net_profit_yoy_pct": c.get("net_profit_yoy_pct"),
-            "revenue_yoy_pct": c.get("revenue_yoy_pct"),
             "strongest_board": c.get("primary_board"),
-            "note": c.get("note"),
         }
-        for c in related_report.get("candidates") or []
+        for c in (related_report.get("candidates") or [])[:12]
     ]
     facts = {
         "trade_date": trade_date,
@@ -450,7 +442,21 @@ def build_messages(
         "reason_keyword_stats": themes_fact,
         "strong_related_boards": boards_fact,
         "watchlist_candidates": candidates_fact,
-        "history_feedback": feedback,
+        "history_feedback": {
+            "promotions": [
+                {k: p.get(k) for k in ("date", "prev_date", "prev_total", "promoted_count", "promotion_rate_pct")}
+                for p in (feedback or {}).get("promotions", [])[-3:]
+            ],
+            "previous_lesson": (feedback or {}).get("previous_lesson"),
+            "ai_watchlist_reviews": [
+                {
+                    "trade_date": r.get("trade_date"),
+                    "watchlist_size": (r.get("evaluation") or {}).get("watchlist_size"),
+                    "hit_count": (r.get("evaluation") or {}).get("hit_count"),
+                }
+                for r in (feedback or {}).get("ai_watchlist_reviews", [])[-2:]
+            ],
+        },
         "theme_news_verification": verification or [],
         "news_headlines": news,
     }
@@ -462,7 +468,8 @@ def build_messages(
         "3. 观察名单只能从 watchlist_candidates 中选择代码，不得虚构代码；最多选 8 只。\n"
         "4. sector_analysis 的 board 必须来自 strong_related_boards 的名称。\n"
         "5. 所有结论都是研究参考，不做收益承诺，不构成投资建议；要写明风险与后续观察条件。\n"
-        "6. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
+        "6. 输出必须精简以节省 token：market_overview 120-200字；limit_up_logic 最多 4 条（每条 logic ≤120字、catalysts ≤2 条、risk ≤40字）；sector_analysis 最多 4 条；watchlist 最多 5 只（logic ≤60字、trigger/risk 各 ≤30字）；review ≤120字；lesson ≤60字。\n"
+        "7. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
         "JSON 结构：{\n"
         '  "market_overview": "当日涨停情绪与结构概述（150-300字）",\n'
         '  "limit_up_logic": [{"theme": "题材/主线名", "stocks": ["涨停股名称"], "logic": "为什么这些股票同属该逻辑（结合原因标签、连板结构、封单、多源新闻核实结果）", "catalysts": ["催化因素（必须引用 news_headlines 的标题+来源+时间；没有就写仅同花顺标签待核实）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到公开信息）", "sustainability": "高/中/低", "risk": "风险点"}],\n'
@@ -502,11 +509,15 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
         timeout = float(env.get("LLM_TIMEOUT") or "90")
     except ValueError:
         timeout = 90.0
+    try:
+        max_tokens = int(env.get("LLM_MAX_TOKENS") or "1400")
+    except ValueError:
+        max_tokens = 1400
     payload = {
         "model": model,
         "messages": messages,
         "temperature": 0.25,
-        "max_tokens": 3000,
+        "max_tokens": max(300, min(max_tokens, 3000)),
         "stream": False,
     }
     try:
@@ -603,12 +614,45 @@ def run_ai_analysis(
     news: list[dict[str, Any]] = []
     verification: list[dict[str, Any]] = []
     if global_news is not None:
-        news = flatten_news_for_prompt(global_news, max_items=30)
+        news = flatten_news_for_prompt(global_news, max_items=14)
         verification = verification_summary(global_news)
     elif fetch_news and str(env.get("LLM_FETCH_NEWS", "1")) != "0":
         top_keywords = [t["keyword"] for t in (report.get("themes") or [])[:10]]
         names = [s["name"] for s in (report.get("stocks") or [])[:12]]
-        news = fetch_theme_news(top_keywords, names)
+        news = fetch_theme_news(top_keywords, names, max_items=10)
+
+    # 同一交易日已有成功分析时直接复用，避免重复调用消耗 token
+    if str(env.get("LLM_FORCE", "0")) != "1":
+        existing = load_json(output_path, None)
+        if (
+            isinstance(existing, dict)
+            and (existing.get("meta") or {}).get("trade_date") == trade_date
+            and (existing.get("meta") or {}).get("status") == "ok"
+            and existing.get("analysis")
+        ):
+            existing["feedback"] = feedback
+            existing.setdefault("meta", {})["reused_existing"] = True
+            save_json(output_path, existing)
+            day = ai_history.setdefault("days", {}).setdefault(trade_date, {})
+            if not day.get("watchlist") and existing["analysis"].get("watchlist"):
+                day.update(
+                    {
+                        "trade_date": trade_date,
+                        "model": existing["meta"].get("model"),
+                        "generated_at": existing["meta"].get("generated_at"),
+                        "top_themes": [
+                            {"keyword": t["keyword"], "count": t["count"]}
+                            for t in (report.get("themes") or [])[:8]
+                        ],
+                        "watchlist": [
+                            {"code": w["code"], "name": w["name"], "board": w.get("board") or ""}
+                            for w in existing["analysis"].get("watchlist") or []
+                        ],
+                        "lesson": existing["analysis"].get("lesson") or "",
+                    }
+                )
+            save_json(history_path, ai_history)
+            return existing
 
     messages = build_messages(trade_date, report, related_report, feedback, news, verification=verification)
     llm = call_llm(messages, env)
