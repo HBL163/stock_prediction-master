@@ -1,6 +1,12 @@
 # 涨停复盘垂直 LLM 微调（LoRA）
 
-本目录把「同花顺历史涨停池 + 多源新闻核实 + 每日复盘反馈」训练成自己的垂直模型。GitHub Actions 只负责每天生成数据与调用模型，**LoRA 训练需要 GPU**（本机/免费 Actions runner 无 GPU，请用 AutoDL、Colab、或自己的显卡机器）。
+本目录把「同花顺历史涨停池 + 多源新闻核实 + 每日复盘反馈」训练成自己的垂直模型。**LoRA 训练需要 NVIDIA GPU**。
+
+## 0. 能不能直接用 GitHub 的云训练？
+- GitHub 免费托管的 Actions 标准 runner（ubuntu-latest）和免费 Codespaces 只有 CPU、无 GPU：1.5B 模型 LoRA 训练在 CPU 上不现实（我们已加 GPU 自检，会秒级失败并提示）。
+- GitHub 有 **GPU Larger Runners**（Linux 4-core GPU 等），但仅 GitHub Team/Enterprise 付费计划可用、按分钟计费；购买后在仓库 Settings → Actions → Runners 创建，拿到标签后运行本仓库工作流 `涨停垂直模型 LoRA 微调`（Actions → Run workflow，`runner` 填 GPU runner 标签）即可直接吃 GitHub 资源训练，产物作为 Artifact 下载。
+- 自托管 GPU runner（`runs-on` 填 self-hosted 标签）同样可用。
+- 免费/低价替代：Kaggle Notebooks（每周 30 小时免费 T4/P100）、Google Colab 免费 T4、ModelScope 免费 GPU（国内）、AutoDL 租卡（约 ¥1-2/小时）。
 
 ## 1. 数据
 - 历史回填：`python scripts/limitup/backfill_history.py --days 200 --end YYYYMMDD --output data/limitup_history_full.json`
