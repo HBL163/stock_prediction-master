@@ -1,8 +1,8 @@
 {
   "last_trade_date": "2026-12-25",
-  "status": "error",
-  "detail": "微信公众号模板消息失败: errcode=40037 errmsg=invalid template_id rid: 6b2f7cef-5945c525-1f799d9f",
-  "channel": null,
+  "status": "sent",
+  "detail": "微信公众号测试号模板消息",
+  "channel": "微信公众号测试号模板消息",
   "env_present": {
     "WECHAT_MP_APPID": true,
     "WECHAT_MP_SECRET": true,
@@ -13,5 +13,5 @@
     "HBL": false,
     "SERVERCHAN_SENDKEY": false
   },
-  "attempted_at": "2026-12-26T08:38:07+00:00"
+  "attempted_at": "2026-12-26T08:49:55+00:00"
 }
