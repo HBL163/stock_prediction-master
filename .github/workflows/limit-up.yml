@@ -99,7 +99,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- data/limitup_history.json data/limitup_ai_history.json data/limitup_model_samples.json data/limitup_sft.jsonl data/limitup_notify_state.json site/limitup/
+          git add -A -- data/ site/limitup/
 
           if git diff --cached --quiet; then
             echo "涨停数据没有变化，无需提交。"
