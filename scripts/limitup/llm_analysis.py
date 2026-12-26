@@ -58,22 +58,60 @@ def save_json(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _close_truncated_json(snippet: str) -> str:
+    """尝试补齐被 max_tokens 截断的 JSON（补引号与括号）。"""
+    stack: list[str] = []
+    in_str = False
+    escape = False
+    for ch in snippet:
+        if in_str:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "{[":
+            stack.append(ch)
+        elif ch == "}" and stack and stack[-1] == "{":
+            stack.pop()
+        elif ch == "]" and stack and stack[-1] == "[":
+            stack.pop()
+    fixed = snippet
+    if in_str:
+        fixed += '"'
+    fixed = fixed.rstrip().rstrip(",")
+    for opener in reversed(stack):
+        fixed += "}" if opener == "{" else "]"
+    return fixed
+
+
 def extract_json(text: str) -> dict[str, Any] | None:
-    """从 LLM 文本回复中提取 JSON 对象（兼容 ```json 代码块）。"""
+    """从 LLM 文本回复中提取 JSON 对象（兼容 ```json 代码块与截断修复）。"""
     if not text:
         return None
     cleaned = str(text).strip()
     cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
     cleaned = re.sub(r"\s*```$", "", cleaned)
     start = cleaned.find("{")
+    if start < 0:
+        return None
     end = cleaned.rfind("}")
-    if start < 0 or end <= start:
-        return None
-    try:
-        data = json.loads(cleaned[start : end + 1])
-    except ValueError:
-        return None
-    return data if isinstance(data, dict) else None
+    candidates = []
+    if end > start:
+        candidates.append(cleaned[start : end + 1])
+    candidates.append(_close_truncated_json(cleaned[start:]))
+    for cand in candidates:
+        try:
+            data = json.loads(cand)
+        except ValueError:
+            continue
+        if isinstance(data, dict):
+            return data
+    return None
 
 
 def _as_text(value: Any, max_len: int = 1200) -> str:
@@ -518,27 +556,28 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
     except ValueError:
         timeout = 90.0
     try:
-        max_tokens = int(env.get("LLM_MAX_TOKENS") or "1400")
+        max_tokens = int(env.get("LLM_MAX_TOKENS") or "2200")
     except ValueError:
-        max_tokens = 1400
+        max_tokens = 2200
     payload = {
         "model": model,
         "messages": messages,
         "temperature": 0.25,
-        "max_tokens": max(300, min(max_tokens, 3000)),
+        "max_tokens": max(500, min(max_tokens, 4000)),
         "stream": False,
     }
+    if str(env.get("LLM_JSON_MODE", "1")) != "0":
+        payload["response_format"] = {"type": "json_object"}
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
     try:
-        resp = requests.post(
-            url,
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-            },
-            json=payload,
-            timeout=timeout,
-        )
+        resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+        if resp.status_code in (400, 422) and "response_format" in resp.text:
+            payload.pop("response_format", None)
+            resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
         if resp.status_code >= 400:
             body = resp.text[:300].replace("\n", " ")
             return {
