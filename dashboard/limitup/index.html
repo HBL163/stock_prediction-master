@@ -19,6 +19,7 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 .notice{margin:8px 0;padding:10px 12px;border:1px dashed #55452b;background:#1d1a14;border-radius:10px;color:#d9c39d;font-size:12px;white-space:pre-wrap}
 .cards{display:grid;gap:10px}.ai-card,.board-card{border:1px solid #2a3d57;border-radius:11px;padding:12px 14px;background:#0f1d30}.ai-card h4,.board-card h4{margin:0 0 6px;font-size:14px;color:var(--cyan)}.ai-card p{margin:5px 0;line-height:1.65}.ai-card ul{margin:5px 0;padding-left:18px;font-size:12px}.meta-line{font-size:12px;color:var(--muted);margin-top:6px}.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
 .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px}.board-card .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:12px;margin:6px 0}.board-card .facts b{color:var(--text);font-weight:600}.board-card .line{font-size:12px;margin-top:4px;color:#cfe0f2}
+.news-grid{display:grid;gap:10px}.news-card{border:1px solid #2a3d57;border-radius:11px;padding:11px 13px;background:#0f1d30}.news-card h4{margin:0 0 4px;font-size:14px;color:var(--cyan)}.news-list{margin:6px 0 0;padding-left:18px;font-size:12px}.news-list li{margin:4px 0}.news-list a{color:var(--cyan);text-decoration:none}.news-list a:hover{text-decoration:underline}.status-multi{background:#123526;color:var(--green)!important}.status-has{background:#3a2e1a;color:var(--amber)!important}.status-none{background:#2a2f3a;color:var(--muted)!important}
 .note{margin-top:14px;padding:12px 14px;border:1px solid #55452b;background:#211d17;border-radius:10px;color:#d9c39d;font-size:12px}.empty{padding:30px;text-align:center;color:var(--muted)}.lesson{margin-top:8px;padding:9px 11px;border:1px solid #2a3d57;border-radius:9px;background:#0d192a;font-size:13px}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){main{padding:20px 12px}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:22px}h1{font-size:24px}.panel{padding:12px}.related-grid{grid-template-columns:1fr}}
 </style></head>
@@ -43,6 +44,9 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 
 <section class="panel" id="relatedPanel"><div class="panel-head"><h2>强相关板块</h2><span class="muted" id="relatedMeta">—</span></div>
 <div id="relatedBody"><div class="empty">加载中…</div></div></section>
+
+<section class="panel" id="newsPanel"><div class="panel-head"><h2>全球信息核实 / 原因线索</h2><span class="muted" id="newsMeta">—</span></div>
+<div id="newsBody"><div class="empty">加载中…</div></div></section>
 
 <section class="panel" id="candidatesPanel"><div class="panel-head"><h2>同板块未涨停观察池（规则筛选）</h2><span class="muted" id="candidateCount">—</span></div>
 <div class="notice">筛选规则：属于上方强相关板块、当日上涨且未涨停、涨幅居前（同花顺板块详情页按涨跌幅排序），剔除 ST 与流通市值 &lt; 30 亿；排序为“所属强相关板块评分之和 → 当日涨幅”，表格中只展示最强相关板块。仅为信息汇总与观察名单，<b>不是预测，不构成投资建议</b>。</div>
@@ -73,7 +77,7 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const fmtNum=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(n);
 const pct=v=>v==null?'—':fmtNum(v,2)+'%';
 function fmtAmount(v){if(v==null)return '—';const n=Number(v);if(Math.abs(n)>=1e8)return (n/1e8).toFixed(2)+'亿';if(Math.abs(n)>=1e4)return (n/1e4).toFixed(0)+'万';return n.toFixed(0);}
-let report=null,related=null,ai=null,model=null;
+let report=null,related=null,ai=null,model=null,gnews=null;
 function renderThemes(){
   const themes=report.themes||[];
   $('themeCount').textContent='共 '+themes.length+' 个关键词（出现 2 只及以上 '+report.stats.main_theme_count+' 个）';
@@ -159,7 +163,7 @@ function renderAI(){
       html+='<h3>涨停原因深度解读</h3><div class="cards">'+a.limit_up_logic.map(x=>{
         const stocks=(x.stocks||[]).map(s=>'<span class="pill">'+safe(s)+'</span>').join('');
         const cats=(x.catalysts||[]).map(c=>'<li>'+safe(c)+'</li>').join('');
-        return '<div class="ai-card"><h4>'+safe(x.theme||'题材')+'</h4>'+(stocks?'<div class="tag-row">'+stocks+'</div>':'')+'<p>'+safe(x.logic||'')+'</p>'+(cats?'<ul>'+cats+'</ul>':'')+'<div class="meta-line">'+(x.sustainability?'持续性：'+safe(x.sustainability)+' · ':'')+(x.risk?'风险：'+safe(x.risk):'')+'</div></div>';
+        return '<div class="ai-card"><h4>'+safe(x.theme||'题材')+'</h4>'+(stocks?'<div class="tag-row">'+stocks+'</div>':'')+'<p>'+safe(x.logic||'')+'</p>'+(cats?'<ul>'+cats+'</ul>':'')+'<div class="meta-line">'+(x.evidence_status?'公开信息核实：'+safe(x.evidence_status)+' · ':'')+(x.sustainability?'持续性：'+safe(x.sustainability)+' · ':'')+(x.risk?'风险：'+safe(x.risk):'')+'</div></div>';
       }).join('')+'</div>';
     }
     if((a.sector_analysis||[]).length){
@@ -182,6 +186,19 @@ function renderAI(){
     html+='<h3>AI 观察名单次日验证</h3>'+fb.ai_watchlist_reviews.map(r=>{const e=r.evaluation||{};return '<div class="meta-line">'+safe(r.trade_date)+' 观察名单 '+e.watchlist_size+' 只 → '+safe(e.next_trade_date)+' 涨停命中 '+e.hit_count+' 只'+(e.hit_rate!=null?'（'+fmtNum(e.hit_rate*100,1)+'%）':'')+(e.hits&&e.hits.length?'：'+safe(e.hits.map(x=>x.name).join('、')):'')+'</div>';}).join('');
   }
   $('aiBody').innerHTML=html;
+}
+function renderNews(){
+  if(!gnews){$('newsMeta').textContent='未生成';$('newsBody').innerHTML='<div class="empty">未找到 global_news.json（全球信息核实）</div>';return;}
+  const gm=gnews.meta||{},themes=gnews.themes||[],stocks=gnews.stocks||[];
+  const ok=themes.filter(t=>t.item_count>0).length;
+  $('newsMeta').textContent='题材核实 '+ok+'/'+themes.length+' 有公开信息 · 交易日 '+(gm.trade_date||'—')+' · 初始来源 同花顺 · 核实来源 Google News(中/英) / 同花顺新闻 / 新浪财经';
+  function itemsHtml(items){return '<ul class="news-list">'+(items||[]).slice(0,8).map(it=>'<li><a href="'+safe(it.url||'#')+'" target="_blank" rel="noopener">'+safe(it.title||'')+'</a> <span class="muted">'+safe(it.source||'')+' · '+safe(it.time||'')+' · '+safe(it.channel||'')+(it.language?' · '+safe(it.language):'')+'</span></li>').join('')+'</ul>';}
+  function statusCls(s){return s==='多源公开信息提及'?'status-multi':s&&s.indexOf('有公开')>=0?'status-has':'status-none';}
+  let html='';
+  if(themes.length){html+='<h3>题材原因核实（同花顺原因标签 × 全球多源新闻）</h3><div class="news-grid">'+themes.map(t=>'<div class="news-card"><h4>'+safe(t.keyword)+' <span class="pill '+statusCls(t.status)+'">'+safe(t.status||'—')+'</span> <span class="pill">'+t.item_count+' 条</span></h4>'+(t.sources&&t.sources.length?'<div class="meta-line">来源：'+safe(t.sources.slice(0,8).join('、'))+'</div>':'')+(t.items&&t.items.length?itemsHtml(t.items):'<div class="meta-line">未检索到公开信息，仅有同花顺原因标签，请谨慎对待</div>')+'</div>').join('')+'</div>';}
+  if(stocks.length){html+='<h3>涨停股相关新闻（部分个股）</h3><div class="news-grid">'+stocks.map(s=>'<div class="news-card"><h4>'+safe(s.name)+' <span class="code">'+safe(s.code)+'</span> <span class="pill '+statusCls(s.status)+'">'+safe(s.status||'—')+'</span> <span class="pill">'+s.item_count+' 条</span></h4>'+(s.items&&s.items.length?itemsHtml(s.items):'<div class="meta-line">未检索到公开信息</div>')+'</div>').join('')+'</div>';}
+  if(gm.source_errors&&gm.source_errors.length){html+='<div class="notice">部分来源检索失败：'+safe(gm.source_errors.slice(0,3).join('；'))+'</div>';}
+  $('newsBody').innerHTML=html||'<div class="empty">暂无核实数据</div>';
 }
 function renderModel(){
   if(!model){$('modelMeta').textContent='未生成';$('modelBody').innerHTML='<div class="empty">未找到 model.json（每日更新模型）</div>';return;}
@@ -210,7 +227,7 @@ function render(){
   $('mYiziSub').textContent='早盘封板 '+st.early_seal_count+' · 开板回封 '+st.reopened_count;
   $('summary').innerHTML=(report.summary||[]).map(x=>'<li>'+safe(x)+'</li>').join('');
   $('method').textContent=m.note||$('method').textContent;
-  renderThemes();renderLadder();renderTable();renderRelated();renderModel();renderAI();
+  renderThemes();renderLadder();renderTable();renderRelated();renderModel();renderNews();renderAI();
 }
 $('search').addEventListener('input',renderTable);
 $('sort').addEventListener('change',renderTable);
@@ -219,7 +236,7 @@ async function load(){
   try{
     report=await loadOne('./limitup.json');
     if(!report)throw Error('limitup.json 读取失败');
-    [related,ai,model]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json')]);
+    [related,ai,model,gnews]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json'),loadOne('./global_news.json')]);
     render();
   }catch(e){
     $('stamp').textContent='数据加载失败：'+e.message;

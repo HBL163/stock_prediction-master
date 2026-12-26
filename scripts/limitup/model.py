@@ -38,6 +38,7 @@ LIMITUP_FEATURES = [
     "reason_count",
     "theme_heat",
     "primary_board_score",
+    "news_hits",
 ]
 
 WATCHLIST_FEATURES = [
@@ -86,10 +87,26 @@ def _first_limit_minutes(value: Any) -> float | None:
     return max(0.0, (h * 60 + m + s / 60.0) - (9 * 60 + 30))
 
 
-def _features_limitup(stock: dict[str, Any], report: dict[str, Any], related_report: dict[str, Any]) -> dict[str, Any]:
+def _features_limitup(
+    stock: dict[str, Any],
+    report: dict[str, Any],
+    related_report: dict[str, Any],
+    news_report: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     theme_counts = {t.get("keyword"): t.get("count") or 0 for t in report.get("themes") or []}
     reasons = stock.get("reasons") or _split_reason(stock.get("reason"))
     theme_heat = max([theme_counts.get(k, 0) for k in reasons] or [0])
+    news_theme_counts = {
+        t.get("keyword"): int(t.get("item_count") or 0)
+        for t in (news_report or {}).get("themes") or []
+    }
+    news_stock_counts = {
+        s.get("code"): int(s.get("item_count") or 0)
+        for s in (news_report or {}).get("stocks") or []
+    }
+    news_hits = max([news_theme_counts.get(k, 0) for k in reasons] or [0]) + news_stock_counts.get(
+        stock.get("code"), 0
+    )
     primary = ((related_report.get("stock_primary_boards") or {}).get(stock.get("code")) or {})
     limit_type = str(stock.get("limit_up_type") or "")
     seal = _num(stock.get("seal_amount"))
@@ -105,6 +122,7 @@ def _features_limitup(stock: dict[str, Any], report: dict[str, Any], related_rep
         "reason_count": float(len(reasons)),
         "theme_heat": float(theme_heat),
         "primary_board_score": float(primary.get("score") or 0.0),
+        "news_hits": float(news_hits),
     }
 
 
@@ -177,6 +195,7 @@ def update_samples(
     report: dict[str, Any],
     related_report: dict[str, Any],
     limitup_history: dict[str, Any] | None = None,
+    news_report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """累加当日样本，并用下一个交易日的涨停名单给前一日样本打标签。"""
     samples = samples if isinstance(samples, dict) else {}
@@ -193,7 +212,7 @@ def update_samples(
                 "code": s["code"],
                 "name": s.get("name") or "",
                 "reasons": list(s.get("reasons") or _split_reason(s.get("reason"))),
-                "features": _features_limitup(s, report, related_report),
+                "features": _features_limitup(s, report, related_report, news_report),
                 "promoted_next": None,
             }
         )

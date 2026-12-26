@@ -32,6 +32,11 @@ from limit_up import (  # noqa: E402
     write_csv,
     write_json,
 )
+from global_news import (  # noqa: E402
+    collect_global_news,
+    flatten_news_for_prompt,
+    verification_summary,
+)
 from llm_analysis import build_messages, run_ai_analysis  # noqa: E402
 from model import append_sft_record, train_models, update_samples  # noqa: E402
 from related import (  # noqa: E402
@@ -266,8 +271,12 @@ def main() -> None:
     write_related_boards_csv(related_report["boards"], output_dir / "related_boards.csv")
     write_candidates_csv(related_report["candidates"], output_dir / "related_candidates.csv")
 
-    # ---------------- LLM 深度分析与每日复盘记忆 ----------------
+    # ---------------- 全球多源新闻线索与原因核实 ----------------
     env = dict(os.environ)
+    global_news_report = collect_global_news(trade_date, report, related_report, env=env)
+    write_json(global_news_report, output_dir / "global_news.json")
+
+    # ---------------- LLM 深度分析与每日复盘记忆 ----------------
     if args.no_llm:
         env["LLM_API_KEY"] = ""
         env["GITHUB_TOKEN"] = ""
@@ -280,12 +289,15 @@ def main() -> None:
         output_path=output_dir / "ai_analysis.json",
         env=env,
         fetch_news=not args.no_news,
+        global_news=global_news_report if not args.no_news else None,
     )
 
     # ---------------- 每个交易日收盘后更新的轻量垂直模型 ----------------
     samples_path = ROOT / "data" / "limitup_model_samples.json"
     samples = load_json_file(samples_path, {"meta": {}, "days": {}})
-    samples = update_samples(samples, trade_date, report, related_report, history)
+    samples = update_samples(
+        samples, trade_date, report, related_report, history, news_report=global_news_report
+    )
     samples_path.write_text(json.dumps(samples, ensure_ascii=False) + "\n", encoding="utf-8")
     model_report = train_models(samples, trade_date)
     write_json(model_report, output_dir / "model.json")
@@ -293,7 +305,14 @@ def main() -> None:
     # 导出 JSONL 数据集，供后续在 GPU 环境微调垂直 LLM
     try:
         feedback = ai_result.get("feedback") or {}
-        sft_messages = build_messages(trade_date, report, related_report, feedback, [])
+        sft_messages = build_messages(
+            trade_date,
+            report,
+            related_report,
+            feedback,
+            flatten_news_for_prompt(global_news_report, max_items=30),
+            verification=verification_summary(global_news_report),
+        )
         if ai_result.get("analysis"):
             sft_response = json.dumps(ai_result["analysis"], ensure_ascii=False)
         else:
@@ -317,6 +336,8 @@ def main() -> None:
     print(f"\n## 强相关板块（Top {len(related_report['boards'])}）\n\n- {top_boards or '无'}")
     print(f"- 板块行情来源：{live_status}（实时 {live_boards} 个，缓存回退 {fallback_boards} 个）")
     print(f"- 未涨停观察池候选：{len(related_report['candidates'])} 只")
+    v_ok = sum(1 for t in global_news_report.get("themes") or [] if t.get("item_count"))
+    print(f"- 全球信息核实：{v_ok}/{len(global_news_report.get('themes') or [])} 个题材检索到公开信息（来源：Google News 中英文 / 同花顺新闻 / 新浪财经）")
     ai_meta = ai_result.get("meta") or {}
     print(f"- LLM 分析状态：{ai_meta.get('status')}（模型 {ai_meta.get('model')}）" + (f"，{ai_meta.get('error')}" if ai_meta.get("error") else ""))
     pm = model_report.get("promotion_model") or {}

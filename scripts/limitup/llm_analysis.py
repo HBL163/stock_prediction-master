@@ -18,11 +18,15 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from global_news import flatten_news_for_prompt, verification_summary  # noqa: E402
 
 CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
@@ -116,7 +120,8 @@ def sanitize_analysis(
                 "theme": theme,
                 "stocks": _as_str_list(item.get("stocks"), max_items=12, max_len=40),
                 "logic": logic,
-                "catalysts": _as_str_list(item.get("catalysts"), max_items=5, max_len=220),
+                "catalysts": _as_str_list(item.get("catalysts"), max_items=5, max_len=260),
+                "evidence_status": _as_text(item.get("evidence_status"), 60),
                 "sustainability": _as_text(item.get("sustainability"), 30),
                 "risk": _as_text(item.get("risk"), 300),
             }
@@ -348,6 +353,7 @@ def build_messages(
     related_report: dict[str, Any],
     feedback: dict[str, Any],
     news: list[dict[str, Any]],
+    verification: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, str]]:
     """把当日涨停/板块/候选/历史反馈/新闻压缩为 LLM 提示词。"""
     stats = report.get("stats") or {}
@@ -445,18 +451,21 @@ def build_messages(
         "strong_related_boards": boards_fact,
         "watchlist_candidates": candidates_fact,
         "history_feedback": feedback,
+        "theme_news_verification": verification or [],
         "news_headlines": news,
     }
     system = (
         "你是A股涨停复盘的资料整理与研究助手。必须遵守：\n"
         "1. 只能依据用户输入的数据归纳，不得编造数据、涨幅、新闻或政策；没有数据支撑时写“数据未提供/待核实”。\n"
-        "2. 观察名单只能从 watchlist_candidates 中选择代码，不得虚构代码；最多选 8 只。\n"
-        "3. sector_analysis 的 board 必须来自 strong_related_boards 的名称。\n"
-        "4. 所有结论都是研究参考，不做收益承诺，不构成投资建议；要写明风险与后续观察条件。\n"
-        "5. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
+        "2. 初始涨停名单与原因标签来自同花顺，但你必须对照 theme_news_verification 与 news_headlines（全球多源新闻：Google News 中英文、同花顺公开新闻、新浪财经）逐题材核实原因："
+        "在 evidence_status 中标注“多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到公开信息）”，catalysts 必须引用 news_headlines 中的新闻标题、来源与时间；没有新闻支撑就写“仅同花顺标签，待核实”，不得臆造催化剂。\n"
+        "3. 观察名单只能从 watchlist_candidates 中选择代码，不得虚构代码；最多选 8 只。\n"
+        "4. sector_analysis 的 board 必须来自 strong_related_boards 的名称。\n"
+        "5. 所有结论都是研究参考，不做收益承诺，不构成投资建议；要写明风险与后续观察条件。\n"
+        "6. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
         "JSON 结构：{\n"
         '  "market_overview": "当日涨停情绪与结构概述（150-300字）",\n'
-        '  "limit_up_logic": [{"theme": "题材/主线名", "stocks": ["涨停股名称"], "logic": "为什么这些股票同属该逻辑（结合原因标签、连板结构、封单、新闻标题）", "catalysts": ["催化因素（只能引用给定新闻或原因标签）"], "sustainability": "高/中/低", "risk": "风险点"}],\n'
+        '  "limit_up_logic": [{"theme": "题材/主线名", "stocks": ["涨停股名称"], "logic": "为什么这些股票同属该逻辑（结合原因标签、连板结构、封单、多源新闻核实结果）", "catalysts": ["催化因素（必须引用 news_headlines 的标题+来源+时间；没有就写仅同花顺标签待核实）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到公开信息）", "sustainability": "高/中/低", "risk": "风险点"}],\n'
         '  "sector_analysis": [{"board": "强相关板块名", "analysis": "板块情况与涨停联动分析", "valuation_note": "结合PE/PB分位与盈利同比的估值说明", "focus": "后续跟踪要点"}],\n'
         '  "watchlist": [{"code": "候选代码", "name": "名称", "board": "所属强相关板块", "logic": "入选逻辑（仅基于给定数据）", "trigger": "后续观察条件", "risk": "风险"}],\n'
         '  "review": "对 history_feedback 中上一交易日观察名单命中情况、涨停晋级率、题材延续性的复盘",\n'
@@ -575,6 +584,7 @@ def run_ai_analysis(
     output_path: Path,
     env: dict[str, str] | None = None,
     fetch_news: bool = True,
+    global_news: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """执行每日 LLM 分析、更新复盘记忆并写出 ai_analysis.json。"""
     env = env if env is not None else os.environ
@@ -591,12 +601,16 @@ def run_ai_analysis(
     feedback = build_feedback(ai_history, limitup_history, trade_date, report)
 
     news: list[dict[str, Any]] = []
-    if fetch_news and str(env.get("LLM_FETCH_NEWS", "1")) != "0":
+    verification: list[dict[str, Any]] = []
+    if global_news is not None:
+        news = flatten_news_for_prompt(global_news, max_items=30)
+        verification = verification_summary(global_news)
+    elif fetch_news and str(env.get("LLM_FETCH_NEWS", "1")) != "0":
         top_keywords = [t["keyword"] for t in (report.get("themes") or [])[:10]]
         names = [s["name"] for s in (report.get("stocks") or [])[:12]]
         news = fetch_theme_news(top_keywords, names)
 
-    messages = build_messages(trade_date, report, related_report, feedback, news)
+    messages = build_messages(trade_date, report, related_report, feedback, news, verification=verification)
     llm = call_llm(messages, env)
     now = datetime.now(CN_TZ).isoformat(timespec="seconds")
     status = "ok"
@@ -629,6 +643,7 @@ def run_ai_analysis(
             "model": llm.get("model"),
             "endpoint": llm.get("endpoint"),
             "news_count": len(news),
+            "verification_count": len(verification),
             "note": (
                 "LLM 分析仅基于当日同花顺涨停池、强相关板块估值快照、规则候选池、公开新闻标题与历史复盘反馈整理，"
                 "不是预测，不构成投资建议。"
