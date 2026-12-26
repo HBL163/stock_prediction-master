@@ -254,10 +254,11 @@ def notify(message: str, env: dict[str, str] | None = None, mp_fields: dict[str,
     webhook = (env.get("WECHAT_WEBHOOK_URL") or env.get("WECOM_WEBHOOK_URL") or "").strip()
     if webhook:
         attempts.append(("wecom", lambda: send_wecom(webhook, message)))
-    mp_appid = (env.get("WECHAT_MP_APPID") or "").strip()
-    mp_secret = (env.get("WECHAT_MP_SECRET") or "").strip()
-    mp_openid = (env.get("WECHAT_MP_OPENID") or "").strip()
-    mp_template = (env.get("WECHAT_MP_TEMPLATE_ID") or "").strip()
+    # 去掉粘贴时可能带入的换行/空格
+    mp_appid = "".join(str(env.get("WECHAT_MP_APPID") or "").split())
+    mp_secret = "".join(str(env.get("WECHAT_MP_SECRET") or "").split())
+    mp_openid = "".join(str(env.get("WECHAT_MP_OPENID") or "").split())
+    mp_template = "".join(str(env.get("WECHAT_MP_TEMPLATE_ID") or "").split())
     if mp_appid and mp_secret and mp_openid and mp_template and mp_fields:
         attempts.append(("wechat_mp", lambda: send_wechat_mp(mp_appid, mp_secret, mp_openid, mp_template, mp_fields)))
     token = (env.get("PUSHPLUS_TOKEN") or env.get("HBL") or "").strip()
