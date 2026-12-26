@@ -188,7 +188,7 @@ def notify(message: str, env: dict[str, str] | None = None) -> tuple[str, bool, 
     webhook = (env.get("WECHAT_WEBHOOK_URL") or env.get("WECOM_WEBHOOK_URL") or "").strip()
     if webhook:
         attempts.append(("wecom", lambda: send_wecom(webhook, message)))
-    token = (env.get("PUSHPLUS_TOKEN") or "").strip()
+    token = (env.get("PUSHPLUS_TOKEN") or env.get("HBL") or "").strip()
     if token:
         attempts.append(("pushplus", lambda: send_pushplus(token, title, message)))
     sendkey = (env.get("SERVERCHAN_SENDKEY") or "").strip()

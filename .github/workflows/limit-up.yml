@@ -92,7 +92,7 @@ jobs:
         continue-on-error: true
         env:
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
-          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN || secrets.HBL }}
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
         run: python -u scripts/limitup/notify_wechat.py --dir site/limitup
       - name: 保存每日涨停历史快照
