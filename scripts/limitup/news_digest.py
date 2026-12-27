@@ -22,10 +22,14 @@ from llm_analysis import call_llm, extract_json, load_json, save_json
 from global_news import is_company_announcement, is_policy_news
 
 CN_TZ = timezone(timedelta(hours=8))
-DIGEST_PROMPT_VERSION = 4
+DIGEST_PROMPT_VERSION = 5
 MAX_INPUT_ITEMS = 36
 MAX_KEY_NEWS = 10
 ROUNDUP_RE = re.compile(r"周末要闻|要闻汇总|要闻回顾|一周要闻|本周要闻|早间要闻|午间要闻|晚间要闻|财经晚报|盘前必读|盘后复盘|市场周报|周度回顾")
+GENERIC_NEWS_RE = re.compile(
+    r"答记者问|答问|有关情况|例行(?:新闻)?发布会|新闻发布会实录|发布会实录|会议实录|"
+    r"专家(?:分析|表示|解读|：|:)|分析师|解读|点评|前瞻|展望|预期|传闻|回应|访谈|调研|座谈|会见|会议预告"
+)
 CHINA_POLICY_DEPTS = {"国务院/政治局", "央行/货币政策", "财政部/财政政策", "证监会/资本市场", "发改委/工信部/商务部", "经济数据/宏观"}
 
 
@@ -74,6 +78,9 @@ def collect_digest_items(global_news: dict[str, Any] | None) -> list[dict[str, A
         title = str(item.get("title") or "")
         # 过滤“周末要闻/要闻汇总/回顾”类旧闻盘点
         if ROUNDUP_RE.search(title):
+            return
+        # 过滤例行答记者问/发布会通报/专家解读/会议会见等笼统、无具体政策的新闻
+        if GENERIC_NEWS_RE.search(title):
             return
         # 过滤公司回购/分红/业绩等公告类快讯
         if is_company_announcement(item):
@@ -135,7 +142,9 @@ def build_digest_messages(trade_date: str, items: list[dict[str, Any]]) -> list[
         "你是A股复盘新闻简报助手。请只依据输入的新闻条目整理近24小时重大新闻摘要与总结，不得编造新闻、数据、政策或链接。\n"
         "要求：\n"
         "1. overall_summary：150-220字，概括近24小时最重要的国内外重大新闻（中国政府政策/部门会议、美国政治/经济/科技/产业、国际局势），并点明对A股主线/涨停题材的潜在影响方向；\n"
-        f"2. key_news：挑选最重要的 8-{MAX_KEY_NEWS} 条新闻，每条必须引用输入中的 id（不得编造），格式 {{id, summary, beneficiary_sectors, negative_sectors, impact_reason}}："
+        f"2. key_news：挑选 0-{MAX_KEY_NEWS} 条有明确具体政策内容的新闻（宁缺毋滥，没有就少选，不要为了凑数选空话新闻），每条必须引用输入中的 id（不得编造），格式 {{id, summary, beneficiary_sectors, negative_sectors, impact_reason}}："
+        "只选具体政策/措施/数据类新闻：必须有新发布的政策文件、具体措施、资金规模、数字目标、明确时间表或实质性监管动作；"
+        "禁止选择例行答记者问、调查进展通报、发布会表态、专家解读/分析、会议会见、传闻预期等笼统新闻（例如“商务部就对美两起贸易壁垒调查有关情况答记者问”这类无具体新政策的通报不要选）；"
         "summary 必须摘取该新闻的具体政策/核心内容（2-3句话、60-140字，写清涉及部门/主体、政策文件或会议、具体措施、数据或时间节点；禁止只写“释放信号/政策预期升温/将谋划更多政策”等空话；输入信息不足时只写已知事实，不得编造数字或细节）；"
         "beneficiary_sectors 给出该新闻真正利好的A股板块名称数组（0-5个，常见同花顺行业/概念板块名；必须基于传导逻辑判断，没有明确受益板块就写空数组 []，严禁把新闻中提到的板块直接当利好）；"
         "negative_sectors 给出该新闻明确利空/压制的A股板块名称数组（0-5个；如补贴退坡、需求下滑、监管收紧、加税/限制/调查等，必须放入这里而不是 beneficiary_sectors；没有则写 []）；"

@@ -45,6 +45,9 @@ def _global_news():
                 {"title": "永泰能源：拟回购股份用于注销", "summary": "永泰能源公告，拟使用5000万元至1亿元回购股份用于注销。",
                  "url": "https://example.com/c", "time": "2026-12-27 09:00", "source": "同花顺新闻", "dept": "财经快讯/综合", "category": "其他媒体",
                  "relevance_score": 6, "matched_keywords": ["回购"]},
+                {"title": "商务部就对美两起贸易壁垒调查有关情况答记者问", "summary": "商务部答记者问。",
+                 "url": "https://example.com/f", "time": "2026-12-27 17:00", "source": "东方财富", "dept": "发改委/工信部/商务部", "category": "中国政府政策",
+                 "relevance_score": 9, "matched_keywords": ["贸易"]},
             ],
         },
     }
@@ -62,6 +65,9 @@ def test_collect_items_dedupes_and_cleans_summary():
     # 周末要闻/回顾类旧闻与非政策公司公告被过滤
     assert "https://example.com/b" not in by_url
     assert "https://example.com/c" not in by_url
+    # 例行答记者问/笼统通报类新闻被过滤
+    assert "https://example.com/f" not in by_url
+    assert all("答记者问" not in it["title"] for it in items)
     assert all("周末要闻" not in it["title"] for it in items)
     # 美国/国际新闻保留，且有真实正文摘要
     assert "https://example.com/e" in by_url
