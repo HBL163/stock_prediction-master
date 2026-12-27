@@ -36,6 +36,7 @@ from global_news import (  # noqa: E402
     collect_global_news,
     flatten_macro_for_prompt,
     flatten_news_for_prompt,
+    theme_timeline_summary,
     verification_summary,
 )
 from llm_analysis import build_messages, run_ai_analysis  # noqa: E402
@@ -277,7 +278,10 @@ def main() -> None:
 
     # ---------------- 全球多源新闻线索与原因核实 ----------------
     env = dict(os.environ)
-    global_news_report = collect_global_news(trade_date, report, related_report, env=env)
+    limitup_full_history = load_json_file(ROOT / "data" / "limitup_history_full.json", {})
+    global_news_report = collect_global_news(
+        trade_date, report, related_report, env=env, limitup_full_history=limitup_full_history
+    )
     write_json(global_news_report, output_dir / "global_news.json")
 
     # ---------------- LLM 深度分析与每日复盘记忆 ----------------
@@ -317,6 +321,7 @@ def main() -> None:
             flatten_news_for_prompt(global_news_report, max_items=12),
             verification=verification_summary(global_news_report),
             macro_headlines=flatten_macro_for_prompt(global_news_report, per_category=2),
+            theme_timelines=theme_timeline_summary(global_news_report, max_events=10),
         )
         if ai_result.get("analysis"):
             sft_response = json.dumps(ai_result["analysis"], ensure_ascii=False)

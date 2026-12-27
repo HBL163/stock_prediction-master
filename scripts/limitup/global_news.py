@@ -666,6 +666,73 @@ def _status_for(items: list[dict[str, Any]], channels: set[str]) -> str:
     return "有公开信息提及"
 
 
+def fetch_theme_history(query: str, start_date, end_date, language: str = "zh-CN", max_items: int = 12,
+                        timeout: float = 12.0, session: requests.Session | None = None) -> list[dict[str, Any]]:
+    """抓取最近约 30 天的题材新闻时间线（用于分析新闻从何时开始发酵及阶段）。"""
+    q = query if "when:" in query else f"{query} when:30d"
+    rows, _err = _google_query(q, "zh-CN", "CN", "CN:zh-Hans", language, 25, timeout, session)
+    kept = [r for r in rows if within_window(r, start_date, end_date)]
+    kept = sorted(kept, key=lambda x: str(x.get("time") or ""))
+    deduped = _dedupe_items(kept, limit=40)
+    if len(deduped) <= max_items:
+        return deduped
+    return deduped[:4] + deduped[-(max_items - 4):]
+
+
+def _split_reason(text: Any) -> list[str]:
+    return [p.strip() for p in str(text or "").split("+") if p.strip()]
+
+
+def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_date: str, max_days: int = 20) -> dict[str, Any]:
+    """从回填的历史涨停池里统计该题材关键词的涨停活跃日期（用于发酵阶段判断）。"""
+    days = (full_history or {}).get("days") if isinstance(full_history, dict) else {}
+    hits = []
+    for d in sorted(days or {}):
+        if d > trade_date:
+            continue
+        matched = []
+        for s in days[d].get("stocks") or []:
+            reasons = s.get("reasons") or _split_reason(s.get("reason"))
+            if keyword in reasons:
+                matched.append({"name": s.get("name"), "high_days": s.get("high_days") or ""})
+        if matched:
+            hits.append(
+                {
+                    "date": d,
+                    "count": len(matched),
+                    "stocks": [m["name"] for m in matched[:6]],
+                    "max_board": max([int(s.get("boards") or 0) for s in days[d].get("stocks") or [] if keyword in (s.get("reasons") or _split_reason(s.get("reason")))] or [0]),
+                }
+            )
+    return {
+        "first_date": hits[0]["date"] if hits else None,
+        "active_days": len(hits),
+        "recent": hits[-max_days:],
+    }
+
+
+def theme_timeline_summary(global_news: dict[str, Any] | None, max_events: int = 10) -> list[dict[str, Any]]:
+    """给 LLM 的题材发酵时间线摘要：最早发酵日期、新闻时间线、历史涨停活跃记录。"""
+    if not isinstance(global_news, dict):
+        return []
+    out = []
+    for t in global_news.get("themes") or []:
+        timeline = t.get("timeline") or []
+        out.append(
+            {
+                "theme": t.get("keyword"),
+                "first_mention": t.get("first_mention") or (timeline[0].get("time", "")[:10] if timeline else None),
+                "timeline": [
+                    {"date": str(it.get("time") or "")[:16], "title": it.get("title"), "source": it.get("source"),
+                     "category": it.get("category") or classify_item(it)}
+                    for it in timeline[:max_events]
+                ],
+                "limitup_activity": t.get("limitup_activity") or {},
+            }
+        )
+    return out
+
+
 def collect_global_news(
     trade_date: str,
     report: dict[str, Any],
@@ -676,6 +743,7 @@ def collect_global_news(
     timeout: float = 12.0,
     google_limit: int = 6,
     env: dict[str, str] | None = None,
+    limitup_full_history: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """采集全球与多源新闻并核实涨停原因（同花顺为初始来源，多源交叉核实）。"""
     env = env if env is not None else os.environ
@@ -770,6 +838,21 @@ def collect_global_news(
                 errors.append(f"问财新闻搜索失败（{kw}）: {type(exc).__name__}: {exc}")
         deduped = sort_items_by_priority(_dedupe_items(items, limit=20))[:10]
         channels = {i.get("channel") for i in deduped}
+        hist_start = window_start - timedelta(days=29)
+        timeline = []
+        if not google_failed:
+            timeline = fetch_theme_history(
+                f"{_strip_suffix(kw)} 最新消息 政策", hist_start, window_end, timeout=timeout, session=session
+            )
+            for it in timeline:
+                it.setdefault("category", classify_item(it))
+        activity = limitup_activity(kw, limitup_full_history, trade_date)
+        first_mention = None
+        all_dates = [str(i.get("time") or "")[:10] for i in timeline if i.get("time")]
+        activity_dates = [h["date"] for h in (activity.get("recent") or [])]
+        candidates_dates = [d for d in all_dates + activity_dates if d]
+        if candidates_dates:
+            first_mention = min(candidates_dates)
         theme_results.append(
             {
                 "keyword": kw,
@@ -779,6 +862,9 @@ def collect_global_news(
                 "item_count": len(deduped),
                 "sources": sorted({str(i.get("source") or "") for i in deduped if i.get("source")})[:10],
                 "channels": sorted(c for c in channels if c),
+                "first_mention": first_mention,
+                "timeline": timeline,
+                "limitup_activity": activity,
                 "items": deduped,
             }
         )
@@ -828,6 +914,7 @@ def collect_global_news(
             ],
             "source_errors": errors[:10],
             "recent_window": [str(window_start), str(window_end)],
+            "timeline_window": [str(window_start - timedelta(days=29)), str(window_end)],
             "note": (
                 "同花顺提供初始涨停名单与原因标签；原因核实只保留最近 2 天窗口内的多源新闻（中国政府政策优先，其次美国/国际主流媒体），"
                 "原因核实通过 Google News / 同花顺公开新闻 / 新浪财经 / 东方财富 / 财联社 / 华尔街见闻 / 问财多源检索，"

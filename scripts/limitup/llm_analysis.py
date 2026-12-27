@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from global_news import (  # noqa: E402
     flatten_macro_for_prompt,
     flatten_news_for_prompt,
+    theme_timeline_summary,
     verification_summary,
 )
 
@@ -36,7 +37,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 2
+PROMPT_VERSION = 3
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -189,6 +190,17 @@ def sanitize_analysis(
                 "strongest_catalyst": _as_text(item.get("strongest_catalyst"), 400),
                 "catalysts": _as_str_list(item.get("catalysts"), max_items=4, max_len=300),
                 "evidence_status": _as_text(item.get("evidence_status"), 60),
+                "fermentation_start": _as_text(item.get("fermentation_start"), 400),
+                "fermentation_stages": [
+                    {
+                        "stage": _as_text(st.get("stage"), 60),
+                        "period": _as_text(st.get("period"), 60),
+                        "event": _as_text(st.get("event"), 400),
+                        "market_reaction": _as_text(st.get("market_reaction"), 300),
+                    }
+                    for st in (item.get("fermentation_stages") or [])
+                    if isinstance(st, dict)
+                ][:6],
                 "logic": logic,
                 "chain_analysis": _as_text(item.get("chain_analysis"), 1200),
                 "sustainability": _as_text(item.get("sustainability"), 600),
@@ -425,6 +437,7 @@ def build_messages(
     news: list[dict[str, Any]],
     verification: list[dict[str, Any]] | None = None,
     macro_headlines: list[dict[str, Any]] | None = None,
+    theme_timelines: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, str]]:
     """把当日涨停/板块/候选/历史反馈/新闻压缩为 LLM 提示词。"""
     stats = report.get("stats") or {}
@@ -547,6 +560,7 @@ def build_messages(
         "theme_news_verification": verification or [],
         "news_headlines": news,
         "macro_headlines": macro_headlines or [],
+        "theme_timelines": theme_timelines or [],
     }
     system = (
         "你是A股涨停复盘的垂直研究助手。分析流程固定为：涨停股 → 强相关板块 → 最近2天最强相关消息催化"
@@ -563,6 +577,9 @@ def build_messages(
         "sector_performance（整体板块涨跌情况，基于 strong_related_boards 的 index/top_gainers/涨停家数等给定数据）、"
         "related_stocks（板块最相关标的逐只给出最近5个交易日涨跌分析：today_change、five_day_total_pct、five_day_analysis，"
         "five_day_analysis 要说明 5 日累计涨跌、每日走势特征、是否强者恒强/冲高回落、相对板块强弱）。\n"
+        "3.5 每个题材必须梳理「新闻发酵时间线」：fermentation_start 写明最早何时开始发酵（日期+触发事件/政策，来自 theme_timelines 的 first_mention、timeline 最早新闻或 limitup_activity 最早活跃日期），"
+        "fermentation_stages 写 2-4 个发酵阶段，每阶段 {stage: 阶段名（如 萌芽/首次发酵/政策加码/扩散/高潮/分歧）、period: 起止日期、event: 该阶段核心新闻/政策/事件（引用 timeline）、market_reaction: 该阶段市场与涨停反应（引用 limitup_activity 的日期/涨停数/代表股）}；"
+        "只能依据 theme_timelines 数据归纳，数据不足写“数据未提供/待核实”，不得编造历史。\n"
         "4. 不要输出任何风险提示字段；不要分析板块基本面（PE/PB、净利同比、估值分位、估值+盈利背离一律不写）。\n"
         "5. limit_up_logic 最多 5 条主线（按涨停家数与板块评分优先）；sector_analysis 最多 5 条，board 必须是 strong_related_boards 中的名称；"
         "watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
@@ -574,6 +591,8 @@ def build_messages(
         '  "market_overview": "当日涨停情绪与结构概述",\n'
         '  "limit_up_logic": [{"theme": "主线名", "stocks": ["涨停股名称"], "strongest_catalyst": "最强相关催化（来源+时间+类别）", '
         '"catalysts": ["新闻标题 — 来源 时间（类别）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到最近2天公开信息）", '
+        '"fermentation_start": "最早发酵日期 + 触发事件", '
+        '"fermentation_stages": [{"stage": "阶段名", "period": "起止日期", "event": "核心新闻/政策/事件", "market_reaction": "市场与涨停反应"}], '
         '"logic": "详细涨停逻辑", "chain_analysis": "产业链分析", "sustainability": "强/中/弱/待观察 + 产业链依据", '
         '"sector_performance": "整体板块涨跌情况", "related_stocks": [{"code": "代码", "name": "名称", "role": "涨停龙头/涨停跟风/涨幅居前未涨停", '
         '"today_change": "当日涨跌幅", "five_day_total_pct": "5日累计涨跌幅", "five_day_analysis": "最近5个交易日涨跌分析"}]}],\n'
@@ -615,14 +634,14 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
     except ValueError:
         timeout = 90.0
     try:
-        max_tokens = int(env.get("LLM_MAX_TOKENS") or "3600")
+        max_tokens = int(env.get("LLM_MAX_TOKENS") or "4200")
     except ValueError:
-        max_tokens = 3600
+        max_tokens = 4200
     payload = {
         "model": model,
         "messages": messages,
         "temperature": 0.25,
-        "max_tokens": max(600, min(max_tokens, 6000)),
+        "max_tokens": max(600, min(max_tokens, 8000)),
         "stream": False,
     }
     if str(env.get("LLM_JSON_MODE", "1")) != "0":
@@ -720,10 +739,12 @@ def run_ai_analysis(
     news: list[dict[str, Any]] = []
     verification: list[dict[str, Any]] = []
     macro_headlines: list[dict[str, Any]] = []
+    theme_timelines: list[dict[str, Any]] = []
     if global_news is not None:
         news = flatten_news_for_prompt(global_news, max_items=24)
         verification = verification_summary(global_news)
         macro_headlines = flatten_macro_for_prompt(global_news, per_category=2)
+        theme_timelines = theme_timeline_summary(global_news, max_events=10)
     elif fetch_news and str(env.get("LLM_FETCH_NEWS", "1")) != "0":
         top_keywords = [t["keyword"] for t in (report.get("themes") or [])[:10]]
         names = [s["name"] for s in (report.get("stocks") or [])[:12]]
@@ -764,7 +785,8 @@ def run_ai_analysis(
             return existing
 
     messages = build_messages(trade_date, report, related_report, feedback, news,
-                              verification=verification, macro_headlines=macro_headlines)
+                              verification=verification, macro_headlines=macro_headlines,
+                              theme_timelines=theme_timelines)
     llm = call_llm(messages, env)
     now = datetime.now(CN_TZ).isoformat(timespec="seconds")
     status = "ok"
