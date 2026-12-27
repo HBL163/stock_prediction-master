@@ -44,6 +44,7 @@ from news_digest import run_news_digest  # noqa: E402
 from model import append_sft_record, train_models, update_samples  # noqa: E402
 from stock_history import fetch_many_histories, fetch_many_long_histories  # noqa: E402
 from pattern_screen import screen_stocks, write_pattern_csv  # noqa: E402
+from low_valuation import build_low_valuation_report  # noqa: E402
 from related import (  # noqa: E402
     DEFAULT_CANDIDATE_TOP,
     DEFAULT_RELATED_TOP,
@@ -294,6 +295,10 @@ def main() -> None:
     write_json(pattern_report, output_dir / "pattern.json")
     write_pattern_csv(pattern_report, output_dir / "pattern.csv")
 
+    # ---------------- 近10年市盈率估值通道低位板块 Top5 ----------------
+    low_val_report = build_low_valuation_report(ROOT / "site" / "valuation", top_n=5)
+    write_json(low_val_report, output_dir / "low_valuation.json")
+
     # ---------------- 全球多源新闻线索与原因核实 ----------------
     env = dict(os.environ)
     limitup_full_history = load_json_file(ROOT / "data" / "limitup_history_full.json", {})
@@ -383,6 +388,12 @@ def main() -> None:
     wm = model_report.get("watchlist_model") or {}
     print(f"- 连板晋级模型：{pm.get('status')}（已标注 {pm.get('metrics', {}).get('labeled_samples')} 条，正样本 {pm.get('metrics', {}).get('positives')} 条）")
     print(f"- 观察池模型：{wm.get('status')}（已标注 {wm.get('metrics', {}).get('labeled_samples')} 条，正样本 {wm.get('metrics', {}).get('positives')} 条）")
+    lv_meta = low_val_report.get("meta") or {}
+    lv_top = "、".join(
+        f"{r.get('name')}（当前PE {r.get('current_pe')} / 最低线 {r.get('low_line_pe')}）"
+        for r in (low_val_report.get("top") or [])
+    )
+    print(f"- 近10年PE估值通道低位板块 Top{lv_meta.get('top_n')}：{lv_top or '无'}（符合条件 {lv_meta.get('qualified_count')} 个）")
     pat_meta = pattern_report.get("meta") or {}
     print(f"- 低位首板放量筛选：符合 {pat_meta.get('matched_count')}/{pat_meta.get('total_limit_up')} 只（缺日线数据 {pat_meta.get('missed_data_count')} 只）")
     for r in (pattern_report.get("matched") or []):

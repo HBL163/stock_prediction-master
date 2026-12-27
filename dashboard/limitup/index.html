@@ -70,9 +70,9 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
   </select>
 </div>
 <div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>连板</th><th>涨停类型</th><th>首次封板</th><th>开板次数</th><th>封单额</th><th>封单/流通市值</th><th>换手率</th><th>涨跌幅</th><th>模型晋级概率</th><th>最强相关板块</th><th>涨停原因</th></tr></thead><tbody id="rows"><tr><td colspan="13" class="empty">加载中…</td></tr></tbody></table></div></section>
-<section class="panel" id="lowValPanel"><div class="panel-head"><h2>近10年估值低位板块</h2><span class="muted" id="lowValMeta">—</span></div>
-<div class="notice">规则：最近10年 PE 分位与 PB 分位均 ≤20%（数据来自行业估值监控页 <code>valuation.json</code>）；按 PE+PB 分位之和由低到高排序，括号内为 PE/PB 10年分位。仅为估值信息汇总，<b>不构成投资建议</b>。</div>
-<div id="lowValBody"><div class="empty">加载中…</div></div></section>
+<section class="panel" id="lowValPanel"><div class="panel-head"><h2>近10年PE估值通道低位板块 Top5</h2><span class="muted" id="lowValMeta">—</span></div>
+<div class="notice">口径：直接取同花顺问财板块指数最近10年每日 PE(TTM) 序列（估值页 <code>board_valuation</code>）；<b>最低市盈率估值线</b> = 10年窗口 20% 分位带（与估值页估值通道最低一档一致）；筛选当前 PE / 最低线 ≤ 1.05（低于或非常接近最低线）的板块，按该比值由低到高取前 5 个。仅为估值信息汇总，<b>不构成投资建议</b>。</div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>板块名称</th><th>类别</th><th>当前PE(TTM)</th><th>最低估值线(20%分位)</th><th>当前/最低线</th><th>低于线幅度</th><th>10年PE分位</th><th>数据覆盖</th><th>状态</th></tr></thead><tbody id="lowValBody"><tr><td colspan="10" class="empty">加载中…</td></tr></tbody></table></div></section>
 <div class="note" id="method">口径说明：数据来自同花顺涨停池公开接口；涨停原因按同花顺 reason_type 标签以“+”拆分后统计。强相关板块与观察池为规则筛选；LLM 分析由模型基于给定数据整理。本页仅做信息收集与规则汇总，不含预测，不构成投资建议。</div>
 </main>
 <script>
@@ -82,7 +82,7 @@ const fmtNum=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFix
 const dn=s=>s==null?'':String(s);
 const pct=v=>v==null?'—':fmtNum(v,2)+'%';
 function fmtAmount(v){if(v==null)return '—';const n=Number(v);if(Math.abs(n)>=1e8)return (n/1e8).toFixed(2)+'亿';if(Math.abs(n)>=1e4)return (n/1e4).toFixed(0)+'万';return n.toFixed(0);}
-let report=null,related=null,ai=null,model=null,gnews=null,pattern=null,digest=null,valuation=null;
+let report=null,related=null,ai=null,model=null,gnews=null,pattern=null,digest=null,lowVal=null;
 function renderLadder(){
   const ladder=report.ladder||[];
   if(!ladder.length){$('ladder').innerHTML='<div class="empty">暂无连板数据</div>';$('ladderCount').textContent='';return;}
@@ -118,20 +118,11 @@ function renderMacroNews(){
 }
 function renderLowValuation(){
   const body=$('lowValBody');
-  const v=valuation;
-  if(!v||!Array.isArray(v.rows)){$('lowValMeta').textContent='未读取到';body.innerHTML='<div class="empty">未读取到估值数据（../valuation/valuation.json）</div>';return;}
-  const th=20;
-  const low=v.rows.filter(r=>typeof r.pe_percentile_10y==='number'&&typeof r.pb_percentile_10y==='number'&&r.pe_percentile_10y<=th&&r.pb_percentile_10y<=th)
-    .sort((a,b)=>(a.pe_percentile_10y+a.pb_percentile_10y)-(b.pe_percentile_10y+b.pb_percentile_10y));
-  const ind=low.filter(r=>r.category==='行业板块'),con=low.filter(r=>r.category==='概念板块');
-  const meta=v.meta||{};
-  $('lowValMeta').textContent='数据日期 '+(meta.data_date||'—')+' · 共 '+low.length+' 个（行业 '+ind.length+' / 概念 '+con.length+'）';
-  if(!low.length){body.innerHTML='<div class="empty">暂无同时满足 PE、PB 10年分位 ≤20% 的板块</div>';return;}
-  const pills=rs=>rs.map(r=>'<span class="pill" title="PE 10年分位 '+fmtNum(r.pe_percentile_10y,2)+'% · PB 10年分位 '+fmtNum(r.pb_percentile_10y,2)+'%">'+safe(r.name)+' <span class="muted">'+fmtNum(r.pe_percentile_10y,1)+'/'+fmtNum(r.pb_percentile_10y,1)+'</span></span>').join('');
-  let html='';
-  if(ind.length)html+='<div class="ai-sub">行业板块（'+ind.length+'）</div><div class="tag-row">'+pills(ind)+'</div>';
-  if(con.length)html+='<div class="ai-sub">概念板块（'+con.length+'）</div><div class="tag-row">'+pills(con)+'</div>';
-  body.innerHTML=html;
+  if(!lowVal||!Array.isArray(lowVal.top)){$('lowValMeta').textContent='未生成';body.innerHTML='<tr><td colspan="10" class="empty">未找到 low_valuation.json（近10年PE估值通道低位板块）</td></tr>';return;}
+  const m=lowVal.meta||{},top=lowVal.top;
+  $('lowValMeta').textContent='序列日期 '+(m.latest_series_date||'—')+' · 估值数据 '+(m.valuation_data_date||'—')+' · 符合条件 '+(m.qualified_count??'—')+' 个，展示前 '+top.length+' 个';
+  if(!top.length){body.innerHTML='<tr><td colspan="10" class="empty">暂无低于或非常接近最低估值线的板块</td></tr>';return;}
+  body.innerHTML=top.map(r=>'<tr><td class="num">'+safe(r.rank)+'</td><td><b>'+safe(r.name)+'</b></td><td><span class="pill">'+safe(r.category||'—')+'</span></td><td class="num">'+fmtNum(r.current_pe,2)+'</td><td class="num">'+fmtNum(r.low_line_pe,2)+'</td><td class="num">'+fmtNum(r.ratio,2)+'x</td><td class="num">'+fmtNum(r.deviation_pct,1)+'%</td><td class="num">'+fmtNum(r.percentile_rank_pct,2)+'%</td><td class="num">'+fmtNum(r.coverage_years,1)+'年</td><td>'+safe(r.status||'')+'</td></tr>').join('');
 }
 function renderPattern(){
   if(!pattern){$('patternCount').textContent='未生成';$('patternRows').innerHTML='<tr><td colspan="9" class="empty">未找到 pattern.json（低位首板放量筛选）</td></tr>';return;}
@@ -253,7 +244,7 @@ async function load(){
   try{
     report=await loadOne('./limitup.json');
     if(!report)throw Error('limitup.json 读取失败');
-    [related,ai,model,gnews,pattern,digest,valuation]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json'),loadOne('./global_news.json'),loadOne('./pattern.json'),loadOne('./news_digest.json'),loadOne('../valuation/valuation.json')]);
+    [related,ai,model,gnews,pattern,digest,lowVal]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json'),loadOne('./global_news.json'),loadOne('./pattern.json'),loadOne('./news_digest.json'),loadOne('./low_valuation.json')]);
     render();
   }catch(e){
     $('stamp').textContent='数据加载失败：'+e.message;
@@ -261,7 +252,7 @@ async function load(){
     $('ladder').innerHTML='<div class="empty">数据加载失败</div>';
     $('patternRows').innerHTML='<tr><td colspan="9" class="empty">数据文件读取失败</td></tr>';
     $('macroBody').innerHTML='<div class="empty">数据文件读取失败</div>';
-    $('lowValBody').innerHTML='<div class="empty">估值数据读取失败</div>';
+    $('lowValBody').innerHTML='<tr><td colspan="10" class="empty">估值数据读取失败</td></tr>';
     $('rows').innerHTML='<tr><td colspan="13" class="empty">数据文件读取失败</td></tr>';
   }
 }

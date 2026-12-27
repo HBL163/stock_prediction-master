@@ -43,7 +43,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install "akshare>=1.16,<2" "pandas>=2.2,<3" "requests>=2.28" "beautifulsoup4>=4.12" "lxml>=5" "py-mini-racer>=0.6" "pytest>=8"
       - name: 运行涨停复盘单元测试
-        run: python -m pytest -q tests/test_limitup.py tests/test_limitup_related.py tests/test_limitup_model.py tests/test_limitup_pattern.py tests/test_limitup_news_digest.py
+        run: python -m pytest -q tests/test_limitup.py tests/test_limitup_related.py tests/test_limitup_model.py tests/test_limitup_pattern.py tests/test_limitup_news_digest.py tests/test_limitup_low_valuation.py
       - name: 采集上一交易日涨停池、强相关板块、观察池与 LLM 深度分析
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -90,6 +90,9 @@ jobs:
           digest = json.loads((root / "news_digest.json").read_text(encoding="utf-8"))
           if not isinstance(digest.get("meta"), dict) or not isinstance(digest.get("key_news"), list):
               raise SystemExit("news_digest.json 结构异常")
+          lowval = json.loads((root / "low_valuation.json").read_text(encoding="utf-8"))
+          if not isinstance(lowval.get("meta"), dict) or not isinstance(lowval.get("top"), list):
+              raise SystemExit("low_valuation.json 结构异常")
           print("校验通过：", data["meta"]["trade_date"], len(data["stocks"]), "只涨停；强相关板块",
                 len(related["boards"]), "个；观察池", len(related["candidates"]), "只；AI 状态", ai["meta"].get("status"),
                 "；晋级模型", model["promotion_model"].get("status"),
