@@ -50,6 +50,9 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <div class="layout">
   <section class="panel"><div class="panel-head"><h2>连板梯队</h2><span class="muted" id="ladderCount">—</span></div><div class="ladder" id="ladder"><div class="empty">加载中…</div></div></section>
 </div>
+<section class="panel" id="patternPanel"><div class="panel-head"><h2>低位首板放量筛选（规则）</h2><span class="muted" id="patternCount">—</span></div>
+<div class="notice">筛选条件（针对当日涨停股）：① 最近一个月（20个交易日）首次涨停（涨停日前20个交易日无涨停）；② 涨停日成交量 ≥ 前20个交易日平均成交量 × 2；③ 涨停日前20个交易日每日成交均价最大值与最小值波动 ≤ 10%；④ 近5年最高价（前复权） ≥ 涨停日前20个交易日平均成交均价 × 3。仅为规则筛选与信息汇总，<b>不构成投资建议</b>。</div>
+<div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>连板</th><th>最强相关板块</th><th>量比</th><th>近月均价波动</th><th>近月均价</th><th>5年最高价</th><th>5年高点倍数</th></tr></thead><tbody id="patternRows"><tr><td colspan="9" class="empty">加载中…</td></tr></tbody></table></div></section>
 <section class="panel"><div class="panel-head"><h2>涨停名单</h2><span class="muted" id="stockCount">—</span></div>
 <div class="toolbar">
   <input id="search" placeholder="搜索代码 / 名称 / 涨停原因">
@@ -72,12 +75,19 @@ const fmtNum=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFix
 const dn=s=>s==null?'':String(s);
 const pct=v=>v==null?'—':fmtNum(v,2)+'%';
 function fmtAmount(v){if(v==null)return '—';const n=Number(v);if(Math.abs(n)>=1e8)return (n/1e8).toFixed(2)+'亿';if(Math.abs(n)>=1e4)return (n/1e4).toFixed(0)+'万';return n.toFixed(0);}
-let report=null,related=null,ai=null,model=null,gnews=null;
+let report=null,related=null,ai=null,model=null,gnews=null,pattern=null;
 function renderLadder(){
   const ladder=report.ladder||[];
   if(!ladder.length){$('ladder').innerHTML='<div class="empty">暂无连板数据</div>';$('ladderCount').textContent='';return;}
   $('ladderCount').textContent='最高 '+report.stats.max_board+' 板';
   $('ladder').innerHTML=ladder.map(l=>'<div class="level"><div class="level-head"><span class="level-title">'+safe(l.label)+'</span><span class="pill">'+l.count+' 只</span></div><ul>'+l.stocks.map(s=>'<li><b>'+safe(s.name)+'</b> <span class="code">'+safe(s.code)+'</span> · '+safe(s.high_days)+' <span class="reason">· '+safe(s.reason||'—')+'</span></li>').join('')+'</ul></div>').join('');
+}
+function renderPattern(){
+  if(!pattern){$('patternCount').textContent='未生成';$('patternRows').innerHTML='<tr><td colspan="9" class="empty">未找到 pattern.json（低位首板放量筛选）</td></tr>';return;}
+  const m=pattern.meta||{},rows=pattern.matched||[];
+  $('patternCount').textContent='符合 '+rows.length+' / 涨停 '+(m.total_limit_up||0)+' 只';
+  if(!rows.length){$('patternRows').innerHTML='<tr><td colspan="9" class="empty">当日涨停股中暂无同时符合4项条件的标的</td></tr>';return;}
+  $('patternRows').innerHTML=rows.map(r=>{const mt=r.metrics||{};return '<tr><td class="code">'+safe(r.code)+'</td><td><b>'+safe(r.name)+'</b></td><td>'+safe(r.high_days||'—')+'</td><td class="reason-cell">'+safe(r.primary_board||'—')+'</td><td class="num">'+fmtNum(mt.volume_ratio,2)+'x</td><td class="num">'+fmtNum(mt.month_avg_price_fluctuation_pct,2)+'%</td><td class="num">'+fmtNum(mt.month_avg_price,2)+'</td><td class="num">'+fmtNum(mt.five_year_high,2)+'</td><td class="num">'+fmtNum(mt.five_year_high_multiple,2)+'x</td></tr>';}).join('');
 }
 function renderTable(){
   if(!report)return;
@@ -183,7 +193,7 @@ function render(){
   $('mYiziSub').textContent='早盘封板 '+st.early_seal_count+' · 开板回封 '+st.reopened_count;
   $('summary').innerHTML=(report.summary||[]).map(x=>'<li>'+safe(x)+'</li>').join('');
   $('method').textContent=m.note||$('method').textContent;
-  renderLadder();renderTable();renderRelated();renderModel();renderAI();
+  renderLadder();renderPattern();renderTable();renderRelated();renderModel();renderAI();
 }
 $('search').addEventListener('input',renderTable);
 $('sort').addEventListener('change',renderTable);
@@ -192,12 +202,13 @@ async function load(){
   try{
     report=await loadOne('./limitup.json');
     if(!report)throw Error('limitup.json 读取失败');
-    [related,ai,model,gnews]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json'),loadOne('./global_news.json')]);
+    [related,ai,model,gnews,pattern]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json'),loadOne('./global_news.json'),loadOne('./pattern.json')]);
     render();
   }catch(e){
     $('stamp').textContent='数据加载失败：'+e.message;
     $('summary').innerHTML='<li>数据文件读取失败，请检查 Actions 是否已生成 limitup.json</li>';
     $('ladder').innerHTML='<div class="empty">数据加载失败</div>';
+    $('patternRows').innerHTML='<tr><td colspan="9" class="empty">数据文件读取失败</td></tr>';
     $('rows').innerHTML='<tr><td colspan="13" class="empty">数据文件读取失败</td></tr>';
   }
 }

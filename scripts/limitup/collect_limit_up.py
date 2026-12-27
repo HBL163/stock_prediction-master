@@ -41,7 +41,8 @@ from global_news import (  # noqa: E402
 )
 from llm_analysis import build_messages, run_ai_analysis  # noqa: E402
 from model import append_sft_record, train_models, update_samples  # noqa: E402
-from stock_history import fetch_many_histories  # noqa: E402
+from stock_history import fetch_many_histories, fetch_many_long_histories  # noqa: E402
+from pattern_screen import screen_stocks, write_pattern_csv  # noqa: E402
 from related import (  # noqa: E402
     DEFAULT_CANDIDATE_TOP,
     DEFAULT_RELATED_TOP,
@@ -171,6 +172,7 @@ def main() -> None:
     parser.add_argument("--skip-live", action="store_true", help="跳过实时抓取板块详情页，直接用缓存行情")
     parser.add_argument("--no-llm", action="store_true", help="跳过 LLM 分析（保留复盘记忆更新）")
     parser.add_argument("--no-news", action="store_true", help="不抓取同花顺公开新闻标题")
+    parser.add_argument("--skip-pattern", action="store_true", help="跳过涨停股5年日线规则筛选（低位首板放量）")
     args = parser.parse_args()
 
     date_arg = args.date.strip()
@@ -276,6 +278,21 @@ def main() -> None:
     write_related_boards_csv(related_report["boards"], output_dir / "related_boards.csv")
     write_candidates_csv(related_report["candidates"], output_dir / "related_candidates.csv")
 
+    # ---------------- 涨停股低位首板放量规则筛选 ----------------
+    pattern_histories = {}
+    if not args.skip_pattern:
+        pattern_histories = fetch_many_long_histories(
+            [s.get("code") for s in stocks if s.get("code")], trade_date, years=5, workers=4
+        )
+    pattern_report = screen_stocks(
+        stocks,
+        pattern_histories,
+        trade_date,
+        primary_boards=primary_board_map,
+    )
+    write_json(pattern_report, output_dir / "pattern.json")
+    write_pattern_csv(pattern_report, output_dir / "pattern.csv")
+
     # ---------------- 全球多源新闻线索与原因核实 ----------------
     env = dict(os.environ)
     limitup_full_history = load_json_file(ROOT / "data" / "limitup_history_full.json", {})
@@ -354,6 +371,11 @@ def main() -> None:
     wm = model_report.get("watchlist_model") or {}
     print(f"- 连板晋级模型：{pm.get('status')}（已标注 {pm.get('metrics', {}).get('labeled_samples')} 条，正样本 {pm.get('metrics', {}).get('positives')} 条）")
     print(f"- 观察池模型：{wm.get('status')}（已标注 {wm.get('metrics', {}).get('labeled_samples')} 条，正样本 {wm.get('metrics', {}).get('positives')} 条）")
+    pat_meta = pattern_report.get("meta") or {}
+    print(f"- 低位首板放量筛选：符合 {pat_meta.get('matched_count')}/{pat_meta.get('total_limit_up')} 只（缺日线数据 {pat_meta.get('missed_data_count')} 只）")
+    for r in (pattern_report.get("matched") or []):
+        m = r.get("metrics") or {}
+        print(f"  · {r.get('code')} {r.get('name')} 量比{m.get('volume_ratio')} 近月波动{m.get('month_avg_price_fluctuation_pct')}% 5年高点倍数{m.get('five_year_high_multiple')}")
 
 
 if __name__ == "__main__":

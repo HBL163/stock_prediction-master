@@ -43,7 +43,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install "akshare>=1.16,<2" "pandas>=2.2,<3" "requests>=2.28" "beautifulsoup4>=4.12" "lxml>=5" "py-mini-racer>=0.6" "pytest>=8"
       - name: 运行涨停复盘单元测试
-        run: python -m pytest -q tests/test_limitup.py tests/test_limitup_related.py tests/test_limitup_model.py
+        run: python -m pytest -q tests/test_limitup.py tests/test_limitup_related.py tests/test_limitup_model.py tests/test_limitup_pattern.py
       - name: 采集上一交易日涨停池、强相关板块、观察池与 LLM 深度分析
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -82,9 +82,15 @@ jobs:
           model = json.loads((root / "model.json").read_text(encoding="utf-8"))
           if not isinstance(model.get("promotion_model"), dict) or not isinstance(model.get("scores"), dict):
               raise SystemExit("model.json 结构异常")
+          pattern = json.loads((root / "pattern.json").read_text(encoding="utf-8"))
+          if not isinstance(pattern.get("meta"), dict) or not isinstance(pattern.get("matched"), list):
+              raise SystemExit("pattern.json 结构异常")
+          if not (root / "pattern.csv").exists():
+              raise SystemExit("pattern.csv 缺失")
           print("校验通过：", data["meta"]["trade_date"], len(data["stocks"]), "只涨停；强相关板块",
                 len(related["boards"]), "个；观察池", len(related["candidates"]), "只；AI 状态", ai["meta"].get("status"),
-                "；晋级模型", model["promotion_model"].get("status"))
+                "；晋级模型", model["promotion_model"].get("status"),
+                "；低位首板筛选", pattern["meta"].get("matched_count"), "只")
           PY
       - name: 安装最终前端页面
         run: |

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta
 from typing import Any
 
 import requests
@@ -36,6 +37,8 @@ def parse_kline_text(line: str) -> dict[str, Any] | None:
             "close": float(parts[2]),
             "high": float(parts[3]),
             "low": float(parts[4]),
+            "volume": float(parts[5]) if len(parts) > 5 else 0.0,
+            "amount": float(parts[6]) if len(parts) > 6 else 0.0,
             "change_pct": float(parts[8]),
             "turnover_pct": float(parts[10]) if len(parts) > 10 else None,
         }
@@ -206,6 +209,222 @@ def fetch_many_histories(codes: list[str], days: int = 5, workers: int = 6) -> d
         return out
     with ThreadPoolExecutor(max_workers=max(1, min(workers, len(unique)))) as pool:
         futures = {pool.submit(fetch_recent_history, c, days): c for c in unique}
+        for fut in as_completed(futures):
+            c = futures[fut]
+            try:
+                out[c] = fut.result()
+            except Exception:  # noqa: BLE001
+                out[c] = None
+    return out
+
+
+def _fill_change_pct(bars: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """对缺少涨跌幅的备用源日线按前收盘补齐涨跌幅。"""
+    prev_close = None
+    for bar in bars:
+        if bar.get("change_pct") is None:
+            close = float(bar.get("close") or 0)
+            if prev_close and prev_close > 0 and close > 0:
+                bar["change_pct"] = round((close / prev_close - 1.0) * 100.0, 2)
+            else:
+                bar["change_pct"] = 0.0
+        prev_close = float(bar.get("close") or 0)
+    return bars
+
+
+def fetch_eastmoney_long_history(
+    code: str,
+    start_date: str,
+    end_date: str,
+    timeout: float = 12.0,
+    retries: int = 1,
+) -> dict[str, Any] | None:
+    """东方财富前复权长周期日线（默认最近5年，含成交量/成交额）。"""
+    params = {
+        "secid": secid_for_code(code),
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
+        "klt": 101,
+        "fqt": 1,
+        "beg": start_date.replace("-", ""),
+        "end": end_date.replace("-", ""),
+    }
+    for attempt in range(retries + 1):
+        try:
+            resp = requests.get(
+                EASTMONEY_KLINE_URL,
+                params=params,
+                headers={"User-Agent": UA, "Referer": "https://quote.eastmoney.com/"},
+                timeout=timeout,
+            )
+            if resp.status_code == 200:
+                data = (resp.json() or {}).get("data") or {}
+                bars = [r for r in (parse_kline_text(x) for x in data.get("klines") or []) if r]
+                bars = [b for b in bars if start_date <= b["date"] <= end_date]
+                if bars:
+                    return {
+                        "code": str(code).zfill(6),
+                        "name": data.get("name") or "",
+                        "source": "eastmoney",
+                        "bars": bars,
+                    }
+        except Exception:  # noqa: BLE001
+            pass
+        if attempt < retries:
+            time.sleep(0.5)
+    return None
+
+
+def fetch_tencent_long_history(
+    code: str,
+    start_date: str,
+    end_date: str,
+    timeout: float = 12.0,
+) -> dict[str, Any] | None:
+    """腾讯前复权长周期日线：按600天分片请求，避免单次返回条数上限。"""
+    c = str(code or "").strip().zfill(6)
+    symbol = f"{_market_prefix(c)}{c}"
+    try:
+        start_dt = datetime.strptime(start_date, "%Y-%m-%d").date()
+        end_dt = datetime.strptime(end_date, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    by_date: dict[str, dict[str, Any]] = {}
+    chunk_end = end_dt
+    while chunk_end >= start_dt:
+        chunk_start = max(start_dt, chunk_end - timedelta(days=600))
+        try:
+            resp = requests.get(
+                "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+                params={"param": f"{symbol},day,{chunk_start.isoformat()},{chunk_end.isoformat()},640,qfq"},
+                headers={"User-Agent": UA, "Referer": "https://gu.qq.com/"},
+                timeout=timeout,
+            )
+            if resp.status_code == 200:
+                data = (resp.json() or {}).get("data") or {}
+                node = data.get(symbol) or {}
+                raw = node.get("qfqday") or node.get("day") or []
+                for row in raw:
+                    if not (isinstance(row, (list, tuple)) and len(row) >= 5):
+                        continue
+                    d = str(row[0])
+                    if d < start_date or d > end_date:
+                        continue
+                    try:
+                        by_date[d] = {
+                            "date": d,
+                            "open": float(row[1]),
+                            "close": float(row[2]),
+                            "high": float(row[3]),
+                            "low": float(row[4]),
+                            "volume": float(row[5]) if len(row) > 5 and row[5] not in (None, "") else 0.0,
+                            "amount": 0.0,
+                            "change_pct": None,
+                            "turnover_pct": None,
+                        }
+                    except (TypeError, ValueError):
+                        continue
+        except Exception:  # noqa: BLE001
+            pass
+        if chunk_start == start_dt:
+            break
+        chunk_end = chunk_start - timedelta(days=1)
+    if not by_date:
+        return None
+    bars = _fill_change_pct([by_date[d] for d in sorted(by_date)])
+    return {"code": c, "name": "", "source": "tencent", "bars": bars}
+
+
+def fetch_sina_long_history(
+    code: str,
+    start_date: str,
+    end_date: str,
+    timeout: float = 12.0,
+    datalen: int = 1300,
+) -> dict[str, Any] | None:
+    """新浪日线兜底源（无成交额，日均价用 (高+低+收)/3 近似）。"""
+    c = str(code or "").strip().zfill(6)
+    symbol = f"{_market_prefix(c)}{c}"
+    try:
+        resp = requests.get(
+            "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData",
+            params={"symbol": symbol, "scale": "240", "ma": "no", "datalen": str(datalen)},
+            headers={"User-Agent": UA, "Referer": "https://finance.sina.com.cn/"},
+            timeout=timeout,
+        )
+        if resp.status_code != 200:
+            return None
+        raw = resp.json() if resp.content else []
+        bars = []
+        for x in raw or []:
+            if not isinstance(x, dict) or not x.get("day"):
+                continue
+            d = str(x.get("day"))[:10]
+            if d < start_date or d > end_date:
+                continue
+            try:
+                bars.append(
+                    {
+                        "date": d,
+                        "open": float(x.get("open") or 0),
+                        "close": float(x.get("close") or 0),
+                        "high": float(x.get("high") or 0),
+                        "low": float(x.get("low") or 0),
+                        "volume": float(x.get("volume") or 0),
+                        "amount": 0.0,
+                        "change_pct": None,
+                        "turnover_pct": None,
+                    }
+                )
+            except (TypeError, ValueError):
+                continue
+        if not bars:
+            return None
+        bars = _fill_change_pct(sorted(bars, key=lambda b: b["date"]))
+        return {"code": c, "name": "", "source": "sina", "bars": bars}
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def fetch_long_history(
+    code: str,
+    trade_date: str,
+    years: int = 5,
+    timeout: float = 12.0,
+    retries: int = 1,
+) -> dict[str, Any] | None:
+    """获取个股最近 years 年前复权日线（东方财富 → 腾讯分片 → 新浪）。"""
+    end_dt = datetime.strptime(trade_date, "%Y-%m-%d").date()
+    start_date = (end_dt - timedelta(days=years * 366 + 10)).isoformat()
+    for fetch in (
+        lambda: fetch_eastmoney_long_history(code, start_date, trade_date, timeout=timeout, retries=retries),
+        lambda: fetch_tencent_long_history(code, start_date, trade_date, timeout=timeout),
+        lambda: fetch_sina_long_history(code, start_date, trade_date, timeout=timeout),
+    ):
+        try:
+            result = fetch()
+        except Exception:  # noqa: BLE001
+            result = None
+        if result and result.get("bars"):
+            if not result.get("name"):
+                result["name"] = ""
+            return result
+    return None
+
+
+def fetch_many_long_histories(
+    codes: list[str],
+    trade_date: str,
+    years: int = 5,
+    workers: int = 4,
+) -> dict[str, dict[str, Any] | None]:
+    """并发抓取多只涨停股的长周期日线（失败写 None，不编造）。"""
+    unique = list(dict.fromkeys(str(c).zfill(6) for c in codes if c))
+    out: dict[str, dict[str, Any] | None] = {c: None for c in unique}
+    if not unique:
+        return out
+    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(unique)))) as pool:
+        futures = {pool.submit(fetch_long_history, c, trade_date, years): c for c in unique}
         for fut in as_completed(futures):
             c = futures[fut]
             try:
