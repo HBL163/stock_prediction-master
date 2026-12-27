@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T18:18:41+08:00",
+    "generated_at": "2026-12-27T18:34:11+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
@@ -33,7 +33,7 @@
       {
         "title": "Samsung Stock And Korean Chip Shares For The Next AI Infrastructure Cycle - Simply Wall St",
         "summary": "Samsung Stock And Korean Chip Shares For The Next AI Infrastructure Cycle Simply Wall St",
-        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPOHA3eXdlX1huU0U2TWdnN0VXWC0yZlRMa3FEbUtJUnllZ0RvSTRXa1FERkZwSGRmUzhIYW9rcUZyYnVTM0Y2dFRwNFhjd2VKcWxxcDh3VWZCNGxlQy14Tm92VWVwYUVfb2ljQVZFVEhLMHFlemkyVy15ZWcwZnNuekVBeXFPV2xSNlpwQW5Ja1JMU28wbFE5VzRCejkzUi1GWXJqZnExMGFMcHpCRHhYaExTWGZWcmlKajQ0M3kzWWtEOXNwV2RLVWNtWXFkTEZRcy1TMzVYQURwQdIB3wFBVV95cUxNOHh3UnZTQ0VTdEtlMWxYN1B6Y05Ka0daZ29zVlNMZW82U2RyV0V",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPOHA3eXdlX1huU0U2TWdnN0VXWC0yZlRMa3FEbUtJUnllZ0RvSTRXa1FERkZwSGRmUzhIYW9rcUZyYnVTM0Y2dFRwNFhjd2VKcWxxcDh3VWZCNGxlQy14Tm92VWVwYUVfb2ljQVZFVEhLMHFlemkyVy15ZWcwZnNuekVBeXFPV2xSNlpwQW5Ja1JMU28wbFE5VzRCejkzUi1GWXJqZnExMGFMcHpCRHhYaExTWGZWcmlKajQ0M3kzWWtEOXNwV2RLVWNtWXFkTEZRcy1TMzVYQURwQQ?oc=5",
         "time": "2026-12-27 17:13",
         "source": "Simply Wall St",
         "publisher": "Simply Wall St",
@@ -318,6 +318,22 @@
         ]
       },
       {
+        "title": "Nvidia Chips to China: Timeline of What Trump Administration Officials Knew, and When They Knew It - Just Security",
+        "summary": "Nvidia Chips to China: Timeline of What Trump Administration Officials Knew, and When They Knew It Just Security",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMXhkb1RhY0dCWUV0c2VzWTlfcXE1NEtnRXMtSDRLcmsyLUtoTjZDN3Rla0c5NHNrU3BvRUU4ZmhPeVFjamxCbnlZdmlfWnhYRjNaZ1BuRDJiME8wWFZYXzlKUHM1cElpNW1Bdy1WSkdaNGx1Zk1xcnlBSzZJbDhqeXlNaw?oc=5",
+        "time": "2026-12-27 13:58",
+        "source": "Just Security",
+        "publisher": "Just Security",
+        "channel": "Google News",
+        "language": "en",
+        "category": "美国/国际主流媒体",
+        "dept": "美国政治",
+        "relevance_score": 4,
+        "matched_keywords": [
+          "chip"
+        ]
+      },
+      {
         "title": "Midterm Elections 2026: Congress Polls, Charts and More - NBC News",
         "summary": "Midterm Elections 2026: Congress Polls, Charts and More NBC News",
         "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9qM2xEd3lHR1dpU2xwT1JLcDEyUXlVS0xaeGptQzlscXNJSHc1VVVXQnZpY2FfN0NYdlFLMGZfWW9SSDFLT3NQVEF5cDlKZUlaVGNmZW5VUlR6LXI1MGtGeHJZWU1icGs?oc=5",
@@ -379,20 +395,6 @@
         "matched_keywords": [
           "election"
         ]
-      },
-      {
-        "title": "Here’s How Lawmakers Forced Votes the G.O.P. Tried to Avoid - The New York Times",
-        "summary": "Here’s How Lawmakers Forced Votes the G.O.P. Tried to Avoid The New York Times",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM2JidDE0b2FKa3ZyQ3B5UGhESHRUUmNZQk96U1J0bU03cWVBWE9keUU3SmZWTHdtZVkyNDluRnZheHVBNFNXYkRIajNYQjhCZnVDQWhkOHRXTmRCcENYeFYzSTFQSW1hY3dJTGdPVXNhc0hmQUYzM0xTSWNOY3JhU3VrWnFwQ1JKUlpiVkR4NXdqV0FOa1JqN2NldE15TEZWTUY3YUpadklCeHc?oc=5",
-        "time": "2026-12-26 23:00",
-        "source": "The New York Times",
-        "publisher": "The New York Times",
-        "channel": "Google News",
-        "language": "en",
-        "category": "美国/国际主流媒体",
-        "dept": "美国政治",
-        "relevance_score": 2,
-        "matched_keywords": []
       },
       {
         "title": "Trump Officials Advance Effort to Disempower Inspectors General",
@@ -816,8 +818,8 @@
   },
   "macro_24h": {
     "window": [
-      "2026-12-26T18:18:18+08:00",
-      "2026-12-27T19:18:18+08:00"
+      "2026-12-26T18:33:39+08:00",
+      "2026-12-27T19:33:39+08:00"
     ],
     "hours": 24,
     "china": {
@@ -1065,6 +1067,22 @@
           ]
         },
         {
+          "title": "Nvidia Chips to China: Timeline of What Trump Administration Officials Knew, and When They Knew It - Just Security",
+          "summary": "Nvidia Chips to China: Timeline of What Trump Administration Officials Knew, and When They Knew It Just Security",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMXhkb1RhY0dCWUV0c2VzWTlfcXE1NEtnRXMtSDRLcmsyLUtoTjZDN3Rla0c5NHNrU3BvRUU4ZmhPeVFjamxCbnlZdmlfWnhYRjNaZ1BuRDJiME8wWFZYXzlKUHM1cElpNW1Bdy1WSkdaNGx1Zk1xcnlBSzZJbDhqeXlNaw?oc=5",
+          "time": "2026-12-27 13:58",
+          "source": "Just Security",
+          "publisher": "Just Security",
+          "channel": "Google News",
+          "language": "en",
+          "category": "美国/国际主流媒体",
+          "dept": "美国政治",
+          "relevance_score": 4,
+          "matched_keywords": [
+            "chip"
+          ]
+        },
+        {
           "title": "Midterm Elections 2026: Congress Polls, Charts and More - NBC News",
           "summary": "Midterm Elections 2026: Congress Polls, Charts and More NBC News",
           "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9qM2xEd3lHR1dpU2xwT1JLcDEyUXlVS0xaeGptQzlscXNJSHc1VVVXQnZpY2FfN0NYdlFLMGZfWW9SSDFLT3NQVEF5cDlKZUlaVGNmZW5VUlR6LXI1MGtGeHJZWU1icGs?oc=5",
@@ -1154,20 +1172,6 @@
           "matched_keywords": [
             "yield"
           ]
-        },
-        {
-          "title": "Here’s How Lawmakers Forced Votes the G.O.P. Tried to Avoid - The New York Times",
-          "summary": "Here’s How Lawmakers Forced Votes the G.O.P. Tried to Avoid The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM2JidDE0b2FKa3ZyQ3B5UGhESHRUUmNZQk96U1J0bU03cWVBWE9keUU3SmZWTHdtZVkyNDluRnZheHVBNFNXYkRIajNYQjhCZnVDQWhkOHRXTmRCcENYeFYzSTFQSW1hY3dJTGdPVXNhc0hmQUYzM0xTSWNOY3JhU3VrWnFwQ1JKUlpiVkR4NXdqV0FOa1JqN2NldE15TEZWTUY3YUpadklCeHc?oc=5",
-          "time": "2026-12-26 23:00",
-          "source": "The New York Times",
-          "publisher": "The New York Times",
-          "channel": "Google News",
-          "language": "en",
-          "category": "美国/国际主流媒体",
-          "dept": "美国政治",
-          "relevance_score": 2,
-          "matched_keywords": []
         },
         {
           "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
@@ -1343,7 +1347,7 @@
         {
           "title": "Samsung Stock And Korean Chip Shares For The Next AI Infrastructure Cycle - Simply Wall St",
           "summary": "Samsung Stock And Korean Chip Shares For The Next AI Infrastructure Cycle Simply Wall St",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPOHA3eXdlX1huU0U2TWdnN0VXWC0yZlRMa3FEbUtJUnllZ0RvSTRXa1FERkZwSGRmUzhIYW9rcUZyYnVTM0Y2dFRwNFhjd2VKcWxxcDh3VWZCNGxlQy14Tm92VWVwYUVfb2ljQVZFVEhLMHFlemkyVy15ZWcwZnNuekVBeXFPV2xSNlpwQW5Ja1JMU28wbFE5VzRCejkzUi1GWXJqZnExMGFMcHpCRHhYaExTWGZWcmlKajQ0M3kzWWtEOXNwV2RLVWNtWXFkTEZRcy1TMzVYQURwQdIB3wFBVV95cUxNOHh3UnZTQ0VTdEtlMWxYN1B6Y05Ka0daZ29zVlNMZW82U2RyV0V",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPOHA3eXdlX1huU0U2TWdnN0VXWC0yZlRMa3FEbUtJUnllZ0RvSTRXa1FERkZwSGRmUzhIYW9rcUZyYnVTM0Y2dFRwNFhjd2VKcWxxcDh3VWZCNGxlQy14Tm92VWVwYUVfb2ljQVZFVEhLMHFlemkyVy15ZWcwZnNuekVBeXFPV2xSNlpwQW5Ja1JMU28wbFE5VzRCejkzUi1GWXJqZnExMGFMcHpCRHhYaExTWGZWcmlKajQ0M3kzWWtEOXNwV2RLVWNtWXFkTEZRcy1TMzVYQURwQQ?oc=5",
           "time": "2026-12-27 17:13",
           "source": "Simply Wall St",
           "publisher": "Simply Wall St",
@@ -1457,6 +1461,24 @@
       ],
       "美国产业与市场": [
         {
+          "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
+          "summary": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF",
+          "time": "2026-12-27 05:10",
+          "source": "Simply Wall St",
+          "publisher": "Simply Wall St",
+          "channel": "Google News",
+          "language": "en",
+          "category": "美国/国际主流媒体",
+          "dept": "美国产业与市场",
+          "relevance_score": 8,
+          "matched_keywords": [
+            "PPI",
+            "AI",
+            "tariff"
+          ]
+        },
+        {
           "title": "US Companies' 'Price-Hike Habit' Risks Entrenching 3% Inflation…Fed's Dilemma - BigGo Finance",
           "summary": "US Companies' 'Price-Hike Habit' Risks Entrenching 3% Inflation…Fed's Dilemma BigGo Finance",
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB2ZExZVVBTX1I4VU15S2NBbGlDUUlWRVpfX2E3UlNYbS16WkMxYkQ1a1hQU25CbFc1MGNiUmxyVWF1NDVtRjBPWFQ3QnR2cDQ4RnFOYzJIcDBrbmhpc0lKUkFWZnNkLUdTZVk1ZWdaYXVRMWF5Z3c?oc=5",
@@ -1538,20 +1560,6 @@
           "matched_keywords": [
             "AI"
           ]
-        },
-        {
-          "title": "META_TITLE_SECTORS - Yahoo Finance",
-          "summary": "META_TITLE_SECTORS Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5uaGVYeUZRdzMwa3Y4ZkZVZ2RnUDJLU1hhZU5pZ1pvSXI1TnF5bWVQeXBhaVNMWGZOTERHU0tZZi02V25NTHdpdkQ0T1FFdDNmNEdJWTNLZEQ4c29Ubm1TYnJ2SFVqYjRCMmFCS3dRVGZqQmhPblVFZQ?oc=5",
-          "time": "2026-12-27 07:06",
-          "source": "Yahoo Finance",
-          "publisher": "Yahoo Finance",
-          "channel": "Google News",
-          "language": "en",
-          "category": "美国/国际主流媒体",
-          "dept": "美国产业与市场",
-          "relevance_score": 2,
-          "matched_keywords": []
         }
       ],
       "国际媒体": [
@@ -1878,6 +1886,24 @@
         ]
       },
       {
+        "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
+        "summary": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause Simply Wall St",
+        "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF",
+        "time": "2026-12-27 05:10",
+        "source": "Simply Wall St",
+        "publisher": "Simply Wall St",
+        "channel": "Google News",
+        "language": "en",
+        "category": "美国/国际主流媒体",
+        "dept": "美国产业与市场",
+        "relevance_score": 8,
+        "matched_keywords": [
+          "PPI",
+          "AI",
+          "tariff"
+        ]
+      },
+      {
         "title": "White House, Democrats to clash over AI policy in 120th Congress - Livingston Parish News",
         "summary": "White House, Democrats to clash over AI policy in 120th Congress Livingston Parish News",
         "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVFVPX1Q2a2NITFRiMldPRUp4MDdoUnF0UjZaVExGNk90a2FkZ3BOc083bW1tSW5SWjhxN3BsYjJTSnV1amk0RVRQQUpLbWpGU2E5LWczQ0d2cno0UGlXT05SSnFud1hSVDVucHBzOHZudWVEZ0h1Zk1ERmZmemtzSjFnWnNqLXA4OF9FRU9rWnI0bjlNWmRzclFhSEdmb3RxcXczRDBjWmpqc21DNEVvdWxUT3Fudw?oc=5",
@@ -1930,7 +1956,7 @@
       {
         "title": "Samsung Stock And Korean Chip Shares For The Next AI Infrastructure Cycle - Simply Wall St",
         "summary": "Samsung Stock And Korean Chip Shares For The Next AI Infrastructure Cycle Simply Wall St",
-        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPOHA3eXdlX1huU0U2TWdnN0VXWC0yZlRMa3FEbUtJUnllZ0RvSTRXa1FERkZwSGRmUzhIYW9rcUZyYnVTM0Y2dFRwNFhjd2VKcWxxcDh3VWZCNGxlQy14Tm92VWVwYUVfb2ljQVZFVEhLMHFlemkyVy15ZWcwZnNuekVBeXFPV2xSNlpwQW5Ja1JMU28wbFE5VzRCejkzUi1GWXJqZnExMGFMcHpCRHhYaExTWGZWcmlKajQ0M3kzWWtEOXNwV2RLVWNtWXFkTEZRcy1TMzVYQURwQdIB3wFBVV95cUxNOHh3UnZTQ0VTdEtlMWxYN1B6Y05Ka0daZ29zVlNMZW82U2RyV0V",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPOHA3eXdlX1huU0U2TWdnN0VXWC0yZlRMa3FEbUtJUnllZ0RvSTRXa1FERkZwSGRmUzhIYW9rcUZyYnVTM0Y2dFRwNFhjd2VKcWxxcDh3VWZCNGxlQy14Tm92VWVwYUVfb2ljQVZFVEhLMHFlemkyVy15ZWcwZnNuekVBeXFPV2xSNlpwQW5Ja1JMU28wbFE5VzRCejkzUi1GWXJqZnExMGFMcHpCRHhYaExTWGZWcmlKajQ0M3kzWWtEOXNwV2RLVWNtWXFkTEZRcy1TMzVYQURwQQ?oc=5",
         "time": "2026-12-27 17:13",
         "source": "Simply Wall St",
         "publisher": "Simply Wall St",
@@ -1943,19 +1969,6 @@
           "AI",
           "chip"
         ]
-      },
-      {
-        "title": "商务部：对美两起贸易壁垒调查已如期完成",
-        "summary": "商务部新闻发言人就对美两起贸易壁垒调查有关情况答记者问。针对美相关对华两起301调查，商务部于今年3月27日宣布对等发起两起贸易壁垒调查，并于9月27日延期3个月至12月27日。立案后，商务部依照有关法律规定，公平、公正、公开地开展调查。截至目前，两案调查已如期完成，商务部已依法得出最终调查结论，将适时公布。(商务部)",
-        "url": "https://news.10jqka.com.cn/20261227/c683306865.shtml",
-        "time": "2026-12-27 17:03",
-        "source": "同花顺新闻",
-        "publisher": "同花顺",
-        "channel": "同花顺公开新闻",
-        "language": "zh-CN",
-        "category": "中国政府政策",
-        "relevance_score": 6,
-        "matched_keywords": []
       }
     ],
     "source_errors": [],
@@ -2133,12 +2146,12 @@
           "category": "其他媒体"
         },
         {
-          "title": "40股上涨13股涨停，AI安全行情爆发 - 中华网",
-          "summary": "40股上涨13股涨停，AI安全行情爆发 中华网",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9CT2pwR3hDRWt4Y2hQS1o3UFVfbkEtSl9NTS1zMzl6cHNJdEdGXzk3Mmc0S0VzcUQwZWZraG1PMzUzMXBRX0RsUnBzX2ZpenFQN3hZX2Q3Y1lpQ3QtWHdRdXZ1SHdZdHp1N3lFNjRJLWZZZw?oc=5",
-          "time": "2026-12-22 10:48",
-          "source": "中华网",
-          "publisher": "中华网",
+          "title": "AI安全催化网络安全板块爆发，三六零等13只成分股涨停 - 虎嗅网",
+          "summary": "AI安全催化网络安全板块爆发，三六零等13只成分股涨停 虎嗅网",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MTk1YQTFFR0ZIcDNpc28tMW50bFUyVGFjN1RNcnlYVVdrWnBnYllKbXQzNklxYk5GZS1QRjV2clk3NldxYTRJZDZ2dW5kMFJpanFsNg?oc=5",
+          "time": "2026-12-21 19:23",
+          "source": "虎嗅网",
+          "publisher": "虎嗅网",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -2243,17 +2256,6 @@
           "category": "美国/国际主流媒体"
         },
         {
-          "title": "AI安全治理危机：当技术竞赛超越安全阈值 - Baidu AI Cloud",
-          "summary": "AI安全治理危机：当技术竞赛超越安全阈值 Baidu AI Cloud",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ydGdKYzA1N282RU1NaV9MeS1tWlBMeW13ejY4SE9RYVlWYjVPWWtXZGVBbExaRmZndkVsUkJVdG1kcEV6V1RSb2wteXBFVmhTOVE1dmZkd1BLc1k?oc=5",
-          "time": "2026-12-25 21:53",
-          "source": "Baidu AI Cloud",
-          "publisher": "Baidu AI Cloud",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
           "title": "Palo Alto’s Israeli rollup: The race to control the AI security stack - JNS",
           "summary": "Palo Alto’s Israeli rollup: The race to control the AI security stack JNS",
           "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeEdGazhqaXR6Q2ZBYno4eWFUbmlac2lOVVdxaTN5Ml9zb3RYX3VnajNQZzEtRkRpNE10R1RkNjVvZVIyeXFIVFNrQnJmTlNxVU5ZSXJHWXBBWkRBTmY2WWNTeGpBdUQtcGExUkw2NW5HMzlGNUNVVU9zMjZQM3lObXBzY1B0Q1ZISTBlM0loeG9mczhZdGozWjF3bjYxeGNLME8tZGtwV01NaGRuSnRvOEhR?oc=5",
@@ -2298,23 +2300,23 @@
           "category": "其他媒体"
         },
         {
-          "title": "安全预算在涨，A股安全公司收入为何没跟上 - 同花顺财经",
-          "summary": "安全预算在涨，A股安全公司收入为何没跟上 同花顺财经",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE92bVBJWTh2NlRVTUdyM1FEUHJEcE9VRFJpMm96ZVNRNVI2Y24xNW5WYkF0YktLM3pfYzh2MU5aQ1Y2bVRIVUFQY2djcU5xQ1NyWnlqRm5mLUo1QUlORjdYZg?oc=5",
-          "time": "2026-12-27 08:11",
-          "source": "同花顺财经",
-          "publisher": "同花顺财经",
+          "title": "AI安全审查新规：深度集成风险与全球供应链治理变革 - Baidu AI Cloud",
+          "summary": "AI安全审查新规：深度集成风险与全球供应链治理变革 Baidu AI Cloud",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ualB3WFUyb3ByWXZMTGlHdlRTX3JLdWIzbEJNSDBSMGVXWFdIbHRLcGk3Ulk1X3N4dVN0MEVNNmhMX2RfRlAtNk5qMHVMLWIyTnZMdlhrSjBkZ1k?oc=5",
+          "time": "2026-12-26 13:23",
+          "source": "Baidu AI Cloud",
+          "publisher": "Baidu AI Cloud",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
         },
         {
-          "title": "吴恩达：AI安全不该成打压开源借口 - 汽车之家",
-          "summary": "吴恩达：AI安全不该成打压开源借口 汽车之家",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE92YjBGWHFhMmxHc1UxS01tRGxwMHlOaU5OZll0Z3dReGpNSVc0SWFjbFRCek9JYzV0MFg2bTJ6NWZQVnc1eWNHenVwUHFSbTlDRWs5U0dSdkZYclU?oc=5",
-          "time": "2026-12-27 09:25",
-          "source": "汽车之家",
-          "publisher": "汽车之家",
+          "title": "八大科技巨头联合呼吁！AI叙事聚焦安全，网络安全表现强势 - 东方财富",
+          "summary": "八大科技巨头联合呼吁！AI叙事聚焦安全，网络安全表现强势 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5OSTRDMkVUNFFhaWpLd1hFUWk3NWo1WmFKWEVWdXpaT3YtaTA4NDRhd1Mza25zeE12a3I2MGJHanFTRDdVWFF2UjA0ZmZkRkxMblN5YU1zSzhzU0xIQkFRZg?oc=5",
+          "time": "2026-12-27 09:16",
+          "source": "东方财富",
+          "publisher": "东方财富",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -2337,6 +2339,17 @@
           "time": "2026-12-27 09:50",
           "source": "同花顺",
           "publisher": "同花顺",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "AI安全攻防新突破：某大模型开放分级网络安全能力 - Baidu AI Cloud",
+          "summary": "AI安全攻防新突破：某大模型开放分级网络安全能力 Baidu AI Cloud",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBJb0t3UXloYVVyRE9lZnFFVWl5T1Y1TXlhd0RZQXJhbVEyNDd1SC1hRGJaMU9qQUxsZXA3YW02WGhaSEl0TXBROEgtOWluY3dhWlJMTnNyelFxTDg?oc=5",
+          "time": "2026-12-27 09:54",
+          "source": "Baidu AI Cloud",
+          "publisher": "Baidu AI Cloud",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -2807,7 +2820,7 @@
           "通鼎互联"
         ],
         "max_board": 3,
-        "news_count": 4,
+        "news_count": 5,
         "nearby_news": [
           {
             "time": "2026-12-21 11:39",
@@ -2834,7 +2847,7 @@
             "category": "其他媒体"
           }
         ],
-        "reason": "2026-12-21 涨停 20 只（最高 3 板），附近新闻 8 条"
+        "reason": "2026-12-21 涨停 20 只（最高 3 板），附近新闻 9 条"
       },
       "latest_round": {
         "start_date": "2026-11-30",
@@ -2989,9 +3002,9 @@
       "status": "多源公开信息提及",
       "item_count": 10,
       "sources": [
-        "BigGo Finance",
         "Bloomberg.com",
         "Business Standard",
+        "TechPana",
         "The Next Web",
         "shattered.io",
         "东方财富",
@@ -3096,6 +3109,17 @@
           "category": "其他媒体"
         },
         {
+          "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200 - The Hacker News",
+          "summary": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200 The Hacker News",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZDNiMWN0b25RZXpydi11b2I5LWRBbjlCUnFTX3NpUjFqaDZFaEVQbVBIN2UtSTAzdXRhS1ZQSk42d0ExNWs5ZzBTRTgxNEtvc1pTbV9ocVBsVzA5cWlyRDBtNi1FbmxxX1ByY0stemg4WWhOel95U09HQUtMRFM1bg?oc=5",
+          "time": "2026-12-13 16:00",
+          "source": "The Hacker News",
+          "publisher": "The Hacker News",
+          "channel": "Google News",
+          "language": "en",
+          "category": "其他媒体"
+        },
+        {
           "title": "Chinese ‘Terminator’ bot ARTEX breaches 81 US government servers in ‘unprecedented’ AI crime wave - New York Post",
           "summary": "Chinese ‘Terminator’ bot ARTEX breaches 81 US government servers in ‘unprecedented’ AI crime wave New York Post",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUjhwZnBOYThoLWxFNHpORGxVZXNpcy03SklOUHFqRGlpNXV5M0xCSVVPNENtRm4waTJoR1BhUXh0eHkzS0FHTTdWdkRyWGdKc0QzM1lSU3ZpRVdBYUI2eV9laVk1eUd3N0c1X2stbnhaMFRSalp3ZDRGcnRKRWY2WUQ3dTU4dkFhb1J3NmdraFRhS0l5SFhZ?oc=5",
@@ -3181,17 +3205,6 @@
           "publisher": "中华网",
           "channel": "Google News",
           "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "US banks under attack by AI agents, with China suspected - Pasquale Pillitteri",
-          "summary": "US banks under attack by AI agents, with China suspected Pasquale Pillitteri",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbU14blNrcHRfaGJPZjUzdUNybHJGUXJEMjE4RDJQa3pCUVFFREJKWHVxelJCampvNGdrMkZzRVFtWjF6R0hNV2ZVU2NHUF9ZQi1KRG9iNGYzVzRFajh3T1l2TTd2ZDhzemVqcC1BUnlhVnBraDAybGJEZE44WV9tYi1xQmlHMHpOTzNoZTRrTGxPWjA?oc=5",
-          "time": "2026-12-23 03:14",
-          "source": "Pasquale Pillitteri",
-          "publisher": "Pasquale Pillitteri",
-          "channel": "Google News",
-          "language": "en",
           "category": "其他媒体"
         },
         {
@@ -3910,6 +3923,17 @@
           "category": "美国/国际主流媒体"
         },
         {
+          "title": "Cyberattack on over 50 payment service provider companies in China using AI; millions of yuan stolen. - TechPana",
+          "summary": "Cyberattack on over 50 payment service provider companies in China using AI; millions of yuan stolen. TechPana",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE12WWd0dXVyMnpFTFp3bC1mSUpURW1DSGxrdU1xR3VHdUxyaWlVWFpXRGstaTJkTl9VN01sLWlGazg4eG1aNGFzbk5Lb19PdGhGY0w0cm5lYUpFUTk1LU1rRGJpOEM5cHNQdl92Yk9ZdndLUQ?oc=5",
+          "time": "2026-12-27 18:05",
+          "source": "TechPana",
+          "publisher": "TechPana",
+          "channel": "Google News",
+          "language": "en",
+          "category": "其他媒体"
+        },
+        {
           "title": "Chinese-Speaking Hackers Breach 81 US Servers With AI - shattered.io",
           "summary": "Chinese-Speaking Hackers Breach 81 US Servers With AI shattered.io",
           "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVTlReEw5V2trODVqQnZsN1ZZNFZUQkdmZWRlVkQ5MTFsMExtLWplUmFiaHlzUThzc21sOGRyUkxTSFQxRUhScHJCamw3aFh3UzJCSFNyWEVJM1YxRElva1JDMW5XUkNKVDIzOHFLQzB1SnlqS1BKTlh3X0JKSW50Mm0xNmNnUTdKQ1JTVU9hdnVRN0c0cnZTVmZIclVRcmZP?oc=5",
@@ -3951,17 +3975,6 @@
           "publisher": "东方财富",
           "channel": "东方财富7×24",
           "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "AI-Assisted Cyberattacks Hit 50+ China Payment Accounts on Christmas Eve - BigGo Finance",
-          "summary": "AI-Assisted Cyberattacks Hit 50+ China Payment Accounts on Christmas Eve BigGo Finance",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5XM2poenVfUERSUnl0dTN3S1B5Y3VwM294VGNuT2s0enNhamJ3R1ViY05Pbmt5X25HVHpuUkR5QjdRYnItYVl0T0ZuYXhSeEFTbEhucE9fWnhWUzBPNnh6d2lSWEdGOFFQUFNfdjcyN3liN3NqdVE?oc=5",
-          "time": "2026-12-27 13:25",
-          "source": "BigGo Finance",
-          "publisher": "BigGo Finance",
-          "channel": "Google News",
-          "language": "en",
           "category": "其他媒体"
         },
         {
@@ -4020,14 +4033,16 @@
       "status": "有公开信息提及",
       "item_count": 10,
       "sources": [
+        "21财经",
         "App Developer Magazine",
         "Fortune",
         "GlobeNewswire",
         "Quantum Computing Report",
         "Quantum Zeitgeist",
         "Yahoo Finance",
-        "东方财富",
-        "新浪网"
+        "大河财立方",
+        "新浪网",
+        "证券时报"
       ],
       "channels": [
         "Google News"
@@ -4365,6 +4380,17 @@
           "category": "其他媒体"
         },
         {
+          "title": "Université de Sherbrooke Researchers Scale Free-Fermion Quantum Surrogates to 100,000 Qubits for Optimization and Machine Learning Benchmarks - Quantum Computing Report",
+          "summary": "Université de Sherbrooke Researchers Scale Free-Fermion Quantum Surrogates to 100,000 Qubits for Optimization and Machine Learning Benchmarks Quantum Computing Report",
+          "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQdXFtR1NXc3l4MXc3OXIxZmthYmhFd2hmT3RpdVhEM2xhZVNRbElDUHBuSGtMWXpxTkhNZ3NDaDRMdlNWY2k5eUhwTEQ5bHhGU0tIQlAwYnRzNHdYYXMtSjNqdGV3YjdsUWJQVjd2SDU1eDRqTFVJcWFDa2hyR0ZBOGE2b3ZPTUJaclFnazAyTjVFV1EyLU5uNEh3YVBVcTBGQmFubnFQWE9zT0JOOEl2MzFlVXhkc0p2dWN3cU5xUDJmUmNwc1N3VXBGTHhWZTdoaXctSVpWR3NBQ2JOMVBSLVJVS3RYUnA3TnlneHJzdmlIRWxGREI4TUNyZWt4Vkc4U0xCOVJOMNIBjAJ",
+          "time": "2026-12-04 16:00",
+          "source": "Quantum Computing Report",
+          "publisher": "Quantum Computing Report",
+          "channel": "Google News",
+          "language": "en",
+          "category": "其他媒体"
+        },
+        {
           "title": "PQC Beats QKD: 3 NIST Standards Ready [2026] - shattered.io",
           "summary": "PQC Beats QKD: 3 NIST Standards Ready [2026] shattered.io",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRDEzd1llbVd2RjdyUFdVMHpENm0xUnZWVGdqVW1tTzJQRklUZTFWSUxxSmprWnptWDh0SEhpYlhxeHB4aHUwb1BfQkhiVDZzV1Y3eXBnNTNYM3BRTkVJb3hoV3lCcU1Ea1pmcGFDVUo5VEJYb0Z0VVZLWTVzSDBRNS1GRzhvODExV1duejUxZXYtdw?oc=5",
@@ -4503,17 +4529,6 @@
           "time": "2026-12-07 16:00",
           "source": "Sidley Austin",
           "publisher": "Sidley Austin",
-          "channel": "Google News",
-          "language": "en",
-          "category": "其他媒体"
-        },
-        {
-          "title": "Nine European QKD Developers Issue Joint Statement Urging Hybrid QKD and PQC Deployment for Digital Sovereignty - Quantum Computing Report",
-          "summary": "Nine European QKD Developers Issue Joint Statement Urging Hybrid QKD and PQC Deployment for Digital Sovereignty Quantum Computing Report",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQY3Q0U1RLYnItMktyOXdmSm9FN1AtckxiLTkwbVlJVFhrVExJbXNOejBNWk14MnduVVJMYVhLQ2dFamg4Sl9NRWx0NHdta29UN0MyVGV1OGtnNTVFUWRRQ1Q1RFJiMl82SHhXaFl5aUM5SG5kYlZvNk5BYWV1UVIzc20wcnFxbmNydndSSFVrMzhzMXdQZVBLdHM4bUZIdDRraXE5TGF2NWlkWnhOckRmYl9MUHl1eW5qanh1OVdYeklQVDlxMmFsUUFHc0d2Q2lMTm05QjhTZXVKM2JMZkJiNNIB5gFBVV95cUxPVmZ3SWlJSnVoME04enBIaEZoZ3lFTjFmNThUVk1JbGE",
-          "time": "2026-12-07 16:00",
-          "source": "Quantum Computing Report",
-          "publisher": "Quantum Computing Report",
           "channel": "Google News",
           "language": "en",
           "category": "其他媒体"
@@ -4975,7 +4990,7 @@
           "华立股份"
         ],
         "max_board": 4,
-        "news_count": 9,
+        "news_count": 10,
         "nearby_news": [
           {
             "time": "2026-12-03 13:14",
@@ -5002,7 +5017,7 @@
             "category": "其他媒体"
           }
         ],
-        "reason": "2026-12-04 涨停 10 只（最高 4 板），附近新闻 13 条"
+        "reason": "2026-12-04 涨停 10 只（最高 4 板），附近新闻 14 条"
       },
       "latest_round": {
         "start_date": "2026-11-27",
@@ -5034,6 +5049,17 @@
       "fermentation_active": true,
       "activity_level": "活跃发酵",
       "items": [
+        {
+          "title": "大金融股，逆市走强 - 证券时报",
+          "summary": "大金融股，逆市走强 证券时报",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBCQjIyV2FScHBYMkF2dldybGFwUk9zY2RhNDRGaDh3MUcyMlM4V3dja3ZTM21LS3JPbzMxMlg1b1YwSHBKR0RpNVBoR0RYWHF3RHJOTDdWRTlmWHV6?oc=5",
+          "time": "2026-12-27 02:32",
+          "source": "证券时报",
+          "publisher": "证券时报",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "中国政府政策"
+        },
         {
           "title": "We thought quantum computing was encryption’s next big threat. Then came AI - Fortune",
           "summary": "We thought quantum computing was encryption’s next big threat. Then came AI Fortune",
@@ -5101,28 +5127,6 @@
           "category": "其他媒体"
         },
         {
-          "title": "又见涨停！量子科技概念股，5天4板！ - 东方财富",
-          "summary": "又见涨停！量子科技概念股，5天4板！ 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE94R2k1bk10bzlyeFhYbE5ySE5pVzVQN3NoVGUzZk0xR0c3d0JFNlA0QTh0bmRxMWZCTlhTMHZvMnJtZUkwcFU2VTR5cG9tYlM0dG5MWGtYQ0R0cHBPM2h2SzlR?oc=5",
-          "time": "2026-12-26 19:03",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "7个交易日涨57.6%，吉大正元再发异动公告：抗量子密码还没有收入，第三季度亏损3622万元 - 东方财富",
-          "summary": "7个交易日涨57.6%，吉大正元再发异动公告：抗量子密码还没有收入，第三季度亏损3622万元 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1wZHlOd2xBNzFFX2pCdl8yYjUzejlRWENnYkxJOGJ6SEE4ZHlLMmU2MmpDX0ZSb09EVHFQLXgzZEs3SV9QWmhMWWFIZzZIbUh3WFdyVVRnNXNuSm9XWE9UQQ?oc=5",
-          "time": "2026-12-26 18:52",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
           "title": "主力净流入前8 名：软件进攻，小金属越跌越买，你选哪边？|软件开发|小金属|人形机器人|主力资金_新浪新闻 - 新浪网",
           "summary": "主力净流入前8 名：软件进攻，小金属越跌越买，你选哪边？|软件开发|小金属|人形机器人|主力资金_新浪新闻 新浪网",
           "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9PU29aU3hGZWVQTS1IWlIwUkZDbV9RaXNBN2U5cWYzNFR4bFNlUGt6ZHA1RmpGN2tELUprWG5sOWhDXzZYUDVaZzNqcFZtOTFuTUhCMDQ3MnRoVGM2bzdLWm5YZw?oc=5",
@@ -5134,12 +5138,23 @@
           "category": "其他媒体"
         },
         {
-          "title": "楚天龙：目前未取得与“抗量子密码”产品相关业务收入 - 东方财富",
-          "summary": "楚天龙：目前未取得与“抗量子密码”产品相关业务收入 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE02SG5NYUJWMXR6aFFlQTM3a2d5U016OEExSnJPZVFWaExFZXY4LW1pOGF6eFdscEg2Q3JRYUlzMXYxcVdkWjhrdExIZzNMVjJHOWNRVWJ6d0MycnV3ZzRKLW42SjYwQQ?oc=5",
-          "time": "2026-12-25 19:26",
-          "source": "东方财富",
-          "publisher": "东方财富",
+          "title": "国家数据局：2027年将深入实施城市数字更新行动 - 大河财立方",
+          "summary": "国家数据局：2027年将深入实施城市数字更新行动 大河财立方",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBUd0YyUmx6bjNTckx5Z3NJNjdsNjdCclc0eVNabW5LVjhwSXFKTEQyWnp6TFFZV0dJbmZVeE9fMml4cXdjUnBoUXlVV09vUQ?oc=5",
+          "time": "2026-12-26 10:17",
+          "source": "大河财立方",
+          "publisher": "大河财立方",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "A股一周牛股出炉：最牛股大涨近50%，恒宝股份斩获5天4板 - 21财经",
+          "summary": "A股一周牛股出炉：最牛股大涨近50%，恒宝股份斩获5天4板 21财经",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVlJqZGZFa09OclBtc1l2R0xkczFMQXlSeldNZXpIRUh0Z0pGaUxpbG5MZnRqVFNvSmVaZjZaclJlcVRFcG5FaWNOU0ZQNGZDR3F1cnpmZU85cVNMd1NCbWd4WGRzcnRSWEVhUEpjY1JaTnR1SmhtNUNaU21qUngzTDVQd3NGN0R5enN2LQ?oc=5",
+          "time": "2026-12-26 08:30",
+          "source": "21财经",
+          "publisher": "21财经",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -5160,9 +5175,9 @@
         "Bloomberg.com",
         "CASRAI",
         "South China Morning Post",
-        "Startup Fortune",
-        "www.9fzt.com",
+        "TechPana",
         "东方财富",
+        "大河财立方",
         "新浪新闻_手机新浪网",
         "조선일보"
       ],
@@ -5339,7 +5354,7 @@
         {
           "title": "China's Trip.com privacy advisers discuss targeted ads, AI data security - MLex",
           "summary": "China's Trip.com privacy advisers discuss targeted ads, AI data security MLex",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaWVZb0dTU204OUMxUWpFWmhPNHhuc2pjSG9ZOFlNQlA1MmhHOWJKLWcyNXlLOHBlS29QZHpXRGlWd0pTZ3RGMk1oUFZ3S1RrdVRodFZYOWRkaEFBSC0zSTVpelYweVczek02emQwRWhpTW1iNWN6WTI2NnFIWTR4cDhaWlRobGpydEVCV2k3UVUxQUtYekJJZHVlRC1jV2pQbndybU1PUFlEQm1xSDBYSmJTZnl0YWZReW5rV2Zvck9lU0x2TzNPNmNrdUw0Zk9CT2fSAVpBVV95cUxNaEtoeE1PREk5SUtIZE0tZU0wWTJLT1NpaWpVUWxNVU9WUW5uXzRvQ3Z5SXEwRkV",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSi1EdmNUcFdBa0V1aHJpWnc5N3dlX0E3cjVBaGk0UVF4Zno4MVNqOC1mb2dYU20tdUIxRXR3LThEYTVTYnBmQ1RJRFBIUXJfUjF5U3hIV2RFZF9aeExBRmdIbG5DZE1DYmtRYjE4M1JrYlh1QTNkcC1PMGtlTVJjYmZ5ZW1KZUloMVlnTm55a2xTb1FoS3BkQkQ3XzZpaWE4MERIdnBsc2xsUEk0cE5ETkhqaXHSAVpBVV95cUxNaEtoeE1PREk5SUtIZE0tZU0wWTJLT1NpaWpVUWxNVU9WUW5uXzRvQ3Z5SXEwRkVzaEJKOWJzWHlsaUJWMm42WG9mdk5hMVJ2Mk16Z1V",
           "time": "2026-12-24 12:01",
           "source": "MLex",
           "publisher": "MLex",
@@ -5414,17 +5429,6 @@
           "category": "美国/国际主流媒体"
         },
         {
-          "title": "AI安全治理危机：当技术竞赛超越安全阈值 - Baidu AI Cloud",
-          "summary": "AI安全治理危机：当技术竞赛超越安全阈值 Baidu AI Cloud",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ydGdKYzA1N282RU1NaV9MeS1tWlBMeW13ejY4SE9RYVlWYjVPWWtXZGVBbExaRmZndkVsUkJVdG1kcEV6V1RSb2wteXBFVmhTOVE1dmZkd1BLc1k?oc=5",
-          "time": "2026-12-25 21:53",
-          "source": "Baidu AI Cloud",
-          "publisher": "Baidu AI Cloud",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
           "title": "Cloudflare称AI辅助网络攻击增多，网络安全求助量增长3000% - 东方财富",
           "summary": "Cloudflare称AI辅助网络攻击增多，网络安全求助量增长3000% 东方财富",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBRc29BYWVGLVI3cUNmQW1WVXpqRU00alZLeGRZb3IxRlRldmxyNGJ0OEl4T2lwcGlsYUUxLUVxWFhUajR0NGVjU010QllBZmpzWTJ0LTJwbmJmWUs2OTdSelpqOFY3UQ?oc=5",
@@ -5480,12 +5484,12 @@
           "category": "其他媒体"
         },
         {
-          "title": "安全预算在涨，A股安全公司收入为何没跟上 - 同花顺财经",
-          "summary": "安全预算在涨，A股安全公司收入为何没跟上 同花顺财经",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE92bVBJWTh2NlRVTUdyM1FEUHJEcE9VRFJpMm96ZVNRNVI2Y24xNW5WYkF0YktLM3pfYzh2MU5aQ1Y2bVRIVUFQY2djcU5xQ1NyWnlqRm5mLUo1QUlORjdYZg?oc=5",
-          "time": "2026-12-27 08:11",
-          "source": "同花顺财经",
-          "publisher": "同花顺财经",
+          "title": "AI安全审查新规：深度集成风险与全球供应链治理变革 - Baidu AI Cloud",
+          "summary": "AI安全审查新规：深度集成风险与全球供应链治理变革 Baidu AI Cloud",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ualB3WFUyb3ByWXZMTGlHdlRTX3JLdWIzbEJNSDBSMGVXWFdIbHRLcGk3Ulk1X3N4dVN0MEVNNmhMX2RfRlAtNk5qMHVMLWIyTnZMdlhrSjBkZ1k?oc=5",
+          "time": "2026-12-26 13:23",
+          "source": "Baidu AI Cloud",
+          "publisher": "Baidu AI Cloud",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -5519,6 +5523,17 @@
           "time": "2026-12-27 09:50",
           "source": "同花顺",
           "publisher": "同花顺",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "AI安全攻防新突破：某大模型开放分级网络安全能力 - Baidu AI Cloud",
+          "summary": "AI安全攻防新突破：某大模型开放分级网络安全能力 Baidu AI Cloud",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBJb0t3UXloYVVyRE9lZnFFVWl5T1Y1TXlhd0RZQXJhbVEyNDd1SC1hRGJaMU9qQUxsZXA3YW02WGhaSEl0TXBROEgtOWluY3dhWlJMTnNyelFxTDg?oc=5",
+          "time": "2026-12-27 09:54",
+          "source": "Baidu AI Cloud",
+          "publisher": "Baidu AI Cloud",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -6061,17 +6076,6 @@
           "category": "美国/国际主流媒体"
         },
         {
-          "title": "China Says It Will Fast-Track Rules Letting AI Train on Lawful Data - Startup Fortune",
-          "summary": "China Says It Will Fast-Track Rules Letting AI Train on Lawful Data Startup Fortune",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZUVJSmhxb3lkNm0yMkswRlFOaHJfQVlEcktCcFpEaHo4Q3Vnb0R2eGUyeTlNSUEzbF9fbzNKUGNpRGFPd2M2Z2d2V09ySjlJckgwaE9QOWNlMF9ZMWRESGwyZUZDQVU4R1o2dXlaQlJ0ZnVqRXI0Z0hxTHpIMEozdVhCU2tzWDQtbUR1NzlfRlhvdGRTNnVwZ1dYdw?oc=5",
-          "time": "2026-12-26 14:17",
-          "source": "Startup Fortune",
-          "publisher": "Startup Fortune",
-          "channel": "Google News",
-          "language": "en",
-          "category": "美国/国际主流媒体"
-        },
-        {
           "title": "China to Speed Up Data Rules to Back AI Training, CCTV Reports - Bloomberg.com",
           "summary": "China to Speed Up Data Rules to Back AI Training, CCTV Reports Bloomberg.com",
           "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORFNSWUNoaHNySjBJUS11ZGpyS1pIcDNCZ2dhbEZ0bXJXeUlOck0wMkd3M2RhaUd0a2lMTWJlcTBnRnZtVTNhMXhmQUhsZ0R3bWp5TFVVSkh1Q2F1MGVpNjF1aHVQN21CWXd1UjlrN3poNjdlZHJLODNkdkNTczlOa2VhNEZuTHc0M3BwaElmdVRCU0w5eUxSam52bmtTQ3ZVaFktWlhyNFQ3LWlZNWluRi13?oc=5",
@@ -6083,6 +6087,17 @@
           "category": "美国/国际主流媒体"
         },
         {
+          "title": "Cyberattack on over 50 payment service provider companies in China using AI; millions of yuan stolen. - TechPana",
+          "summary": "Cyberattack on over 50 payment service provider companies in China using AI; millions of yuan stolen. TechPana",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE12WWd0dXVyMnpFTFp3bC1mSUpURW1DSGxrdU1xR3VHdUxyaWlVWFpXRGstaTJkTl9VN01sLWlGazg4eG1aNGFzbk5Lb19PdGhGY0w0cm5lYUpFUTk1LU1rRGJpOEM5cHNQdl92Yk9ZdndLUQ?oc=5",
+          "time": "2026-12-27 18:05",
+          "source": "TechPana",
+          "publisher": "TechPana",
+          "channel": "Google News",
+          "language": "en",
+          "category": "其他媒体"
+        },
+        {
           "title": "U.S. Blocks China's AI Training Data After Chip Controls - 조선일보",
           "summary": "U.S. Blocks China's AI Training Data After Chip Controls 조선일보",
           "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNXZkZUI2UnJ1QUh2bGtCMUxrYWRRLTg1b1NiYXpGQjFDTmdXa184VE5ud1lpalh6RUQzVjVjRzdZNWNlN3hFenFobnBoTFZhT3ZhRERyUTNpQi0xQWFmVVhZRzh5NzM1ZWNLZTVUVXdXb0ROVGUtVWhROHhRS0FUX1FySENqSWda?oc=5",
@@ -6091,28 +6106,6 @@
           "publisher": "조선일보",
           "channel": "Google News",
           "language": "en",
-          "category": "其他媒体"
-        },
-        {
-          "title": "12月17日，常山北明下跌9.76%，解码当前机构状态 - www.9fzt.com",
-          "summary": "12月17日，常山北明下跌9.76%，解码当前机构状态 www.9fzt.com",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQaEVicHY1V2lnS0ZPVkJrUjBrTkdXQXhVZzl1RzV0QkduNjgxM3RBVEN0S0prNmR1Ny1Sd2ZBUjl2Nm5USU4xZDFNQXhPM1NyQnI0ODRra2tBcWxQTEMydHdRcTlEdmxVS2FiT2lTRHhRWFdRNTE0clNLeGFyYmZ5TWhscw?oc=5",
-          "time": "2026-12-27 09:26",
-          "source": "www.9fzt.com",
-          "publisher": "www.9fzt.com",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "12月25日，永信至诚上涨2.07%，解码当前机构状态 - www.9fzt.com",
-          "summary": "12月25日，永信至诚上涨2.07%，解码当前机构状态 www.9fzt.com",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNM1A5ekpZVGZDT2M3TFgwTUk0WVZhZV9jUS1XS3RRMzJGOENsLXRGSVd6cmZrbURrN2I4NThxMXJsdUZmN1pMcEhtT3A2MHdVMFhVM3dMM05BSW1JdHZiMjJDNnBSZEhVX1g0REJCODliNHJSb2t5VUJRSWF3V05kRU15bw?oc=5",
-          "time": "2026-12-27 08:09",
-          "source": "www.9fzt.com",
-          "publisher": "www.9fzt.com",
-          "channel": "Google News",
-          "language": "zh-CN",
           "category": "其他媒体"
         },
         {
@@ -6149,6 +6142,28 @@
           "category": "其他媒体"
         },
         {
+          "title": "国家数据局：2027年将深入实施城市数字更新行动 - 大河财立方",
+          "summary": "国家数据局：2027年将深入实施城市数字更新行动 大河财立方",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBUd0YyUmx6bjNTckx5Z3NJNjdsNjdCclc0eVNabW5LVjhwSXFKTEQyWnp6TFFZV0dJbmZVeE9fMml4cXdjUnBoUXlVV09vUQ?oc=5",
+          "time": "2026-12-26 10:17",
+          "source": "大河财立方",
+          "publisher": "大河财立方",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "又一蠕虫病毒被捕获！数据安全概念逆势走强 融资客抢筹8股过亿（名单） - 东方财富",
+          "summary": "又一蠕虫病毒被捕获！数据安全概念逆势走强 融资客抢筹8股过亿（名单） 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBhOVdIWUFLellXMmdVUk55azE1MV82WGx2bmI1QnJ2Z09GOHpIQ0FURzhaZkl1Q2QtZDRTalptN3RZWXBkNkxQel9KWGVwVk05N292YktnNEIxYnFHZjFEVlNDWTlPQQ?oc=5",
+          "time": "2026-12-25 23:28",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
           "title": "连板股追踪丨A股今日共29只个股涨停 天融信2连板 - 新浪新闻_手机新浪网",
           "summary": "连板股追踪丨A股今日共29只个股涨停 天融信2连板 新浪新闻_手机新浪网",
           "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JRlNrZTNMUmdlOXdwcGFlb25aSHRrQTIxa0taekVUT1A5SUFPQl9lQktwMnJvN1NtN2pXcnNOQW5nUHVvTlRrTVhmQS1vMWxWUFo2Z0dhMm9IeXpVQ05NUGpxbkd2QlJmMm9SeklpUVo?oc=5",
@@ -6175,7 +6190,7 @@
         "BigGo Finance",
         "China Daily",
         "Global Times",
-        "National Review",
+        "Yahoo Finance",
         "yespress.io"
       ],
       "channels": [
@@ -6183,6 +6198,17 @@
       ],
       "first_mention": "2026-11-25",
       "timeline": [
+        {
+          "title": "NEWS ALERT: U.S. Government Warns of Heightened China Business Risks: How to Protect Your Company - Harris Sliwoski LLP",
+          "summary": "NEWS ALERT: U.S. Government Warns of Heightened China Business Risks: How to Protect Your Company Harris Sliwoski LLP",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYWVBTm16aGRCT3ROOFhFejdCTGxQLWRQdjNWaWFNbFVtYWtFVWRJZ2l6b1lOYUNHOXExc3A0QllLRm5KVzhtNXl2S2gxbEl1SkI0cXQxemtSeFBFUkVmRUhOUU9aYkh0bk55a3ItdzdkbGRQalN0dFRjYWhrenRmaDlIR3o?oc=5",
+          "time": "2026-11-30 16:00",
+          "source": "Harris Sliwoski LLP",
+          "publisher": "Harris Sliwoski LLP",
+          "channel": "Google News",
+          "language": "en",
+          "category": "其他媒体"
+        },
         {
           "title": "As gold’s strategic appeal grows, China’s SOEs look deeper into Africa - South China Morning Post",
           "summary": "As gold’s strategic appeal grows, China’s SOEs look deeper into Africa South China Morning Post",
@@ -6217,12 +6243,12 @@
           "category": "其他媒体"
         },
         {
-          "title": "A new central state-owned enterprise is here! China Special Chemical Group has been approved for establishment. - ChemNet News",
-          "summary": "A new central state-owned enterprise is here! China Special Chemical Group has been approved for establishment. ChemNet News",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBGSVl4MGhiZHFTNTA1QjRFZmhKR2JsMklocXExNVhDRF8tM3hRdGdzR0hDclJOV0o4bkV4Y0Rqd3FTWFBoajQxb043QW5RYXBhdlE?oc=5",
-          "time": "2026-12-02 16:00",
-          "source": "ChemNet News",
-          "publisher": "ChemNet News",
+          "title": "Czech group to buy German supplier Kiekert, ending Chinese ownership struggles - Automotive News",
+          "summary": "Czech group to buy German supplier Kiekert, ending Chinese ownership struggles Automotive News",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRTdnM213VDdBMzVVWGVVQ3c1bVdyZzZmc3V3VHI5bGEzZ053RENJUDZGbmdCdUpERlgzVjV2bWZiblYzLWdRNEtGUFdQQUpjRFd4QmR6eWItV3FDOW9LdFppbDNEYmVlbDdCSWdvaVJGYnhvY25CbXJoTFByRzFfVHFxakZRcmdUNksyWkJSRlhkZ3lNelRwVzRGLTZCQUVjbjYtS3hXbw?oc=5",
+          "time": "2026-11-30 16:00",
+          "source": "Automotive News",
+          "publisher": "Automotive News",
           "channel": "Google News",
           "language": "en",
           "category": "其他媒体"
@@ -6239,14 +6265,14 @@
           "category": "其他媒体"
         },
         {
-          "title": "China Forms Specialty Chemicals Giant - Rigzone",
-          "summary": "China Forms Specialty Chemicals Giant Rigzone",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPM2x1OE5SU25FWEJ6Q0tyWGkxakd2VzUyRWtTYmc3R1ZuMmZEVU1iVDlqRWllZ01HZkVKZUZ0aDk1d0kxVVh3b192TUVEcXNvTHVST0hWanBndFlqcFNub3lDQk5Nb0JkUlNPaUlQTGp4QnV1eF92MHdNNURRWkZxeGdiN0JmOS1SS1J2enBRMHY1d1lMTGx6REUxZVdBeXBR?oc=5",
+          "title": "新央企中国特种化工集团获批组建 江南化工北化股份双双涨停 - Dosya Haber",
+          "summary": "新央企中国特种化工集团获批组建 江南化工北化股份双双涨停 Dosya Haber",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1sTThvX3Z1S2E2Z3lzOF9uWktUMkNvX2Z3djE4X0k4Smk1aU90VzhBRkNnbXhwODVkS3dHd3kxTVVNTG1WWG5FZWNhbVdMWHhpUnROeURrRFR4S1Q0dWhXM1FGV0o?oc=5",
           "time": "2026-12-03 16:00",
-          "source": "Rigzone",
-          "publisher": "Rigzone",
+          "source": "Dosya Haber",
+          "publisher": "Dosya Haber",
           "channel": "Google News",
-          "language": "en",
+          "language": "zh-CN",
           "category": "其他媒体"
         },
         {
@@ -6258,6 +6284,28 @@
           "publisher": "Sohu",
           "channel": "Google News",
           "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "Trouble in China’s Richest Province Tests Limit of Backing State Enterprises - Bloomberg.com",
+          "summary": "Trouble in China’s Richest Province Tests Limit of Backing State Enterprises Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOemRFbWo5d1hzZUJEQVUxWDZYOWxucVJEaU9Vc0JrMjF5clJhOVZja2RCV2hOdXl2TXlNSGNYaXZydkNFblNzNGppV1lzNktHWURpd2N6SzhReFVManN1ek5vQUVmWVZyaTVCb0lOZklCZTlJdTh2VjAyRVU1b3NYdHRpSHBpUEJfUi02R3gtUjV3S0hwMnFGUy1leUMxM2dIakRtOFM3bjlpQVlxdGhnWTVEdzhjMFF4bmROUXZjVF91QURBLU5NZFRn?oc=5",
+          "time": "2026-12-18 14:34",
+          "source": "Bloomberg.com",
+          "publisher": "Bloomberg.com",
+          "channel": "Google News",
+          "language": "en",
+          "category": "美国/国际主流媒体"
+        },
+        {
+          "title": "China Launches State-Owned Specialty Chemicals Group - European Coatings",
+          "summary": "China Launches State-Owned Specialty Chemicals Group European Coatings",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaXo1RnZfR1QxU0lRRTdGdWYtT1ltaUdGX3RaSVVsY3ZuenlSWlVLbFMySkxnUFAyRXkyeXdUX1QxNVRNVDB0Ylg1eXRqRWd1MWZEd1h5SGFNemlBNWEzSVZaeXZYZGg1TkZKNldUN01JbjJUazlOaGJEbWJ6Nk1hOU0tUUQ0YV9NR2ZMZlF3cU5KMUlmLTNOSVhZQmVHUW9GYnFzZXUwWVdHVFlZaTFz?oc=5",
+          "time": "2026-12-21 17:23",
+          "source": "European Coatings",
+          "publisher": "European Coatings",
+          "channel": "Google News",
+          "language": "en",
           "category": "其他媒体"
         },
         {
@@ -6278,17 +6326,6 @@
           "time": "2026-12-24 07:13",
           "source": "upi",
           "publisher": "upi",
-          "channel": "Google News",
-          "language": "en",
-          "category": "其他媒体"
-        },
-        {
-          "title": "Total assets of China's central SOEs surpass 100 trln yuan for 1st time - Global Times",
-          "summary": "Total assets of China's central SOEs surpass 100 trln yuan for 1st time Global Times",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5RUDlUeTVHTlJSSDFBQTgzY3JuVWRUZ3NhMVN4TDN1WFFyRHlWdEI0Uk1SZDdOcXV1cXhlbEtCSU9RdFBRLXNzWDJWN1lSajdPUkRxdC1jS3RMRk9TdmIzVUtB?oc=5",
-          "time": "2026-12-25 08:18",
-          "source": "Global Times",
-          "publisher": "Global Times",
           "channel": "Google News",
           "language": "en",
           "category": "其他媒体"
@@ -6324,17 +6361,6 @@
           "publisher": "International Business Times",
           "channel": "Google News",
           "language": "en",
-          "category": "其他媒体"
-        },
-        {
-          "title": "PG赏金大对决到底怎么玩才能赢？（2026已更新_微信/小程序）- IOS最新版下载-安卓中文网 - 电玩巴士",
-          "summary": "PG赏金大对决到底怎么玩才能赢？（2026已更新_微信/小程序）- IOS最新版下载-安卓中文网 电玩巴士",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFByTmdPM1BJdm03RG1QMF9kM3VjRGU5cUNNM19OM2lfN1Zucm5FWkNiRFUzd0NHNHVxenQ2bkREV1MxemlOM1hlSzh6eE9VMWlNX19oTg?oc=5",
-          "time": "2026-12-25 20:17",
-          "source": "电玩巴士",
-          "publisher": "电玩巴士",
-          "channel": "Google News",
-          "language": "zh-CN",
           "category": "其他媒体"
         },
         {
@@ -6382,14 +6408,14 @@
           "category": "其他媒体"
         },
         {
-          "title": "Total Assets of China’s State-Owned Enterprises Rise to $14.9 Trillion - صحيفة مال",
-          "summary": "Total Assets of China’s State-Owned Enterprises Rise to $14.9 Trillion صحيفة مال",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZXkzTWczUE5MTzFDSUJBcXhzNkIxUjV2Mzl1ZnY3Z0k1TDE1cmlyV3lRRXJleXBncF9xMm9VeEFOcm9LbW43SndBUzFmbVpxb1pHNXNBaEhINzZJWEdLUlpYdlJ2ci1QXzRjX1Bxc25jQmlKWjB6V2xYUEhjODg2YkdqdGRTTDk2WDhHXzloa3NqcVp2OVptb2lR?oc=5",
-          "time": "2026-12-25 23:16",
-          "source": "صحيفة مال",
-          "publisher": "صحيفة مال",
+          "title": "海南全周期保障央企项目建设 今年1—11月央企项目完成投资超600亿元 - 凤凰网",
+          "summary": "海南全周期保障央企项目建设 今年1—11月央企项目完成投资超600亿元 凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE54UG9pcWhwU29HOElUWTdYSktwN2p3UDBuOXBoa1dXaWFrSDlQeC1vazNyaTdXQ3Y4TkJacGJsd3VJZ0x0MzJ2M0FiQ0s?oc=5",
+          "time": "2026-12-25 22:44",
+          "source": "凤凰网",
+          "publisher": "凤凰网",
           "channel": "Google News",
-          "language": "en",
+          "language": "zh-CN",
           "category": "其他媒体"
         },
         {
@@ -6401,17 +6427,6 @@
           "publisher": "China Daily",
           "channel": "Google News",
           "language": "en",
-          "category": "其他媒体"
-        },
-        {
-          "title": "央广财评丨百万亿央企“含科量”从“量大”向“质优”华丽转身 - 凤凰网",
-          "summary": "央广财评丨百万亿央企“含科量”从“量大”向“质优”华丽转身 凤凰网",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBEX3NQR29lU1lxMjB6VmhmekFXYWluZGludWxMdC01eUNJNG9NSVI4SU4yWHlFT2ZSSHFoZnRiMVNRZU5PYVotMUhZYkQ?oc=5",
-          "time": "2026-12-26 12:05",
-          "source": "凤凰网",
-          "publisher": "凤凰网",
-          "channel": "Google News",
-          "language": "zh-CN",
           "category": "其他媒体"
         },
         {
@@ -6498,6 +6513,17 @@
           "time": "2026-12-27 10:47",
           "source": "见道网",
           "publisher": "见道网",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "王一博7年拿下超120个大牌合作 - 新浪网",
+          "summary": "王一博7年拿下超120个大牌合作 新浪网",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBENnN2amU5NElnSklYVHdsbDl4eGtlOUF2WGczRGNzZ1JVdGN5b09WN1hnbGRwWFFieGNzS0FiWlJjUDNRczRGendYVU5QcWdDdzNnRHhpcGhHMDNoOE13YkdvZWRaU2RjOHpPTFFBZlJlcWM?oc=5",
+          "time": "2026-12-27 16:57",
+          "source": "新浪网",
+          "publisher": "新浪网",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -6966,11 +6992,22 @@
         ],
         "limitup_days": 21,
         "total_limitup": 56,
-        "news_count": 30
+        "news_count": 31
       },
       "fermentation_active": true,
       "activity_level": "活跃发酵",
       "items": [
+        {
+          "title": "German shipbuilders warn of Asia's growing dominance - Yahoo Finance",
+          "summary": "German shipbuilders warn of Asia's growing dominance Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRjFTTGg0M1ZWVmJPb3U4V1J4eDdtSHlmQkhpYzEwVTdxRDNnZ3BIZkQ3cXctWWFzZWZZSXBPNGF3SW5kOEpPZWJ2SHNheVZZNHl6WUpQSW9oNkhpRnZuZGh3R0o3UG03Uk5xdmE3SDN2cFczNUpaeDhWUFE1Y21scEtqRkx5bGhQZUFQdU1XczNYQXpxQkhpSEJ5U0d6bkw1Y3luaS1R?oc=5",
+          "time": "2026-12-27 17:03",
+          "source": "Yahoo Finance",
+          "publisher": "Yahoo Finance",
+          "channel": "Google News",
+          "language": "en",
+          "category": "其他媒体"
+        },
         {
           "title": "China's daily token usage surpasses 1.2 quadrillion, more than doubling within six months: NDA official - Global Times",
           "summary": "China's daily token usage surpasses 1.2 quadrillion, more than doubling within six months: NDA official Global Times",
@@ -7016,17 +7053,6 @@
           "category": "其他媒体"
         },
         {
-          "title": "What Makes Ivan Run? - National Review",
-          "summary": "What Makes Ivan Run? National Review",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9fSG1VNGM0UzAxaE1INlRKNmw3R2I3bXp1dDU4YmlobzhFZGpnNm5QVTFCUUFjdDUtRUEtLWp2akRNMVlVdEVERnIwNFlxOTF0QzFqU2ZhVmdQckhhSWQyQnI4Q01BcHRxb28zVnI4aTFGcFpTVnhMVnFuOW8?oc=5",
-          "time": "2026-12-26 02:35",
-          "source": "National Review",
-          "publisher": "National Review",
-          "channel": "Google News",
-          "language": "en",
-          "category": "其他媒体"
-        },
-        {
           "title": "Central SOEs' assets top 100t yuan - China Daily",
           "summary": "Central SOEs' assets top 100t yuan China Daily",
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE81M0g0RGtSdHVKNVJlNWJ6M3VQSUdmc2lvUldCaU02dnlHMHlWSmpFazdhaE80dngwOGx6ZklMQW5lRzM4Z2lYcFd1X2lIeldSX3hCLUUwblR1VUZGdnpGOGRrWEdpSkVWUWJodEp3V0xDNGM0VkhyMHctVktmQQ?oc=5",
@@ -7052,12 +7078,12 @@
         "24/7 Wall St.",
         "Crux Investor",
         "Dosya Haber",
-        "ETV Bharat",
         "Indonesia Business Post",
         "The Times of India",
         "东方财富",
-        "中华网",
         "中金在线",
+        "四川新闻",
+        "网易新闻客户端",
         "证券之星"
       ],
       "channels": [
@@ -7154,15 +7180,15 @@
           "category": "其他媒体"
         },
         {
-          "title": "600392，直线涨停！稀土板块，迎多重利好 - 证券时报",
-          "summary": "600392，直线涨停！稀土板块，迎多重利好 证券时报",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQeG03d29iZWxYMjkwUEY3QU92R2xfdWpBZUFGdjVRa2RUUWIwLVFjdGFDbHhQZjR0YjhNaHJSOXhqOVRZUmtkRlNCcENkMEM1MmVIcFdjWW10Q0dU?oc=5",
-          "time": "2026-12-25 09:34",
-          "source": "证券时报",
-          "publisher": "证券时报",
+          "title": "600392，直线涨停！稀土板块，迎多重利好 - 凤凰网财经",
+          "summary": "600392，直线涨停！稀土板块，迎多重利好 凤凰网财经",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5Bdnk5cXJ2SWFGZDktNHBIQkJVcFpNajBhLVpKWGl5cFNXU1NKMjcxeTh4N3VwVVBjWkQwY0xBNFkyWTh2bk40LXZLVWJmNVFD?oc=5",
+          "time": "2026-12-25 12:31",
+          "source": "凤凰网财经",
+          "publisher": "凤凰网财经",
           "channel": "Google News",
           "language": "zh-CN",
-          "category": "中国政府政策"
+          "category": "其他媒体"
         },
         {
           "title": "稀土板块逆市大涨 湘股*ST开元涨停 - 凤凰网",
@@ -7171,28 +7197,6 @@
           "time": "2026-12-25 18:24",
           "source": "凤凰网",
           "publisher": "凤凰网",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "稀土指数上涨4.65% 两只宽基ETF成交放量超10倍 - 证券日报",
-          "summary": "稀土指数上涨4.65% 两只宽基ETF成交放量超10倍 证券日报",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1HaE1tQ01LS1g1SWNBU1RYSFhFZkFjQU56eF9mREZiang4WE1YaDRtclNVWFlZRVEzM3JVN2lWYmZUdjEtR2V2SzlzZnVja3d6NWtFcDdjZkU1QzQwUmJuR0lWZ0lISmJJaU5NNVVIcw?oc=5",
-          "time": "2026-12-25 18:28",
-          "source": "证券日报",
-          "publisher": "证券日报",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "恒宝股份5天4板，稀土永磁涨幅居前丨强势个股 - 21财经",
-          "summary": "恒宝股份5天4板，稀土永磁涨幅居前丨强势个股 21财经",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPb1pwTGJMRFlJSXZyZldsZFEwdnJOZDhkQXZTenRiQVVibGYwQy1STzdKdy1DOTd2SnV2LUk1OE9EU19OT0xLb1NTaDJpd2o5TXNZXzFoTVhJU2VQWHZxWWNNOUZNcnRSblhmUTlDZnZPa0lyOXFDYThFcFdpODUyMjlUbWlnWmdsVHFHNA?oc=5",
-          "time": "2026-12-25 18:33",
-          "source": "21财经",
-          "publisher": "21财经",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -7242,6 +7246,28 @@
           "category": "其他媒体"
         },
         {
+          "title": "美芯片“卡脖子”，中国拿什么反制？专家：恐有心无力，难有底气 - 美国之音",
+          "summary": "美芯片“卡脖子”，中国拿什么反制？专家：恐有心无力，难有底气 美国之音",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUk1BMXVHNHZjd3NoRXMwNEhEbU9XeTc3LVYzd2I0RmtIVXBmakNsWGZTN180NFJUcFVKblpkbWk4RE1PVVduWFZGUzVvZzI3RVhOS2sweHZ1ZjZReXVEYXB3ZmxpLXBDWEdBNnZXcEVsc1hvWHlmNl8xMU15MFBWUFdjOXZ1cjBSVDJpM0NXaFFtWkVDTTk0WWd5LS1XZVZyN0g4QkJ0aF9JWFNhaktteWs0dmNmUWM3LUZSc0t30gHAAUFVX3lxTFBEWllOaGY4bDlyUndLVUNlVTN5aWQ5NHljcU5LZnVwUmx2Rmo5eVJwbmZTWk04YmluMUpNeXc3N21oS3hsVms5ckZ",
+          "time": "2026-12-25 23:36",
+          "source": "美国之音",
+          "publisher": "美国之音",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "午间涨跌停股分析：26只涨停股、37只跌停股，稀土永磁概念走强，盛和资源、华宏科技等涨停 - 东方财富",
+          "summary": "午间涨跌停股分析：26只涨停股、37只跌停股，稀土永磁概念走强，盛和资源、华宏科技等涨停 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5EN1h4LXRZTi0wR1BrUFh5RG9CRVcyeTB2ZWswZTFoSERFV3RUYzZoaTFwb3p3YVp6MGNPRVRMRW44dml1NXg1Z0l4d2F6NHlzM0FyWDdiQmc5bVNuZkVXWDUyanA4UQ?oc=5",
+          "time": "2026-12-26 03:03",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
           "title": "稀土永磁 海外科技博弈持续 - 虎扑体育网",
           "summary": "稀土永磁 海外科技博弈持续 虎扑体育网",
           "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1iTkVfeC1LdmFwYlN6MGlWQmVzTXd0X1N0ZkxkUmowSVRRbzJJSWtNQmJKUFlKSjFkbG1FYVlwYnNZVVRId05qQW9RV2ZFUQ?oc=5",
@@ -7277,8 +7303,8 @@
         {
           "title": "美中贸易停战延长6个月至明年7月…半导体、稀土战暂告一段落 - 朝鮮日報中文版",
           "summary": "美中贸易停战延长6个月至明年7月…半导体、稀土战暂告一段落 朝鮮日報中文版",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRDZfaEdIdXFpTmRMWmF4YmhDb2ZwdW5OS1htV2lTcW9jUVIyN3JGbXBWTmJobVJQZHBEOERUNnpBVHA5TVUtQkQ3c3Z1REZ6emRudGxBM19mcmtuTHBmakZFQ3JHM1B2N3NVRUxtUVNvMnBrajRlNWNDS0k2d3prQVo4aTRqdTloV2pldTB5OXJDZw?oc=5",
-          "time": "2026-12-27 09:35",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSWkxZEhFdkFKY00tSmQ3bTRzT2MtQWRQd0lGVWdGV08zUDBtb2xHTlBYRVhORndTdGlqN3Y3cWpsMFNhLXZKb1Z4NFE0OVVVRnk1SUZsY256V2Y5bkNyZ1hQcTN2MnlTWl9jZzVGMU14N0UzRlNGUHhfcVd1cnZGd2xrNFJUczl1MkdkazVn?oc=5",
+          "time": "2026-12-27 09:09",
           "source": "朝鮮日報中文版",
           "publisher": "朝鮮日報中文版",
           "channel": "Google News",
@@ -7540,7 +7566,7 @@
           "科恒股份"
         ],
         "max_board": 1,
-        "news_count": 9,
+        "news_count": 8,
         "nearby_news": [
           {
             "time": "2026-12-24 02:05",
@@ -7567,7 +7593,7 @@
             "category": "其他媒体"
           }
         ],
-        "reason": "2026-12-25 涨停 3 只（最高 1 板），附近新闻 13 条"
+        "reason": "2026-12-25 涨停 3 只（最高 1 板），附近新闻 12 条"
       },
       "latest_round": {
         "start_date": "2026-12-22",
@@ -7585,6 +7611,28 @@
       "fermentation_active": true,
       "activity_level": "活跃发酵",
       "items": [
+        {
+          "title": "天味食品拟收购坛坛香三成股份，成飞集成加快培育无人机业务；下周A股如何收官？丨周观川股 - 四川新闻",
+          "summary": "天味食品拟收购坛坛香三成股份，成飞集成加快培育无人机业务；下周A股如何收官？丨周观川股 四川新闻",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9UUmZzcGdMNGJxOVo2ZjBWTEVrX2k0STBTd0xnel9FRXY0OGpJLThYcnN1VUlRdENNTFVkWnF5emxtdG1mME1lSW1UbHRYUy1vQm0xSDJpc3k4Rk1KNEN5WDU4QQ?oc=5",
+          "time": "2026-12-27 14:47",
+          "source": "四川新闻",
+          "publisher": "四川新闻",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "A股：股民要做好准备，不出所料，明天，12月28日，大概率这样走 - 网易新闻客户端",
+          "summary": "A股：股民要做好准备，不出所料，明天，12月28日，大概率这样走 网易新闻客户端",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPMEpwcmdTYXhDeTNCMWNqMVQ1NWo2WV90emhmeEprbzlFV2xuYmF1U0FrT3F6aXJCYlVlRDZPT3hKR0ZqdkU2eUJ2STl3ZDRBT25FZnoxdXA3TXJjMDM1UnJmWG9HZDlXQkpQMERkaHAxVGlDYVRZR2ZwUXhYUjFiMUJB?oc=5",
+          "time": "2026-12-27 08:47",
+          "source": "网易新闻客户端",
+          "publisher": "网易新闻客户端",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
         {
           "title": "China Weighs Rare Earth Export Ban Amid Escalating U.S. Chip Curbs - Dosya Haber",
           "summary": "China Weighs Rare Earth Export Ban Amid Escalating U.S. Chip Curbs Dosya Haber",
@@ -7672,28 +7720,6 @@
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
-        },
-        {
-          "title": "稀土永磁板块异动 英洛华涨停引领 - 中华网",
-          "summary": "稀土永磁板块异动 英洛华涨停引领 中华网",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9zNmlLLW1BR2ZBcVNHYnBlQlVGcEFXNkR4ZUJkR1JtcjIxZFBSN25jTmJwb2t3RmlHNHBMZElObHRDU3dNREJqQVd3Q19iNGRzNHJFc3dndmZvcWNhNS1Ud05ZbG1oVlkzS0pBNzdoMko?oc=5",
-          "time": "2026-12-25 19:17",
-          "source": "中华网",
-          "publisher": "中华网",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "Andhra Pradesh Aims To Produce 7,500 Tonnes Of Rare-earth Permanent Magnets By 2030 - ETV Bharat",
-          "summary": "Andhra Pradesh Aims To Produce 7,500 Tonnes Of Rare-earth Permanent Magnets By 2030 ETV Bharat",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZjlHN01OQ2htbXNfU3JXQTg4UUlBOVZ0N2x1NzNSNmRJRjNRdUw2c0M0ZEk3bTJjZHY3d0otSDU0cXppbmlMRWlHV1h4bTdoNjZOaVVIdGRuNTNlLUFGMGlkUHZTMXMtWUEtemxkV205dHpjOXJwOFhHbHB0aWRIV1h5V0trSXowcVRQdHV0VGZVWk15Z2FhZmQwUlp5WEtyVmFKcDBFeWF2WWd0XzQyOTBoT3lzbzM1cmhyQUUtalowU2dVMmMzdi1DbDLSAdIBQVVfeXFMUEtlSVd5c0hsWnRIRk1fTW9CSFVVZVEweVY5VTZzNk1PbGVKNWpJYkFwLVJFcEozMnBqa1p",
-          "time": "2026-12-25 18:54",
-          "source": "ETV Bharat",
-          "publisher": "ETV Bharat",
-          "channel": "Google News",
-          "language": "en",
-          "category": "其他媒体"
         }
       ]
     },
@@ -7774,17 +7800,6 @@
           "category": "其他媒体"
         },
         {
-          "title": "固态电池2027年有望迎来小批量应用 企业招标与建设火热 - 财联社",
-          "summary": "固态电池2027年有望迎来小批量应用 企业招标与建设火热 财联社",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBmVENSdFdjcW9OcHVSN1ZEUjBCRmJMSkk3MHlMZU1FMDVQbkdQWFdZN2g5OGlxSUJ6akZTazQwS1g5RVdoYXpZdQ?oc=5",
-          "time": "2026-12-26 14:18",
-          "source": "财联社",
-          "publisher": "财联社",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
           "title": "网传比亚迪固态电池正式落地，原型车续航1218km，最快2027年量产 - 汽车之家",
           "summary": "网传比亚迪固态电池正式落地，原型车续航1218km，最快2027年量产 汽车之家",
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE55b3p5blFBdUdZT2ZtMmRmNFZzVFdfd0pWWlMyZUZjZXlNN2ZFWURUTEM2LTJnX1dObS1UYy0xVjNsYXUyLUdxbG9QOV83WTg4T0w4Y1FrNTNUOUU?oc=5",
@@ -7829,12 +7844,12 @@
           "category": "其他媒体"
         },
         {
-          "title": "出差大容量电池手机推荐：哪款续航最扛造？4款万级电池机型对比+选购FAQ - 新浪网",
-          "summary": "出差大容量电池手机推荐：哪款续航最扛造？4款万级电池机型对比+选购FAQ 新浪网",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1EemdaTk1fSll6STFLclJZVTBWdHEyakUxeEo1c3MxQWllX0NwQ3BrcmFLT01JaVY5cFVzTzJyTTdjWlVEMC16WFNPakc2bTBrZTdiOXlMTWxnZ1JfVDVZ?oc=5",
-          "time": "2026-12-27 13:48",
-          "source": "新浪网",
-          "publisher": "新浪网",
+          "title": "宁德时代获得发明专利授权：“电池单体、电池以及用电设备”_专利_经营动态_数据解析 - 证券之星",
+          "summary": "宁德时代获得发明专利授权：“电池单体、电池以及用电设备”_专利_经营动态_数据解析 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9HVEZmTDhDOWNpVWpqLXViZWEzOEZXaTR4amc3dDdIUndBTHptdThzVGpsbXdaUUxnZUxaaE5mNTRGNkk2SXIzR2FxZ1pNT0ZMOG16WjVsdWExZF95RTlEOFVn?oc=5",
+          "time": "2026-12-27 07:18",
+          "source": "证券之星",
+          "publisher": "证券之星",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -7884,17 +7899,6 @@
           "category": "其他媒体"
         },
         {
-          "title": "人形机器人 + 网络安全 + 固态电池，这5家公司加速签单 - 财富号",
-          "summary": "人形机器人 + 网络安全 + 固态电池，这5家公司加速签单 财富号",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13Wk41d3Y4ZkJjOUFoRHpsYi00VzllSGFKTjdUVGplcU9UbGxlWHpabnRINnU2UHRlWVJzZXhUeUhZcnhIUGtKd3ljbjBPLWZpUmlERzVWUHlRWGNWLTI0UzlWWVZyMDNfakdr?oc=5",
-          "time": "2026-12-27 16:56",
-          "source": "财富号",
-          "publisher": "财富号",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
           "title": "极狐贝塔S3电池买断还是租电？电池配置与落地价差多少+FAQ - 新浪网",
           "summary": "极狐贝塔S3电池买断还是租电？电池配置与落地价差多少+FAQ 新浪网",
           "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBUWIzTElXVU81MGdJSEtuTEo2OE94dzVoM3FGQTRLeFppbTBjYklSNkVMS1lyUWd0bmpaUlhrMnY0Mk0tNEpnYi0tdk5pd3gxOURkYVJVWVUzVThfSXBv?oc=5",
@@ -7923,6 +7927,28 @@
           "time": "2026-12-27 17:20",
           "source": "汽车之家",
           "publisher": "汽车之家",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "500km续航有望突破1000km，广汽全固态电池2026年装车还有变数？ - 汽车之家",
+          "summary": "500km续航有望突破1000km，广汽全固态电池2026年装车还有变数？ 汽车之家",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBDZGlFZ0ZwelU2NTZFMzdKeHoybFpRaVhjbzljSEZUQVY0U0ZKbElwcWdSWEt2bHYxX0ZqWTRKa2Q0ZkxWeUZXYjlZNk5wejN6MVBGSWthUGEzZw?oc=5",
+          "time": "2026-12-27 18:21",
+          "source": "汽车之家",
+          "publisher": "汽车之家",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "新能源汽车能开多久 电池车身底盘电驱系统耐久至关重要 - 新浪网",
+          "summary": "新能源汽车能开多久 电池车身底盘电驱系统耐久至关重要 新浪网",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9SMjhLczNma0VlVUtGTldQRzBIU0dtQTJRTVViMVllb0xqY0NaYktHc2stOF9QWWQ4dnNxMERjcEN3MFg5aVdpdjAyYkk2dGM3eHNwMFdEMHVUekp5YzNWbDNSeFpka1NnaWhqY2RrOEctQQ?oc=5",
+          "time": "2026-12-27 18:21",
+          "source": "新浪网",
+          "publisher": "新浪网",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -8380,6 +8406,17 @@
           "category": "其他媒体"
         },
         {
+          "title": "Google’s palm-sized chip aces physics puzzle - Kids News",
+          "summary": "Google’s palm-sized chip aces physics puzzle Kids News",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOcEhqTXhxUlNwMjJQRVJ5N1J4c3JOM1pneXQ2NGxwUHZ3azM3S0VSdEwtaEFFRWFfZ2c0QVh4REdoYUI1Y0xXMDkyNmlJdnpYX0ppQ2lEb3hraFNqRnRXTXpCN0NQbEFXLXJIaVJ4ckx5QVJLNWJmUXdOR2NsNC1NaG5mQ21rVVF6TzlOYVNsVU5XSG1KNjlUWFJjMG5LTC1seXcwbGp2R2ZSNDFuOUlacElKMExmSk9ocnNuVmowbjIzN3NRZjZIQmVjajVMOGNmOFk4MmFxaEY1SDA0VFJPdFBoTQ?oc=5",
+          "time": "2026-11-30 16:00",
+          "source": "Kids News",
+          "publisher": "Kids News",
+          "channel": "Google News",
+          "language": "en",
+          "category": "其他媒体"
+        },
+        {
           "title": "Claude AI Finds Theoretical Weakness in Cryptography Used by NIST’s Quantum-Safe Standards - Cyber Press",
           "summary": "Claude AI Finds Theoretical Weakness in Cryptography Used by NIST’s Quantum-Safe Standards Cyber Press",
           "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5hVWxsTFRRVE9RT1o2NjZaSkZBTFNCVDZQR284WHlaS25JR0hBd2M5Mi1iMkxBVEY4V1NTczhWTC1namtTaXZNb1JPMWFEejFHeG44ekZYZzFkcTJfYjNBS2drbGFLV0VTWmR1bHNQTdIBb0FVX3lxTE5hVWxsTFRRVE9RT1o2NjZaSkZBTFNCVDZQR284WHlaS25JR0hBd2M5Mi1iMkxBVEY4V1NTczhWTC1namtTaXZNb1JPMWFEejFHeG44ekZYZzFkcTJfYjNBS2drbGFLV0VTWmR1bHNQTQ?oc=5",
@@ -8523,23 +8560,23 @@
           "category": "其他媒体"
         },
         {
-          "title": "15:01:39【收评：创业板指冲高回落跌0.8% 量子科技、化工板块爆发】 - 财联社",
-          "summary": "15:01:39【收评：创业板指冲高回落跌0.8% 量子科技、化工板块爆发】 财联社",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBvbnIxbUctNmJOZ2VjSVlDSlhGblAzaV84MjhLZ3UtWFZXQTB5a19xa2ZYWWF2NDVCdmFPSGZzZ3RKT3FUMDlLUA?oc=5",
-          "time": "2026-12-03 16:00",
-          "source": "财联社",
-          "publisher": "财联社",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
           "title": "连续2天“20cm”涨停！688030 提示炒作风险：抗量子密码未形成直接收入 - 东方财富",
           "summary": "连续2天“20cm”涨停！688030 提示炒作风险：抗量子密码未形成直接收入 东方财富",
           "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5nVmlEaV9YSEkzUlRiRno4VVZZYXV3eGlIQWYyZjlZZV9WcG84SFZJd2lNS1N4MFlHV1U1ZnZwdHZfcC1lbERBZjd6ZTloQU81dURjbG1RYjRvRm5YQ0p5MC1hbGoxbFY5NmFlZE9sTzJYQQ?oc=5",
           "time": "2026-12-03 16:00",
           "source": "东方财富",
           "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "15:01:39【收评：创业板指冲高回落跌0.8% 量子科技、化工板块爆发】 - 财联社",
+          "summary": "15:01:39【收评：创业板指冲高回落跌0.8% 量子科技、化工板块爆发】 财联社",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBvbnIxbUctNmJOZ2VjSVlDSlhGblAzaV84MjhLZ3UtWFZXQTB5a19xa2ZYWWF2NDVCdmFPSGZzZ3RKT3FUMDlLUA?oc=5",
+          "time": "2026-12-03 16:00",
+          "source": "财联社",
+          "publisher": "财联社",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -8567,15 +8604,15 @@
           "category": "其他媒体"
         },
         {
-          "title": "Quantum leap: computing's next frontier takes shape - Yahoo Finance UK",
-          "summary": "Quantum leap: computing's next frontier takes shape Yahoo Finance UK",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSE5oT3poMlZWQmVnNTJIRXdjN2F5bXYzZFJUMkMxcGJQWDdQZmU1WWdQOWJkV1pxaU9HaE0tNTZnZGstcExpVklrOGkzeFZYeE9kNW1ENTNueGNWc1JRN0ZweWxyWncxZVJIZl8tMXdleGpQejVtRDdHYTQyeUFnN045T19mSVpsOTNjSXNCcw?oc=5",
+          "title": "Tech companies issue urgent call for advanced security over AI threat - BBC",
+          "summary": "Tech companies issue urgent call for advanced security over AI threat BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14LURyVGRyUHdHNlEtM3BzNlVCVjFLMDd2YWN0emxVcUFGSy00Skp3b2FqcFh1Y3N4c2EwYlpod1dfZFdPaGpPODZOTGVuVG9WQ3EtUHJIZmNTcDA?oc=5",
           "time": "2026-12-03 16:00",
-          "source": "Yahoo Finance UK",
-          "publisher": "Yahoo Finance UK",
+          "source": "BBC",
+          "publisher": "BBC",
           "channel": "Google News",
           "language": "en",
-          "category": "其他媒体"
+          "category": "美国/国际主流媒体"
         },
         {
           "title": "Tech Industry Urges Move to Post-Quantum Algorithms ‘As Soon as Possible’ - GovCIO Media & Research",
@@ -8688,6 +8725,17 @@
           "category": "其他媒体"
         },
         {
+          "title": "Université de Sherbrooke Researchers Scale Free-Fermion Quantum Surrogates to 100,000 Qubits for Optimization and Machine Learning Benchmarks - Quantum Computing Report",
+          "summary": "Université de Sherbrooke Researchers Scale Free-Fermion Quantum Surrogates to 100,000 Qubits for Optimization and Machine Learning Benchmarks Quantum Computing Report",
+          "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQdXFtR1NXc3l4MXc3OXIxZmthYmhFd2hmT3RpdVhEM2xhZVNRbElDUHBuSGtMWXpxTkhNZ3NDaDRMdlNWY2k5eUhwTEQ5bHhGU0tIQlAwYnRzNHdYYXMtSjNqdGV3YjdsUWJQVjd2SDU1eDRqTFVJcWFDa2hyR0ZBOGE2b3ZPTUJaclFnazAyTjVFV1EyLU5uNEh3YVBVcTBGQmFubnFQWE9zT0JOOEl2MzFlVXhkc0p2dWN3cU5xUDJmUmNwc1N3VXBGTHhWZTdoaXctSVpWR3NBQ2JOMVBSLVJVS3RYUnA3TnlneHJzdmlIRWxGREI4TUNyZWt4Vkc4U0xCOVJOMNIBjAJ",
+          "time": "2026-12-04 16:00",
+          "source": "Quantum Computing Report",
+          "publisher": "Quantum Computing Report",
+          "channel": "Google News",
+          "language": "en",
+          "category": "其他媒体"
+        },
+        {
           "title": "PQC Beats QKD: 3 NIST Standards Ready [2026] - shattered.io",
           "summary": "PQC Beats QKD: 3 NIST Standards Ready [2026] shattered.io",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRDEzd1llbVd2RjdyUFdVMHpENm0xUnZWVGdqVW1tTzJQRklUZTFWSUxxSmprWnptWDh0SEhpYlhxeHB4aHUwb1BfQkhiVDZzV1Y3eXBnNTNYM3BRTkVJb3hoV3lCcU1Ea1pmcGFDVUo5VEJYb0Z0VVZLWTVzSDBRNS1GRzhvODExV1duejUxZXYtdw?oc=5",
@@ -8776,17 +8824,6 @@
           "category": "其他媒体"
         },
         {
-          "title": "China Stocks Plunge on Heavy Volume Friday; Quantum Technology and Huawei Compute Chain Emerge as New Safe Havens for Capital - BigGo Finance",
-          "summary": "China Stocks Plunge on Heavy Volume Friday; Quantum Technology and Huawei Compute Chain Emerge as New Safe Havens for Capital BigGo Finance",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8ydVI4WjFaX1U1SDFrQ2s4c1ZDbjZGdnE0RUNKUGRmeXFmQU9RV1VyeXBkM25wU2d0YzZyT3JvSVlLOGc0NTFrR1ZrSmN5TllZSElnNUdEWmZXdE56cExNbnY2U1d0eGJxX25BSTFoU3VxLUMzZnc?oc=5",
-          "time": "2026-12-06 16:00",
-          "source": "BigGo Finance",
-          "publisher": "BigGo Finance",
-          "channel": "Google News",
-          "language": "en",
-          "category": "其他媒体"
-        },
-        {
           "title": "NIST Evaluates Faster PQC Deprecation Timeline - CASRAI",
           "summary": "NIST Evaluates Faster PQC Deprecation Timeline CASRAI",
           "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNzhOU3N3UExaLUluS2Q0RlFrNnFkMmc5XzFkdmwyRGwtREsyRDJtRGhZdXVKVFVERHFHRW1TMXpJbjRzYjNNamc2Z0x4cmVXQktsMlZ3X2xObmhaT0JRQk50Vm9nU0RsZXQ0SGxSbXJPcExTWXFjMURkMDhfZzczblVMaVVUaElHYnAzc0ZCR1dKUlFxaV9MeHFsQkVodWY5bmVnVg?oc=5",
@@ -8848,17 +8885,6 @@
           "time": "2026-12-07 16:00",
           "source": "Sidley Austin",
           "publisher": "Sidley Austin",
-          "channel": "Google News",
-          "language": "en",
-          "category": "其他媒体"
-        },
-        {
-          "title": "Nine European QKD Developers Issue Joint Statement Urging Hybrid QKD and PQC Deployment for Digital Sovereignty - Quantum Computing Report",
-          "summary": "Nine European QKD Developers Issue Joint Statement Urging Hybrid QKD and PQC Deployment for Digital Sovereignty Quantum Computing Report",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQY3Q0U1RLYnItMktyOXdmSm9FN1AtckxiLTkwbVlJVFhrVExJbXNOejBNWk14MnduVVJMYVhLQ2dFamg4Sl9NRWx0NHdta29UN0MyVGV1OGtnNTVFUWRRQ1Q1RFJiMl82SHhXaFl5aUM5SG5kYlZvNk5BYWV1UVIzc20wcnFxbmNydndSSFVrMzhzMXdQZVBLdHM4bUZIdDRraXE5TGF2NWlkWnhOckRmYl9MUHl1eW5qanh1OVdYeklQVDlxMmFsUUFHc0d2Q2lMTm05QjhTZXVKM2JMZkJiNNIB5gFBVV95cUxPVmZ3SWlJSnVoME04enBIaEZoZ3lFTjFmNThUVk1JbGE",
-          "time": "2026-12-07 16:00",
-          "source": "Quantum Computing Report",
-          "publisher": "Quantum Computing Report",
           "channel": "Google News",
           "language": "en",
           "category": "其他媒体"
@@ -9309,7 +9335,7 @@
           "华立股份"
         ],
         "max_board": 4,
-        "news_count": 9,
+        "news_count": 10,
         "nearby_news": [
           {
             "time": "2026-12-03 13:14",
@@ -9325,18 +9351,18 @@
           },
           {
             "time": "2026-12-03 16:00",
-            "title": "15:01:39【收评：创业板指冲高回落跌0.8% 量子科技、化工板块爆发】 - 财联社",
-            "source": "财联社",
+            "title": "连续2天“20cm”涨停！688030 提示炒作风险：抗量子密码未形成直接收入 - 东方财富",
+            "source": "东方财富",
             "category": "其他媒体"
           },
           {
             "time": "2026-12-03 16:00",
-            "title": "连续2天“20cm”涨停！688030 提示炒作风险：抗量子密码未形成直接收入 - 东方财富",
-            "source": "东方财富",
+            "title": "15:01:39【收评：创业板指冲高回落跌0.8% 量子科技、化工板块爆发】 - 财联社",
+            "source": "财联社",
             "category": "其他媒体"
           }
         ],
-        "reason": "2026-12-04 涨停 10 只（最高 4 板），附近新闻 13 条"
+        "reason": "2026-12-04 涨停 10 只（最高 4 板），附近新闻 14 条"
       },
       "latest_round": {
         "start_date": "2026-11-27",
@@ -9497,12 +9523,13 @@
         "The Cool Down",
         "The Korea Herald",
         "东方财富",
-        "新浪财经",
+        "华尔街见闻",
         "环球市场播报"
       ],
       "channels": [
         "Google News",
         "东方财富7×24",
+        "华尔街见闻",
         "新浪财经"
       ],
       "first_mention": "2026-11-25",
@@ -9849,12 +9876,12 @@
           "category": "中国政府政策"
         },
         {
-          "title": "能造机器人关节，还能造飞机起落架，上海这种大机器厉害了 - 上观",
-          "summary": "能造机器人关节，还能造飞机起落架，上海这种大机器厉害了 上观",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oMllzREFvTHNxODNNaUFqaXpaRENrd1BNQTJrd2RJcG9uaWM0X0w3Z2tTYXdFYW9vVUJaUjVVRWFBYi0zMHVXY2xJVGd0QXZBSlBMeVZtb2pKdw?oc=5",
-          "time": "2026-12-27 07:01",
-          "source": "上观",
-          "publisher": "上观",
+          "title": "能造机器人关节，还能造飞机起落架，上海这种大机器厉害了 - 东方财富",
+          "summary": "能造机器人关节，还能造飞机起落架，上海这种大机器厉害了 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE53d0Z2a21DQ0xGWVZhdHZkbERHX3cxUkp3WXFfemcydWwxRi1oYmhYUkJ3SW4zZHdUQV9qS2lsM1hlUnp3V2FRM3JJdTVEY3JHVHVvUEs4V3JEVVNrM1YxN3VoWQ?oc=5",
+          "time": "2026-12-27 07:19",
+          "source": "东方财富",
+          "publisher": "东方财富",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -10619,6 +10646,17 @@
           "category": "美国/国际主流媒体"
         },
         {
+          "title": "地平线机器人：与比亚迪订立战略合作框架协议",
+          "summary": "地平线机器人在港交所公告，于2026年12月25日，本公司与比亚迪股份有限公司订立战略合作框架协议，据此，本公司与比亚迪拟在汽车智能化技术与产品领域既有合作基础上，升级成为全方位战略合作关系，覆盖先进技术研发、新兴领域探索、供应链安全与合规、 全球供应链协同及共建品牌影响力等方面。本公司及比亚迪同意进一步深化智能驾驶、智能座舱及前沿车规级半导体技术领域的合作，同意将各自的优势拓展至具身智能等新兴领域。本公司及比亚迪遵循市场化原则，探索建",
+          "url": "https://wallstreetcn.com/livenews/3221323",
+          "time": "2026-12-27 18:28",
+          "source": "华尔街见闻",
+          "publisher": "华尔街见闻",
+          "channel": "华尔街见闻",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
           "title": "Company video shows humanoid robots assembling other humanoids on a pilot production line - The Cool Down",
           "summary": "Company video shows humanoid robots assembling other humanoids on a pilot production line The Cool Down",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcDV6U3VjaXBQUk9ETC1QSnBBaEtDcmZFT1MtNnB5RUt4N3RIdm9pTkc0VG1LOWVVY2gySUVWRDFzc3dwek95S3Bjc1VFZmItS3VHanlDelVKV3owcGRQSzZCd1ZIOGotVHM0M1dfQUV5dHo4U0RabG5ZUkR5bTVxMHctUjF6UUlZZ3A2Wi1jSXJUQQ?oc=5",
@@ -10692,17 +10730,6 @@
           "source": "东方财富",
           "publisher": "东方财富",
           "channel": "东方财富7×24",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "12月25日沪深两市涨停分析：广东鸿图4连板 - 新浪财经",
-          "summary": "12月25日沪深两市涨停分析：广东鸿图4连板 新浪财经",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQT0R2R0wzM3puN1NvLTU5a09Cb2RCa3NZbmROX0FwUm9XMnViV3d0Mk5uTmw4WFRoVWVqVkxzTm1zRHdrTVdmVFFjdTNtUmpLSjNhNm5NdnJsU0VDQTJNLUIzZnFUNEVGeG1vLU1uaUZPTXIySHg4aUFzM2laLUJ3bHV3YmhCRm8?oc=5",
-          "time": "2026-12-26 18:41",
-          "source": "新浪财经",
-          "publisher": "新浪财经",
-          "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
         }
@@ -10990,39 +11017,6 @@
           "category": "其他媒体"
         },
         {
-          "title": "固态电池独角兽，完成20亿元Pre-IPO轮融资 - 大河财立方",
-          "summary": "固态电池独角兽，完成20亿元Pre-IPO轮融资 大河财立方",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5LeVhyYTBhNHBwVmU1djQ5OGRWa0xzb29wTGpQWUNBaUJDZk03QU1Vb3pOOHZLN0N0WVY1a250Mi1qZG1XVE9PYmt0UnRrQQ?oc=5",
-          "time": "2026-12-27 13:27",
-          "source": "大河财立方",
-          "publisher": "大河财立方",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "动力电池市场结构分化 锂电排产景气边际走弱 - 搜狐网",
-          "summary": "动力电池市场结构分化 锂电排产景气边际走弱 搜狐网",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTVlPX3BJcVg3NlgtNXVrbEtQd21Za2xYTXZUU2NGVkRDX09QUGd0MDN0em1QMFJOamszRktjZUlZRHdTcEV6aXpka2NtY2pvU2RfdzFZTEJJY3Q5Y0FrMV90eS1XdGRlYTMtUjNCcU0tdU53bWdqb1I3cGtEX251ZHVZMU5HSXd6U242Mw?oc=5",
-          "time": "2026-12-27 13:34",
-          "source": "搜狐网",
-          "publisher": "搜狐网",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "蔚来ES6租电池方案多少钱？BaaS落地23万起，三年总账多花1.6万+FAQ - 新浪网",
-          "summary": "蔚来ES6租电池方案多少钱？BaaS落地23万起，三年总账多花1.6万+FAQ 新浪网",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE01QW5wdWMzc0pRelhkVXdIX1lQN2lrNUJmb0duR2JlcXNrNnYtdDNFb1FQem9DWVBqYjgwaHRIY2ZTcG9wR1NjaHRoZ1NJbUdOa2MyLUtHOTBPX3lPem9HdHl3azFzVEpTMGE3SlV0MU9ndEwy?oc=5",
-          "time": "2026-12-27 14:06",
-          "source": "新浪网",
-          "publisher": "新浪网",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
           "title": "卫蓝新能源Pre-IPO募资20亿，固态电池量产提速 - 汽车之家",
           "summary": "卫蓝新能源Pre-IPO募资20亿，固态电池量产提速 汽车之家",
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uV2ZyZ0M2dXpzV2REN3RwNzRmOXBWMDRHRzNRVXp4REJvVDlpeTNObkFEdjhjc1RjOVNucmc4NXdMN3BuWEo2VE10Q3J0ckhEeXJNUjk2ZEZUWjQ?oc=5",
@@ -11067,6 +11061,17 @@
           "category": "其他媒体"
         },
         {
+          "title": "丰田固态电池进入产线阶段，2027年首次装车 - 新浪网",
+          "summary": "丰田固态电池进入产线阶段，2027年首次装车 新浪网",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE03WU56NzZYMW1YRmR1OVJHOFM2QlRFT3lLM2l3ajM5Y014RUJGZDNNaG1iaHlWVU5aNkNLemZfZTc0T2IxTzZtaU53MjlaZWZzNUZWSzhjYzU5YldyZEExNG1yQUFCYUc0SU00SVV5bWZvcGs?oc=5",
+          "time": "2026-12-27 16:21",
+          "source": "新浪网",
+          "publisher": "新浪网",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
           "title": "极狐贝塔S3电池买断还是租电？电池配置与落地价差多少+FAQ - 新浪网",
           "summary": "极狐贝塔S3电池买断还是租电？电池配置与落地价差多少+FAQ 新浪网",
           "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBUWIzTElXVU81MGdJSEtuTEo2OE94dzVoM3FGQTRLeFppbTBjYklSNkVMS1lyUWd0bmpaUlhrMnY0Mk0tNEpnYi0tdk5pd3gxOURkYVJVWVUzVThfSXBv?oc=5",
@@ -11095,6 +11100,28 @@
           "time": "2026-12-27 17:20",
           "source": "汽车之家",
           "publisher": "汽车之家",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "500km续航有望突破1000km，广汽全固态电池2026年装车还有变数？ - 汽车之家",
+          "summary": "500km续航有望突破1000km，广汽全固态电池2026年装车还有变数？ 汽车之家",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBDZGlFZ0ZwelU2NTZFMzdKeHoybFpRaVhjbzljSEZUQVY0U0ZKbElwcWdSWEt2bHYxX0ZqWTRKa2Q0ZkxWeUZXYjlZNk5wejN6MVBGSWthUGEzZw?oc=5",
+          "time": "2026-12-27 18:21",
+          "source": "汽车之家",
+          "publisher": "汽车之家",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "新能源汽车能开多久 电池车身底盘电驱系统耐久至关重要 - 新浪网",
+          "summary": "新能源汽车能开多久 电池车身底盘电驱系统耐久至关重要 新浪网",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9SMjhLczNma0VlVUtGTldQRzBIU0dtQTJRTVViMVllb0xqY0NaYktHc2stOF9QWWQ4dnNxMERjcEN3MFg5aVdpdjAyYkk2dGM3eHNwMFdEMHVUekp5YzNWbDNSeFpka1NnaWhqY2RrOEctQQ?oc=5",
+          "time": "2026-12-27 18:21",
+          "source": "新浪网",
+          "publisher": "新浪网",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -11571,9 +11598,9 @@
         "21世纪经济报道",
         "www.9fzt.com",
         "东方财富",
+        "凤凰网财经",
         "大河财立方",
         "新浪新闻_手机新浪网",
-        "证券日报",
         "财联社"
       ],
       "channels": [
@@ -11593,23 +11620,23 @@
           "category": "其他媒体"
         },
         {
+          "title": "天融信12月25日龙虎榜数据 - 东方财富",
+          "summary": "天融信12月25日龙虎榜数据 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB4bkl4aGFmZEpRZFZUUmxMc3lSRUFvRDdYQWoxS1Nkd3hyelVfRXkwek8wTXU1Tmg2ajZGSkxVLXhxYnFKMmFZb3FpQ21xVktZdmhFNFFWd0xhdVVoX0xIZw?oc=5",
+          "time": "2026-12-26 19:38",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
           "title": "【焦点复盘】科创50涨超1%终结日线五连阴，两市成交创1年半地量，网络安全概念卷土重来 - 财联社",
           "summary": "【焦点复盘】科创50涨超1%终结日线五连阴，两市成交创1年半地量，网络安全概念卷土重来 财联社",
           "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE05YndISnkyTEdCSVA0VllpLUxXNWI1X0Q0QmpfUmFTcXJ6WmtOak8wbWJUTjZWWHI5LTNxd016SkQ0cFJJcFVwNQ?oc=5",
           "time": "2026-12-26 00:53",
           "source": "财联社",
           "publisher": "财联社",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "天融信12月25日龙虎榜数据 - 东方财富",
-          "summary": "天融信12月25日龙虎榜数据 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB4bkl4aGFmZEpRZFZUUmxMc3lSRUFvRDdYQWoxS1Nkd3hyelVfRXkwek8wTXU1Tmg2ajZGSkxVLXhxYnFKMmFZb3FpQ21xVktZdmhFNFFWd0xhdVVoX0xIZw?oc=5",
-          "time": "2026-12-25 20:33",
-          "source": "东方财富",
-          "publisher": "东方财富",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -11637,12 +11664,12 @@
           "category": "其他媒体"
         },
         {
-          "title": "稀土指数上涨4.65% 两只宽基ETF成交放量超10倍 - 证券日报",
-          "summary": "稀土指数上涨4.65% 两只宽基ETF成交放量超10倍 证券日报",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1HaE1tQ01LS1g1SWNBU1RYSFhFZkFjQU56eF9mREZiang4WE1YaDRtclNVWFlZRVEzM3JVN2lWYmZUdjEtR2V2SzlzZnVja3d6NWtFcDdjZkU1QzQwUmJuR0lWZ0lISmJJaU5NNVVIcw?oc=5",
-          "time": "2026-12-25 18:28",
-          "source": "证券日报",
-          "publisher": "证券日报",
+          "title": "揭秘涨停 | 6股封单资金超1亿元 - 凤凰网财经",
+          "summary": "揭秘涨停 | 6股封单资金超1亿元 凤凰网财经",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ET05xY2E4amVENVJVZkk1UUhFeDlpeVF0SVZlTmUtS041ejJtY0NsUlJHNlRHYXdGRzg2RzRXUXFMV01WcmlLNDB4eGR4aklB?oc=5",
+          "time": "2026-12-25 18:51",
+          "source": "凤凰网财经",
+          "publisher": "凤凰网财经",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -11671,6 +11698,7 @@
         "东方财富",
         "凤凰网财经",
         "同花顺新闻",
+        "新浪网",
         "新浪财经",
         "证券之星"
       ],
@@ -11687,6 +11715,17 @@
           "source": "同花顺新闻",
           "publisher": "同花顺",
           "channel": "同花顺公开新闻",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "A股一周牛股出炉：最牛股大涨近50%，恒宝股份斩获5天4板 - 新浪网",
+          "summary": "A股一周牛股出炉：最牛股大涨近50%，恒宝股份斩获5天4板 新浪网",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWWJWX1FXRFlzdlRTQjdOelhrZjVWaGhKcnQxbTFOVmRmbk0xQkpIZmxDOG8zOHJHVEFqOVNhWHhxR3MteDlvTHR5WDR0OFVCbXhxZlF1eXFoUmpHZzlFdDZsZGVMdC0yOTIyOFBmeHJwbmZzZjhSMHRzMFpaTFJMOElnVQ?oc=5",
+          "time": "2026-12-26 23:59",
+          "source": "新浪网",
+          "publisher": "新浪网",
+          "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
         },
@@ -11717,17 +11756,6 @@
           "summary": "12月25日涨停复盘：29只股涨停 广东鸿图4连板 东方财富",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE00ZzBjNncyVXVnUHNrVm1LMkdvZDNhN2xtWmMtbG5ad1ZIWVFmamp2OTFCMVdYTTNLbVZ0YURXWG5OU2ZCQ3NzTW5rQ2ZaWFpEbWNFbS1tVUdnYi1HMmNOR1E5dWdtUQ?oc=5",
           "time": "2026-12-25 23:13",
-          "source": "东方财富",
-          "publisher": "东方财富",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "揭秘涨停 | 6股封单资金超1亿元 - 东方财富",
-          "summary": "揭秘涨停 | 6股封单资金超1亿元 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9lQzdUOTJZSUtmTVBWSm9oakEzRUFtOUJod3ZKQ1VMNzA0bDRKRmhkaDhiV01fQ19YR3V4R1VVcDczS3dob0ZKWnVKSnVobEhEMEk1RWc5SGNRd09kX3VSX1d1Y3Q2cFVhUkJhNHdiRGRNZw?oc=5",
-          "time": "2026-12-25 18:53",
           "source": "东方财富",
           "publisher": "东方财富",
           "channel": "Google News",
@@ -11807,10 +11835,10 @@
           "category": "其他媒体"
         },
         {
-          "title": "午间涨跌停股分析：26只涨停股、37只跌停股，稀土永磁概念走强，盛和资源、华宏科技等涨停 - 东方财富",
-          "summary": "午间涨跌停股分析：26只涨停股、37只跌停股，稀土永磁概念走强，盛和资源、华宏科技等涨停 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAwNGFUY3B5UmZtbGZteEl3VkxuUXo0cDVsbHE0UVBQOVBLTFliOE5UU1A3dlhRUi1wMl9pTDhDUU5Gc3JQcWIwTXBMb0tBelB2VThCX2otcUx0TS1PczN2OA?oc=5",
-          "time": "2026-12-26 03:32",
+          "title": "002104，5天4板！网友：“难道你才是跨年龙？” - 东方财富",
+          "summary": "002104，5天4板！网友：“难道你才是跨年龙？” 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9GajZxdXhKMkZDMTBXM3NaQm8ycGoyejJNd29mNGVYbk8xM3FudXZpczhKQ2hpOXh0SE1CckdVMDJ2eE15dkhEbGN4T3c2d0huWnM0YXpzbHMwUDVQa3BuNUdhRVI4QQ?oc=5",
+          "time": "2026-12-26 02:41",
           "source": "东方财富",
           "publisher": "东方财富",
           "channel": "Google News",
@@ -11818,12 +11846,12 @@
           "category": "其他媒体"
         },
         {
-          "title": "002104，5天4板！网友：“难道你才是跨年龙？” - 东方财富",
-          "summary": "002104，5天4板！网友：“难道你才是跨年龙？” 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9GajZxdXhKMkZDMTBXM3NaQm8ycGoyejJNd29mNGVYbk8xM3FudXZpczhKQ2hpOXh0SE1CckdVMDJ2eE15dkhEbGN4T3c2d0huWnM0YXpzbHMwUDVQa3BuNUdhRVI4QQ?oc=5",
-          "time": "2026-12-26 02:41",
-          "source": "东方财富",
-          "publisher": "东方财富",
+          "title": "【焦点复盘】科创50涨超1%终结日线五连阴，两市成交创1年半地量，网络安全概念卷土重来 - 财联社",
+          "summary": "【焦点复盘】科创50涨超1%终结日线五连阴，两市成交创1年半地量，网络安全概念卷土重来 财联社",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE05YndISnkyTEdCSVA0VllpLUxXNWI1X0Q0QmpfUmFTcXJ6WmtOak8wbWJUTjZWWHI5LTNxd016SkQ0cFJJcFVwNQ?oc=5",
+          "time": "2026-12-26 00:53",
+          "source": "财联社",
+          "publisher": "财联社",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -11850,6 +11878,7 @@
       "sources": [
         "东方财富",
         "大河财立方",
+        "证券之星",
         "证券时报",
         "财联社"
       ],
@@ -11891,12 +11920,12 @@
           "category": "其他媒体"
         },
         {
-          "title": "爱丽家居龙虎榜数据（12月25日） - 东方财富",
-          "summary": "爱丽家居龙虎榜数据（12月25日） 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBiYzdoYVQwazlXY09oVnhPelEzR2k3NnN2RzJaMV9VMnFYRTFnWnp3Smo0TUdLNmxaVEdwbEFSdW4xbEpVRl9WdFA5QmhUMkxsQmk0VzZvcEdhNWV5UzBFX3lTZHRfQQ?oc=5",
-          "time": "2026-12-25 23:24",
-          "source": "东方财富",
-          "publisher": "东方财富",
+          "title": "爱丽家居龙虎榜数据（12月25日） - 证券之星",
+          "summary": "爱丽家居龙虎榜数据（12月25日） 证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAwTnBNNklvMmIwNGVCM1NoS3VUSExKN3kxbzhheFhUZDZnalFzUXBSZkRvWDg3YzM4N2FCaXBnY1Q2Mm80aEc0YVNad0RHVW85QUFRRUlKa2haeERLejh6SA?oc=5",
+          "time": "2026-12-25 23:13",
+          "source": "证券之星",
+          "publisher": "证券之星",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -11976,6 +12005,16 @@
     }
   ],
   "global_headlines": [
+    {
+      "title": "乌克兰首都基辅传出爆炸声",
+      "summary": "当地时间12月27日，乌克兰首都基辅市传出爆炸声。此前，基辅拉响了防空警报。(央视新闻)",
+      "url": "https://news.10jqka.com.cn/20261227/c683307228.shtml",
+      "time": "2026-12-27 18:28",
+      "source": "同花顺新闻",
+      "publisher": "同花顺",
+      "channel": "同花顺公开新闻",
+      "language": "zh-CN"
+    },
     {
       "title": "黎巴嫩总统斥以色列升级危险局势",
       "summary": "总台记者当地时间12月27日获悉，黎巴嫩总统奥恩强调，以色列26日晚对黎巴嫩贝鲁特以南多哈·霍斯居民区的袭击以及今天对贝卡谷地的袭击，代表着危险局势升级，以色列公然侵犯了黎巴嫩的自治权和领土完整，并进一步违反了相关的国际协议和承诺。据黎巴嫩方面消息，以色列战机27日对黎巴嫩东部山区发动了一系列空袭。当天稍早时，以色列国防军阿拉伯语发言人通过社交媒体账号发表声明，向黎巴嫩东部的纳比希特村发布撤离警告，称以军将对当地黎真主党军事基础设施发动",
@@ -12061,16 +12100,6 @@
       "summary": "ST合力泰公告，2026年12月25日公司股票收盘价格为0.91元/股，自2026年12月25日起首次低于人民币1元，公司股票存在可能因股价低于面值被终止上市的风险。根据相关规定，在深圳证券交易所仅发行A股股票的上市公司，通过交易系统连续二十个交易日的股票收盘价均低于1元，深圳证券交易所终止其股票上市交易。本公告为公司可能触发面值退市的第一次终止上市风险提示公告。公司控股股东福建省电子信息集团计划自2026年7月3日起6个月内增持公司股",
       "url": "https://news.10jqka.com.cn/20261227/c683306939.shtml",
       "time": "2026-12-27 17:23",
-      "source": "同花顺新闻",
-      "publisher": "同花顺",
-      "channel": "同花顺公开新闻",
-      "language": "zh-CN"
-    },
-    {
-      "title": "美诺华：全资子公司马昔腾坦片获药品注册证书",
-      "summary": "美诺华公告，全资子公司宁波美诺华天康药业有限公司近日收到国家药监局核准签发的马昔腾坦片《药品注册证书》，药品批准文号为国药准字H20266983，有效期至2031年12月21日。该药品用于治疗肺动脉高压，2025年7月28日首次提交国产药品注册申请并获受理，截至公告日已投入研发费用665.29万元（未经审计）。2025年马昔腾坦片全球销售额为20.43亿美元，其中中国销售额为2331.4万美元。",
-      "url": "https://news.10jqka.com.cn/20261227/c683306938.shtml",
-      "time": "2026-12-27 17:22",
       "source": "同花顺新闻",
       "publisher": "同花顺",
       "channel": "同花顺公开新闻",
