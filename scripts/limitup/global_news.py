@@ -971,6 +971,53 @@ def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_da
     }
 
 
+def compute_latest_round(activity: dict[str, Any] | None, timeline: list[dict[str, Any]] | None, trade_date: str, gap_days: int = 7) -> dict[str, Any]:
+    """只保留最近一轮发酵：以最新活跃/新闻日期为终点，向前合并间隔不超过 gap_days 天的日期。"""
+    month_hits = (activity or {}).get("month_hits") or []
+    dates = set()
+    for h in month_hits:
+        d = str(h.get("date") or "")[:10]
+        if d:
+            dates.add(d)
+    for it in timeline or []:
+        d = str(it.get("time") or "")[:10]
+        if d:
+            dates.add(d)
+    if not dates:
+        return {"start_date": None, "end_date": None, "gap_days": gap_days}
+    ordered = sorted(dates)
+    # 找到不晚于 trade_date 的最后一个日期作为最近一轮终点（新闻可包含 trade_date 之后至采集日）
+    end_idx = len(ordered) - 1
+    end_date = ordered[end_idx]
+    start_idx = end_idx
+    while start_idx > 0:
+        cur = datetime.strptime(ordered[start_idx], "%Y-%m-%d").date()
+        prev = datetime.strptime(ordered[start_idx - 1], "%Y-%m-%d").date()
+        if (cur - prev).days > gap_days:
+            break
+        start_idx -= 1
+    start_date = ordered[start_idx]
+    try:
+        td = datetime.strptime(trade_date, "%Y-%m-%d").date()
+        if datetime.strptime(start_date, "%Y-%m-%d").date() > td:
+            start_date = trade_date
+    except ValueError:
+        pass
+    round_hits = [h for h in month_hits if str(h.get("date") or "")[:10] >= start_date]
+    round_timeline = [it for it in (timeline or []) if str(it.get("time") or "")[:10] >= start_date]
+    return {
+        "start_date": start_date,
+        "end_date": end_date,
+        "gap_days": gap_days,
+        "active_dates": sorted({str(h.get("date") or "")[:10] for h in round_hits if h.get("date")}),
+        "limitup_days": len(round_hits),
+        "total_limitup": sum(int(h.get("count") or 0) for h in round_hits),
+        "news_count": len(round_timeline),
+        "round_hits": round_hits,
+        "round_timeline": round_timeline,
+    }
+
+
 def compute_strongest_point(month_hits: list[dict[str, Any]], timeline: list[dict[str, Any]]) -> dict[str, Any] | None:
     """从近一个月历史涨停活跃与新闻时间线中找出最强发酵点（涨停家数最多，其次新闻条数）。"""
     news_by_date: dict[str, list[dict[str, Any]]] = {}
@@ -1032,6 +1079,7 @@ def theme_timeline_summary(global_news: dict[str, Any] | None, max_events: int =
                 ],
                 "limitup_activity": {k: v for k, v in (t.get("limitup_activity") or {}).items() if k != "recent"},
                 "strongest_point": t.get("strongest_point"),
+                "latest_round": t.get("latest_round"),
                 "fermentation_active": t.get("fermentation_active"),
                 "activity_level": t.get("activity_level"),
             }
@@ -1187,12 +1235,12 @@ def collect_global_news(
             for it in timeline:
                 it.setdefault("category", classify_item(it))
         activity = limitup_activity(kw, limitup_full_history, trade_date, group=group)
-        first_mention = None
-        all_dates = [str(i.get("time") or "")[:10] for i in timeline if i.get("time")]
-        activity_dates = [h["date"] for h in (activity.get("month_hits") or [])]
-        candidates_dates = [d for d in all_dates + activity_dates if d]
-        if candidates_dates:
-            first_mention = min(candidates_dates)
+        latest_round = compute_latest_round(activity, timeline, trade_date)
+        round_start = latest_round.get("start_date")
+        if round_start:
+            timeline = [it for it in timeline if str(it.get("time") or "")[:10] >= round_start]
+            activity["month_hits"] = [h for h in (activity.get("month_hits") or []) if str(h.get("date") or "")[:10] >= round_start]
+        first_mention = round_start or None
         strongest_point = compute_strongest_point(activity.get("month_hits") or [], timeline)
         month_days = int(activity.get("active_days_month") or 0)
         fermentation_active = month_days >= 2 or len(timeline) >= 3
@@ -1210,6 +1258,7 @@ def collect_global_news(
                 "timeline": timeline,
                 "limitup_activity": activity,
                 "strongest_point": strongest_point,
+                "latest_round": {k: v for k, v in latest_round.items() if k not in ("round_hits", "round_timeline")},
                 "fermentation_active": fermentation_active,
                 "activity_level": activity_level,
                 "items": deduped,

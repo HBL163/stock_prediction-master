@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 13
+PROMPT_VERSION = 14
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -661,7 +661,9 @@ def build_messages(
         "② industry_chain：列出【上游、中游、下游】3 个环节，每环节 {segment, description, catalyst_dates: 该环节对应的关键催化日期/事件（引用 news_chain）, stocks: [{code,name,role}]}，"
         "让产业链也沿着发酵时间链路展示：每个环节标注它在时间轴的哪些日期被催化、对应哪些最强相关标的；"
         "stocks 只能使用输入中出现的涨停股、related_stocks、top_gainers 或 watchlist_candidates 里的代码/名称，不得虚构代码；若近期无明显发酵（activity_level=近期无明显发酵）则 news_chain 写空数组、industry_chain 仍按可获得数据整理并注明待核实。"
-        "3.5 每个题材必须梳理「最近一个月（约30天）的新闻发酵过程」：theme_timelines.timeline 已给出近30天新闻时间线，limitup_activity.month_hits/active_days_month 给出近30天历史涨停活跃日期。"
+        "3.5 每个题材**只需梳理最近一轮发酵**（theme_timelines.timeline 与 limitup_activity.month_hits 已按最近一轮过滤，latest_round.start_date/end_date 为这一轮的起止日期，最多允许间隔7天的断点合并）："
+        "fermentation_start、news_chain、fermentation_stages、strongest_fermentation_point 都必须落在这一轮内，不要混入更早的旧轮次；"
+        "theme_timelines.latest_round 给出这一轮的起止、活跃日期与涨停数。"
         "fermentation_start 必须写近一个月发酵起点（使用 timeline 最早日期或 limitup_activity.month_first_date，并注明触发事件；若有更早历史可补充“历史更早 X 已出现”，其中 X 只能用 limitup_activity.first_date），禁止编造日期；"
         "fermentation_stages 必须按时间顺序写出近一个月 2-4 个发酵阶段，每阶段 {stage: 阶段名（如 萌芽/首次发酵/政策加码/扩散/高潮/分歧）、period: 起止日期（落在近30天内）、event: 该阶段核心新闻/政策/事件（引用 timeline）、market_reaction: 该阶段市场与涨停反应（引用 month_hits 的日期/涨停数/代表股）}；"
         "注意同一产业链/同义关键词（如抗量子密码/后量子密码/量子安全/量子科技，网络安全/AI安全/数据安全）需合并分析（theme_timelines.limitup_activity.group 已给出同组关键词与合并后的近月活跃日期）。"
