@@ -167,8 +167,10 @@ function renderAI(){
         const cats=(x.catalysts||[]).map(c=>'<li>'+safe(c)+'</li>').join('');
         const rel=(x.related_stocks||[]).map(rs=>'<div class="rel-row"><b>'+safe(rs.name)+'</b> <span class="muted">'+safe(rs.code||'')+' · '+safe(rs.role||'')+'</span> · 当日 <b>'+pct(rs.today_change)+'</b> · 5日累计 <b>'+pct(rs.five_day_total_pct)+'</b><div class="muted">'+safe(rs.five_day_analysis||'')+'</div></div>').join('');
         return '<div class="ai-card"><h4>'+safe(x.theme||'题材')+'</h4>'+(stocks?'<div class="tag-row">'+stocks+'</div>':'')+
-          (x.strongest_catalyst?'<div class="catalyst-box"><b>最强相关催化：</b>'+safe(x.strongest_catalyst)+'</div>':'')+
+          (x.core_catalyst?'<div class="catalyst-box" style="border-left-color:var(--violet)"><b>★核心催化（近一月）：</b>'+safe(x.core_catalyst)+'</div>':'')+
+          (x.strongest_catalyst?'<div class="catalyst-box"><b>最近2天最强催化：</b>'+safe(x.strongest_catalyst)+'</div>':'')+
           (cats?'<div class="ai-sub">催化新闻（最近2天）</div><ul>'+cats+'</ul>':'')+
+          (x.us_market_linkage?'<div class="ai-sub">美股/海外市场联动</div><p>'+safe(x.us_market_linkage)+'</p>':'')+
           (x.fermentation_start?'<div class="ai-sub">近一个月发酵起始</div><p>'+safe(x.fermentation_start)+'</p>':'')+
           (x.strongest_fermentation_point?'<div class="peak-box">'+safe(x.strongest_fermentation_point)+'</div>':'')+
           ((x.fermentation_stages||[]).length?'<div class="ai-sub">近一个月新闻发酵阶段</div><div>'+(x.fermentation_stages||[]).map((st,i)=>'<div class="'+(st.is_peak?'peak-stage':'rel-row')+'"><b>'+(i+1)+'. '+safe(st.stage||'阶段')+'</b> <span class="muted">'+safe(st.period||'')+'</span><div>事件：'+safe(st.event||'—')+'</div><div class="muted">市场反应：'+safe(st.market_reaction||'—')+'</div></div>').join('')+'</div>':'')+

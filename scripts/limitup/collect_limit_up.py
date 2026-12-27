@@ -321,7 +321,7 @@ def main() -> None:
             flatten_news_for_prompt(global_news_report, max_items=12),
             verification=verification_summary(global_news_report),
             macro_headlines=flatten_macro_for_prompt(global_news_report, per_category=2),
-            theme_timelines=theme_timeline_summary(global_news_report, max_events=12),
+            theme_timelines=theme_timeline_summary(global_news_report, max_events=18),
         )
         if ai_result.get("analysis"):
             sft_response = json.dumps(ai_result["analysis"], ensure_ascii=False)
