@@ -1,31 +1,31 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T17:44:21+08:00",
+    "generated_at": "2026-12-27T17:51:49+08:00",
     "prompt_version": 2,
-    "cache_key": "45d76242f7a7bbcd77d5e446a32cc5a5862d8326",
-    "item_count": 15,
+    "cache_key": "9e0ae7ec954164bbf25b9858f1b683fc1d113384",
+    "item_count": 16,
     "status": "ok",
     "error": null,
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。",
     "reused_existing": true
   },
-  "overall_summary": "近24小时国内政策面，财政部提出深化财税体制改革、研究完善新产业新业态税收政策，商务部宣布对美两起贸易壁垒调查如期完成并将适时公布结论，中美经贸摩擦延续但留有谈判空间。美国方面，特朗普同意签署严打AI芯片走私至中国的法案，对华AI技术封锁升级；华尔街价值股跑赢成长股幅度创数十年之最，AI行情出现松动；美国企业涨价习惯令通胀黏性上升，美联储政策两难。国际方面，中美贸易集团化重塑全球粮食市场，英国节礼日零售客流同比下滑11%。对A股而言，芯片自主可控、国产算力、半导体设备等主线受外部封锁催化，财税政策利好新产业新业态，航运与出口链受关税暂停阶段性缓和支撑。",
-  "china_summary": "财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策，指向对创新产业的税收支持。商务部就对美两起贸易壁垒调查答记者问，称两案已如期完成并依法得出最终结论，将适时公布，涉及美对华301调查的对等反制。近24小时无新增央行、证监会、发改委、工信部及经济数据要闻。",
-  "us_summary": "特朗普同意签署严格法案打击AI芯片走私至中国，对华AI技术封锁进一步升级，媒体称此举重创中国AI推进。华尔街价值股跑赢成长股幅度创数十年最大，AI行情出现回撤。美国企业涨价习惯可能固化3%通胀，令美联储陷入两难。民主党将在一周后正式夺回参众两院，白宫与民主党将在新一届国会就AI政策交锋。中美贸易集团化正重塑全球粮食市场。",
+  "overall_summary": "近24小时国内政策端，财政部提出深化财税体制改革并研究完善新产业、新业态税收政策，商务部宣布对美两起贸易壁垒调查如期完成并将适时公布结论，释放制度型开放与产业政策优化信号。美国方面，特朗普同意签署严格法案打击对华AI芯片走私，白宫与民主党将在新一届国会就AI政策交锋，华尔街价值股跑赢成长股幅度创数十年最大，AI行情有所降温；美国企业涨价习惯或使通胀黏性在3%附近，令美联储面临两难。国际方面，全球食品供应链出现“巴尔干化”担忧，英国节礼日零售客流同比下降11%。整体看，A股主线或围绕自主可控（半导体设备、算力）、新产业税收政策受益方向及内需消费展开，贸易摩擦相关板块波动加大。",
+  "china_summary": "财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策，指向对科技与新兴产业的制度性支持。商务部就对美两起贸易壁垒调查答记者问，称调查已如期完成并依法得出最终结论，将适时公布，显示中美经贸摩擦应对进入结果披露阶段。近24小时无新增央行、证监会、发改委、工信部及经济数据要闻。",
+  "us_summary": "特朗普同意签署严格法案打击对华AI芯片走私，白宫与民主党将在第120届国会就AI政策交锋；华尔街价值股跑赢成长股幅度创数十年最大，AI行情降温。美国企业涨价习惯或使通胀黏性维持在3%附近，令美联储政策陷入两难；关税风险上升背景下，低加拿大敞口的美汽车零部件股受关注。国际方面，全球食品供应链“巴尔干化”引发担忧，英国节礼日零售客流同比下降11%。",
   "key_news": [
     {
       "id": 0,
       "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
-      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，释放对创新产业税收支持的信号。",
+      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，指向对科技创新和新兴产业的制度性支持。",
       "beneficiary_sectors": [
+        "财税数字化",
         "新质生产力",
-        "人工智能",
         "半导体",
-        "专精特新"
+        "人工智能"
       ],
-      "impact": "财税政策向新产业倾斜，利好科技成长与专精特新题材。",
+      "impact": "强化新产业政策预期，利好科技成长与财税信息化题材。",
       "time": "2026-12-27 00:29",
       "source": "财联社",
       "dept": "国务院/政治局",
@@ -33,15 +33,15 @@
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
     },
     {
-      "id": 5,
+      "id": 4,
       "title": "商务部：对美两起贸易壁垒调查已如期完成",
-      "summary": "商务部新闻发言人就对美两起贸易壁垒调查答记者问，称针对美对华两起301调查于今年3月27日对等发起调查，9月27日延期3个月至12月27日，目前两案已如期完成并依法得出最终调查结论，将适时公布。",
+      "summary": "商务部新闻发言人就对美两起贸易壁垒调查答记者问，称针对美对华两起301调查，商务部于今年3月27日对等发起调查，9月27日延期3个月至12月27日，目前两案调查已如期完成并依法得出最终结论，将适时公布。",
       "beneficiary_sectors": [
         "稀土永磁",
         "农业",
-        "国产替代"
+        "自主可控"
       ],
-      "impact": "对美反制调查落地，稀土、农业等反制题材或有情绪催化。",
+      "impact": "贸易反制预期升温，关注稀土、农业等反制题材。",
       "time": "2026-12-27 17:03",
       "source": "同花顺新闻",
       "dept": "",
@@ -49,16 +49,15 @@
       "url": "https://news.10jqka.com.cn/20261227/c683306865.shtml"
     },
     {
-      "id": 6,
+      "id": 5,
       "title": "Trump agrees to sign strict bill against AI chip smuggling to China despite Beijing’s threats - UkrMedia News",
-      "summary": "特朗普同意签署严格法案，打击AI芯片走私至中国，尽管北京方面发出威胁。该法案强化对华先进芯片出口管控。",
+      "summary": "特朗普同意签署严格法案，打击向中国走私AI芯片的行为，尽管北京方面发出威胁。",
       "beneficiary_sectors": [
         "半导体设备",
         "国产算力",
-        "芯片设计",
         "信创"
       ],
-      "impact": "外部封锁升级，催化芯片自主可控与国产算力主线。",
+      "impact": "芯片管制加码，强化国产替代与自主可控主线。",
       "time": "2026-12-27 16:54",
       "source": "UkrMedia News",
       "dept": "美国科技",
@@ -66,15 +65,14 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNemVnQkRaS1pXUFZJSDF6ZVM0V2NpLTU1WjQxMGZXU0syMjEtUm5Dd2JHa2k3N0YzWHNpVFUtZU9uMi1BTnFLbzFOYlUzWjB6V1RVcUZqSHhONmV4ZDYxZ194M3duTkp2S19yZk9UcjFXdjZ3M3hpYVRYLXJMRllkTnBB?oc=5"
     },
     {
-      "id": 7,
+      "id": 6,
       "title": "Trump’s latest crackdown is a body blow to China’s AI campaign - AFR",
-      "summary": "非洲媒体评论称，特朗普最新一轮打压对中国AI推进构成沉重打击，涉及对华AI芯片与技术限制。",
+      "summary": "非洲媒体AFR称特朗普最新打压措施对中国AI发展构成重大打击。",
       "beneficiary_sectors": [
         "国产算力",
-        "半导体设备",
-        "AI应用"
+        "半导体设备"
       ],
-      "impact": "强化国产替代逻辑，算力与半导体设备板块受关注。",
+      "impact": "外部限制强化国产AI产业链替代逻辑。",
       "time": "2026-12-27 13:00",
       "source": "AFR",
       "dept": "美国科技",
@@ -82,15 +80,30 @@
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR1h2cFhyaHE1TTh3T2FFYmc3eEkyQV9BRHdOeFZFNVRfVEdnVHg3OGc2QzhOa1NOcWlTTWtySkI3dE5sYkt1V2VHRWRyR3g3c1pEei1MbWlybzVRUm54ZFpRVnBpTDNVMnB5UzlJWFF0R1pYZnRNeS11YlhXOS1oRjZyZXhPaTJvT21vVWVkbGhUOHdCQ1BCZmJuQVVkTTh1STJ5Ung4U250ampqOEE?oc=5"
     },
     {
+      "id": 10,
+      "title": "White House, Democrats to clash over AI policy in 120th Congress - Carolina Coast Online",
+      "summary": "白宫与民主党将在第120届国会就AI政策发生交锋，AI监管与产业政策成为两党博弈焦点。",
+      "beneficiary_sectors": [
+        "人工智能",
+        "算力租赁"
+      ],
+      "impact": "美国AI政策不确定性上升，影响全球AI板块情绪。",
+      "time": "2026-12-27 04:30",
+      "source": "Carolina Coast Online",
+      "dept": "美国政治",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnZFZFZELTI0RzJZQ216NWJUTHZhRm93UTVocG1COVFRQ1pDMWJJeGVsTXN3eEJKUTR6VE4yYjJlcEtUeFVQMUd5QjVNN1RsTnZuUXlWMkhmRkRQU3ZUdWpSSnUySC1rdzZLb052MEJZZHpvOWExaWJobEp1NGRad2JuV2JPaVhxTzlvYlFvY2VTUmo0RFkzZTVR?oc=5"
+    },
+    {
       "id": 2,
       "title": "Wall Street’s value stocks beat growth by widest margin in decades",
-      "summary": "金融时报报道，华尔街价值股跑赢成长股的幅度创数十年来最大，被视为防御经济下行的股票大涨，AI行情出现回撤。",
+      "summary": "华尔街价值股跑赢成长股的幅度创数十年来最大，被视为防御经济下行的股票大涨，AI驱动的行情有所回撤。",
       "beneficiary_sectors": [
         "银行",
         "高股息",
         "公用事业"
       ],
-      "impact": "全球风格转向价值，A股高股息与低估值板块或受青睐。",
+      "impact": "全球风格向价值切换，利好A股低估值高股息板块。",
       "time": "2026-12-27 13:00",
       "source": "Financial Times",
       "dept": "",
@@ -98,29 +111,14 @@
       "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
     },
     {
-      "id": 1,
-      "title": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance",
-      "summary": "雅虎财经梳理对华敞口较低的半导体设备股，供AI投资者参考，反映市场关注地缘风险下的设备供应链选择。",
-      "beneficiary_sectors": [
-        "半导体设备",
-        "国产替代"
-      ],
-      "impact": "设备国产化逻辑受关注，利好半导体设备板块。",
-      "time": "2026-12-27 14:07",
-      "source": "Yahoo Finance",
-      "dept": "美国科技",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ2RQaFdsQVRlWE9OVnpwTHFxRlQ4OXN0TmFDZGlkVXJMYmhtSURWZEl5WFBULUZ4SF8yMmNwcm43bU5GOC1CU1VPdUlzZlpQVVFwZk9mcV82UzdvX2psQlFrc0x1czNPMHJZNlU4Wm1SdHhFdHBiaGNiREVwZkpPcnJ0UXpEd0dnemI3bGs3Si1mOXZ3cEJCb1VzMUxjeHNNOGp1TQ?oc=5"
-    },
-    {
       "id": 14,
       "title": "US Companies' 'Price-Hike Habit' Risks Entrenching 3% Inflation…Fed's Dilemma - BigGo Finance",
-      "summary": "报道称美国企业存在涨价习惯，可能使3%的通胀水平固化，令美联储在降息与控通胀之间陷入两难。",
+      "summary": "美国企业的“涨价习惯”可能使通胀黏性维持在3%附近，令美联储在降息与控通胀之间面临两难。",
       "beneficiary_sectors": [
         "黄金",
         "有色金属"
       ],
-      "impact": "通胀黏性限制美联储宽松，黄金等避险资产或受支撑。",
+      "impact": "美联储政策路径不确定，关注黄金等避险资产。",
       "time": "2026-12-27 03:55",
       "source": "BigGo Finance",
       "dept": "美国产业与市场",
@@ -128,31 +126,15 @@
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB2ZExZVVBTX1I4VU15S2NBbGlDUUlWRVpfX2E3UlNYbS16WkMxYkQ1a1hQU25CbFc1MGNiUmxyVWF1NDVtRjBPWFQ3QnR2cDQ4RnFOYzJIcDBrbmhpc0lKUkFWZnNkLUdTZVk1ZWdaYXVRMWF5Z3c?oc=5"
     },
     {
-      "id": 3,
-      "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
-      "summary": "报道称ZIM Integrated Shipping Services因中美关税暂停而获得喘息，航运公司受益于关税阶段性缓和。",
-      "beneficiary_sectors": [
-        "航运",
-        "港口",
-        "出口链"
-      ],
-      "impact": "关税暂停缓和贸易摩擦，航运与出口链情绪改善。",
-      "time": "2026-12-27 05:10",
-      "source": "Simply Wall St",
-      "dept": "美国产业与市场",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF"
-    },
-    {
-      "id": 9,
+      "id": 8,
       "title": "Top trader raises alarm on ‘Balkanisation’ of food supply",
-      "summary": "Olam Agri负责人警告全球粮食供应出现“巴尔干化”，美中两大贸易集团正在重塑全球粮食市场格局。",
+      "summary": "Olam Agri负责人警告全球食品供应出现“巴尔干化”，新的中美贸易集团正在重塑全球食品市场。",
       "beneficiary_sectors": [
         "农业种植",
         "粮食安全",
-        "种业"
+        "食品加工"
       ],
-      "impact": "粮食贸易集团化，利好粮食安全与种业题材。",
+      "impact": "粮食安全与农业自主题材受关注。",
       "time": "2026-12-27 13:00",
       "source": "Financial Times",
       "dept": "",
@@ -162,17 +144,32 @@
     {
       "id": 13,
       "title": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
-      "summary": "CNBC报道中国仿制车型迫使西方车企两线作战，比亚迪就路虎卫士设计权在英国提出挑战，奇瑞Jaecoo 7外观近似揽胜极光并登顶英国新车榜。",
+      "summary": "中国仿形车迫使西方车企两线作战：比亚迪就路虎卫士设计权在英国提出挑战，奇瑞Jaecoo 7因外形类似揽胜极光登顶英国新车销量榜。",
       "beneficiary_sectors": [
         "汽车整车",
         "汽车零部件"
       ],
-      "impact": "中国车企海外竞争力提升，利好整车出口链。",
+      "impact": "中国车企出海竞争力获验证，利好整车出口链。",
       "time": "2026-12-27 14:00",
       "source": "CNBC Top News",
       "dept": "",
       "category": "美国/国际主流媒体",
       "url": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html"
+    },
+    {
+      "id": 12,
+      "title": "Boxing Day sales footfall down 11% year on year",
+      "summary": "MRI Software数据显示，英国节礼日所有零售目的地的客流同比下降11%。",
+      "beneficiary_sectors": [
+        "跨境电商",
+        "零售"
+      ],
+      "impact": "海外消费走弱，对出口零售链影响待观察。",
+      "time": "2026-12-27 02:08",
+      "source": "BBC Business",
+      "dept": "",
+      "category": "美国/国际主流媒体",
+      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss"
     }
   ]
 }
