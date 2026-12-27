@@ -37,7 +37,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 8
+PROMPT_VERSION = 9
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -610,7 +610,7 @@ def build_messages(
         '"today_change": "当日涨跌幅", "five_day_total_pct": "5日累计涨跌幅", "five_day_analysis": "最近5个交易日涨跌分析"}]}],\n'
         '  "sector_analysis": [{"board": "强相关板块名", "analysis": "板块整体分析", "related_stocks_5d": "最相关标的5日涨跌汇总", "sustainability_chain": "产业链可持续性"}],\n'
         '  "watchlist": [{"code": "候选代码", "name": "名称", "board": "所属强相关板块", "logic": "入选逻辑", "trigger": "后续观察条件"}],\n'
-        '  "macro_summary": "最近2天美国科技/经济/政治与中国政府政策要闻对今日涨停题材的影响",\n'
+        '  "macro_summary": "最近24小时中国国务院/央行/财政部/证监会等部门与美股政治/经济/科技/产业最相关新闻对今日涨停题材的影响（只基于 macro_headlines）",\n'
         '  "review": "对 history_feedback 的复盘",\n'
         '  "lesson": "可供下一交易日使用的简短经验"\n'
         "}"
