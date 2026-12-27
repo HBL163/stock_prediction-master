@@ -721,6 +721,48 @@ def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_da
     }
 
 
+def compute_strongest_point(month_hits: list[dict[str, Any]], timeline: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """从近一个月历史涨停活跃与新闻时间线中找出最强发酵点（涨停家数最多，其次新闻条数）。"""
+    news_by_date: dict[str, list[dict[str, Any]]] = {}
+    for it in timeline or []:
+        d = str(it.get("time") or "")[:10]
+        if d:
+            news_by_date.setdefault(d, []).append(it)
+    by_date: dict[str, dict[str, Any]] = {}
+    for h in month_hits or []:
+        d = str(h.get("date") or "")[:10]
+        if not d:
+            continue
+        rec = by_date.setdefault(d, {"date": d, "limitup_count": 0, "stocks": [], "max_board": 0, "news_count": 0})
+        rec["limitup_count"] = int(h.get("count") or 0)
+        rec["stocks"] = h.get("stocks") or []
+        rec["max_board"] = int(h.get("max_board") or 0)
+    for d, items in news_by_date.items():
+        rec = by_date.setdefault(d, {"date": d, "limitup_count": 0, "stocks": [], "max_board": 0, "news_count": 0})
+        rec["news_count"] = len(items)
+    if not by_date:
+        return None
+    days = sorted(by_date.values(), key=lambda x: (-x["limitup_count"], -x["news_count"], -x["max_board"], x["date"]))
+    best = dict(days[0])
+    # 附上最强发酵点附近（±1 天）的新闻标题
+    try:
+        bd = datetime.strptime(best["date"], "%Y-%m-%d").date()
+        near = [
+            {"time": str(it.get("time") or "")[:16], "title": it.get("title"), "source": it.get("source"),
+             "category": it.get("category") or classify_item(it)}
+            for it in timeline or []
+            if abs((datetime.strptime(str(it.get("time") or "")[:10], "%Y-%m-%d").date() - bd).days) <= 1
+        ][:4]
+    except Exception:  # noqa: BLE001
+        near = []
+    best["nearby_news"] = near
+    best["reason"] = (
+        f"{best['date']} 涨停 {best['limitup_count']} 只（最高 {best['max_board']} 板），"
+        f"附近新闻 {best['news_count'] + len(near)} 条"
+    )
+    return best
+
+
 def theme_timeline_summary(global_news: dict[str, Any] | None, max_events: int = 12) -> list[dict[str, Any]]:
     """给 LLM 的题材发酵时间线摘要：最早发酵日期、新闻时间线、历史涨停活跃记录。"""
     if not isinstance(global_news, dict):
@@ -737,7 +779,8 @@ def theme_timeline_summary(global_news: dict[str, Any] | None, max_events: int =
                      "category": it.get("category") or classify_item(it)}
                     for it in timeline[:max_events]
                 ],
-                "limitup_activity": t.get("limitup_activity") or {},
+                "limitup_activity": {k: v for k, v in (t.get("limitup_activity") or {}).items() if k != "recent"},
+                "strongest_point": t.get("strongest_point"),
             }
         )
     return out
@@ -863,6 +906,7 @@ def collect_global_news(
         candidates_dates = [d for d in all_dates + activity_dates if d]
         if candidates_dates:
             first_mention = min(candidates_dates)
+        strongest_point = compute_strongest_point(activity.get("month_hits") or [], timeline)
         theme_results.append(
             {
                 "keyword": kw,
@@ -875,6 +919,7 @@ def collect_global_news(
                 "first_mention": first_mention,
                 "timeline": timeline,
                 "limitup_activity": activity,
+                "strongest_point": strongest_point,
                 "items": deduped,
             }
         )
