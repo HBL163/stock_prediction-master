@@ -76,11 +76,11 @@ def test_sanitize_digest_filters_invalid_ids():
         "us_summary": "美国方面，供应链扰动与AI交易降温值得关注。",
         "key_news": [
             {"id": 0, "summary": "财政部将深化财税体制改革并研究新产业、新业态税收政策。",
-             "beneficiary_sectors": ["证券", "证券", "大金融"], "impact": "利好新产业相关板块"},
+             "beneficiary_sectors": ["证券", "证券", "大金融"], "benefit_reason": "政策预期提升交投活跃度，券商直接受益"},
             {"id": 999, "summary": "虚构新闻", "impact": "无"},
             {"id": 0, "summary": "重复条目", "impact": "无"},
             {"id": 2, "summary": "美股价值股跑赢成长股，AI行情回落。",
-             "beneficiary_sectors": "出口链, 黄金", "impact": "关注防御风格"},
+             "beneficiary_sectors": "出口链, 黄金", "benefit_reason": "避险情绪升温，黄金配置需求上升"},
         ],
     }
     cleaned = nd.sanitize_digest(raw, items)
@@ -94,8 +94,11 @@ def test_sanitize_digest_filters_invalid_ids():
     assert first["source"] == src["source"]
     assert "财税" in first["summary"]
     assert first["beneficiary_sectors"] == ["证券", "大金融"]
+    assert "券商直接受益" in first["benefit_reason"]
+    assert "china_summary" not in cleaned and "us_summary" not in cleaned
     assert cleaned["key_news"][1]["id"] == 2
     assert cleaned["key_news"][1]["beneficiary_sectors"] == ["出口链", "黄金"]
+    assert "黄金配置" in cleaned["key_news"][1]["benefit_reason"]
 
 
 def test_run_news_digest_fallback_and_cache(tmp_path):
