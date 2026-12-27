@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "trade_date": "2026-12-25",
+    "generated_at": "2026-12-27T17:02:47+08:00",
+    "prompt_version": 1,
+    "cache_key": "903128f22d18c693d15cbd55ab24e643ff1a9623",
+    "item_count": 17,
+    "status": "skipped",
+    "error": "未配置 LLM_API_KEY，已跳过 LLM 分析",
+    "model": "deepseek-chat",
+    "note": "LLM 摘要不可用，已回退为原始新闻摘要；仅为信息汇总，不构成投资建议。"
+  },
+  "overall_summary": "近24小时共采集 17 条宏观/政策/国际新闻（LLM 摘要暂不可用，以下展示原始摘要）。",
+  "china_summary": "LLM 摘要暂不可用，请查看下方重点新闻摘要。",
+  "us_summary": "LLM 摘要暂不可用，请查看下方重点新闻摘要。",
+  "key_news": [
+    {
+      "id": 0,
+      "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
+      "summary": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社。（该来源仅提供标题，未提供正文摘要；命中关键词：财政、关税）",
+      "impact": "",
+      "time": "2026-12-27 00:29",
+      "source": "财联社",
+      "dept": "国务院/政治局",
+      "category": "中国政府政策",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
+    },
+    {
+      "id": 1,
+      "title": "周末要闻汇总：事关资本市场，证监会、央行等部门将谋划出台更多增量政策 - 财联社电报",
+      "summary": "周末要闻汇总：事关资本市场，证监会、央行等部门将谋划出台更多增量政策 - 财联社电报。（该来源仅提供标题，未提供正文摘要；命中关键词：资本市场、证监会）",
+      "impact": "",
+      "time": "2026-12-27 00:01",
+      "source": "财联社电报",
+      "dept": "国务院/政治局",
+      "category": "中国政府政策",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE0zY09NdmZ4bEZqeUp1bU9ZeXJrbTJfcWNxMlNXazAyX2F5T2pKWWxzV2J3YmVoRXBPZkJHTEd1cmxyX3RHemc?oc=5"
+    },
+    {
+      "id": 2,
+      "title": "永泰能源：拟以5000万元至1亿元回购股份用于注销",
+      "summary": "永泰能源公告，公司第十三届董事会第九次会议审议通过回购股份方案，拟使用5000万元至1亿元自有资金及自筹资金，以集中竞价交易方式回购公司已发行的部分人民币普通股（A股）股票，回购价格不超过1.9元/股，用于注销以减少注册资本。该议案需提请公司2027年第一次临时股东会审议，股东会定于2027年1月12日召开。",
+      "impact": "",
+      "time": "2026-12-27 16:28",
+      "source": "同花顺新闻",
+      "dept": "",
+      "category": "其他媒体",
+      "url": "https://news.10jqka.com.cn/20261227/c683306765.shtml"
+    },
+    {
+      "id": 3,
+      "title": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance",
+      "summary": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance。（该来源仅提供标题，未提供正文摘要；命中关键词：AI、semiconductor、stocks）",
+      "impact": "",
+      "time": "2026-12-27 14:07",
+      "source": "Yahoo Finance",
+      "dept": "美国科技",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ2RQaFdsQVRlWE9OVnpwTHFxRlQ4OXN0TmFDZGlkVXJMYmhtSURWZEl5WFBULUZ4SF8yMmNwcm43bU5GOC1CU1VPdUlzZlpQVVFwZk9mcV82UzdvX2psQlFrc0x1czNPMHJZNlU4Wm1SdHhFdHBiaGNiREVwZkpPcnJ0UXpEd0dnemI3bGs3Si1mOXZ3cEJCb1VzMUxjeHNNOGp1TQ?oc=5"
+    },
+    {
+      "id": 4,
+      "title": "Wall Street’s value stocks beat growth by widest margin in decades",
+      "summary": "Stocks seen as protection against downturns have soared as AI rally has unwound",
+      "impact": "",
+      "time": "2026-12-27 13:00",
+      "source": "Financial Times",
+      "dept": "",
+      "category": "美国/国际主流媒体",
+      "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
+    },
+    {
+      "id": 5,
+      "title": "Analysts are divided on whether the seasonal \"Santa rally\" will boost the stock market amid inflation and AI concerns. See link below ⬇️ 📸 Brendan McDermid, Reuters - Facebook",
+      "summary": "Analysts are divided on whether the seasonal \"Santa rally\" will boost the stock market amid inflation and AI concerns. See link below ⬇️ 📸 Brendan McDermid, Reu",
+      "impact": "",
+      "time": "2026-12-27 11:00",
+      "source": "Facebook",
+      "dept": "美国经济",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNVWhEZm53S0Q4M0hud1dMaF9ZeG9aLWtyYUROemFWSXBaVEMtcnR6cGJQRUI4dmZtb3c5SnhUTWFiZ3dtX3hDWTVORXcycHFfeGZQd3lkMkIxV1NJVl9lcWdyTlpEdGNVZzk3ZG5QRFhFc0loeC1YbVYtUjRqRXlqYlBFZkpnRjd4bDB3VzlVeDRNbVJEeTJ3b1JoeGt4cTZ0Q3ZSckFSOTBsMjhOQUNMOFd2UnpXWE9xVEJlMjBSVUZFU3VONHNEc21PUXZ6Z1NpWmIyVURJc1ZZZjEwREJEeA?oc=5"
+    },
+    {
+      "id": 6,
+      "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
+      "summary": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St。（该来源仅提供标题，未提供正文摘要；命中关键词：PPI、AI、tariff）",
+      "impact": "",
+      "time": "2026-12-27 05:10",
+      "source": "Simply Wall St",
+      "dept": "美国产业与市场",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF"
+    },
+    {
+      "id": 7,
+      "title": "生益科技：2026年前三季度每10股派现金红利6元，合计拟派14.55亿元",
+      "summary": "生益科技公告，公司2026年第二次临时股东会审议通过2026年前三季度利润分配方案，本次实施差异化分红送转。以股权登记日登记在册的全体股东股数扣减公司回购专用证券账户中股份为基数，向全体股东每10股派现金红利6元（含税），即A股每股现金红利0.60元。截至公告披露日，公司总股本24.29亿股，扣减回购专用证券账户所持4",
+      "impact": "",
+      "time": "2026-12-27 15:35",
+      "source": "同花顺新闻",
+      "dept": "",
+      "category": "其他媒体",
+      "url": "https://news.10jqka.com.cn/20261227/c683306560.shtml"
+    },
+    {
+      "id": 8,
+      "title": "Inside Ukraine’s $12bn scam call centre industry",
+      "summary": "In a country at war, Dmytro found work in an ‘office’ with all the trappings of an ordinary corporate job. But he had walked into a criminal underworld",
+      "impact": "",
+      "time": "2026-12-27 13:00",
+      "source": "Financial Times",
+      "dept": "",
+      "category": "美国/国际主流媒体",
+      "url": "https://www.ft.com/content/7d3612fb-a1e5-4bb0-bb82-91c6a6107d0b?syn-25a6b1a6=1"
+    },
+    {
+      "id": 9,
+      "title": "Top trader raises alarm on ‘Balkanisation’ of food supply",
+      "summary": "New American and Chinese trading blocs reshape global food market, says Olam Agri boss",
+      "impact": "",
+      "time": "2026-12-27 13:00",
+      "source": "Financial Times",
+      "dept": "",
+      "category": "美国/国际主流媒体",
+      "url": "https://www.ft.com/content/c33093f5-6156-467f-97ab-842d99cb154c?syn-25a6b1a6=1"
+    }
+  ]
+}

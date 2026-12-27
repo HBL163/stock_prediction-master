@@ -1,0 +1,115 @@
+"""每日重大新闻 AI 摘要与总结单元测试（不依赖外网）。"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "limitup"))
+
+import news_digest as nd  # noqa: E402
+
+
+def _global_news():
+    return {
+        "meta": {"trade_date": "2026-12-25"},
+        "macro_24h": {
+            "window": ["2026-12-26T16:00:00+08:00", "2026-12-27T16:00:00+08:00"],
+            "hours": 24,
+            "china": {
+                "国务院/政治局": [
+                    {"title": "财政部：研究完善新产业税收政策 - 财联社", "summary": "财政部：研究完善新产业税收政策 财联社",
+                     "url": "https://example.com/a", "time": "2026-12-27 00:29", "source": "财联社", "dept": "国务院/政治局", "category": "中国政府政策"},
+                    {"title": "周末要闻汇总：证监会将谋划增量政策 - 财联社电报", "summary": "周末要闻汇总 财联社电报",
+                     "url": "https://example.com/b", "time": "2026-12-27 00:01", "source": "财联社电报", "dept": "国务院/政治局", "category": "中国政府政策"},
+                ],
+                "财经快讯/综合": [
+                    {"title": "永泰能源：拟回购股份用于注销", "summary": "永泰能源公告，拟使用5000万元至1亿元回购股份用于注销。",
+                     "url": "https://example.com/c", "time": "2026-12-27 09:00", "source": "同花顺新闻", "dept": "财经快讯/综合", "category": "其他媒体"},
+                ],
+            },
+            "us": {
+                "美国科技": [
+                    {"title": "Beijing warns of supply chain disruption - Forbes", "summary": "Beijing warns of supply chain disruption Forbes",
+                     "url": "https://example.com/d", "time": "2026-12-27 08:00", "source": "Forbes", "dept": "美国科技", "category": "美国/国际主流媒体"},
+                ],
+                "国际媒体": [
+                    {"title": "Stocks seen as protection against downturns - FT", "summary": "Stocks seen as protection have soared as AI rally unwound.",
+                     "url": "https://example.com/e", "time": "2026-12-27 07:00", "source": "Financial Times", "dept": "国际媒体", "category": "美国/国际主流媒体"},
+                ],
+            },
+            "top_stock_relevant": [
+                {"title": "财政部：研究完善新产业税收政策 - 财联社", "summary": "财政部：研究完善新产业税收政策 财联社",
+                 "url": "https://example.com/a", "time": "2026-12-27 00:29", "source": "财联社", "dept": "国务院/政治局", "category": "中国政府政策",
+                 "relevance_score": 10, "matched_keywords": ["财政"]},
+                {"title": "永泰能源：拟回购股份用于注销", "summary": "永泰能源公告，拟使用5000万元至1亿元回购股份用于注销。",
+                 "url": "https://example.com/c", "time": "2026-12-27 09:00", "source": "同花顺新闻", "dept": "财经快讯/综合", "category": "其他媒体",
+                 "relevance_score": 6, "matched_keywords": ["回购"]},
+            ],
+        },
+    }
+
+
+def test_collect_items_dedupes_and_cleans_summary():
+    items = nd.collect_digest_items(_global_news())
+    urls = [it["url"] for it in items]
+    assert len(urls) == len(set(urls))
+    assert [it["id"] for it in items] == list(range(len(items)))
+    by_url = {it["url"]: it for it in items}
+    # Google News 拼接式摘要与标题重复时清空，保留标题
+    assert by_url["https://example.com/a"]["summary"] == ""
+    assert by_url["https://example.com/a"]["title"].startswith("财政部")
+    # 有真实正文摘要的保留
+    assert "回购股份" in by_url["https://example.com/c"]["summary"]
+
+
+def test_sanitize_digest_filters_invalid_ids():
+    items = nd.collect_digest_items(_global_news())
+    raw = {
+        "overall_summary": "总体总结：财政部税收政策与证监会增量政策，叠加美国供应链与AI链波动。",
+        "china_summary": "中国政策方面，财政部研究新产业税收政策，证监会将谋划增量政策。",
+        "us_summary": "美国方面，供应链扰动与AI交易降温值得关注。",
+        "key_news": [
+            {"id": 0, "summary": "财政部将深化财税体制改革并研究新产业、新业态税收政策。", "impact": "利好新产业相关板块"},
+            {"id": 999, "summary": "虚构新闻", "impact": "无"},
+            {"id": 0, "summary": "重复条目", "impact": "无"},
+            {"id": 2, "summary": "永泰能源拟以5000万元至1亿元回购股份并注销。", "impact": "回购注销增厚每股收益"},
+        ],
+    }
+    cleaned = nd.sanitize_digest(raw, items)
+    assert cleaned["overall_summary"].startswith("总体总结")
+    assert len(cleaned["key_news"]) == 2
+    first = cleaned["key_news"][0]
+    src = items[0]
+    assert first["title"] == src["title"]
+    assert first["url"] == src["url"]
+    assert first["time"] == src["time"]
+    assert first["source"] == src["source"]
+    assert "财税" in first["summary"]
+    assert cleaned["key_news"][1]["id"] == 2
+
+
+def test_run_news_digest_fallback_and_cache(tmp_path):
+    out = tmp_path / "news_digest.json"
+    res = nd.run_news_digest("2026-12-25", _global_news(), out, env={"LLM_API_KEY": ""}, macro_summary="宏观影响总结")
+    assert res["meta"]["status"] == "skipped"
+    assert "宏观影响总结" in res["overall_summary"]
+    assert len(res["key_news"]) >= 1
+    assert all(k["title"] and k["summary"] for k in res["key_news"])
+    assert out.exists()
+
+    # 命中缓存时不调用 LLM
+    items = nd.collect_digest_items(_global_news())
+    key = nd._digest_key(items, "2026-12-25")
+    cached = {
+        "meta": {"trade_date": "2026-12-25", "status": "ok", "cache_key": key, "prompt_version": nd.DIGEST_PROMPT_VERSION},
+        "overall_summary": "缓存中的总结",
+        "china_summary": "中国总结",
+        "us_summary": "美国总结",
+        "key_news": [],
+    }
+    out.write_text(json.dumps(cached, ensure_ascii=False), encoding="utf-8")
+    res2 = nd.run_news_digest("2026-12-25", _global_news(), out, env={"LLM_API_KEY": ""})
+    assert res2["meta"]["status"] == "ok"
+    assert res2["overall_summary"] == "缓存中的总结"
+    assert res2["meta"].get("reused_existing") is True

@@ -79,7 +79,7 @@ const fmtNum=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFix
 const dn=s=>s==null?'':String(s);
 const pct=v=>v==null?'—':fmtNum(v,2)+'%';
 function fmtAmount(v){if(v==null)return '—';const n=Number(v);if(Math.abs(n)>=1e8)return (n/1e8).toFixed(2)+'亿';if(Math.abs(n)>=1e4)return (n/1e4).toFixed(0)+'万';return n.toFixed(0);}
-let report=null,related=null,ai=null,model=null,gnews=null,pattern=null;
+let report=null,related=null,ai=null,model=null,gnews=null,pattern=null,digest=null;
 function renderLadder(){
   const ladder=report.ladder||[];
   if(!ladder.length){$('ladder').innerHTML='<div class="empty">暂无连板数据</div>';$('ladderCount').textContent='';return;}
@@ -89,23 +89,27 @@ function renderLadder(){
 function renderMacroNews(){
   const body=$('macroBody');
   if(!gnews||!gnews.macro_24h){$('macroMeta').textContent='未生成';body.innerHTML='<div class="empty">未找到 global_news.json 近24小时新闻</div>';return;}
-  const m=gnews.macro_24h||{};
+  const m=gnews.macro_24h||{},d=digest||{};
+  const dm=d.meta||{};
   const win=Array.isArray(m.window)?m.window.join(' 至 '):'';
-  $('macroMeta').textContent=(m.hours||24)+'小时窗口 · 采集 '+String((gnews.meta||{}).generated_at||'').replace('T',' ').slice(0,19)+(m.source_errors&&m.source_errors.length?' · 部分源异常':'');
+  $('macroMeta').textContent=(m.hours||24)+'小时窗口 · 采集 '+String((gnews.meta||{}).generated_at||'').replace('T',' ').slice(0,19)+(dm.status?' · 摘要 '+dm.status:'')+(m.source_errors&&m.source_errors.length?' · 部分源异常':'');
   const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'';
   const timeShort=t=>String(t||'').slice(5,16);
-  const titleLink=it=>{const u=safeUrl(it.url);const t=safe(it.title||'');return u?'<a href="'+safe(u)+'" target="_blank" rel="noreferrer">'+t+'</a>':t;};
-  const catPill=it=>'<span class="pill">'+safe(it.dept||it.category||'')+'</span>';
+  const cleanSm=(title,sm)=>{sm=String(sm||'').trim();if(!sm)return '';if(sm===title||sm.startsWith(title)&&sm.length<=title.length+12)return '';return sm;};
   let html='';
-  if(win)html+='<div class="meta-line">统计窗口：'+safe(win)+'（北京时间）</div>';
-  const top=m.top_stock_relevant||[];
-  html+='<div class="ai-sub">与股市最相关（Top '+Math.min(top.length,15)+'）</div>';
-  html+=top.length?top.slice(0,15).map(it=>'<div class="rel-row"><b>'+safe(timeShort(it.time))+'</b> '+catPill(it)+' '+titleLink(it)+' <span class="muted">'+safe(it.source||'')+'</span>'+((it.matched_keywords||[]).length?'<div class="muted">命中：'+safe((it.matched_keywords||[]).join('、'))+'</div>':'')+'</div>').join(''):'<div class="empty">近24小时暂无相关新闻</div>';
-  const blocks=[['中国政府政策 / 部门要闻',m.china],['美国政治/经济/科技/产业与国际',m.us]];
-  for(const [heading,groups] of blocks){
-    const entries=Object.entries(groups||{});
-    if(!entries.length)continue;
-    html+='<div class="ai-sub">'+heading+'</div><div class="news-grid">'+entries.map(([cat,items])=>{const its=(items||[]).slice(0,4);return '<div class="board-card"><h4>'+safe(cat)+'</h4>'+(its.length?its.map(it=>'<div class="rel-row">'+titleLink(it)+'<div class="muted">'+safe(timeShort(it.time))+' · '+safe(it.source||'')+'</div></div>').join(''):'<div class="empty">暂无</div>')+'</div>';}).join('')+'</div>';
+  if(win)html+='<div class="meta-line">统计窗口：'+safe(win)+'（北京时间）'+(dm.error?' · 摘要错误：'+safe(dm.error):'')+'</div>';
+  if(d.overall_summary)html+='<div class="ai-overview"><b>AI 总结：</b>'+safe(d.overall_summary)+'</div>';
+  if(d.china_summary||d.us_summary){
+    html+='<div class="cards"><div class="ai-card"><h4>中国政策 / 部门要闻总结</h4><p>'+safe(d.china_summary||'—')+'</p></div><div class="ai-card"><h4>美国政治 / 经济 / 科技 / 产业总结</h4><p>'+safe(d.us_summary||'—')+'</p></div></div>';
+  }
+  const keys=d.key_news||[];
+  if(keys.length){
+    html+='<div class="ai-sub">重点新闻摘要与影响（AI 整理）</div>';
+    html+=keys.map(it=>{const u=safeUrl(it.url);return '<div class="rel-row"><b>'+safe(timeShort(it.time))+'</b> <span class="pill">'+safe(it.dept||it.category||'')+'</span> <b>'+safe(it.title||'')+'</b> <span class="muted">'+safe(it.source||'')+(u?' · <a href="'+safe(u)+'" target="_blank" rel="noreferrer">原文</a>':'')+'</span>'+(it.summary?'<div>'+safe(it.summary)+'</div>':'')+(it.impact?'<div class="meta-line">影响：'+safe(it.impact)+'</div>':'')+'</div>';}).join('');
+  }else{
+    const top=m.top_stock_relevant||[];
+    html+='<div class="ai-sub">重点新闻摘要（规则兜底）</div>';
+    html+=top.length?top.slice(0,15).map(it=>{const sm=cleanSm(String(it.title||''),it.summary);return '<div class="rel-row"><b>'+safe(timeShort(it.time))+'</b> <span class="pill">'+safe(it.dept||it.category||'')+'</span> <b>'+safe(it.title||'')+'</b> <span class="muted">'+safe(it.source||'')+'</span>'+(sm?'<div>'+safe(sm)+'</div>':'')+'</div>';}).join(''):'<div class="empty">近24小时暂无相关新闻</div>';
   }
   body.innerHTML=html;
 }
@@ -229,7 +233,7 @@ async function load(){
   try{
     report=await loadOne('./limitup.json');
     if(!report)throw Error('limitup.json 读取失败');
-    [related,ai,model,gnews,pattern]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json'),loadOne('./global_news.json'),loadOne('./pattern.json')]);
+    [related,ai,model,gnews,pattern,digest]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json'),loadOne('./global_news.json'),loadOne('./pattern.json'),loadOne('./news_digest.json')]);
     render();
   }catch(e){
     $('stamp').textContent='数据加载失败：'+e.message;

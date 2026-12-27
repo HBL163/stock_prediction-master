@@ -40,6 +40,7 @@ from global_news import (  # noqa: E402
     verification_summary,
 )
 from llm_analysis import build_messages, run_ai_analysis  # noqa: E402
+from news_digest import run_news_digest  # noqa: E402
 from model import append_sft_record, train_models, update_samples  # noqa: E402
 from stock_history import fetch_many_histories, fetch_many_long_histories  # noqa: E402
 from pattern_screen import screen_stocks, write_pattern_csv  # noqa: E402
@@ -317,6 +318,15 @@ def main() -> None:
         global_news=global_news_report if not args.no_news else None,
     )
 
+    # ---------------- 每日重大新闻 AI 摘要与总结 ----------------
+    news_digest = run_news_digest(
+        trade_date,
+        global_news_report,
+        output_dir / "news_digest.json",
+        env=env,
+        macro_summary=((ai_result.get("analysis") or {}).get("macro_summary") or ""),
+    )
+
     # ---------------- 每个交易日收盘后更新的轻量垂直模型 ----------------
     samples_path = ROOT / "data" / "limitup_model_samples.json"
     samples = load_json_file(samples_path, {"meta": {}, "days": {}})
@@ -367,6 +377,8 @@ def main() -> None:
     print(f"- 全球信息核实：{v_ok}/{len(global_news_report.get('themes') or [])} 个题材检索到公开信息（来源：Google News 中英文 / 同花顺新闻 / 新浪财经）")
     ai_meta = ai_result.get("meta") or {}
     print(f"- LLM 分析状态：{ai_meta.get('status')}（模型 {ai_meta.get('model')}）" + (f"，{ai_meta.get('error')}" if ai_meta.get("error") else ""))
+    nd_meta = news_digest.get("meta") or {}
+    print(f"- 每日重大新闻摘要：{nd_meta.get('status')}（重点新闻 {len(news_digest.get('key_news') or [])} 条）" + (f"，{nd_meta.get('error')}" if nd_meta.get("error") else ""))
     pm = model_report.get("promotion_model") or {}
     wm = model_report.get("watchlist_model") or {}
     print(f"- 连板晋级模型：{pm.get('status')}（已标注 {pm.get('metrics', {}).get('labeled_samples')} 条，正样本 {pm.get('metrics', {}).get('positives')} 条）")
