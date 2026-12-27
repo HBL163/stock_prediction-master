@@ -1,10 +1,10 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T18:36:57+08:00",
+    "generated_at": "2026-12-28T01:55:54+08:00",
     "prompt_version": 8,
-    "cache_key": "539bb2ac485f7ac72400fbf5bdd98c0bdaf370e4",
-    "item_count": 13,
+    "cache_key": "41a3c007df941ca4cb67424f71bbba28ad45d11c",
+    "item_count": 15,
     "feedback_count": 3,
     "feedback_lessons": 3,
     "status": "ok",
@@ -12,108 +12,111 @@
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "本期政策信号集中于财税体制改革与新产业税收政策研究，财政部明确将完善新业态税收框架，为科技、数字经济等板块提供中长期制度预期；长三角存款余额同比增长7.9%，显示区域流动性充裕，但住户存款高增反映风险偏好仍偏低。全球层面，美国11月通胀3.8%、GDP增长3.4%，叠加企业涨价惯性，美联储政策路径不确定性上升；美股价值股跑赢成长股幅度创数十年之最，AI行情阶段性退潮，对A股AI算力链估值形成外部压制。勒索病毒与AI攻击叠加高发，高校密集发布安全通知，网络安全板块短期催化明确。整体看，A股主线偏向内需政策受益与安全主题，科技成长需等待海外利率与AI叙事再平衡。",
+  "overall_summary": "本期政策主线聚焦出口管制与财税调整：商务部、海关总署对部分腿式机器人相关物项实施出口管制，自12月29日起生效，直接约束具身智能硬件出口，利好国产替代与内需应用，利空依赖出口的机器人产业链；财政部等三部门调整消费税征收环节，自2027年1月1日实施，影响消费板块税负与定价。美国11月通胀3.8%、GDP增长3.4%，强化利率维持高位预期，叠加AI rally退潮、价值股跑赢成长股，全球科技估值承压。A股短期关注PMI数据与政策托底下的结构性机会，配置偏向红利底仓与国产算力、半导体设备等自主可控方向。",
   "sections": [
     {
       "title": "中国重大政策",
-      "summary": "财政部明确深化财税体制改革并研究完善新产业、新业态税收政策，为科技与数字经济板块提供制度性预期。",
+      "summary": "出口管制与消费税调整构成近期最明确的政策变量，分别指向科技产业安全与财税收入结构。",
       "items": [
         {
           "id": 0,
-          "headline": "财政部：持续深化财税体制改革，研究完善新产业、新业态相关税收政策",
-          "document": "",
-          "department": "财政部",
-          "stage": "政策表态",
+          "headline": "商务部、海关总署对部分腿式机器人相关物项实施出口管制，12月29日起施行",
+          "document": "商务部、海关总署公告2026年第63号",
+          "department": "商务部、海关总署",
+          "stage": "正式通知",
           "date": "2026年12月27日",
-          "content": "财政部表示将持续深化财税体制改革；研究完善新产业、新业态相关税收政策；公开摘要未披露具体税种、税率、实施时间表及资金规模，待核实。",
+          "content": "商务部、海关总署发布2026年第63号公告，决定对部分腿式机器人相关物项实施出口管制，公告自2026年12月29日起正式实施；具体管制物项清单、技术参数及许可申请流程公开摘要未披露具体细则，待核实；同期财政部、海关总署、税务总局联合发布的《关于调整消费税征收环节等有关事项的公告》自2027年1月1日起实施，具体调整品类与税率公开摘要未披露具体细则，待核实。",
           "beneficiary_sectors": [
-            "数字经济",
-            "人工智能",
-            "软件服务"
+            "机器人概念",
+            "工业母机",
+            "国产替代"
+          ],
+          "negative_sectors": [
+            "机器人出口链",
+            "具身智能"
+          ],
+          "impact_reason": "出口管制限制腿式机器人相关物项外流，海外订单与出口收入受压制，利空出口导向的机器人及具身智能板块；同时强化自主可控逻辑，利好国产核心零部件与内需应用。",
+          "watch": "管制清单具体物项、许可审批节奏及海外客户替代进度",
+          "title": "下周资本市场大事提醒",
+          "time": "2026-12-27 21:25:21",
+          "source": "东方财富",
+          "dept": "",
+          "category": "中国政府政策",
+          "url": "https://finance.eastmoney.com/a/202612273965274860.html"
+        },
+        {
+          "id": 1,
+          "headline": "证监会发声、央行财政部重磅部署，政策托底信号延续",
+          "document": "",
+          "department": "证监会、央行、财政部",
+          "stage": "会议部署",
+          "date": "2026年12月27日",
+          "content": "据媒体报道，证监会最新发声，央行、财政部作出重磅部署，涉及资本市场稳定与宏观政策协同；公开摘要未披露具体措施、资金规模及时间表，待核实；同期两只A股披露重大资产重组事项，具体方案未在摘要中展开。",
+          "beneficiary_sectors": [
+            "券商",
+            "银行"
           ],
           "negative_sectors": [],
-          "impact_reason": "财税体制改革与新业态税收政策研究→稳定科技企业中长期税负预期、降低制度不确定性→利好数字经济、人工智能、软件服务板块估值。",
-          "watch": "后续是否出台具体税收优惠目录、适用税率及实施时间表",
-          "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
-          "time": "2026-12-27 00:29",
-          "source": "财联社",
+          "impact_reason": "监管与宏观部门联合部署释放政策托底信号，有助于稳定市场风险偏好与流动性预期，利好对政策敏感的券商与银行板块估值修复。",
+          "watch": "具体政策文件出台、资金投放规模与落地时间",
+          "title": "证监会，最新发声！央行、财政部，重磅部署！两只A股：重大资产重组！影响一周市场的十大消息 - 搜狐网",
+          "time": "2026-12-27 17:50",
+          "source": "搜狐网",
           "dept": "国务院/政治局",
           "category": "中国政府政策",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMUNQV2V6X01RdzB5NW5qc1FhS3VvNmMxWGVlZDVhSkV3eE9ibUpCMHBjcXZ4dWJCNGhPdjBOWDVCbUlRcGlVbVRRcUtyenBZcW43NksxN2Q5bVY1SWdSTmMyZFJYaHhDNi1xR3U4am1jYlZzOWZaeFJTWUpsVXB2al9QQUt6alM1c1Z3Mg?oc=5"
         }
       ]
     },
     {
       "title": "其他中国政策与数据进展",
-      "summary": "长三角存款数据反映区域流动性充裕但住户储蓄倾向仍高；高校密集发布勒索病毒防范通知，网络安全需求短期升温。",
+      "summary": "监管执法与数据发布节点构成短期市场关注点。",
       "items": [
         {
-          "id": 3,
-          "headline": "人民银行上海总部：11月末长三角本外币存款余额93.1万亿元，同比增长7.9%",
-          "document": "",
-          "department": "中国人民银行上海总部",
-          "stage": "数据发布",
-          "date": "2026年12月27日",
-          "content": "11月末长三角地区本外币各项存款余额93.1万亿元，同比增长7.9%；其中人民币存款余额90.03万亿元，同比增长8%；外币存款余额4580亿美元，同比增长12.2%；11月长三角人民币存款增加2467亿元，同比多增76亿元；住户部门存款增加5026亿元，同比多增。",
-          "beneficiary_sectors": [
-            "银行",
-            "证券"
-          ],
-          "negative_sectors": [],
-          "impact_reason": "区域存款余额高增→银行负债端充裕、信贷投放能力增强→利好银行板块；住户存款多增亦反映储蓄向资本市场转化仍有空间，对券商形成潜在增量。",
-          "watch": "后续住户存款向理财、权益市场迁移的节奏及长三角信贷投放数据",
-          "title": "人民银行上海总部：11月末长三角地区本外币各项存款余额93.1万亿元 同比增长7.9%",
-          "time": "2026-12-27 13:14:20",
-          "source": "东方财富",
-          "dept": "",
-          "category": "中国政府政策",
-          "url": "https://finance.eastmoney.com/a/202612273965192511.html"
-        },
-        {
           "id": 2,
-          "headline": "勒索病毒持续高发，多所高校发布紧急通知要求落实网络安全主体责任",
-          "document": "",
-          "department": "多所高校",
+          "headline": "冀中能源因关联方非经营性资金占用拟被罚300万元",
+          "document": "行政处罚事先告知书",
+          "department": "证监会河北监管局",
           "stage": "其他",
           "date": "2026年12月27日",
-          "content": "多所高校相继就校园网络安全风险防范工作发布通知；要求各单位充分认识当前勒索病毒与AI攻击叠加的严峻形势，摒弃侥幸心理，提高安全意识和底线思维；严格落实网络安全主体责任；公开摘要未披露具体采购规模与时间表，待核实。",
-          "beneficiary_sectors": [
-            "网络安全",
-            "数据安全"
+          "content": "冀中能源及股东峰峰集团收到证监会河北监管局《行政处罚事先告知书》；经查，2024年12月双方签署无商业实质的煤炭买卖合同，2025年1月冀中能源向峰峰集团支付煤炭预付款16.13亿元，峰峰集团未实际交付煤炭，形成关联方非经营性资金占用，占公司最近一期经审计净资产的7.7%；公司及股东拟被罚300万元。",
+          "beneficiary_sectors": [],
+          "negative_sectors": [
+            "煤炭"
           ],
-          "negative_sectors": [],
-          "impact_reason": "勒索病毒与AI攻击叠加高发→高校及机构网络安全防护投入与合规需求上升→利好网络安全、数据安全板块订单预期。",
-          "watch": "教育及公共部门网络安全采购招标落地情况",
-          "title": "勒索病毒持续高发 多所高校发布紧急通知",
-          "time": "2026-12-27 13:49:48",
+          "impact_reason": "信披违法与资金占用处罚强化监管威慑，压制煤炭板块中治理薄弱、关联交易频繁公司的估值与风险偏好。",
+          "watch": "正式处罚决定、资金占用清收进展及是否触发ST风险",
+          "title": "冀中能源：收到证监会行政处罚事先告知书 拟被罚300万元",
+          "time": "2026-12-27 16:52:21",
           "source": "东方财富",
           "dept": "",
           "category": "中国政府政策",
-          "url": "https://finance.eastmoney.com/a/202612273965194159.html"
+          "url": "https://finance.eastmoney.com/a/202612273965234287.html"
         }
       ]
     },
     {
       "title": "美国及全球政策",
-      "summary": "美国11月通胀3.8%、GDP增长3.4%，企业涨价惯性加大美联储政策难度；美股价值股跑赢成长股幅度创数十年之最，AI行情退潮。",
+      "summary": "美国通胀与增长数据维持高位，全球养老金改革受财政约束推进缓慢。",
       "items": [
         {
-          "id": 7,
-          "headline": "美国11月通胀升至3.8%，GDP增长3.4%",
+          "id": 12,
+          "headline": "美国11月通胀3.8%、GDP增长3.4%，利率维持高位预期强化",
           "document": "",
-          "department": "美国经济数据发布机构",
+          "department": "美国官方统计",
           "stage": "数据发布",
           "date": "2026年12月27日",
-          "content": "美国11月通胀率为3.8%；同期GDP增长3.4%；公开摘要未披露分项通胀结构、核心通胀及美联储政策回应，待核实。",
+          "content": "美国11月通胀同比上涨3.8%，GDP增长3.4%；数据表明通胀仍高于目标水平且经济韧性较强，公开摘要未披露分项结构与美联储政策回应，待核实。",
           "beneficiary_sectors": [
-            "黄金"
+            "银行",
+            "红利"
           ],
           "negative_sectors": [
-            "人工智能",
+            "成长科技",
             "半导体"
           ],
-          "impact_reason": "通胀3.8%叠加GDP稳健→美联储降息预期推迟、美债利率维持高位→压制高估值成长股，利空A股AI、半导体估值；通胀黏性强化黄金避险与抗通胀配置需求。",
-          "watch": "后续核心PCE、美联储议息表态及美债收益率走势",
+          "impact_reason": "通胀高企与增长韧性强化利率维持高位预期，压制高估值成长科技与半导体板块估值；同时利好受益于高利率环境的银行及防御性红利资产。",
+          "watch": "美联储议息表态、核心通胀分项与就业数据",
           "title": "U.S. inflation up 3.8% in November, GDP 3.4% - Livingston Parish News",
           "time": "2026-12-27 18:00",
           "source": "Livingston Parish News",
@@ -122,156 +125,115 @@
           "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPa1Q4aERqeWdxTVVTSVg0ZFBHSnFJNmQ1VV9yR21yUnRxbC1wbXM4VUdLT1g4SXptbnlVUVlqNGdiUENodUp0MkJRQ09HVHRETHFmNGNENDItVmFIM3lLUmU0dkhrakR0SUdIdlBNTlNUcDIyNnhtcEpWaHhnUUdmaHQ3amlpUFhoelF1RFBHSV9POTQ?oc=5"
         },
         {
-          "id": 12,
-          "headline": "美国企业涨价惯性或固化3%通胀，美联储面临两难",
+          "id": 6,
+          "headline": "全球老龄化加剧，多国养老金制度改革受财政约束推进艰难",
           "document": "",
-          "department": "BigGo Finance",
+          "department": "多国政府",
           "stage": "其他",
-          "date": "2026年12月27日",
-          "content": "报道指出美国企业存在“涨价习惯”，可能使3%通胀水平固化；美联储在控通胀与稳增长之间面临政策两难；公开摘要未披露具体企业涨价幅度与政策应对细节，待核实。",
-          "beneficiary_sectors": [],
-          "negative_sectors": [
-            "人工智能",
-            "半导体"
-          ],
-          "impact_reason": "企业涨价惯性固化通胀→美联储宽松空间受限、利率高位延续→全球成长股估值承压，对A股AI、半导体板块形成外部压制。",
-          "watch": "美国企业定价行为与美联储政策指引变化",
-          "title": "US Companies' 'Price-Hike Habit' Risks Entrenching 3% Inflation…Fed's Dilemma - BigGo Finance",
-          "time": "2026-12-27 03:55",
-          "source": "BigGo Finance",
-          "dept": "美国产业与市场",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB2ZExZVVBTX1I4VU15S2NBbGlDUUlWRVpfX2E3UlNYbS16WkMxYkQ1a1hQU25CbFc1MGNiUmxyVWF1NDVtRjBPWFQ3QnR2cDQ4RnFOYzJIcDBrbmhpc0lKUkFWZnNkLUdTZVk1ZWdaYXVRMWF5Z3c?oc=5"
-        },
-        {
-          "id": 9,
-          "headline": "三星及韩国芯片股受关注：AI基础设施下一周期",
-          "document": "",
-          "department": "美国科技",
-          "stage": "其他",
-          "date": "2026年12月27日",
-          "content": "市场关注三星电子及韩国芯片股在AI基础设施下一周期中的表现；公开摘要未披露具体投资规模、产能数据或时间表，待核实。",
+          "date": "2026年12月28日",
+          "content": "全球老龄化趋势加剧，多国养老金体系承压，相继推出养老金制度改革方案；改革持续受到财政约束、政策腾挪空间以及资本市场波动等多重因素制约，推进难度较大；公开摘要未披露具体国家方案细节与时间表，待核实。",
           "beneficiary_sectors": [
-            "半导体",
-            "存储芯片"
+            "保险"
           ],
           "negative_sectors": [],
-          "impact_reason": "AI基础设施投资周期延续，存储芯片需求预期改善，对A股半导体及存储板块形成情绪带动。",
-          "watch": "三星资本开支计划及存储芯片价格走势",
-          "title": "Samsung Stock And Korean Chip Shares For The Next AI Infrastructure Cycle - Simply Wall St",
-          "time": "2026-12-27 17:13",
-          "source": "Simply Wall St",
-          "dept": "美国科技",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPOHA3eXdlX1huU0U2TWdnN0VXWC0yZlRMa3FEbUtJUnllZ0RvSTRXa1FERkZwSGRmUzhIYW9rcUZyYnVTM0Y2dFRwNFhjd2VKcWxxcDh3VWZCNGxlQy14Tm92VWVwYUVfb2ljQVZFVEhLMHFlemkyVy15ZWcwZnNuekVBeXFPV2xSNlpwQW5Ja1JMU28wbFE5VzRCejkzUi1GWXJqZnExMGFMcHpCRHhYaExTWGZWcmlKajQ0M3kzWWtEOXNwV2RLVWNtWXFkTEZRcy1TMzVYQURwQQ?oc=5"
-        },
+          "impact_reason": "养老金体系承压推动长期资金配置需求与商业养老、保险产品扩容，利好保险板块负债端与长期资金管理业务。",
+          "watch": "主要经济体养老金改革立法进展与长期资金入市规模",
+          "title": "全球老龄化加剧 多国改革养老金制度",
+          "time": "2026-12-28 01:38:39",
+          "source": "东方财富",
+          "dept": "",
+          "category": "中国政府政策",
+          "url": "https://finance.eastmoney.com/a/202612283965325730.html"
+        }
+      ]
+    },
+    {
+      "title": "全球科技与产业进展",
+      "summary": "AI行情退潮下价值股跑赢成长股，半导体设备选股转向低中国敞口。",
+      "items": [
         {
-          "id": 4,
-          "headline": "美股价值股跑赢成长股幅度创数十年之最，AI行情退潮",
+          "id": 5,
+          "headline": "华尔街价值股跑赢成长股幅度创数十年之最，AI行情退潮",
           "document": "",
           "department": "Financial Times",
           "stage": "其他",
           "date": "2026年12月27日",
-          "content": "随着AI行情退潮，被视为防御经济下行的价值股大幅上涨；华尔街价值股相对成长股的超额表现创数十年来最大幅度；公开摘要未披露具体指数涨幅与时间区间，待核实。",
+          "content": "据Financial Times报道，被视为防御经济下行工具的价值股大幅上涨，随着AI行情退潮，价值股跑赢成长股的幅度创下数十年来最大；公开摘要未披露具体指数涨幅与统计区间，待核实。",
           "beneficiary_sectors": [
             "银行",
+            "红利",
             "公用事业"
           ],
           "negative_sectors": [
-            "人工智能",
-            "算力"
+            "AI算力",
+            "成长科技"
           ],
-          "impact_reason": "美股风格由成长转向价值→全球资金再平衡、AI叙事降温→压制A股AI、算力板块风险偏好；低估值防御性板块相对受益。",
-          "watch": "美股风格切换持续性及北向资金对A股成长板块的配置变化",
+          "impact_reason": "AI行情退潮驱动全球资金从高估值成长股转向防御性价值股，压制A股AI算力与成长科技估值，利好银行、红利与公用事业等低估值防御板块。",
+          "watch": "AI资本开支指引变化、成长与价值风格切换持续性",
           "title": "Wall Street’s value stocks beat growth by widest margin in decades",
           "time": "2026-12-27 13:00",
           "source": "Financial Times",
           "dept": "",
           "category": "美国/国际主流媒体",
           "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
-        }
-      ]
-    },
-    {
-      "title": "全球科技与产业进展",
-      "summary": "半导体设备与韩国芯片股围绕AI基础设施周期展开讨论，中国敞口较低的设备商受关注。",
-      "items": [
+        },
         {
-          "id": 1,
-          "headline": "AI投资者关注中国敞口较低的半导体设备股",
+          "id": 4,
+          "headline": "半导体设备选股转向低中国敞口，AI投资者规避地缘风险",
           "document": "",
           "department": "Yahoo Finance",
           "stage": "其他",
           "date": "2026年12月27日",
-          "content": "报道筛选中国敞口较低的半导体设备公司，供AI投资者参考；公开摘要未披露具体公司名单、财务数据及评级，待核实。",
+          "content": "据Yahoo Finance报道，AI投资者关注中国敞口较低的半导体设备公司，以规避地缘政治与出口管制风险；公开摘要未披露具体公司名单与财务数据，待核实。",
           "beneficiary_sectors": [
-            "半导体设备"
+            "半导体设备",
+            "国产替代"
           ],
-          "negative_sectors": [],
-          "impact_reason": "海外资金关注低中国敞口设备商→强化半导体设备国产替代与供应链安全叙事→对A股半导体设备板块形成主题催化。",
-          "watch": "海外设备商订单指引及国内晶圆厂扩产招标节奏",
+          "negative_sectors": [
+            "半导体设备出口链"
+          ],
+          "impact_reason": "海外资金规避高中国敞口设备商，强化半导体设备国产替代与自主可控逻辑，利好国内设备与零部件板块；同时压制依赖海外市场的出口链估值。",
+          "watch": "出口管制清单扩围、国内晶圆厂设备招标与国产化率",
           "title": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance",
           "time": "2026-12-27 14:07",
           "source": "Yahoo Finance",
           "dept": "美国科技",
           "category": "美国/国际主流媒体",
           "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ2RQaFdsQVRlWE9OVnpwTHFxRlQ4OXN0TmFDZGlkVXJMYmhtSURWZEl5WFBULUZ4SF8yMmNwcm43bU5GOC1CU1VPdUlzZlpQVVFwZk9mcV82UzdvX2psQlFrc0x1czNPMHJZNlU4Wm1SdHhFdHBiaGNiREVwZkpPcnJ0UXpEd0dnemI3bGs3Si1mOXZ3cEJCb1VzMUxjeHNNOGp1TQ?oc=5"
-        },
-        {
-          "id": 9,
-          "headline": "三星及韩国芯片股受关注：下一轮AI基础设施周期",
-          "document": "",
-          "department": "Simply Wall St",
-          "stage": "其他",
-          "date": "2026年12月27日",
-          "content": "报道讨论三星及韩国芯片股在下一轮AI基础设施周期中的定位；公开摘要未披露具体产能、资本开支数字及时间表，待核实。",
-          "beneficiary_sectors": [
-            "存储芯片",
-            "半导体"
-          ],
-          "negative_sectors": [],
-          "impact_reason": "AI基础设施周期预期→存储与芯片需求前景改善→对A股存储芯片、半导体板块形成产业链情绪传导。",
-          "watch": "三星资本开支计划、存储价格走势及AI服务器出货数据",
-          "title": "Samsung Stock And Korean Chip Shares For The Next AI Infrastructure Cycle - Simply Wall St",
-          "time": "2026-12-27 17:13",
-          "source": "Simply Wall St",
-          "dept": "美国科技",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPOHA3eXdlX1huU0U2TWdnN0VXWC0yZlRMa3FEbUtJUnllZ0RvSTRXa1FERkZwSGRmUzhIYW9rcUZyYnVTM0Y2dFRwNFhjd2VKcWxxcDh3VWZCNGxlQy14Tm92VWVwYUVfb2ljQVZFVEhLMHFlemkyVy15ZWcwZnNuekVBeXFPV2xSNlpwQW5Ja1JMU28wbFE5VzRCejkzUi1GWXJqZnExMGFMcHpCRHhYaExTWGZWcmlKajQ0M3kzWWtEOXNwV2RLVWNtWXFkTEZRcy1TMzVYQURwQQ?oc=5"
         }
       ]
     }
   ],
   "watchlist": [
     {
-      "event": "财政部新产业、新业态税收政策研究",
+      "event": "腿式机器人相关物项出口管制实施",
+      "stage": "正式通知",
+      "variable": "管制清单具体物项与许可审批节奏"
+    },
+    {
+      "event": "消费税征收环节调整",
+      "stage": "正式通知",
+      "variable": "调整品类、税率及对消费板块税负影响"
+    },
+    {
+      "event": "12月制造业PMI公布",
+      "stage": "数据发布",
+      "variable": "PMI是否重回扩张区间及分项结构"
+    },
+    {
+      "event": "证监会、央行、财政部政策部署",
       "stage": "会议部署",
-      "variable": "是否出台具体税收优惠目录与实施时间表"
+      "variable": "具体文件出台与资金投放规模"
     },
     {
-      "event": "长三角住户存款高增",
+      "event": "美国通胀与GDP数据",
       "stage": "数据发布",
-      "variable": "住户存款向理财与权益市场迁移节奏"
+      "variable": "美联储利率路径与核心通胀分项"
     },
     {
-      "event": "高校勒索病毒防范通知",
+      "event": "AI行情退潮与价值风格切换",
       "stage": "其他",
-      "variable": "教育及公共部门网络安全采购招标落地"
-    },
-    {
-      "event": "美国11月通胀3.8%、GDP增长3.4%",
-      "stage": "数据发布",
-      "variable": "核心PCE与美联储议息表态"
-    },
-    {
-      "event": "美股价值股跑赢成长股创数十年之最",
-      "stage": "其他",
-      "variable": "风格切换持续性及北向资金配置变化"
-    },
-    {
-      "event": "AI基础设施周期与韩国芯片股",
-      "stage": "其他",
-      "variable": "三星资本开支与存储价格走势"
+      "variable": "AI资本开支指引与成长股估值修复节奏"
     }
   ]
 }
