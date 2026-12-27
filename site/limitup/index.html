@@ -158,11 +158,6 @@ function renderAI(){
       html+='<h3>复盘与经验</h3>'+(a.review?'<p>'+safe(a.review)+'</p>':'')+(a.lesson?'<div class="lesson">经验记录：'+safe(a.lesson)+'</div>':'');
     }
   }
-  const promos=fb.promotions||[];
-  if(promos.length){
-    html+='<h3>历史复盘记忆（涨停晋级率）</h3>';
-    html+=promos.slice().reverse().map(p=>'<div class="meta-line">'+safe(p.date)+'：前一日（'+safe(p.prev_date)+'，'+p.prev_total+' 只）涨停股当日继续涨停 <b>'+p.promoted_count+'</b> 只，晋级率 <b>'+fmtNum(p.promotion_rate_pct,1)+'%</b>'+(p.promoted&&p.promoted.length?'（'+safe(p.promoted.map(x=>x.name).join('、'))+'）':'')+'</div>').join('');
-  }
   if(fb.previous_lesson)html+='<div class="lesson">上一交易日经验：'+safe(fb.previous_lesson)+'</div>';
   if((fb.ai_watchlist_reviews||[]).length){
     html+='<h3>AI 观察名单次日验证</h3>'+fb.ai_watchlist_reviews.map(r=>{const e=r.evaluation||{};return '<div class="meta-line">'+safe(r.trade_date)+' 观察名单 '+e.watchlist_size+' 只 → '+safe(e.next_trade_date)+' 涨停命中 '+e.hit_count+' 只'+(e.hit_rate!=null?'（'+fmtNum(e.hit_rate*100,1)+'%）':'')+(e.hits&&e.hits.length?'：'+safe(e.hits.map(x=>x.name).join('、')):'')+'</div>';}).join('');
