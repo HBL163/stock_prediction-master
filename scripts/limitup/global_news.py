@@ -913,7 +913,10 @@ def fetch_theme_history(query: str, start_date, end_date, language: str = "zh-CN
                         timeout: float = 12.0, session: requests.Session | None = None) -> list[dict[str, Any]]:
     """抓取最近约 30 天的题材新闻时间线（用于分析新闻从何时开始发酵及阶段）。"""
     q = query if ("when:" in query or "after:" in query or "before:" in query) else f"{query} when:30d"
-    rows, _err = _google_query(q, "zh-CN", "CN", "CN:zh-Hans", language, 25, timeout, session)
+    if language == "en":
+        rows, _err = _google_query(q, "en-US", "US", "US:en", "en", 25, timeout, session)
+    else:
+        rows, _err = _google_query(q, "zh-CN", "CN", "CN:zh-Hans", language, 25, timeout, session)
     kept = [r for r in rows if within_window(r, start_date, end_date)]
     kept = sorted(kept, key=lambda x: str(x.get("time") or ""))
     deduped = _dedupe_items(kept, limit=40)
@@ -1169,10 +1172,16 @@ def collect_global_news(
             en_alias = THEME_EN_ALIASES.get(kw) or THEME_EN_ALIASES.get(base)
             if en_alias:
                 queries.append(f"{en_alias} news")
-            for q in queries:
+            try:
+                from theme_knowledge import extra_queries_for  # noqa: E402
+                queries.extend(extra_queries_for(group))
+            except Exception:
+                pass
+            for qi, q in enumerate(queries):
                 if google_failed:
                     break
-                rows = fetch_theme_history(q, hist_start, window_end, timeout=timeout, session=session)
+                lang = "en" if (q and all(ord(ch) < 128 for ch in q)) else "zh-CN"
+                rows = fetch_theme_history(q, hist_start, window_end, language=lang, timeout=timeout, session=session)
                 timeline.extend(rows)
             timeline = _dedupe_items(sorted(timeline, key=lambda x: str(x.get("time") or "")), limit=48)
             for it in timeline:
