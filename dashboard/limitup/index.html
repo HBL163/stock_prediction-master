@@ -152,15 +152,14 @@ function renderAI(){
           ((x.fermentation_stages||[]).length?'<div class="ai-sub">近一个月新闻发酵阶段</div><div>'+(x.fermentation_stages||[]).map((st,i)=>'<div class="'+(st.is_peak?'peak-stage':'rel-row')+'"><b>'+(i+1)+'. '+safe(st.stage||'阶段')+'</b> <span class="muted">'+safe(st.period||'')+'</span><div>事件：'+safe(st.event||'—')+'</div><div class="muted">市场反应：'+safe(st.market_reaction||'—')+'</div></div>').join('')+'</div>':'')+
           (x.logic?'<div class="ai-sub">涨停逻辑</div><p>'+safe(x.logic)+'</p>':'')+
           (x.chain_analysis?'<div class="ai-sub">产业链分析</div><p class="chain">'+safe(x.chain_analysis)+'</p>':'')+
-          (x.sustainability?'<div class="ai-sub">新闻主题可持续性（产业链角度）</div><p>'+safe(x.sustainability)+'</p>':'')+
-          (x.revenue_order_check?'<div class="ai-sub">真实订单/收入核实</div><p>'+safe(x.revenue_order_check)+'</p>':'')+
+
           (x.sector_performance?'<div class="ai-sub">整体板块涨跌情况</div><p>'+safe(x.sector_performance)+'</p>':'')+
           (rel?'<div class="ai-sub">最相关标的最近5个交易日涨跌</div>'+rel:'')+
           '<div class="meta-line">'+(x.evidence_status?'公开信息核实：'+safe(x.evidence_status):'')+'</div></div>';
       }).join('')+'</div>';
     }
     if((a.sector_analysis||[]).length){
-      html+='<h3>重点板块分析</h3><div class="cards">'+a.sector_analysis.map(x=>'<div class="ai-card"><h4>'+safe(x.board)+'</h4><p>'+safe(x.analysis||'')+'</p>'+(x.related_stocks_5d?'<div class="ai-sub">最相关标的5日涨跌</div><p>'+safe(x.related_stocks_5d)+'</p>':'')+(x.sustainability_chain?'<div class="ai-sub">产业链可持续性</div><p>'+safe(x.sustainability_chain)+'</p>':'')+'</div>').join('')+'</div>';
+      html+='<h3>重点板块分析</h3><div class="cards">'+a.sector_analysis.map(x=>'<div class="ai-card"><h4>'+safe(x.board)+'</h4><p>'+safe(x.analysis||'')+'</p>'+(x.related_stocks_5d?'<div class="ai-sub">最相关标的5日涨跌</div><p>'+safe(x.related_stocks_5d)+'</p>':'')+'</div>').join('')+'</div>';
     }
     if((a.watchlist||[]).length){
       html+='<h3>AI 观察名单（来自规则候选池）</h3><div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>最强相关板块</th><th>当日涨幅</th><th>换手率</th><th>入选逻辑</th><th>后续观察条件</th></tr></thead><tbody>'+a.watchlist.map(w=>'<tr><td class="code">'+safe(w.code)+'</td><td><b>'+safe(w.name)+'</b></td><td class="reason-cell">'+safe(w.board||'—')+'</td><td class="num up">'+pct(w.change_pct)+'</td><td class="num">'+pct(w.turnover_pct)+'</td><td class="reason-cell">'+safe(w.logic||'—')+'</td><td class="reason-cell">'+safe(w.trigger||'—')+'</td></tr>').join('')+'</tbody></table></div>';

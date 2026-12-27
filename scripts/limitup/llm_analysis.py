@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 17
+PROMPT_VERSION = 18
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -262,8 +262,6 @@ def sanitize_analysis(
                 ][:6],
                 "logic": logic,
                 "chain_analysis": _as_text(item.get("chain_analysis"), 1200),
-                "sustainability": _as_text(item.get("sustainability"), 600),
-                "revenue_order_check": _as_text(item.get("revenue_order_check"), 500),
                 "sector_performance": _as_text(item.get("sector_performance"), 800),
                 "related_stocks": related_stocks[:8],
             }
@@ -286,7 +284,6 @@ def sanitize_analysis(
                 "board": board,
                 "analysis": analysis,
                 "related_stocks_5d": _as_text(item.get("related_stocks_5d"), 1200),
-                "sustainability_chain": _as_text(item.get("sustainability_chain"), 800),
             }
         )
         if len(sector_items) >= 8:
@@ -680,7 +677,6 @@ def build_messages(
         "evidence_status 写“仅同花顺标签（未检索到最近2天公开信息）”，不得臆造。\n"
         "3. 每条 limit_up_logic 必须完整输出以下字段：logic（涨停逻辑：结合原因标签、连板梯队、封单/流通市值、首封时间、换手、个股角色）、"
         "chain_analysis（产业链视角：上游/中游/下游受益环节、传导路径、催化落在哪个环节，不确定写待核实）、"
-        "sustainability（新闻发酵主题是否可持续：从政策/产业链持续催化、需求与订单、产能/价格、业绩兑现角度判断 强/中/弱/待观察 并给依据）、"
         "sector_performance（整体板块涨跌情况，基于 strong_related_boards 的 index/top_gainers/涨停家数等给定数据）、"
         "related_stocks（板块最相关标的逐只给出最近5个交易日涨跌分析：today_change、five_day_total_pct、five_day_analysis，"
         "five_day_analysis 要说明 5 日累计涨跌、每日走势特征、是否强者恒强/冲高回落、相对板块强弱）。\n"
@@ -703,16 +699,15 @@ def build_messages(
         "同时必须找出并特别标注「最强发酵点」：strongest_fermentation_point 必须以 theme_timelines.strongest_point 为依据（日期、涨停家数、最高板、附近新闻标题），"
         "写明为何是最强发酵点；fermentation_stages 中对应阶段 stage 名以“★最强发酵点”开头，并把 is_peak 设为 true。"
         "只能依据 theme_timelines 数据归纳，数据不足写“数据未提供/待核实”，不得编造历史。\n"
-        "3.6 如果输入提供了 theme_knowledge（研究知识库，含产业链分层、政策期限、研究公司名单、待核实问题），必须结合它补充 chain_analysis / industry_chain / sustainability，"
-        "但必须标注为“研究资料/背景知识”，不得写成已中标、已获订单或已形成收入；"
-        "并在每条主线的 revenue_order_check 中写明“真实订单/收入核实”情况：只能基于输入数据说明利润/营收同比或写“数据未提供，需核实订单与收入兑现”，重点回答相关公司是否真正把PQC技术变成订单与收入。\n"
+        "3.6 如果输入提供了 theme_knowledge（研究知识库，含产业链分层、政策期限、研究公司名单），必须结合它补充 chain_analysis / industry_chain，"
+        "但必须标注为“研究资料/背景知识”，不得写成已中标、已获订单或已形成收入。\n"
         "4. 不要输出任何风险提示字段；不要分析板块基本面（PE/PB、净利同比、估值分位、估值+盈利背离一律不写）。\n"
         "5. 分析以「每只涨停股的最强相关板块」为起点（must_cover_sectors 列出当日所有涨停股的最强相关板块及对应涨停股，股票表里 board 字段也是该股最强相关板块）；"
         "limit_up_logic 必须覆盖 must_cover_theme_groups 中的全部分组（同组同义词合并写一条，例如 量子科技/抗量子密码/后量子密码 合并，网络安全/AI安全/数据安全 合并；不得遗漏任何分组），不要输出多余的组；"
         "sector_analysis 可省略（最多 2 条）；watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
         "6. 输出精炼以防截断：must_cover_sectors 中 stock_count≤1 的小板块用精简模式（logic≤80字、chain_analysis≤60字、news_chain最多5条、industry_chain 每环节 stocks 最多2只）；"
         "market_overview 120-180字；其余主线 logic 150-220字、chain_analysis 100-180字、"
-        "sustainability 60-100字、sector_performance 50-100字、revenue_order_check 30-60字；news_chain 最多 12 条（每条 event ≤60字、chain_impact ≤40字）；"
+        "sector_performance 50-100字；news_chain 最多 12 条（每条 event ≤60字、chain_impact ≤40字）；"
         "每只 related_stocks 的 five_day_analysis 20-50字（最多 5 只）；industry_chain 每环节 stocks 最多 5 只；watchlist logic ≤60字、trigger ≤40字；macro_summary 150-220字；review 80-150字；lesson ≤60字。\n"
         "7. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
         "JSON 结构：{\n"
@@ -725,10 +720,10 @@ def build_messages(
         '"fermentation_start": "近一个月发酵起点 + 触发事件（可注明历史更早日期）", '
         '"strongest_fermentation_point": "★最强发酵点：日期（涨停N只/最高M板/附近新闻）及原因", '
         '"fermentation_stages": [{"stage": "阶段名（最强阶段以★最强发酵点开头）", "period": "近30天内的起止日期", "event": "核心新闻/政策/事件", "market_reaction": "该阶段市场与涨停反应", "is_peak": true}], '
-        '"logic": "详细涨停逻辑", "chain_analysis": "产业链分析", "sustainability": "强/中/弱/待观察 + 产业链依据", "revenue_order_check": "真实订单/收入核实情况（无数据写待核实）", '
+        '"logic": "详细涨停逻辑", "chain_analysis": "产业链分析", '
         '"sector_performance": "整体板块涨跌情况", "related_stocks": [{"code": "代码", "name": "名称", "role": "涨停龙头/涨停跟风/涨幅居前未涨停", '
         '"today_change": "当日涨跌幅", "five_day_total_pct": "5日累计涨跌幅", "five_day_analysis": "最近5个交易日涨跌分析"}]}],\n'
-        '  "sector_analysis": [{"board": "强相关板块名", "analysis": "板块整体分析", "related_stocks_5d": "最相关标的5日涨跌汇总", "sustainability_chain": "产业链可持续性"}],\n'
+        '  "sector_analysis": [{"board": "强相关板块名", "analysis": "板块整体分析", "related_stocks_5d": "最相关标的5日涨跌汇总"}],\n'
         '  "watchlist": [{"code": "候选代码", "name": "名称", "board": "所属强相关板块", "logic": "入选逻辑", "trigger": "后续观察条件"}],\n'
         '  "macro_summary": "最近24小时中国国务院/央行/财政部/证监会等部门与美股政治/经济/科技/产业最相关新闻对今日涨停题材的影响（只基于 macro_headlines）",\n'
         '  "review": "对 history_feedback 的复盘",\n'
