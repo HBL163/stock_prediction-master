@@ -1,45 +1,27 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T18:00:53+08:00",
-    "prompt_version": 3,
-    "cache_key": "8d374f963c4e9c58ceb8a0ee42fe4915cc81e318",
-    "item_count": 17,
+    "generated_at": "2026-12-27T18:04:05+08:00",
+    "prompt_version": 4,
+    "cache_key": "d18b6647bdc26e3778b619d1d59aa310bda4fac0",
+    "item_count": 15,
     "status": "ok",
     "error": null,
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "近24小时国内政策面聚焦“两新”政策动态优化与财税体制改革，财政部提出研究完善新产业、新业态相关税收政策，商务部宣布对美两起贸易壁垒调查如期完成并将适时公布结论；全国体育系统足球工作会议明确青训、联赛改革等五大重点。海外方面，特朗普同意签署严格法案打击对华AI芯片走私，白宫与民主党将在新一届国会就AI政策交锋，华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情出现退潮迹象，美国企业涨价习惯或使通胀黏性维持3%附近。对A股而言，财税与“两新”优化指向消费、新业态方向，芯片出口管制强化国产替代逻辑，AI算力与半导体板块情绪或受海外退潮扰动，足球改革利好体育产业概念。",
+  "overall_summary": "近24小时，国内政策方面，专家指出“两新”政策需动态优化，传统家电、家居补贴撬动作用减弱；财政部表示将深化财税体制改革，研究完善新产业新业态税收政策；商务部宣布对美两起贸易壁垒调查如期完成，将适时公布结论。美国方面，11月CPI同比上涨3.8%，GDP增长3.4%，通胀压力下美联储政策空间受限；特朗普同意签署严格法案打击AI芯片走私，白宫与民主党将在新一届国会就AI政策交锋；华尔街价值股跑赢成长股幅度创数十年之最，AI行情有所退潮。国际方面，英国节礼日零售客流同比下降11%。对A股而言，家电、家居等补贴退坡板块承压，半导体设备国产替代、信创、军工等自主可控方向受关注，出口链受贸易摩擦扰动。",
   "key_news": [
-    {
-      "id": 1,
-      "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
-      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，为新兴产业提供制度性支持。",
-      "beneficiary_sectors": [
-        "财税数字化",
-        "新质生产力",
-        "数字经济",
-        "创投"
-      ],
-      "benefit_reason": "财税体制改革与新业态税收政策完善，有助于降低新兴产业合规成本、稳定预期，利好财税信息化服务商及新经济相关板块估值。",
-      "time": "2026-12-27 00:29",
-      "source": "财联社",
-      "dept": "国务院/政治局",
-      "category": "中国政府政策",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
-    },
     {
       "id": 0,
       "title": "专家分析：明年“两新”政策将有进有退 持续优化",
-      "summary": "多位专家表示“两新”政策自2024年实施以来对扩消费、稳投资发挥重要支撑，但传统家电、家装家居等耐用品受高基数影响补贴撬动作用趋弱，1—11月限额以上家具类、家电类零售额分别下降4.3%等，政策需动态优化、有进有退。",
-      "beneficiary_sectors": [
+      "summary": "多位专家表示，“两新”政策自2024年实施以来对扩消费、稳投资发挥重要支撑，但随着消费阶段变化需动态优化。国家信息中心袁剑琴指出，传统家电、家装家居等耐用品受前期需求集中释放和高基数影响，补贴对新增消费的撬动作用趋于减弱，1—11月限额以上家具类、家电类零售额分别下降4.3%。",
+      "beneficiary_sectors": [],
+      "negative_sectors": [
         "家电",
-        "家居用品",
-        "消费电子",
-        "汽车"
+        "家居用品"
       ],
-      "benefit_reason": "政策优化方向若向新品类、新场景倾斜，可能带来新一轮补贴需求，但传统耐用品补贴退坡对家电家居短期形成压力，影响分化待观察。",
+      "impact_reason": "补贴撬动作用减弱且家具、家电零售额下滑，市场对后续补贴退坡预期升温，家电、家居板块需求端承压。",
       "time": "2026-12-27 14:30",
       "source": "同花顺新闻",
       "dept": "",
@@ -47,15 +29,35 @@
       "url": "https://news.10jqka.com.cn/20261227/c683306406.shtml"
     },
     {
+      "id": 1,
+      "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
+      "summary": "财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策。",
+      "beneficiary_sectors": [
+        "信创",
+        "数字经济",
+        "人工智能"
+      ],
+      "negative_sectors": [],
+      "impact_reason": "完善新产业新业态税收政策有望降低相关企业税负、优化营商环境，利好数字经济、人工智能等新兴产业板块。",
+      "time": "2026-12-27 00:29",
+      "source": "财联社",
+      "dept": "国务院/政治局",
+      "category": "中国政府政策",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
+    },
+    {
       "id": 2,
       "title": "商务部就对美两起贸易壁垒调查有关情况答记者问",
-      "summary": "商务部新闻发言人就对美两起贸易壁垒调查答记者问：针对美对华两起301调查，商务部于今年3月27日对等发起两起贸易壁垒调查，9月27日延期3个月至12月27日，目前两案调查已如期完成并依法得出最终调查结论，将适时公布。",
+      "summary": "商务部新闻发言人就对美两起贸易壁垒调查答记者问：针对美相关对华两起301调查，商务部于今年3月27日宣布对等发起两起贸易壁垒调查，9月27日延期3个月至12月27日。截至目前两案调查已如期完成，商务部已依法得出最终调查结论，将适时公布。",
       "beneficiary_sectors": [
-        "稀土永磁",
-        "农业",
+        "军工",
+        "信创",
         "半导体"
       ],
-      "benefit_reason": "贸易壁垒调查结论公布后，若涉及对美反制措施，稀土、农产品等反制筹码相关板块及国产替代半导体或获情绪催化，具体影响待观察。",
+      "negative_sectors": [
+        "出口贸易"
+      ],
+      "impact_reason": "对美贸易壁垒调查完成并即将公布结论，中美贸易摩擦不确定性上升，出口链承压，自主可控方向受关注。",
       "time": "2026-12-27 17:00:07",
       "source": "东方财富",
       "dept": "",
@@ -63,46 +65,14 @@
       "url": "https://finance.eastmoney.com/a/202612273965236060.html"
     },
     {
-      "id": 8,
-      "title": "商务部：对美两起贸易壁垒调查已如期完成",
-      "summary": "商务部确认对美两起贸易壁垒调查已如期完成，依法得出最终调查结论并将适时公布，涉及美对华两起301调查的对等反制程序。",
-      "beneficiary_sectors": [
-        "稀土永磁",
-        "国产替代",
-        "农业"
-      ],
-      "benefit_reason": "调查结论落地意味着反制工具储备明确，强化自主可控与反制筹码逻辑，利好稀土、国产替代及农业安全相关板块。",
-      "time": "2026-12-27 17:03",
-      "source": "同花顺新闻",
-      "dept": "",
-      "category": "中国政府政策",
-      "url": "https://news.10jqka.com.cn/20261227/c683306865.shtml"
-    },
-    {
-      "id": 9,
-      "title": "Trump agrees to sign strict bill against AI chip smuggling to China despite Beijing’s threats - UkrMedia News",
-      "summary": "特朗普同意签署严格法案打击对华AI芯片走私，尽管北京方面发出威胁，法案将收紧AI芯片出口管制与走私打击力度。",
-      "beneficiary_sectors": [
-        "半导体",
-        "国产算力",
-        "AI芯片"
-      ],
-      "benefit_reason": "美方收紧AI芯片出口与走私打击，进一步压缩海外高端芯片获取渠道，强化国产算力与AI芯片自主替代需求，利好半导体设备与国产算力链。",
-      "time": "2026-12-27 16:54",
-      "source": "UkrMedia News",
-      "dept": "美国科技",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNemVnQkRaS1pXUFZJSDF6ZVM0V2NpLTU1WjQxMGZXU0syMjEtUm5Dd2JHa2k3N0YzWHNpVFUtZU9uMi1BTnFLbzFOYlUzWjB6V1RVcUZqSHhONmV4ZDYxZ194M3duTkp2S19yZk9UcjFXdjZ3M3hpYVRYLXJMRllkTnBB?oc=5"
-    },
-    {
       "id": 3,
       "title": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance",
-      "summary": "Yahoo Finance报道指出，面向AI投资者筛选出中国业务敞口较低的三只半导体设备股，反映市场对地缘管制风险的规避偏好。",
+      "summary": "Yahoo Finance报道，面向AI投资者筛选出中国敞口较低的半导体设备股。",
       "beneficiary_sectors": [
-        "半导体设备",
-        "国产替代"
+        "半导体设备"
       ],
-      "benefit_reason": "海外资金偏好低中国敞口设备商，间接凸显中国半导体设备自主化必要性，国产设备板块受益于替代逻辑强化。",
+      "negative_sectors": [],
+      "impact_reason": "海外资金关注低中国敞口半导体设备标的，反映设备国产化与供应链多元化逻辑，对A股半导体设备板块情绪偏正面。",
       "time": "2026-12-27 14:07",
       "source": "Yahoo Finance",
       "dept": "美国科技",
@@ -112,13 +82,17 @@
     {
       "id": 4,
       "title": "Wall Street’s value stocks beat growth by widest margin in decades",
-      "summary": "金融时报报道，华尔街价值股相对成长股跑赢幅度创数十年最大，被视为防御经济下行的股票大涨，AI行情出现退潮。",
+      "summary": "Financial Times报道，随着AI行情退潮，华尔街价值股跑赢成长股的幅度创数十年来最大。",
       "beneficiary_sectors": [
         "银行",
-        "高股息",
+        "保险",
         "公用事业"
       ],
-      "benefit_reason": "全球风格由成长转向价值，若传导至A股，低估值高股息与防御性板块相对占优，AI成长股情绪或承压，影响待观察。",
+      "negative_sectors": [
+        "人工智能",
+        "算力"
+      ],
+      "impact_reason": "全球AI成长股行情退潮、资金转向价值股，A股人工智能、算力等高估值成长板块情绪或受压制，低估值价值板块相对受益。",
       "time": "2026-12-27 13:00",
       "source": "Financial Times",
       "dept": "",
@@ -126,50 +100,86 @@
       "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
     },
     {
-      "id": 12,
-      "title": "White House, Democrats to clash over AI policy in 120th Congress - Carolina Coast Online",
-      "summary": "白宫与民主党将在第120届国会就AI政策展开交锋，AI监管与产业政策成为两党博弈焦点。",
+      "id": 5,
+      "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
+      "summary": "Simply Wall St报道，ZIM Integrated Shipping Services因美中关税暂停而获得喘息。",
       "beneficiary_sectors": [
-        "AI应用",
-        "算力租赁"
+        "航运",
+        "港口"
       ],
-      "benefit_reason": "美国AI政策不确定性上升，可能延缓海外AI监管与投资节奏，对国内AI应用与算力板块形成情绪扰动，方向待观察。",
-      "time": "2026-12-27 04:30",
-      "source": "Carolina Coast Online",
+      "negative_sectors": [],
+      "impact_reason": "美中关税暂停缓解贸易摩擦，航运需求预期改善，利好航运、港口板块。",
+      "time": "2026-12-27 05:10",
+      "source": "Simply Wall St",
+      "dept": "美国产业与市场",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF"
+    },
+    {
+      "id": 6,
+      "title": "White House, Democrats to clash over AI policy in 120th Congress - Livingston Parish News",
+      "summary": "Livingston Parish News报道，白宫与民主党将在第120届国会就AI政策发生交锋。",
+      "beneficiary_sectors": [],
+      "negative_sectors": [
+        "人工智能"
+      ],
+      "impact_reason": "美国AI政策博弈加剧，监管不确定性上升，对全球AI板块估值情绪形成扰动，影响待观察。",
+      "time": "2026-12-27 18:00",
+      "source": "Livingston Parish News",
       "dept": "美国政治",
       "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnZFZFZELTI0RzJZQ216NWJUTHZhRm93UTVocG1COVFRQ1pDMWJJeGVsTXN3eEJKUTR6VE4yYjJlcEtUeFVQMUd5QjVNN1RsTnZuUXlWMkhmRkRQU3ZUdWpSSnUySC1rdzZLb052MEJZZHpvOWExaWJobEp1NGRad2JuV2JPaVhxTzlvYlFvY2VTUmo0RFkzZTVR?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVFVPX1Q2a2NITFRiMldPRUp4MDdoUnF0UjZaVExGNk90a2FkZ3BOc083bW1tSW5SWjhxN3BsYjJTSnV1amk0RVRQQUpLbWpGU2E5LWczQ0d2cno0UGlXT05SSnFud1hSVDVucHBzOHZudWVEZ0h1Zk1ERmZmemtzSjFnWnNqLXA4OF9FRU9rWnI0bjlNWmRzclFhSEdmb3RxcXczRDBjWmpqc21DNEVvdWxUT3Fudw?oc=5"
     },
     {
-      "id": 10,
-      "title": "全国体育系统足球工作会议明确中国足球未来五大工作重点",
-      "summary": "12月27日2026年全国体育系统足球工作会议在重庆召开，明确未来在青训中心扩容提质、大国家队体系建设、职业联赛改革、规范社会足球发展、持之以恒正风肃纪反腐五方面发力。",
-      "beneficiary_sectors": [
-        "体育产业",
-        "足球概念",
-        "文化传媒"
-      ],
-      "benefit_reason": "足球改革五大重点明确，青训扩容与职业联赛改革将带动体育场馆、青训培训及赛事运营需求，利好体育产业与足球概念股。",
-      "time": "2026-12-27 16:24:05",
-      "source": "东方财富",
-      "dept": "",
-      "category": "中国政府政策",
-      "url": "https://finance.eastmoney.com/a/202612273965227433.html"
-    },
-    {
-      "id": 16,
-      "title": "US Companies' 'Price-Hike Habit' Risks Entrenching 3% Inflation…Fed's Dilemma - BigGo Finance",
-      "summary": "报道称美国企业“涨价习惯”可能使通胀黏性维持在3%附近，令美联储在降息与控通胀之间面临两难。",
-      "beneficiary_sectors": [
+      "id": 7,
+      "title": "U.S. inflation up 3.8% in November, GDP 3.4% - Livingston Parish News",
+      "summary": "Livingston Parish News报道，美国11月通胀同比上涨3.8%，GDP增长3.4%。",
+      "beneficiary_sectors": [],
+      "negative_sectors": [
         "黄金",
         "有色金属"
       ],
-      "benefit_reason": "通胀黏性强化美联储政策不确定性，若降息节奏放缓则美元与利率预期波动加大，黄金等避险资产配置需求或上升，影响待观察。",
-      "time": "2026-12-27 03:55",
-      "source": "BigGo Finance",
-      "dept": "美国产业与市场",
+      "impact_reason": "美国通胀高于预期，美联储降息空间受限，美元与美债利率或维持高位，压制黄金及有色金属等利率敏感板块。",
+      "time": "2026-12-27 18:00",
+      "source": "Livingston Parish News",
+      "dept": "美国经济",
       "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB2ZExZVVBTX1I4VU15S2NBbGlDUUlWRVpfX2E3UlNYbS16WkMxYkQ1a1hQU25CbFc1MGNiUmxyVWF1NDVtRjBPWFQ3QnR2cDQ4RnFOYzJIcDBrbmhpc0lKUkFWZnNkLUdTZVk1ZWdaYXVRMWF5Z3c?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPa1Q4aERqeWdxTVVTSVg0ZFBHSnFJNmQ1VV9yR21yUnRxbC1wbXM4VUdLT1g4SXptbnlVUVlqNGdiUENodUp0MkJRQ09HVHRETHFmNGNENDItVmFIM3lLUmU0dkhrakR0SUdIdlBNTlNUcDIyNnhtcEpWaHhnUUdmaHQ3amlpUFhoelF1RFBHSV9POTQ?oc=5"
+    },
+    {
+      "id": 11,
+      "title": "Trump agrees to sign strict bill against AI chip smuggling to China despite Beijing’s threats - UkrMedia News",
+      "summary": "UkrMedia News报道，特朗普同意签署严格法案打击对华AI芯片走私，尽管北京方面发出威胁。",
+      "beneficiary_sectors": [
+        "半导体设备",
+        "信创",
+        "国产芯片"
+      ],
+      "negative_sectors": [
+        "算力"
+      ],
+      "impact_reason": "美国收紧AI芯片对华出口管制，倒逼国产替代加速，利好半导体设备、国产芯片；依赖进口算力的板块承压。",
+      "time": "2026-12-27 16:54",
+      "source": "UkrMedia News",
+      "dept": "美国科技",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNemVnQkRaS1pXUFZJSDF6ZVM0V2NpLTU1WjQxMGZXU0syMjEtUm5Dd2JHa2k3N0YzWHNpVFUtZU9uMi1BTnFLbzFOYlUzWjB6V1RVcUZqSHhONmV4ZDYxZ194M3duTkp2S19yZk9UcjFXdjZ3M3hpYVRYLXJMRllkTnBB?oc=5"
+    },
+    {
+      "id": 13,
+      "title": "Boxing Day sales footfall down 11% year on year",
+      "summary": "BBC Business报道，MRI Software数据显示，英国节礼日所有零售目的地客流同比下降11%。",
+      "beneficiary_sectors": [],
+      "negative_sectors": [
+        "跨境电商",
+        "纺织服装"
+      ],
+      "impact_reason": "英国零售客流明显下滑，反映海外消费需求走弱，对出口导向的跨境电商、纺织服装板块形成需求端压制。",
+      "time": "2026-12-27 02:08",
+      "source": "BBC Business",
+      "dept": "",
+      "category": "美国/国际主流媒体",
+      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss"
     }
   ]
 }
