@@ -37,7 +37,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 7
+PROMPT_VERSION = 8
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -584,6 +584,7 @@ def build_messages(
         "3.5 每个题材必须梳理「最近一个月（约30天）的新闻发酵过程」：theme_timelines.timeline 已给出近30天新闻时间线，limitup_activity.month_hits/active_days_month 给出近30天历史涨停活跃日期。"
         "fermentation_start 必须写近一个月发酵起点（使用 timeline 最早日期或 limitup_activity.month_first_date，并注明触发事件；若有更早历史可补充“历史更早 X 已出现”，其中 X 只能用 limitup_activity.first_date），禁止编造日期；"
         "fermentation_stages 必须按时间顺序写出近一个月 2-4 个发酵阶段，每阶段 {stage: 阶段名（如 萌芽/首次发酵/政策加码/扩散/高潮/分歧）、period: 起止日期（落在近30天内）、event: 该阶段核心新闻/政策/事件（引用 timeline）、market_reaction: 该阶段市场与涨停反应（引用 month_hits 的日期/涨停数/代表股）}；"
+        "注意同一产业链/同义关键词（如抗量子密码/后量子密码/量子安全/量子科技，网络安全/AI安全/数据安全）需合并分析（theme_timelines.limitup_activity.group 已给出同组关键词与合并后的近月活跃日期）。"
         "还必须找出「核心催化」：core_catalyst 要综合近一个月 timeline 全部新闻，提炼贯穿/引爆行情的 1-2 个最核心事件（如政策、产业技术突破、海外巨头/监管动作、重大安全事件），"
         "必须引用多条 timeline 新闻标题+来源+日期，并说明它如何传导到涨停股；优先多源重复报道、政府政策与权威媒体，不能只看最近2天；"
         "us_market_linkage 写明时间线中与美股/海外市场相关的报道及联动逻辑（如海外网络安全股大涨、科技巨头动作），没有就写“数据未提供”。"

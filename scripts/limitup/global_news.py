@@ -90,6 +90,30 @@ CATEGORY_GOV = "中国政府政策"
 CATEGORY_US = "美国/国际主流媒体"
 CATEGORY_OTHER = "其他媒体"
 CATEGORY_PRIORITY = {CATEGORY_GOV: 0, CATEGORY_US: 1, CATEGORY_OTHER: 2}
+
+# 同义/上下游密切相关的关键词组：统计历史涨停活跃与时间线时合并考虑
+KEYWORD_GROUPS = {
+    "抗量子密码": ["抗量子密码", "后量子密码", "量子安全", "量子科技", "量子计算"],
+    "后量子密码": ["后量子密码", "抗量子密码", "量子安全", "量子科技", "量子计算"],
+    "量子安全": ["量子安全", "抗量子密码", "后量子密码", "量子科技", "量子计算"],
+    "量子科技": ["量子科技", "抗量子密码", "后量子密码", "量子安全", "量子计算"],
+    "网络安全": ["网络安全", "信息安全", "AI安全", "数据安全", "信创"],
+    "信息安全": ["信息安全", "网络安全", "AI安全", "数据安全", "信创"],
+    "AI安全": ["AI安全", "网络安全", "数据安全", "信息安全"],
+    "数据安全": ["数据安全", "网络安全", "AI安全", "信息安全"],
+    "固态电池": ["固态电池", "钠离子电池", "锂电池", "电池"],
+    "机器人概念": ["机器人概念", "机器人", "人形机器人"],
+    "机器人": ["机器人", "机器人概念", "人形机器人"],
+    "稀土永磁": ["稀土永磁", "稀土"],
+}
+
+
+def keyword_group(keyword: str) -> list[str]:
+    kw = str(keyword or "").strip()
+    group = KEYWORD_GROUPS.get(kw)
+    if group:
+        return group
+    return [kw] if kw else []
 GOV_SOURCE_KEYS = ("gov.cn", "中国政府网", "新华社", "新华网", "人民网", "央视", "经济日报", "证券时报", "上海证券报", "中国证券报")
 GOV_POLICY_WORDS = ("国务院", "政治局", "中央经济工作会议", "证监会", "央行", "人民银行", "发改委", "工信部", "财政部",
                     "商务部", "国资委", "金融监管", "部委", "政策", "通知", "意见", "办法", "规划", "试点", "监管", "会议")
@@ -686,6 +710,8 @@ def _split_reason(text: Any) -> list[str]:
 def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_date: str, max_days: int = 20) -> dict[str, Any]:
     """从回填的历史涨停池里统计该题材关键词的涨停活跃日期（用于发酵阶段判断，另给出近30天窗口）。"""
     days = (full_history or {}).get("days") if isinstance(full_history, dict) else {}
+    group = keyword_group(keyword)
+    group_set = set(group)
     try:
         td_date = datetime.strptime(trade_date, "%Y-%m-%d").date()
     except ValueError:
@@ -698,7 +724,7 @@ def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_da
         matched = []
         for s in days[d].get("stocks") or []:
             reasons = s.get("reasons") or _split_reason(s.get("reason"))
-            if keyword in reasons:
+            if group_set & set(reasons) or any(k in str(s.get("reason") or "") for k in group):
                 matched.append({"name": s.get("name"), "high_days": s.get("high_days") or ""})
         if matched:
             hits.append(
@@ -706,11 +732,12 @@ def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_da
                     "date": d,
                     "count": len(matched),
                     "stocks": [m["name"] for m in matched[:6]],
-                    "max_board": max([int(s.get("boards") or 0) for s in days[d].get("stocks") or [] if keyword in (s.get("reasons") or _split_reason(s.get("reason")))] or [0]),
+                    "max_board": max([int(s.get("boards") or 0) for s in days[d].get("stocks") or [] if group_set & set(s.get("reasons") or _split_reason(s.get("reason")))] or [0]),
                 }
             )
     month_hits = [h for h in hits if h["date"] >= month_start]
     return {
+        "group": group,
         "first_date": hits[0]["date"] if hits else None,
         "active_days": len(hits),
         "month_start": month_start,
@@ -895,20 +922,26 @@ def collect_global_news(
         timeline = []
         if not google_failed and theme_idx < 6:
             base = _strip_suffix(kw)
+            group = keyword_group(kw) or [base]
+            or_terms = " OR ".join(group[:4])
             queries = [
-                f"{base} 最新消息 政策",
-                f"{base} 涨停 原因 催化",
-                f"{base} 产业链 事件 发酵",
+                f"({or_terms}) 最新消息 政策",
+                f"({or_terms}) 涨停 原因 催化",
+                f"({or_terms}) 产业链 事件 发酵",
             ]
             en_alias = THEME_EN_ALIASES.get(kw) or THEME_EN_ALIASES.get(base)
             if en_alias:
                 queries.append(f"{en_alias} news")
+                if any(k in group for k in ("抗量子密码", "后量子密码", "量子科技")):
+                    queries.append("Anthropic post-quantum cryptography AI news")
+                if any(k in group for k in ("网络安全", "数据安全", "AI安全")):
+                    queries.append("cybersecurity stocks AI cyberattack news")
             for q in queries:
                 if google_failed:
                     break
                 rows = fetch_theme_history(q, hist_start, window_end, timeout=timeout, session=session)
                 timeline.extend(rows)
-            timeline = _dedupe_items(sorted(timeline, key=lambda x: str(x.get("time") or "")), limit=30)
+            timeline = _dedupe_items(sorted(timeline, key=lambda x: str(x.get("time") or "")), limit=36)
             for it in timeline:
                 it.setdefault("category", classify_item(it))
         activity = limitup_activity(kw, limitup_full_history, trade_date)
