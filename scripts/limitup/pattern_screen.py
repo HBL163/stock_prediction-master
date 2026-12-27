@@ -3,14 +3,17 @@
 """涨停股低位首板放量筛选（纯规则筛选，仅用于复盘信息汇总，不构成投资建议）。
 
 筛选条件（针对前一交易日涨停股）：
-1. 最近一个月（20 个交易日）首次涨停：涨停日之前 20 个交易日内无涨停；
-2. 涨停日成交量 ≥ 涨停日前 20 个交易日平均成交量的 2 倍；
-3. 最近一个月（涨停日前 20 个交易日）每日成交均价的最大值与最小值波动 ≤ 10%；
-4. 最近 5 年最高价（前复权）≥ 最近一个月（涨停日前 20 个交易日）平均成交均价的 3 倍。
+1. 最近 60 个交易日首次涨停：涨停日之前 60 个交易日内无涨停；
+2. 涨停日成交量 ≥ 涨停日前 60 个交易日平均成交量的 2 倍；
+3. 涨停日前 60 个交易日每日成交均价的最大值与最小值波动 ≤ 10%；
+4. 最近 5 年最高价（前复权）≥ 涨停日前 60 个交易日平均成交均价的 3 倍；
+5. 筑底：股价处于近 5 年底部区域（当前收盘价位于 5 年最高/最低价区间底部 20%），
+   且当前波动较小（近 60 个交易日日涨跌幅标准差 ≤ 2.5%）。
 """
 from __future__ import annotations
 
 import csv
+import statistics
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -18,18 +21,21 @@ from typing import Any
 CN_TZ = timezone(timedelta(hours=8))
 
 DEFAULT_CRITERIA: dict[str, Any] = {
-    "month_trading_days": 20,
+    "lookback_trading_days": 60,
     "volume_ratio_min": 2.0,
     "price_fluctuation_max_pct": 10.0,
     "five_year_high_multiple_min": 3.0,
     "five_year_years": 5,
+    "bottom_position_max_pct": 20.0,
+    "volatility_std_max_pct": 2.5,
 }
 
 CRITERIA_TEXT = [
-    "最近一个月（20个交易日）首次涨停（涨停日前20个交易日无涨停）",
-    "涨停日成交量 ≥ 前20个交易日平均成交量 × 2",
-    "涨停日前20个交易日每日成交均价最大值与最小值波动 ≤ 10%（(max-min)/min）",
-    "近5年最高价（前复权） ≥ 涨停日前20个交易日平均成交均价 × 3",
+    "近60个交易日首次涨停（涨停日前60个交易日无涨停）",
+    "涨停日成交量 ≥ 前60个交易日平均成交量 × 2",
+    "涨停日前60个交易日每日成交均价最大值与最小值波动 ≤ 10%（(max-min)/min）",
+    "近5年最高价（前复权） ≥ 涨停日前60个交易日平均成交均价 × 3",
+    "筑底：当前收盘价处于近5年价格区间底部20%，且近60个交易日日涨跌幅标准差 ≤ 2.5%",
 ]
 
 
@@ -93,7 +99,7 @@ def evaluate_stock(
 ) -> dict[str, Any]:
     """对单只涨停股计算四项指标并给出是否同时满足。"""
     c = {**DEFAULT_CRITERIA, **(criteria or {})}
-    month_days = int(c["month_trading_days"])
+    month_days = int(c["lookback_trading_days"])
     code = str(stock.get("code") or "").strip().zfill(6)
     name = str(stock.get("name") or "")
     row: dict[str, Any] = {
@@ -107,6 +113,7 @@ def evaluate_stock(
             "volume_ratio_2x": False,
             "price_fluctuation_within_10pct": False,
             "five_year_high_3x": False,
+            "bottoming": False,
         },
         "failed_checks": [],
         "metrics": {},
@@ -159,7 +166,9 @@ def evaluate_stock(
     five_year_start = _years_before(trade_date, int(c["five_year_years"]))
     five_year_bars = [b for b in bars if b["date"] >= five_year_start]
     highs = [float(b.get("high") or 0) for b in five_year_bars if float(b.get("high") or 0) > 0]
+    lows = [float(b.get("low") or 0) for b in five_year_bars if float(b.get("low") or 0) > 0]
     five_year_high = max(highs) if highs else None
+    five_year_low = min(lows) if lows else None
     multiple = (
         five_year_high / month_avg_price
         if five_year_high and month_avg_price and month_avg_price > 0
@@ -167,21 +176,43 @@ def evaluate_stock(
     )
     five_ok = multiple is not None and multiple >= float(c["five_year_high_multiple_min"])
 
+    # 筑底：股价处于近5年价格区间底部 + 当前波动小
+    current_close = float(current.get("close") or 0)
+    five_year_position_pct = (
+        (current_close - five_year_low) / (five_year_high - five_year_low) * 100.0
+        if five_year_low and five_year_high and five_year_high > five_year_low and current_close > 0
+        else None
+    )
+    bottom_ok = (
+        five_year_position_pct is not None
+        and five_year_position_pct <= float(c["bottom_position_max_pct"]) + 1e-9
+    )
+    prior_rets = [float(b.get("change_pct") or 0) for b in prior_month]
+    daily_return_std = statistics.pstdev(prior_rets) if len(prior_rets) > 1 else None
+    vol_ok = daily_return_std is not None and daily_return_std <= float(c["volatility_std_max_pct"]) + 1e-9
+    bottoming_ok = bottom_ok and vol_ok
+
     row["checks"] = {
         "first_limit_up_in_month": first_ok,
         "volume_ratio_2x": volume_ok,
         "price_fluctuation_within_10pct": price_ok,
         "five_year_high_3x": five_ok,
+        "bottoming": bottoming_ok,
     }
-    row["failed_checks"] = [
-        label for ok, label in (
-            (first_ok, "最近一个月内已有涨停（非首次）"),
-            (volume_ok, "涨停日成交量未达前20日均量2倍"),
-            (price_ok, "涨停日前20日成交均价波动超过10%"),
-            (five_ok, "5年最高价未达近月均价3倍"),
-        )
-        if not ok
-    ]
+    failed = []
+    if not first_ok:
+        failed.append("近60个交易日内已有涨停（非首次）")
+    if not volume_ok:
+        failed.append("涨停日成交量未达前60日均量2倍")
+    if not price_ok:
+        failed.append("涨停日前60日成交均价波动超过10%")
+    if not five_ok:
+        failed.append("5年最高价未达60日均价3倍")
+    if not bottom_ok:
+        failed.append("股价不在近5年底部区域（5年价格位置>20%）")
+    if not vol_ok:
+        failed.append("近60日波动偏大（日涨跌幅标准差>2.5%）")
+    row["failed_checks"] = failed
     row["metrics"] = {
         "limit_up_threshold_pct": threshold,
         "prior_limit_up_count_in_month": len(prior_limit_ups),
@@ -195,7 +226,10 @@ def evaluate_stock(
         "month_avg_price": _round(month_avg_price, 3),
         "latest_avg_price": _round(daily_avg_price(current), 3),
         "five_year_high": _round(five_year_high, 3),
+        "five_year_low": _round(five_year_low, 3),
         "five_year_high_multiple": _round(multiple, 2),
+        "five_year_position_pct": _round(five_year_position_pct, 2),
+        "daily_return_std_pct": _round(daily_return_std, 2),
         "five_year_start": five_year_start,
     }
     row["passed"] = all(row["checks"].values())
@@ -231,7 +265,7 @@ def screen_stocks(
             "total_limit_up": len(rows),
             "matched_count": len(matched),
             "missed_data_count": sum(1 for r in rows if not r.get("bars_count")),
-            "note": "纯规则筛选，仅用于信息收集与复盘研究，不构成投资建议。价格区间与5年高点均按涨停日前20个交易日/近5年前复权日线计算；日均价优先成交额/成交量，备用源用(高+低+收)/3近似。",
+            "note": "纯规则筛选，仅用于信息收集与复盘研究，不构成投资建议。价格区间/量能/波动按涨停日前60个交易日、5年高低点按近5年前复权日线计算；日均价优先成交额/成交量，备用源用(高+低+收)/3近似。",
         },
         "matched": matched,
         "rows": rows,
@@ -245,9 +279,9 @@ def write_pattern_csv(report: dict[str, Any], path: str | Path) -> None:
     rows = report.get("rows") or []
     fields = [
         "code", "name", "high_days", "boards", "primary_board", "passed",
-        "first_limit_up_in_month", "volume_ratio_2x", "price_fluctuation_within_10pct", "five_year_high_3x",
-        "volume_ratio", "month_avg_price_fluctuation_pct", "month_avg_price", "five_year_high",
-        "five_year_high_multiple", "data_source", "failed_checks",
+        "first_limit_up_in_month", "volume_ratio_2x", "price_fluctuation_within_10pct", "five_year_high_3x", "bottoming",
+        "volume_ratio", "month_avg_price_fluctuation_pct", "month_avg_price", "five_year_high", "five_year_low",
+        "five_year_high_multiple", "five_year_position_pct", "daily_return_std_pct", "data_source", "failed_checks",
     ]
     with path.open("w", encoding="utf-8-sig", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields)
@@ -267,11 +301,15 @@ def write_pattern_csv(report: dict[str, Any], path: str | Path) -> None:
                     "volume_ratio_2x": "是" if ch.get("volume_ratio_2x") else "否",
                     "price_fluctuation_within_10pct": "是" if ch.get("price_fluctuation_within_10pct") else "否",
                     "five_year_high_3x": "是" if ch.get("five_year_high_3x") else "否",
+                    "bottoming": "是" if ch.get("bottoming") else "否",
                     "volume_ratio": m.get("volume_ratio"),
                     "month_avg_price_fluctuation_pct": m.get("month_avg_price_fluctuation_pct"),
                     "month_avg_price": m.get("month_avg_price"),
                     "five_year_high": m.get("five_year_high"),
+                    "five_year_low": m.get("five_year_low"),
                     "five_year_high_multiple": m.get("five_year_high_multiple"),
+                    "five_year_position_pct": m.get("five_year_position_pct"),
+                    "daily_return_std_pct": m.get("daily_return_std_pct"),
                     "data_source": r.get("data_source") or "",
                     "failed_checks": "；".join(r.get("failed_checks") or []),
                 }
