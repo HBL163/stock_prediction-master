@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T17:39:22+08:00",
+    "generated_at": "2026-12-27T17:41:54+08:00",
     "initial_source": "同花顺涨停池（涨停名单与原因标签）",
     "verification_sources": [
       "Google News RSS（中文简体 zh-CN、英文 en-US，覆盖全球媒体）",
@@ -866,8 +866,8 @@
   },
   "macro_24h": {
     "window": [
-      "2026-12-26T17:38:56+08:00",
-      "2026-12-27T18:38:56+08:00"
+      "2026-12-26T17:41:29+08:00",
+      "2026-12-27T18:41:29+08:00"
     ],
     "hours": 24,
     "china": {
@@ -2409,17 +2409,6 @@
           "category": "其他媒体"
         },
         {
-          "title": "Coinbase(COIN.US)圣诞日遭攻击 加密盗窃破百亿美元再度推升网络安全支出 提供者 智通财经 - 英为财情 Investing.com",
-          "summary": "Coinbase(COIN.US)圣诞日遭攻击 加密盗窃破百亿美元再度推升网络安全支出 提供者 智通财经 英为财情 Investing.com",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE10VmtKV0RlQVZISllaVkNVZHFhOUtJQ1pjajQwLWNJQm5pNlZFWWFBVzMxWlhuVkl0cFdEMEtCWHFlWXRNNUpNbVBhcld2a2RiajNMcWFvYzdqdm44RVZaNy13NjN6RTE1bnZRU0pKdHg?oc=5",
-          "time": "2026-12-27 08:26",
-          "source": "英为财情 Investing.com",
-          "publisher": "英为财情 Investing.com",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
           "title": "吴恩达：AI安全不该成打压开源借口 - 汽车之家",
           "summary": "吴恩达：AI安全不该成打压开源借口 汽车之家",
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE92YjBGWHFhMmxHc1UxS01tRGxwMHlOaU5OZll0Z3dReGpNSVc0SWFjbFRCek9JYzV0MFg2bTJ6NWZQVnc1eWNHenVwUHFSbTlDRWs5U0dSdkZYclU?oc=5",
@@ -2453,6 +2442,17 @@
           "category": "其他媒体"
         },
         {
+          "title": "AI安全攻防新突破：某大模型开放分级网络安全能力 - Baidu AI Cloud",
+          "summary": "AI安全攻防新突破：某大模型开放分级网络安全能力 Baidu AI Cloud",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBJb0t3UXloYVVyRE9lZnFFVWl5T1Y1TXlhd0RZQXJhbVEyNDd1SC1hRGJaMU9qQUxsZXA3YW02WGhaSEl0TXBROEgtOWluY3dhWlJMTnNyelFxTDg?oc=5",
+          "time": "2026-12-27 09:54",
+          "source": "Baidu AI Cloud",
+          "publisher": "Baidu AI Cloud",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
           "title": "国际权威认证：国产开源模型网络安全能力跻身全球前列 - Baidu AI Cloud",
           "summary": "国际权威认证：国产开源模型网络安全能力跻身全球前列 Baidu AI Cloud",
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA5MmN6SFh4ZzhoYV9CNTNiOXN1Qjd5N2RaTi16QllWakZISDUwSk0wWHBNZFVSM3hxbHFSb21yNXduREhMZE9od05VcGhxM0hHWHpNQWRTRlVSbkk?oc=5",
@@ -2466,7 +2466,7 @@
         {
           "title": "AI安全人才年薪开出460万元 - 新浪网",
           "summary": "AI安全人才年薪开出460万元 新浪网",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBMOVB6VGY4OVdSTDFNZ2VGTzRfanlPNTBtczBhNHJDU3dyWHg5MV83Sl85UUtrRzBxR3c3RnEyQnp5VGR3VDFQX01BOTBmYW8?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE95djhIWko1ZlR6UC00a0Zsc2p4TERVN19wdnlxQWFJeURCaE9HQVRNd0xHOGtOV2dDRFY5OGE3STBUQVN1V3h6bmFqVQ?oc=5",
           "time": "2026-12-27 13:19",
           "source": "新浪网",
           "publisher": "新浪网",
@@ -3207,12 +3207,12 @@
           "category": "其他媒体"
         },
         {
-          "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200 - The Hacker News",
-          "summary": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200 The Hacker News",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZDNiMWN0b25RZXpydi11b2I5LWRBbjlCUnFTX3NpUjFqaDZFaEVQbVBIN2UtSTAzdXRhS1ZQSk42d0ExNWs5ZzBTRTgxNEtvc1pTbV9ocVBsVzA5cWlyRDBtNi1FbmxxX1ByY0stemg4WWhOel95U09HQUtMRFM1bg?oc=5",
-          "time": "2026-12-13 16:00",
-          "source": "The Hacker News",
-          "publisher": "The Hacker News",
+          "title": "‘Never seen this before’: Cyberattacks expected to get worse - NBC News",
+          "summary": "‘Never seen this before’: Cyberattacks expected to get worse NBC News",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVER1V1IwZWdLMC03Z0U5Z2pRQktseENDaFFkeHhaZm1BaG5kZTJUVVZ4NS1SWDl5d25Xenh0R1ZFTU9HSFlrQ01hdG9BalE1dVB4MC1nQU40ZVhrZ2ptYk1GcjhXOE9WRnFHQVp2RTJWOHM4dVJLaVdrTzZISGVHa2w4MEJYcXJUUjE3a2EwbXJFN1VmTGlzR1llbFBEZWdKS3YwUjlHQQ?oc=5",
+          "time": "2026-12-14 16:00",
+          "source": "NBC News",
+          "publisher": "NBC News",
           "channel": "Google News",
           "language": "en",
           "category": "其他媒体"
@@ -3248,6 +3248,17 @@
           "publisher": "ThePaper.cn",
           "channel": "Google News",
           "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "Chinese AI hacking tool fuels surge in attacks on global banks: WSJ - Yahoo Finance",
+          "summary": "Chinese AI hacking tool fuels surge in attacks on global banks: WSJ Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdGNXOVk1X0FIYnhvNjZFNndWSFp5MHA2ekVkd1dHMWhVYTNOc0hXZDZNMWZwRzlraFpHUnVseEZhUFFOOXF5RmdCRzZTUk5HRkR4ajYwOWVlWHVVRDV6bnF6OXQwUFpoYXNDU0o2UWhLOEhrN2VER0wxeDd0TURtLUFtVm5tMHlqLW40WHZHNHd6WjRJdUhrcQ?oc=5",
+          "time": "2026-12-20 19:31",
+          "source": "Yahoo Finance",
+          "publisher": "Yahoo Finance",
+          "channel": "Google News",
+          "language": "en",
           "category": "其他媒体"
         },
         {
@@ -3484,7 +3495,7 @@
         {
           "title": "AI安全人才年薪开出460万元 - 新浪网",
           "summary": "AI安全人才年薪开出460万元 新浪网",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBMOVB6VGY4OVdSTDFNZ2VGTzRfanlPNTBtczBhNHJDU3dyWHg5MV83Sl85UUtrRzBxR3c3RnEyQnp5VGR3VDFQX01BOTBmYW8?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE95djhIWko1ZlR6UC00a0Zsc2p4TERVN19wdnlxQWFJeURCaE9HQVRNd0xHOGtOV2dDRFY5OGE3STBUQVN1V3h6bmFqVQ?oc=5",
           "time": "2026-12-27 13:19",
           "source": "新浪网",
           "publisher": "新浪网",
@@ -3951,6 +3962,12 @@
         "news_count": 5,
         "nearby_news": [
           {
+            "time": "2026-12-20 19:31",
+            "title": "Chinese AI hacking tool fuels surge in attacks on global banks: WSJ - Yahoo Finance",
+            "source": "Yahoo Finance",
+            "category": "其他媒体"
+          },
+          {
             "time": "2026-12-21 11:39",
             "title": "创业板指上涨1.65% 全市场近4700股飘红 网络安全概念掀涨停潮 - 东方财富",
             "source": "东方财富",
@@ -3966,12 +3983,6 @@
             "time": "2026-12-21 14:28",
             "title": "网络安全板块掀涨停潮，背后原因有哪些？ - 财联社",
             "source": "财联社",
-            "category": "其他媒体"
-          },
-          {
-            "time": "2026-12-21 16:20",
-            "title": "601360早盘涨停引爆AI安全板块！688225、688023、300229多股涨停 - QQ News",
-            "source": "QQ News",
             "category": "其他媒体"
           }
         ],
@@ -5212,10 +5223,10 @@
           "category": "其他媒体"
         },
         {
-          "title": "又见涨停！量子科技概念股，5天4板！ - 东方财富",
-          "summary": "又见涨停！量子科技概念股，5天4板！ 东方财富",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE94R2k1bk10bzlyeFhYbE5ySE5pVzVQN3NoVGUzZk0xR0c3d0JFNlA0QTh0bmRxMWZCTlhTMHZvMnJtZUkwcFU2VTR5cG9tYlM0dG5MWGtYQ0R0cHBPM2h2SzlR?oc=5",
-          "time": "2026-12-26 19:03",
+          "title": "7个交易日涨57.6%，吉大正元再发异动公告：抗量子密码还没有收入，第三季度亏损3622万元 - 东方财富",
+          "summary": "7个交易日涨57.6%，吉大正元再发异动公告：抗量子密码还没有收入，第三季度亏损3622万元 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1wZHlOd2xBNzFFX2pCdl8yYjUzejlRWENnYkxJOGJ6SEE4ZHlLMmU2MmpDX0ZSb09EVHFQLXgzZEs3SV9QWmhMWWFIZzZIbUh3WFdyVVRnNXNuSm9XWE9UQQ?oc=5",
+          "time": "2026-12-26 18:52",
           "source": "东方财富",
           "publisher": "东方财富",
           "channel": "Google News",
@@ -5649,7 +5660,7 @@
         {
           "title": "AI安全人才年薪开出460万元 - 新浪网",
           "summary": "AI安全人才年薪开出460万元 新浪网",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBMOVB6VGY4OVdSTDFNZ2VGTzRfanlPNTBtczBhNHJDU3dyWHg5MV83Sl85UUtrRzBxR3c3RnEyQnp5VGR3VDFQX01BOTBmYW8?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE95djhIWko1ZlR6UC00a0Zsc2p4TERVN19wdnlxQWFJeURCaE9HQVRNd0xHOGtOV2dDRFY5OGE3STBUQVN1V3h6bmFqVQ?oc=5",
           "time": "2026-12-27 13:19",
           "source": "新浪网",
           "publisher": "新浪网",
@@ -6505,6 +6516,17 @@
           "category": "其他媒体"
         },
         {
+          "title": "助力自贸港发展 今年前11个月央企在海南投资超600亿元 - 搜狐网",
+          "summary": "助力自贸港发展 今年前11个月央企在海南投资超600亿元 搜狐网",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSnpQRlNhUHlDRWVCRlV0SWI0YzJSUE9jQ0NnM0dsVElqNkR6WVZWSkVsVGlpaU03SGJqRUJhU2h1V1ZNR2EwN1U4U05RNGZia2hmYl83WkxDN2V6dHhQS2RtRWp6RE9Od015dnpBcGJXaXNSVmw5SlVLeGNCWDByNlVmaHJjT19R?oc=5",
+          "time": "2026-12-25 21:58",
+          "source": "搜狐网",
+          "publisher": "搜狐网",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
           "title": "Total Assets of China’s State-Owned Enterprises Rise to $14.9 Trillion - صحيفة مال",
           "summary": "Total Assets of China’s State-Owned Enterprises Rise to $14.9 Trillion صحيفة مال",
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZXkzTWczUE5MTzFDSUJBcXhzNkIxUjV2Mzl1ZnY3Z0k1TDE1cmlyV3lRRXJleXBncF9xMm9VeEFOcm9LbW43SndBUzFmbVpxb1pHNXNBaEhINzZJWEdLUlpYdlJ2ci1QXzRjX1Bxc25jQmlKWjB6V2xYUEhjODg2YkdqdGRTTDk2WDhHXzloa3NqcVp2OVptb2lR?oc=5",
@@ -7277,15 +7299,15 @@
           "category": "其他媒体"
         },
         {
-          "title": "600392，直线涨停！稀土板块，迎多重利好 - 证券时报",
-          "summary": "600392，直线涨停！稀土板块，迎多重利好 证券时报",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQeG03d29iZWxYMjkwUEY3QU92R2xfdWpBZUFGdjVRa2RUUWIwLVFjdGFDbHhQZjR0YjhNaHJSOXhqOVRZUmtkRlNCcENkMEM1MmVIcFdjWW10Q0dU?oc=5",
-          "time": "2026-12-25 09:34",
-          "source": "证券时报",
-          "publisher": "证券时报",
+          "title": "600392，直线涨停！稀土板块，迎多重利好 - 凤凰网财经",
+          "summary": "600392，直线涨停！稀土板块，迎多重利好 凤凰网财经",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5Bdnk5cXJ2SWFGZDktNHBIQkJVcFpNajBhLVpKWGl5cFNXU1NKMjcxeTh4N3VwVVBjWkQwY0xBNFkyWTh2bk40LXZLVWJmNVFD?oc=5",
+          "time": "2026-12-25 12:31",
+          "source": "凤凰网财经",
+          "publisher": "凤凰网财经",
           "channel": "Google News",
           "language": "zh-CN",
-          "category": "中国政府政策"
+          "category": "其他媒体"
         },
         {
           "title": "恒宝股份5天4板，稀土永磁涨幅居前丨强势个股 - 东方财富",
@@ -7382,6 +7404,17 @@
           "time": "2026-12-26 23:14",
           "source": "东方财富",
           "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "蒙古卖稀土，韩国卖化妆品…两国消除关税壁垒 - 朝鮮日報中文版",
+          "summary": "蒙古卖稀土，韩国卖化妆品…两国消除关税壁垒 朝鮮日報中文版",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQN1F3dXV5NGN5VzFVWDNoNmJ5RGl1enRKS1ZDdkV3aVFQSG5jUjUtX1BIMEREa2FQRVJRck5lWDNLbFhCLUZ1VWFGNGtfX1NWSVNHRTFpbDVtV0R4WHBNT1AzY2pTeFdhUXItbEFfSUFVbkxLVmJuVUtUV01HcnprQmJnR21fMnZvZndQMVJ6aGZaNzdJ?oc=5",
+          "time": "2026-12-27 05:18",
+          "source": "朝鮮日報中文版",
+          "publisher": "朝鮮日報中文版",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -11124,17 +11157,6 @@
           "category": "其他媒体"
         },
         {
-          "title": "出差大容量电池手机推荐：哪款续航最扛造？4款万级电池机型对比+选购FAQ - 新浪网",
-          "summary": "出差大容量电池手机推荐：哪款续航最扛造？4款万级电池机型对比+选购FAQ 新浪网",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1EemdaTk1fSll6STFLclJZVTBWdHEyakUxeEo1c3MxQWllX0NwQ3BrcmFLT01JaVY5cFVzTzJyTTdjWlVEMC16WFNPakc2bTBrZTdiOXlMTWxnZ1JfVDVZ?oc=5",
-          "time": "2026-12-27 13:48",
-          "source": "新浪网",
-          "publisher": "新浪网",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
           "title": "蔚来ES6租电池方案多少钱？BaaS落地23万起，三年总账多花1.6万+FAQ - 新浪网",
           "summary": "蔚来ES6租电池方案多少钱？BaaS落地23万起，三年总账多花1.6万+FAQ 新浪网",
           "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE01QW5wdWMzc0pRelhkVXdIX1lQN2lrNUJmb0duR2JlcXNrNnYtdDNFb1FQem9DWVBqYjgwaHRIY2ZTcG9wR1NjaHRoZ1NJbUdOa2MyLUtHOTBPX3lPem9HdHl3azFzVEpTMGE3SlV0MU9ndEwy?oc=5",
@@ -11152,6 +11174,17 @@
           "time": "2026-12-27 14:10",
           "source": "汽车之家",
           "publisher": "汽车之家",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
+        },
+        {
+          "title": "瑞风E3用的什么品牌电池？2025款与2024款电芯品牌差异及购车成本全解析+FAQ - 新浪网",
+          "summary": "瑞风E3用的什么品牌电池？2025款与2024款电芯品牌差异及购车成本全解析+FAQ 新浪网",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1OT05TMnJTOWg4VHN2NG1BY0tHcW02Mk55ZGpTZG4welhha1pLVVkzc2xHUnRnZnJyQm1VZ01DM3NEYWFBWG82SlZIVm45OFhMUTFTY0ktZGljbXNaLVozU1BkdTVYMktJZ2VGOFhB?oc=5",
+          "time": "2026-12-27 14:35",
+          "source": "新浪网",
+          "publisher": "新浪网",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -11892,6 +11925,7 @@
         "www.9fzt.com",
         "东方财富",
         "凤凰网",
+        "大河财立方",
         "第一财经",
         "财联社"
       ],
@@ -11900,12 +11934,12 @@
       ],
       "items": [
         {
-          "title": "12月4日，恒宝股份上涨8.03%，解码当前机构状态 - www.9fzt.com",
-          "summary": "12月4日，恒宝股份上涨8.03%，解码当前机构状态 www.9fzt.com",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQOW5NNExiYjF2Tm1Ib05lTDROMDhRSE1XTU0xWV9faG1Jekw2ZndoTkRkdU9XMDJ3Y3R2Yjd6WVBrTHFfZm9EQ3lNSUR0RmE4dEx6WVU4UGtQaU5sazNReDV3WTNzWThVMFJnNmVoVFlha3dSQ1VoZUN6Q2RpemhLOWFPZw?oc=5",
-          "time": "2026-12-27 10:09",
-          "source": "www.9fzt.com",
-          "publisher": "www.9fzt.com",
+          "title": "国家数据局：2027年将深入实施城市数字更新行动 - 大河财立方",
+          "summary": "国家数据局：2027年将深入实施城市数字更新行动 大河财立方",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBUd0YyUmx6bjNTckx5Z3NJNjdsNjdCclc0eVNabW5LVjhwSXFKTEQyWnp6TFFZV0dJbmZVeE9fMml4cXdjUnBoUXlVV09vUQ?oc=5",
+          "time": "2026-12-26 10:17",
+          "source": "大河财立方",
+          "publisher": "大河财立方",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
@@ -11976,7 +12010,6 @@
       "sources": [
         "东方财富",
         "搜狐网",
-        "格隆汇",
         "证券时报",
         "财联社"
       ],
@@ -11994,6 +12027,17 @@
           "channel": "Google News",
           "language": "zh-CN",
           "category": "中国政府政策"
+        },
+        {
+          "title": "爱丽家居：连续两个交易日内收盘价格涨幅偏离值累计超过20% - 东方财富",
+          "summary": "爱丽家居：连续两个交易日内收盘价格涨幅偏离值累计超过20% 东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBfQUNWbVVJQ096RlV1NmN6TC0wQXkzaVhrNjl6TkQtVlV4U19XWDlkZmxuelB1T05tbnFBSUpwd1JsRkRDWndpSjlqVDdITlpyeUNYN0lIOC1kWkN3ZHVpZU0tRGJwUQ?oc=5",
+          "time": "2026-12-26 03:17",
+          "source": "东方财富",
+          "publisher": "东方财富",
+          "channel": "Google News",
+          "language": "zh-CN",
+          "category": "其他媒体"
         },
         {
           "title": "午间涨跌停股分析：26只涨停股、37只跌停股，稀土永磁概念走强，盛和资源、华宏科技等涨停 - 东方财富",
@@ -12024,17 +12068,6 @@
           "time": "2026-12-25 19:00",
           "source": "财联社",
           "publisher": "财联社",
-          "channel": "Google News",
-          "language": "zh-CN",
-          "category": "其他媒体"
-        },
-        {
-          "title": "12板大妖股，卷土重来！ - 格隆汇",
-          "summary": "12板大妖股，卷土重来！ 格隆汇",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA2Sm9aTDZJdzA4dE11allnZFFaOEF4OElmdVcwMTZnMXhUYnVHYW12Um9SUlVHdEtxcVNlei1fR3FVYmdYcFVaOA?oc=5",
-          "time": "2026-12-25 18:31",
-          "source": "格隆汇",
-          "publisher": "格隆汇",
           "channel": "Google News",
           "language": "zh-CN",
           "category": "其他媒体"
