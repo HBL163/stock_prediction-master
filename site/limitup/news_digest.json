@@ -1,44 +1,29 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T18:04:05+08:00",
-    "prompt_version": 4,
-    "cache_key": "d18b6647bdc26e3778b619d1d59aa310bda4fac0",
-    "item_count": 15,
+    "generated_at": "2026-12-27T18:07:27+08:00",
+    "prompt_version": 5,
+    "cache_key": "f0c8e6185996937878b9cd4c38818deedc9efc64",
+    "item_count": 13,
     "status": "ok",
     "error": null,
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "近24小时，国内政策方面，专家指出“两新”政策需动态优化，传统家电、家居补贴撬动作用减弱；财政部表示将深化财税体制改革，研究完善新产业新业态税收政策；商务部宣布对美两起贸易壁垒调查如期完成，将适时公布结论。美国方面，11月CPI同比上涨3.8%，GDP增长3.4%，通胀压力下美联储政策空间受限；特朗普同意签署严格法案打击AI芯片走私，白宫与民主党将在新一届国会就AI政策交锋；华尔街价值股跑赢成长股幅度创数十年之最，AI行情有所退潮。国际方面，英国节礼日零售客流同比下降11%。对A股而言，家电、家居等补贴退坡板块承压，半导体设备国产替代、信创、军工等自主可控方向受关注，出口链受贸易摩擦扰动。",
+  "overall_summary": "近24小时国内政策面，财政部提出持续深化财税体制改革、研究完善新产业新业态税收政策，指向对新兴产业税收支持与制度优化；商务部宣布对美两起贸易壁垒调查如期完成并将适时公布结论，中美经贸摩擦仍存不确定性。美国方面，11月通胀3.8%、GDP增长3.4%，企业涨价习惯或使通胀黏性增强，美联储政策空间受限；华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情持续回撤，海外科技成长估值承压。韩国央行删除进一步加息表述，全球流动性预期边际转松。对A股而言，财税政策利好新产业、新业态相关成长方向，但海外AI回调与中美贸易调查结论待公布，或压制科技成长情绪，资金可能偏向价值与内需防御主线。",
   "key_news": [
     {
       "id": 0,
-      "title": "专家分析：明年“两新”政策将有进有退 持续优化",
-      "summary": "多位专家表示，“两新”政策自2024年实施以来对扩消费、稳投资发挥重要支撑，但随着消费阶段变化需动态优化。国家信息中心袁剑琴指出，传统家电、家装家居等耐用品受前期需求集中释放和高基数影响，补贴对新增消费的撬动作用趋于减弱，1—11月限额以上家具类、家电类零售额分别下降4.3%。",
-      "beneficiary_sectors": [],
-      "negative_sectors": [
-        "家电",
-        "家居用品"
-      ],
-      "impact_reason": "补贴撬动作用减弱且家具、家电零售额下滑，市场对后续补贴退坡预期升温，家电、家居板块需求端承压。",
-      "time": "2026-12-27 14:30",
-      "source": "同花顺新闻",
-      "dept": "",
-      "category": "中国政府政策",
-      "url": "https://news.10jqka.com.cn/20261227/c683306406.shtml"
-    },
-    {
-      "id": 1,
       "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
-      "summary": "财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策。",
+      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，明确以税收制度优化支持新兴产业和新业态发展。",
       "beneficiary_sectors": [
-        "信创",
+        "人工智能",
         "数字经济",
-        "人工智能"
+        "新能源",
+        "高端装备"
       ],
       "negative_sectors": [],
-      "impact_reason": "完善新产业新业态税收政策有望降低相关企业税负、优化营商环境，利好数字经济、人工智能等新兴产业板块。",
+      "impact_reason": "财税体制改革与新业态税收政策完善，有望降低新兴产业税负、稳定政策预期，利好人工智能、数字经济等成长板块估值与盈利预期。",
       "time": "2026-12-27 00:29",
       "source": "财联社",
       "dept": "国务院/政治局",
@@ -46,100 +31,16 @@
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
     },
     {
-      "id": 2,
-      "title": "商务部就对美两起贸易壁垒调查有关情况答记者问",
-      "summary": "商务部新闻发言人就对美两起贸易壁垒调查答记者问：针对美相关对华两起301调查，商务部于今年3月27日宣布对等发起两起贸易壁垒调查，9月27日延期3个月至12月27日。截至目前两案调查已如期完成，商务部已依法得出最终调查结论，将适时公布。",
-      "beneficiary_sectors": [
-        "军工",
-        "信创",
-        "半导体"
-      ],
-      "negative_sectors": [
-        "出口贸易"
-      ],
-      "impact_reason": "对美贸易壁垒调查完成并即将公布结论，中美贸易摩擦不确定性上升，出口链承压，自主可控方向受关注。",
-      "time": "2026-12-27 17:00:07",
-      "source": "东方财富",
-      "dept": "",
-      "category": "中国政府政策",
-      "url": "https://finance.eastmoney.com/a/202612273965236060.html"
-    },
-    {
-      "id": 3,
-      "title": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance",
-      "summary": "Yahoo Finance报道，面向AI投资者筛选出中国敞口较低的半导体设备股。",
-      "beneficiary_sectors": [
-        "半导体设备"
-      ],
-      "negative_sectors": [],
-      "impact_reason": "海外资金关注低中国敞口半导体设备标的，反映设备国产化与供应链多元化逻辑，对A股半导体设备板块情绪偏正面。",
-      "time": "2026-12-27 14:07",
-      "source": "Yahoo Finance",
-      "dept": "美国科技",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ2RQaFdsQVRlWE9OVnpwTHFxRlQ4OXN0TmFDZGlkVXJMYmhtSURWZEl5WFBULUZ4SF8yMmNwcm43bU5GOC1CU1VPdUlzZlpQVVFwZk9mcV82UzdvX2psQlFrc0x1czNPMHJZNlU4Wm1SdHhFdHBiaGNiREVwZkpPcnJ0UXpEd0dnemI3bGs3Si1mOXZ3cEJCb1VzMUxjeHNNOGp1TQ?oc=5"
-    },
-    {
       "id": 4,
-      "title": "Wall Street’s value stocks beat growth by widest margin in decades",
-      "summary": "Financial Times报道，随着AI行情退潮，华尔街价值股跑赢成长股的幅度创数十年来最大。",
-      "beneficiary_sectors": [
-        "银行",
-        "保险",
-        "公用事业"
-      ],
+      "title": "U.S. inflation up 3.8% in November, GDP 3.4% - Livingston Parish News",
+      "summary": "美国11月通胀同比上升3.8%，GDP增长3.4%，显示美国经济仍具韧性但通胀压力偏高。",
+      "beneficiary_sectors": [],
       "negative_sectors": [
         "人工智能",
-        "算力"
+        "半导体",
+        "消费电子"
       ],
-      "impact_reason": "全球AI成长股行情退潮、资金转向价值股，A股人工智能、算力等高估值成长板块情绪或受压制，低估值价值板块相对受益。",
-      "time": "2026-12-27 13:00",
-      "source": "Financial Times",
-      "dept": "",
-      "category": "美国/国际主流媒体",
-      "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
-    },
-    {
-      "id": 5,
-      "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
-      "summary": "Simply Wall St报道，ZIM Integrated Shipping Services因美中关税暂停而获得喘息。",
-      "beneficiary_sectors": [
-        "航运",
-        "港口"
-      ],
-      "negative_sectors": [],
-      "impact_reason": "美中关税暂停缓解贸易摩擦，航运需求预期改善，利好航运、港口板块。",
-      "time": "2026-12-27 05:10",
-      "source": "Simply Wall St",
-      "dept": "美国产业与市场",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF"
-    },
-    {
-      "id": 6,
-      "title": "White House, Democrats to clash over AI policy in 120th Congress - Livingston Parish News",
-      "summary": "Livingston Parish News报道，白宫与民主党将在第120届国会就AI政策发生交锋。",
-      "beneficiary_sectors": [],
-      "negative_sectors": [
-        "人工智能"
-      ],
-      "impact_reason": "美国AI政策博弈加剧，监管不确定性上升，对全球AI板块估值情绪形成扰动，影响待观察。",
-      "time": "2026-12-27 18:00",
-      "source": "Livingston Parish News",
-      "dept": "美国政治",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVFVPX1Q2a2NITFRiMldPRUp4MDdoUnF0UjZaVExGNk90a2FkZ3BOc083bW1tSW5SWjhxN3BsYjJTSnV1amk0RVRQQUpLbWpGU2E5LWczQ0d2cno0UGlXT05SSnFud1hSVDVucHBzOHZudWVEZ0h1Zk1ERmZmemtzSjFnWnNqLXA4OF9FRU9rWnI0bjlNWmRzclFhSEdmb3RxcXczRDBjWmpqc21DNEVvdWxUT3Fudw?oc=5"
-    },
-    {
-      "id": 7,
-      "title": "U.S. inflation up 3.8% in November, GDP 3.4% - Livingston Parish News",
-      "summary": "Livingston Parish News报道，美国11月通胀同比上涨3.8%，GDP增长3.4%。",
-      "beneficiary_sectors": [],
-      "negative_sectors": [
-        "黄金",
-        "有色金属"
-      ],
-      "impact_reason": "美国通胀高于预期，美联储降息空间受限，美元与美债利率或维持高位，压制黄金及有色金属等利率敏感板块。",
+      "impact_reason": "美国通胀偏高或限制美联储降息空间，海外流动性宽松预期受抑，高估值科技成长板块估值承压，对A股AI、半导体等成长方向形成情绪压制。",
       "time": "2026-12-27 18:00",
       "source": "Livingston Parish News",
       "dept": "美国经济",
@@ -147,39 +48,56 @@
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPa1Q4aERqeWdxTVVTSVg0ZFBHSnFJNmQ1VV9yR21yUnRxbC1wbXM4VUdLT1g4SXptbnlVUVlqNGdiUENodUp0MkJRQ09HVHRETHFmNGNENDItVmFIM3lLUmU0dkhrakR0SUdIdlBNTlNUcDIyNnhtcEpWaHhnUUdmaHQ3amlpUFhoelF1RFBHSV9POTQ?oc=5"
     },
     {
-      "id": 11,
-      "title": "Trump agrees to sign strict bill against AI chip smuggling to China despite Beijing’s threats - UkrMedia News",
-      "summary": "UkrMedia News报道，特朗普同意签署严格法案打击对华AI芯片走私，尽管北京方面发出威胁。",
+      "id": 1,
+      "title": "Wall Street’s value stocks beat growth by widest margin in decades",
+      "summary": "华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情持续回撤，资金转向防御性价值风格。",
       "beneficiary_sectors": [
-        "半导体设备",
-        "信创",
-        "国产芯片"
+        "银行",
+        "公用事业",
+        "高股息"
       ],
       "negative_sectors": [
+        "人工智能",
         "算力"
       ],
-      "impact_reason": "美国收紧AI芯片对华出口管制，倒逼国产替代加速，利好半导体设备、国产芯片；依赖进口算力的板块承压。",
-      "time": "2026-12-27 16:54",
-      "source": "UkrMedia News",
-      "dept": "美国科技",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNemVnQkRaS1pXUFZJSDF6ZVM0V2NpLTU1WjQxMGZXU0syMjEtUm5Dd2JHa2k3N0YzWHNpVFUtZU9uMi1BTnFLbzFOYlUzWjB6V1RVcUZqSHhONmV4ZDYxZ194M3duTkp2S19yZk9UcjFXdjZ3M3hpYVRYLXJMRllkTnBB?oc=5"
-    },
-    {
-      "id": 13,
-      "title": "Boxing Day sales footfall down 11% year on year",
-      "summary": "BBC Business报道，MRI Software数据显示，英国节礼日所有零售目的地客流同比下降11%。",
-      "beneficiary_sectors": [],
-      "negative_sectors": [
-        "跨境电商",
-        "纺织服装"
-      ],
-      "impact_reason": "英国零售客流明显下滑，反映海外消费需求走弱，对出口导向的跨境电商、纺织服装板块形成需求端压制。",
-      "time": "2026-12-27 02:08",
-      "source": "BBC Business",
+      "impact_reason": "海外风格由成长转向价值，AI行情回撤或传导至A股科技成长板块，资金可能偏向低估值、高股息防御方向。",
+      "time": "2026-12-27 13:00",
+      "source": "Financial Times",
       "dept": "",
       "category": "美国/国际主流媒体",
-      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
+    },
+    {
+      "id": 2,
+      "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
+      "summary": "中美关税暂停使ZIM Integrated Shipping Services获得喘息，航运企业短期关税压力缓解。",
+      "beneficiary_sectors": [
+        "航运",
+        "港口"
+      ],
+      "negative_sectors": [],
+      "impact_reason": "中美关税暂停降低航运企业短期成本与贸易不确定性，利好航运、港口板块盈利预期。",
+      "time": "2026-12-27 05:10",
+      "source": "Simply Wall St",
+      "dept": "美国产业与市场",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF"
+    },
+    {
+      "id": 8,
+      "title": "韩国央行年度声明删除有关利率走向的表述",
+      "summary": "韩国央行在2027年政策方向声明中删除有关可能进一步加息的表述，表示将根据通胀、经济增长和金融稳定情况决定明年利率路径。",
+      "beneficiary_sectors": [
+        "半导体",
+        "消费电子"
+      ],
+      "negative_sectors": [],
+      "impact_reason": "韩国央行删除进一步加息表述，全球流动性预期边际转松，利好对利率敏感的半导体、消费电子等出口链板块。",
+      "time": "2026-12-27 13:52",
+      "source": "环球市场播报",
+      "dept": "",
+      "category": "中国政府政策",
+      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfqcii5822886.shtml"
     }
   ]
 }
