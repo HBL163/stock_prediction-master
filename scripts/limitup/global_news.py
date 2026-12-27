@@ -875,7 +875,7 @@ def collect_global_news(
         macro[cat] = sort_items_by_priority(_dedupe_items(macro[cat], limit=12))[:10]
 
     theme_results = []
-    for theme in plan["themes"]:
+    for theme_idx, theme in enumerate(plan["themes"]):
         kw = theme["keyword"]
         needles = _needles(kw, reason_stock_names.get(kw, []))
         items: list[dict[str, Any]] = []
@@ -893,10 +893,22 @@ def collect_global_news(
         channels = {i.get("channel") for i in deduped}
         hist_start = window_start - timedelta(days=29)
         timeline = []
-        if not google_failed:
-            timeline = fetch_theme_history(
-                f"{_strip_suffix(kw)} 最新消息 政策", hist_start, window_end, timeout=timeout, session=session
-            )
+        if not google_failed and theme_idx < 6:
+            base = _strip_suffix(kw)
+            queries = [
+                f"{base} 最新消息 政策",
+                f"{base} 涨停 原因 催化",
+                f"{base} 产业链 事件 发酵",
+            ]
+            en_alias = THEME_EN_ALIASES.get(kw) or THEME_EN_ALIASES.get(base)
+            if en_alias:
+                queries.append(f"{en_alias} news")
+            for q in queries:
+                if google_failed:
+                    break
+                rows = fetch_theme_history(q, hist_start, window_end, timeout=timeout, session=session)
+                timeline.extend(rows)
+            timeline = _dedupe_items(sorted(timeline, key=lambda x: str(x.get("time") or "")), limit=30)
             for it in timeline:
                 it.setdefault("category", classify_item(it))
         activity = limitup_activity(kw, limitup_full_history, trade_date)
