@@ -54,19 +54,6 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <section class="panel" id="patternPanel"><div class="panel-head"><h2>低位首板放量筛选（规则）</h2><span class="muted" id="patternCount">—</span></div>
 <div class="notice">筛选条件（针对当日涨停股）：① 最近60个交易日首次涨停（涨停日前60个交易日无涨停）；② 涨停日成交量 ≥ 前60个交易日平均成交量 × 2；③ 涨停日前60个交易日每日成交均价最大值与最小值波动 ≤ 10%；④ 近5年最高价（前复权） ≥ 涨停日前60个交易日平均成交均价 × 3；⑤ <b>筑底</b>：当前收盘价处于近5年价格区间底部20%（（当前收盘价-5年最低）/（5年最高-5年最低）≤20%），且近60个交易日日涨跌幅标准差 ≤ 2.5%。仅为规则筛选与信息汇总，<b>不构成投资建议</b>。</div>
 <div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>连板</th><th>最强相关板块</th><th>60日量比</th><th>60日均价波动</th><th>60日均价</th><th>5年最高</th><th>5年最低</th><th>5年高点倍数</th><th>5年位置</th><th>60日波动</th></tr></thead><tbody id="patternRows"><tr><td colspan="12" class="empty">加载中…</td></tr></tbody></table></div></section>
-<section class="panel"><div class="panel-head"><h2>涨停名单</h2><span class="muted" id="stockCount">—</span></div>
-<div class="toolbar">
-  <input id="search" placeholder="搜索代码 / 名称 / 涨停原因">
-  <select id="sort">
-    <option value="boards">按连板高度</option>
-    <option value="seal">按封单额</option>
-    <option value="ratio">按封单/流通市值</option>
-    <option value="time">按首次封板时间</option>
-    <option value="change">按涨跌幅</option>
-    <option value="name">按名称</option>
-  </select>
-</div>
-<div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>连板</th><th>涨停类型</th><th>首次封板</th><th>开板次数</th><th>封单额</th><th>封单/流通市值</th><th>换手率</th><th>涨跌幅</th><th>模型晋级概率</th><th>最强相关板块</th><th>涨停原因</th></tr></thead><tbody id="rows"><tr><td colspan="13" class="empty">加载中…</td></tr></tbody></table></div></section>
 <section class="panel" id="lowValPanel"><div class="panel-head"><h2>近10年PE估值通道低位板块 Top5</h2><span class="muted" id="lowValMeta">—</span></div>
 <div class="notice">口径对齐同花顺估值通道默认 PE Bands：取同花顺问财板块指数最近10年每日 PE(TTM) 序列，<b>最低市盈率估值线（E线）= 10年窗口 PE(TTM) 历史最低值</b>；筛选当前 PE / 最低线 ≤ 1.05（处于或非常接近最低线）的板块，按该比值由低到高取前 5 个。仅为估值信息汇总，<b>不构成投资建议</b>。</div>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>板块名称</th><th>类别</th><th>当前PE(TTM)</th><th>10年最低PE线(E线)</th><th>当前/最低线</th><th>高于最低线</th><th>10年PE分位</th><th>数据覆盖</th><th>状态</th></tr></thead><tbody id="lowValBody"><tr><td colspan="10" class="empty">加载中…</td></tr></tbody></table></div></section>
@@ -130,32 +117,6 @@ function renderPattern(){
   $('patternCount').textContent='符合 '+rows.length+' / 涨停 '+(m.total_limit_up||0)+' 只';
   if(!rows.length){$('patternRows').innerHTML='<tr><td colspan="12" class="empty">当日涨停股中暂无同时符合5项条件的标的</td></tr>';return;}
   $('patternRows').innerHTML=rows.map(r=>{const mt=r.metrics||{};return '<tr><td class="code">'+safe(r.code)+'</td><td><b>'+safe(r.name)+'</b></td><td>'+safe(r.high_days||'—')+'</td><td class="reason-cell">'+safe(r.primary_board||'—')+'</td><td class="num">'+fmtNum(mt.volume_ratio,2)+'x</td><td class="num">'+fmtNum(mt.month_avg_price_fluctuation_pct,2)+'%</td><td class="num">'+fmtNum(mt.month_avg_price,2)+'</td><td class="num">'+fmtNum(mt.five_year_high,2)+'</td><td class="num">'+fmtNum(mt.five_year_low,2)+'</td><td class="num">'+fmtNum(mt.five_year_high_multiple,2)+'x</td><td class="num">'+fmtNum(mt.five_year_position_pct,1)+'%</td><td class="num">'+fmtNum(mt.daily_return_std_pct,2)+'%</td></tr>';}).join('');
-}
-function renderTable(){
-  if(!report)return;
-  const q=$('search').value.trim().toLowerCase(),sortKey=$('sort').value;
-  const primary=(related&&related.stock_primary_boards)||{};
-  const modelScores=(model&&model.scores&&model.scores.limitup)||{};
-  let rows=(report.stocks||[]).filter(s=>!q||[s.code,s.name,s.reason,s.high_days,s.limit_up_type].join(' ').toLowerCase().includes(q));
-  const num=v=>v==null?-Infinity:Number(v);
-  rows.sort((a,b)=>{
-    if(sortKey==='name')return a.name.localeCompare(b.name,'zh');
-    if(sortKey==='seal')return num(b.seal_amount)-num(a.seal_amount);
-    if(sortKey==='ratio')return num(b.seal_to_cap_pct)-num(a.seal_to_cap_pct);
-    if(sortKey==='change')return num(b.change_pct)-num(a.change_pct);
-    if(sortKey==='time'){const ta=a.first_limit_up_time||'99',tb=b.first_limit_up_time||'99';return ta.localeCompare(tb)||num(b.seal_amount)-num(a.seal_amount);}
-    return (b.boards||0)-(a.boards||0)||num(b.seal_amount)-num(a.seal_amount)||a.code.localeCompare(b.code);
-  });
-  $('stockCount').textContent=rows.length+' 只';
-  if(!rows.length){$('rows').innerHTML='<tr><td colspan="13" class="empty">没有匹配的股票</td></tr>';return;}
-  $('rows').innerHTML=rows.map(s=>{
-    const typeCls=s.limit_up_type==='一字板'?'type-yizi':s.limit_up_type==='T字板'?'type-t':'';
-    const pinfo=primary[s.code];
-    const pboard=pinfo?safe(pinfo.board)+(pinfo.via?' <span class="pill">'+safe(pinfo.via)+'</span>':''):'—';
-    const mp=modelScores[s.code];
-    const mpTxt=mp!=null?fmtNum(mp*100,1)+'%':'—';
-    return '<tr><td class="code">'+safe(s.code)+'</td><td><b>'+safe(s.name)+'</b></td><td>'+safe(s.high_days||'—')+'</td><td class="'+typeCls+'">'+safe(s.limit_up_type||'—')+'</td><td class="num">'+safe(s.first_limit_up_time||'—')+'</td><td class="num">'+s.open_times+'</td><td class="num">'+fmtAmount(s.seal_amount)+'</td><td class="num">'+pct(s.seal_to_cap_pct)+'</td><td class="num">'+pct(s.turnover_rate)+'</td><td class="num up">'+pct(s.change_pct)+'</td><td class="num">'+mpTxt+'</td><td class="reason-cell" style="min-width:130px">'+pboard+'</td><td class="reason-cell">'+safe(s.reason||'—')+'</td></tr>';
-  }).join('');
 }
 function renderRelated(){
   if(!related){$('candidateCount').textContent='—';$('candidateRows').innerHTML='<tr><td colspan="12" class="empty">未找到 related.json</td></tr>';return;}
@@ -233,10 +194,8 @@ function render(){
   $('mYiziSub').textContent='早盘封板 '+st.early_seal_count+' · 开板回封 '+st.reopened_count;
   $('summary').innerHTML=(report.summary||[]).map(x=>'<li>'+safe(x)+'</li>').join('');
   $('method').textContent=m.note||$('method').textContent;
-  renderLadder();renderMacroNews();renderPattern();renderTable();renderRelated();renderModel();renderAI();renderLowValuation();
+  renderLadder();renderMacroNews();renderPattern();renderRelated();renderModel();renderAI();renderLowValuation();
 }
-$('search').addEventListener('input',renderTable);
-$('sort').addEventListener('change',renderTable);
 async function loadOne(url){try{const r=await fetch(url);if(!r.ok)throw Error(url+' HTTP '+r.status);return await r.json();}catch(e){return null;}}
 async function load(){
   try{
@@ -251,7 +210,6 @@ async function load(){
     $('patternRows').innerHTML='<tr><td colspan="12" class="empty">数据文件读取失败</td></tr>';
     $('macroBody').innerHTML='<div class="empty">数据文件读取失败</div>';
     $('lowValBody').innerHTML='<tr><td colspan="10" class="empty">估值数据读取失败</td></tr>';
-    $('rows').innerHTML='<tr><td colspan="13" class="empty">数据文件读取失败</td></tr>';
   }
 }
 load();
