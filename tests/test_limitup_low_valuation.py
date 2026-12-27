@@ -29,15 +29,15 @@ def test_quantile_matches_linear_interpolation():
     assert lv.quantile([], 20) is None
 
 
-def test_analyze_board_is_below_low_line():
-    row = lv.analyze_board(_series("低位板块", "行业板块", "881001", 9.0))
+def test_analyze_board_is_near_ten_year_min_line():
+    row = lv.analyze_board(_series("低位板块", "行业板块", "881001", 10.2))
     assert row is not None
-    assert row["current_pe"] == 9.0
-    assert row["low_line_percentile"] == 20.0
-    assert row["ratio"] < 1.0
-    assert row["discount_pct"] > 0
+    assert row["current_pe"] == 10.2
+    # 最低估值线(E线)=10年窗口PE(TTM)历史最小值（序列首个点为10.0）
+    assert row["low_line_pe"] == 10.0
+    assert abs(row["ratio"] - 1.02) < 1e-3
+    assert abs(row["above_low_line_pct"] - 2.0) < 1e-6
     assert row["within_tolerance"] is True
-    assert row["status"] if "status" in row else True
     assert row["coverage_years"] >= 9.0
 
 
@@ -48,11 +48,11 @@ def test_build_report_filters_stale_sorts_and_limits_top_n(tmp_path):
     (val_dir / "valuation.json").write_text(json.dumps({"meta": {"data_date": "2026-12-24"}}), encoding="utf-8")
     # 5 个低于/接近最低线的板块 + 1 个高估 + 1 个过期
     specs = [
-        ("A最低", "行业板块", "881001", 9.0),
-        ("B次低", "概念板块", "302002", 10.0),
-        ("C接近线", "行业板块", "881003", 18.3),
-        ("D低于线", "概念板块", "302004", 12.0),
-        ("E略低", "行业板块", "881005", 15.0),
+        ("A最低", "行业板块", "881001", 10.0),
+        ("B次低", "概念板块", "302002", 10.1),
+        ("C接近线", "行业板块", "881003", 10.2),
+        ("D略高", "概念板块", "302004", 10.3),
+        ("E略高2", "行业板块", "881005", 10.4),
         ("F高估", "行业板块", "881006", 45.0),
     ]
     for name, cat, code, val in specs:
@@ -74,7 +74,7 @@ def test_build_report_filters_stale_sorts_and_limits_top_n(tmp_path):
     assert "F高估" not in names
     assert "过期板块" not in names
     assert names[0] == "A最低"
-    assert all(r["status"] in ("低于最低估值线", "非常接近最低估值线") for r in top)
+    assert all(r["status"] in ("处于10年最低估值线", "非常接近10年最低估值线") for r in top)
     assert all(r["rank"] == i + 1 for i, r in enumerate(top))
     # 精简数据下符合条件数量
     assert meta["qualified_count"] >= 5

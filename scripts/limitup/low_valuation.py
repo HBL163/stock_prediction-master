@@ -2,12 +2,12 @@
 # -*- coding: utf-8 -*-
 """近10年市盈率估值通道低位板块筛选（与估值页“估值通道”口径一致）。
 
-口径：
+口径（对齐同花顺估值通道默认 PE Bands）：
 - 数据源：site/valuation/board_valuation/<code>.json 的同花顺问财板块指数每日 PE(TTM) 序列；
 - 取最近10年窗口（以该板块序列最新日期为终点，向前10个自然年）；
-- 最低市盈率估值线 = 10年窗口 PE 的 20% 分位带（与估值页估值通道的 20/35/50/65/80 分位带一致）；
+- 最低市盈率估值线（最下面一条 E 线）= 10年窗口 PE(TTM) 的历史最小值；
 - 当前估值 = 序列最新一个交易日的 PE(TTM)；
-- 筛选“当前PE 低于或非常接近最低估值线”的板块：当前PE/最低线 ≤ 1 + tolerance；
+- 筛选“当前估值低于或非常接近最低市盈率估值线”的板块：当前PE/最低线 ≤ 1 + tolerance；
 - 按 当前PE/最低线 由低到高排序，取前 top_n 个。
 """
 from __future__ import annotations
@@ -19,7 +19,6 @@ from pathlib import Path
 from typing import Any
 
 CN_TZ = timezone(timedelta(hours=8))
-LOW_LINE_PERCENTILE = 20.0
 DEFAULT_TOLERANCE_PCT = 5.0
 DEFAULT_TOP_N = 5
 MIN_POINTS_IN_WINDOW = 60
@@ -89,7 +88,7 @@ def analyze_board(payload: dict[str, Any], tolerance_pct: float = DEFAULT_TOLERA
     if len(window) < MIN_POINTS_IN_WINDOW:
         return None
     vals = sorted(window)
-    low_line = quantile(vals, LOW_LINE_PERCENTILE)
+    low_line = vals[0]
     if not low_line or low_line <= 0:
         return None
     ratio = current_pe / low_line
@@ -101,10 +100,9 @@ def analyze_board(payload: dict[str, Any], tolerance_pct: float = DEFAULT_TOLERA
         "category": payload.get("category") or "",
         "current_pe": round(current_pe, 2),
         "low_line_pe": round(low_line, 2),
-        "low_line_percentile": LOW_LINE_PERCENTILE,
+        "low_line_rule": "近10年PE(TTM)最低值（同花顺估值通道E线）",
         "ratio": round(ratio, 3),
-        "deviation_pct": round(deviation_pct, 2),
-        "discount_pct": round((1.0 - ratio) * 100.0, 2),
+        "above_low_line_pct": round(deviation_pct, 2),
         "percentile_rank_pct": round(percentile_rank, 2),
         "series_start": pe_points[0][0],
         "window_start": start_date,
@@ -166,7 +164,7 @@ def build_low_valuation_report(
     for i, r in enumerate(qualified[:top_n], start=1):
         item = dict(r)
         item["rank"] = i
-        item["status"] = "低于最低估值线" if r["ratio"] <= 1.0 else "非常接近最低估值线"
+        item["status"] = "处于10年最低估值线" if r["ratio"] <= 1.0001 else "非常接近10年最低估值线"
         top.append(item)
 
     latest_dates = sorted({r["latest_date"] for r in fresh_rows})
@@ -176,10 +174,10 @@ def build_low_valuation_report(
             "valuation_data_date": data_date or (str(ref_date) if ref_date else ""),
             "latest_series_date": latest_dates[-1] if latest_dates else "",
             "rule": (
-                f"同花顺问财板块指数最近10年每日PE(TTM)序列；最低市盈率估值线=10年窗口{int(LOW_LINE_PERCENTILE)}%分位带（估值页估值通道最低一档）；"
+                "同花顺问财板块指数最近10年每日PE(TTM)序列；按同花顺估值通道默认PE Bands口径，最低市盈率估值线(E线)=10年窗口PE(TTM)历史最低值；"
                 f"当前PE/最低线≤1+{tolerance_pct:g}%视为低于或非常接近；按当前PE/最低线升序取前{top_n}个。"
             ),
-            "low_line_percentile": LOW_LINE_PERCENTILE,
+            "low_line_rule": "10年窗口PE(TTM)历史最小值",
             "tolerance_pct": tolerance_pct,
             "top_n": top_n,
             "boards_scanned": scanned,
