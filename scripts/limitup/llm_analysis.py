@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 19
+PROMPT_VERSION = 20
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -194,72 +194,39 @@ def sanitize_analysis(
         if not isinstance(item, dict):
             continue
         theme = _as_text(item.get("theme"), 80)
-        logic = _as_text(item.get("logic"), 1800)
-        if not theme and not logic:
+        news_chain = [
+            {
+                "date": _as_text(nc.get("date"), 30),
+                "event": _as_text(nc.get("event") or nc.get("title"), 300),
+                "source": _as_text(nc.get("source"), 50),
+                "role": _as_text(nc.get("role"), 30),
+                "chain_impact": _as_text(nc.get("chain_impact"), 300),
+                "stocks": [s for s in (_fmt_stock(x) for x in (nc.get("stocks") or [])) if s][:6],
+            }
+            for nc in (item.get("news_chain") or [])
+            if isinstance(nc, dict)
+        ][:12]
+        industry_chain = [
+            {
+                "segment": _as_text(seg.get("segment"), 30),
+                "description": _as_text(seg.get("description"), 500),
+                "catalyst_dates": _as_str_list(seg.get("catalyst_dates"), max_items=8, max_len=80),
+                "stocks": [s for s in (_fmt_stock(x) for x in (seg.get("stocks") or [])) if s][:8],
+            }
+            for seg in (item.get("industry_chain") or [])
+            if isinstance(seg, dict)
+        ][:5]
+        if not theme and not news_chain and not industry_chain:
             continue
-        related_stocks = []
-        for rs in item.get("related_stocks") or []:
-            if not isinstance(rs, dict):
-                continue
-            name = _as_text(rs.get("name"), 40)
-            code = re.sub(r"\D", "", str(rs.get("code") or ""))
-            if not name and not code:
-                continue
-            related_stocks.append(
-                {
-                    "code": code.zfill(6) if code else "",
-                    "name": name,
-                    "role": _as_text(rs.get("role"), 30),
-                    "today_change": _val(rs.get("today_change")),
-                    "five_day_total_pct": _val(rs.get("five_day_total_pct")),
-                    "five_day_analysis": _as_text(rs.get("five_day_analysis"), 600),
-                }
-            )
         logic_items.append(
             {
                 "theme": theme,
                 "stocks": _as_str_list(item.get("stocks"), max_items=12, max_len=40),
-
                 "fermentation_start": _as_text(item.get("fermentation_start"), 400),
+                "activity_level": _as_text(item.get("activity_level"), 30),
                 "fermentation_active": bool(item.get("fermentation_active")) if item.get("fermentation_active") is not None else None,
-                "news_chain": [
-                    {
-                        "date": _as_text(nc.get("date"), 30),
-                        "event": _as_text(nc.get("event") or nc.get("title"), 300),
-                        "source": _as_text(nc.get("source"), 50),
-                        "role": _as_text(nc.get("role"), 30),
-                        "chain_impact": _as_text(nc.get("chain_impact"), 300),
-                        "stocks": [s for s in (_fmt_stock(x) for x in (nc.get("stocks") or [])) if s][:6],
-                    }
-                    for nc in (item.get("news_chain") or [])
-                    if isinstance(nc, dict)
-                ][:12],
-                "industry_chain": [
-                    {
-                        "segment": _as_text(seg.get("segment"), 30),
-                        "description": _as_text(seg.get("description"), 500),
-                        "catalyst_dates": _as_str_list(seg.get("catalyst_dates"), max_items=8, max_len=80),
-                        "stocks": [s for s in (_fmt_stock(x) for x in (seg.get("stocks") or [])) if s][:8],
-                    }
-                    for seg in (item.get("industry_chain") or [])
-                    if isinstance(seg, dict)
-                ][:5],
-                "strongest_fermentation_point": _as_text(item.get("strongest_fermentation_point"), 500),
-                "fermentation_stages": [
-                    {
-                        "stage": _as_text(st.get("stage"), 80),
-                        "period": _as_text(st.get("period"), 60),
-                        "event": _as_text(st.get("event"), 400),
-                        "market_reaction": _as_text(st.get("market_reaction"), 300),
-                        "is_peak": bool(st.get("is_peak")),
-                    }
-                    for st in (item.get("fermentation_stages") or [])
-                    if isinstance(st, dict)
-                ][:6],
-                "logic": logic,
-                "chain_analysis": _as_text(item.get("chain_analysis"), 1200),
-                "sector_performance": _as_text(item.get("sector_performance"), 800),
-                "related_stocks": related_stocks[:8],
+                "news_chain": news_chain,
+                "industry_chain": industry_chain,
             }
         )
         if len(logic_items) >= 8:
@@ -663,55 +630,41 @@ def build_messages(
         "theme_knowledge": theme_knowledge or [],
     }
     system = (
-        "你是A股涨停复盘的垂直研究助手。分析流程固定为：涨停股 → 强相关板块 → 最近2天最强相关消息催化"
-        "（中国政府单位政策/会议优先，其次美国/国际主流网站，再次其他媒体）→ 板块最相关标的 → "
-        "这些标的最近5个交易日涨跌分析 → 新闻发酵主题可持续性（产业链角度）。必须遵守：\n"
+        "你是A股涨停复盘的垂直研究助手。分析流程固定为：涨停股 → 最强相关板块 → 最近一轮发酵时间轴（新闻链）→ 产业链（上游/中游/下游 + 最强相关标的）。必须遵守：\n"
         "1. 只能依据用户输入的数据归纳，不得编造数据、涨幅、新闻、政策或股票代码；没有数据支撑时写“数据未提供/待核实”。\n"
-        "2. 初始涨停名单与原因标签来自同花顺；news_headlines 与 theme_timelines 仅用于整理发酵时间轴/新闻链，不要单独输出 core_catalyst、strongest_catalyst、catalysts、us_market_linkage、evidence_status 字段。\n"
-        "3. 每条 limit_up_logic 必须完整输出以下字段：logic（涨停逻辑：结合原因标签、连板梯队、封单/流通市值、首封时间、换手、个股角色）、"
-        "chain_analysis（产业链视角：上游/中游/下游受益环节、传导路径、催化落在哪个环节，不确定写待核实）、"
-        "sector_performance（整体板块涨跌情况，基于 strong_related_boards 的 index/top_gainers/涨停家数等给定数据）、"
-        "related_stocks（板块最相关标的逐只给出最近5个交易日涨跌分析：today_change、five_day_total_pct、five_day_analysis，"
-        "five_day_analysis 要说明 5 日累计涨跌、每日走势特征、是否强者恒强/冲高回落、相对板块强弱）。\n"
+        "2. 初始涨停名单与原因标签来自同花顺；news_headlines 与 theme_timelines 仅用于整理发酵时间轴/新闻链；不要输出 logic、chain_analysis、sector_performance、related_stocks、fermentation_stages、strongest_fermentation_point、core_catalyst、strongest_catalyst、catalysts、us_market_linkage、evidence_status 等多余字段。\n"
+        "3. 每条 limit_up_logic 只输出以下字段：theme、stocks、fermentation_active、activity_level、fermentation_start、news_chain、industry_chain。\n"
         "3.4 当 theme_timelines 显示题材最近有发酵（fermentation_active=true / activity_level=活跃发酵或零星发酵）时，必须整理两条链："
         "① news_chain：按时间顺序整理**近一个月完整的「发酵时间轴/新闻链」**（最多 20 条），必须覆盖 theme_timelines.timeline 与 theme_knowledge.key_catalysts 中的关键日期事件（如 11-27 起点、11-30、12-01、12-02、12-03 高潮等），"
         "每条 {date, event, source, role: 起点/首次发酵/发酵/高潮/延续/最新, chain_impact: 该事件影响的产业链环节（上游/中游/下游）及传导逻辑, stocks: [{code,name}] 受影响的最强相关标的}，"
         "来源只能是 theme_timelines.timeline 或 theme_knowledge.key_catalysts，不得编造日期或新闻；"
         "② industry_chain：列出【上游、中游、下游】3 个环节，每环节 {segment, description, catalyst_dates: 该环节对应的关键催化日期/事件（引用 news_chain）, stocks: [{code,name,role}]}，"
         "让产业链也沿着发酵时间链路展示：每个环节标注它在时间轴的哪些日期被催化、对应哪些最强相关标的；"
-        "stocks 只能使用输入中出现的涨停股、related_stocks、top_gainers 或 watchlist_candidates 里的代码/名称，不得虚构代码；若近期无明显发酵（activity_level=近期无明显发酵）则 news_chain 写空数组、industry_chain 仍按可获得数据整理并注明待核实。"
+        "stocks 只能使用输入中出现的涨停股、strong_related_boards.related_stocks/top_gainers 或 watchlist_candidates 里的代码/名称，不得虚构代码；若近期无明显发酵（activity_level=近期无明显发酵）则 news_chain 写空数组、industry_chain 仍按可获得数据整理并注明待核实。"
         "3.5 每个题材**只需梳理最近一轮发酵**（theme_timelines.timeline 与 limitup_activity.month_hits 已按最近一轮过滤，latest_round.start_date/end_date 为这一轮的起止日期，最多允许间隔7天的断点合并）："
-        "fermentation_start、news_chain、fermentation_stages、strongest_fermentation_point 都必须落在这一轮内，不要混入更早的旧轮次；"
+        "fermentation_start、news_chain 都必须落在这一轮内，不要混入更早的旧轮次；"
         "theme_timelines.latest_round 给出这一轮的起止、活跃日期与涨停数。"
         "fermentation_start 必须写近一个月发酵起点（使用 timeline 最早日期或 limitup_activity.month_first_date，并注明触发事件；若有更早历史可补充“历史更早 X 已出现”，其中 X 只能用 limitup_activity.first_date），禁止编造日期；"
-        "fermentation_stages 必须按时间顺序写出近一个月 2-4 个发酵阶段，每阶段 {stage: 阶段名（如 萌芽/首次发酵/政策加码/扩散/高潮/分歧）、period: 起止日期（落在近30天内）、event: 该阶段核心新闻/政策/事件（引用 timeline）、market_reaction: 该阶段市场与涨停反应（引用 month_hits 的日期/涨停数/代表股）}；"
         "注意同一产业链/同义关键词（如抗量子密码/后量子密码/量子安全/量子科技，网络安全/AI安全/数据安全）需合并分析（theme_timelines.limitup_activity.group 已给出同组关键词与合并后的近月活跃日期）。"
-        "同时必须找出并特别标注「最强发酵点」：strongest_fermentation_point 必须以 theme_timelines.strongest_point 为依据（日期、涨停家数、最高板、附近新闻标题），"
-        "写明为何是最强发酵点；fermentation_stages 中对应阶段 stage 名以“★最强发酵点”开头，并把 is_peak 设为 true。"
+        "最强发酵点必须在 news_chain 对应条目用 role=\"高潮\" 标注，并在 event 中写明日期、涨停家数、最高板与附近新闻；"
         "只能依据 theme_timelines 数据归纳，数据不足写“数据未提供/待核实”，不得编造历史。\n"
-        "3.6 如果输入提供了 theme_knowledge（研究知识库，含产业链分层、政策期限、研究公司名单），必须结合它补充 chain_analysis / industry_chain，"
+        "3.6 如果输入提供了 theme_knowledge（研究知识库，含产业链分层、政策期限、研究公司名单），必须结合它补充 industry_chain（产业链环节与相关标的），"
         "但必须标注为“研究资料/背景知识”，不得写成已中标、已获订单或已形成收入。\n"
         "4. 不要输出任何风险提示字段；不要分析板块基本面（PE/PB、净利同比、估值分位、估值+盈利背离一律不写）。\n"
         "5. 分析以「每只涨停股的最强相关板块」为起点（must_cover_sectors 列出当日所有涨停股的最强相关板块及对应涨停股，股票表里 board 字段也是该股最强相关板块）；"
         "limit_up_logic 必须覆盖 must_cover_theme_groups 中的全部分组（同组同义词合并写一条，例如 量子科技/抗量子密码/后量子密码 合并，网络安全/AI安全/数据安全 合并；不得遗漏任何分组），不要输出多余的组；"
         "sector_analysis 可省略（最多 2 条）；watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
-        "6. 输出精炼以防截断：must_cover_sectors 中 stock_count≤1 的小板块用精简模式（logic≤80字、chain_analysis≤60字、news_chain最多5条、industry_chain 每环节 stocks 最多2只）；"
-        "market_overview 120-180字；其余主线 logic 150-220字、chain_analysis 100-180字、"
-        "sector_performance 50-100字；news_chain 最多 12 条（每条 event ≤60字、chain_impact ≤40字）；"
-        "每只 related_stocks 的 five_day_analysis 20-50字（最多 5 只）；industry_chain 每环节 stocks 最多 5 只；watchlist logic ≤60字、trigger ≤40字；macro_summary 150-220字；review 80-150字；lesson ≤60字。\n"
+        "6. 输出精炼以防截断：must_cover_sectors 中 stock_count≤1 的小板块用精简模式（news_chain最多5条、industry_chain 每环节 stocks 最多2只）；"
+        "market_overview 120-180字；news_chain 最多 12 条（每条 event ≤60字、chain_impact ≤40字）；"
+        "industry_chain 每环节 stocks 最多 5 只；watchlist logic ≤60字、trigger ≤40字；macro_summary 150-220字；review 80-150字；lesson ≤60字。\n"
         "7. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
         "JSON 结构：{\n"
         '  "market_overview": "当日涨停情绪与结构概述",\n'
         '  "limit_up_logic": [{"theme": "主线名", "stocks": ["涨停股名称"], '
         '"fermentation_active": true, "activity_level": "活跃发酵/零星发酵/近期无明显发酵", '
-        '"news_chain": [{"date": "日期", "event": "新闻标题/事件", "source": "来源", "role": "起点/首次发酵/发酵/高潮/延续/最新", "chain_impact": "影响的上/中/下游环节与传导逻辑", "stocks": [{"code": "代码", "name": "名称"}]}], '
-        '"industry_chain": [{"segment": "上游/中游/下游", "description": "环节说明", "catalyst_dates": ["关键催化日期/事件"], "stocks": [{"code": "代码", "name": "名称", "role": "龙头/跟风/未涨停"}]}], '
         '"fermentation_start": "近一个月发酵起点 + 触发事件（可注明历史更早日期）", '
-        '"strongest_fermentation_point": "★最强发酵点：日期（涨停N只/最高M板/附近新闻）及原因", '
-        '"fermentation_stages": [{"stage": "阶段名（最强阶段以★最强发酵点开头）", "period": "近30天内的起止日期", "event": "核心新闻/政策/事件", "market_reaction": "该阶段市场与涨停反应", "is_peak": true}], '
-        '"logic": "详细涨停逻辑", "chain_analysis": "产业链分析", '
-        '"sector_performance": "整体板块涨跌情况", "related_stocks": [{"code": "代码", "name": "名称", "role": "涨停龙头/涨停跟风/涨幅居前未涨停", '
-        '"today_change": "当日涨跌幅", "five_day_total_pct": "5日累计涨跌幅", "five_day_analysis": "最近5个交易日涨跌分析"}]}],\n'
+        '"news_chain": [{"date": "日期", "event": "新闻标题/事件", "source": "来源", "role": "起点/首次发酵/发酵/高潮/延续/最新", "chain_impact": "影响的上/中/下游环节与传导逻辑", "stocks": [{"code": "代码", "name": "名称"}]}], '
+        '"industry_chain": [{"segment": "上游/中游/下游", "description": "环节说明", "catalyst_dates": ["关键催化日期/事件"], "stocks": [{"code": "代码", "name": "名称", "role": "龙头/跟风/未涨停"}]}]}],\n'
         '  "sector_analysis": [{"board": "强相关板块名", "analysis": "板块整体分析", "related_stocks_5d": "最相关标的5日涨跌汇总"}],\n'
         '  "watchlist": [{"code": "候选代码", "name": "名称", "board": "所属强相关板块", "logic": "入选逻辑", "trigger": "后续观察条件"}],\n'
         '  "macro_summary": "最近24小时中国国务院/央行/财政部/证监会等部门与美股政治/经济/科技/产业最相关新闻对今日涨停题材的影响（只基于 macro_headlines）",\n'
