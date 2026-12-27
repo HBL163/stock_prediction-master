@@ -295,11 +295,13 @@ def env_presence(env: dict[str, str] | None = None) -> dict[str, bool]:
 
 
 def current_push_slot(now: datetime | None = None) -> tuple[str, str]:
-    """返回 (本地日期, 时段)：14 点前 morning（早8点）、14-18点 close（收盘16:35）、18点后 evening（晚8点）。"""
+    """返回 (本地日期, 时段)：11 点前 morning（8点）、11-15 点 noon（12点）、15-18 点 close（收盘）、18 点后 evening（20点）。"""
     tz = timezone(timedelta(hours=8))
     now = now.astimezone(tz) if now is not None else datetime.now(tz)
-    if now.hour < 14:
+    if now.hour < 11:
         slot = "morning"
+    elif now.hour < 15:
+        slot = "noon"
     elif now.hour < 18:
         slot = "close"
     else:
