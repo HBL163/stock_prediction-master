@@ -1,27 +1,28 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T17:54:07+08:00",
+    "generated_at": "2026-12-27T18:00:53+08:00",
     "prompt_version": 3,
-    "cache_key": "5b4d87c97ab0d11a088e911bbdac58aa49e58bc7",
-    "item_count": 19,
+    "cache_key": "8d374f963c4e9c58ceb8a0ee42fe4915cc81e318",
+    "item_count": 17,
     "status": "ok",
     "error": null,
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "近24小时国内政策面，财政部表示将持续深化财税体制改革并研究完善新产业、新业态相关税收政策；商务部宣布对美两起贸易壁垒调查如期完成并将适时公布结论；专家指出“两新”政策需动态优化，家电家具补贴撬动作用减弱。国际方面，美国中期选举后民主党重夺参众两院，白宫与民主党将在AI政策上博弈；特朗普同意签署严格法案打击AI芯片走私；美股价值股跑赢成长股幅度创数十年之最，AI行情有所退潮。对A股而言，财税改革与贸易壁垒调查或催化自主可控、信创及内需消费主线；AI芯片管制升级与美股风格切换可能压制算力链情绪，网络安全、国产替代及低估值价值板块或受关注。",
+  "overall_summary": "近24小时国内政策面聚焦“两新”政策动态优化与财税体制改革，财政部提出研究完善新产业、新业态相关税收政策，商务部宣布对美两起贸易壁垒调查如期完成并将适时公布结论；全国体育系统足球工作会议明确青训、联赛改革等五大重点。海外方面，特朗普同意签署严格法案打击对华AI芯片走私，白宫与民主党将在新一届国会就AI政策交锋，华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情出现退潮迹象，美国企业涨价习惯或使通胀黏性维持3%附近。对A股而言，财税与“两新”优化指向消费、新业态方向，芯片出口管制强化国产替代逻辑，AI算力与半导体板块情绪或受海外退潮扰动，足球改革利好体育产业概念。",
   "key_news": [
     {
       "id": 1,
       "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
-      "summary": "财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策，释放对新兴产业税收支持信号。",
+      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，为新兴产业提供制度性支持。",
       "beneficiary_sectors": [
-        "信创",
-        "半导体",
-        "数字经济"
+        "财税数字化",
+        "新质生产力",
+        "数字经济",
+        "创投"
       ],
-      "benefit_reason": "新产业新业态税收政策完善有望降低相关企业税负，改善盈利预期，利好科技成长板块估值修复。",
+      "benefit_reason": "财税体制改革与新业态税收政策完善，有助于降低新兴产业合规成本、稳定预期，利好财税信息化服务商及新经济相关板块估值。",
       "time": "2026-12-27 00:29",
       "source": "财联社",
       "dept": "国务院/政治局",
@@ -29,31 +30,16 @@
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
     },
     {
-      "id": 2,
-      "title": "商务部就对美两起贸易壁垒调查有关情况答记者问",
-      "summary": "商务部针对美对华两起301调查，于3月27日对等发起两起贸易壁垒调查，9月27日延期3个月至12月27日，目前两案调查已如期完成并得出最终结论，将适时公布。",
-      "beneficiary_sectors": [
-        "稀土永磁",
-        "农业种植",
-        "国产替代"
-      ],
-      "benefit_reason": "贸易壁垒调查结论公布可能强化反制预期，提升稀土、农业等战略资源板块关注度，并催化国产替代逻辑。",
-      "time": "2026-12-27 17:00:07",
-      "source": "东方财富",
-      "dept": "",
-      "category": "中国政府政策",
-      "url": "https://finance.eastmoney.com/a/202612273965236060.html"
-    },
-    {
       "id": 0,
       "title": "专家分析：明年“两新”政策将有进有退 持续优化",
-      "summary": "专家分析“两新”政策将有进有退、动态优化。国家信息中心袁剑琴指出，1—11月限额以上家具类、家电类零售额分别下降4.3%等，耐用品补贴对新增消费撬动作用趋于减弱。",
+      "summary": "多位专家表示“两新”政策自2024年实施以来对扩消费、稳投资发挥重要支撑，但传统家电、家装家居等耐用品受高基数影响补贴撬动作用趋弱，1—11月限额以上家具类、家电类零售额分别下降4.3%等，政策需动态优化、有进有退。",
       "beneficiary_sectors": [
         "家电",
         "家居用品",
-        "消费电子"
+        "消费电子",
+        "汽车"
       ],
-      "benefit_reason": "政策优化预期下，补贴退坡或压制传统家电家居需求，但以旧换新扩围至新品类可能带来结构性机会，影响待观察。",
+      "benefit_reason": "政策优化方向若向新品类、新场景倾斜，可能带来新一轮补贴需求，但传统耐用品补贴退坡对家电家居短期形成压力，影响分化待观察。",
       "time": "2026-12-27 14:30",
       "source": "同花顺新闻",
       "dept": "",
@@ -61,31 +47,47 @@
       "url": "https://news.10jqka.com.cn/20261227/c683306406.shtml"
     },
     {
-      "id": 4,
-      "title": "勒索病毒持续高发 多所高校发布紧急通知",
-      "summary": "勒索病毒持续高发，多所高校发布紧急通知，要求充分认识勒索病毒与AI攻击叠加的严峻形势，严格落实网络安全主体责任。",
+      "id": 2,
+      "title": "商务部就对美两起贸易壁垒调查有关情况答记者问",
+      "summary": "商务部新闻发言人就对美两起贸易壁垒调查答记者问：针对美对华两起301调查，商务部于今年3月27日对等发起两起贸易壁垒调查，9月27日延期3个月至12月27日，目前两案调查已如期完成并依法得出最终调查结论，将适时公布。",
       "beneficiary_sectors": [
-        "网络安全",
-        "数据安全",
-        "信创"
+        "稀土永磁",
+        "农业",
+        "半导体"
       ],
-      "benefit_reason": "勒索病毒与AI攻击叠加威胁提升，高校及机构安全投入需求增加，直接利好网络安全产品与服务供应商。",
-      "time": "2026-12-27 13:49:48",
+      "benefit_reason": "贸易壁垒调查结论公布后，若涉及对美反制措施，稀土、农产品等反制筹码相关板块及国产替代半导体或获情绪催化，具体影响待观察。",
+      "time": "2026-12-27 17:00:07",
       "source": "东方财富",
       "dept": "",
       "category": "中国政府政策",
-      "url": "https://finance.eastmoney.com/a/202612273965194159.html"
+      "url": "https://finance.eastmoney.com/a/202612273965236060.html"
     },
     {
       "id": 8,
+      "title": "商务部：对美两起贸易壁垒调查已如期完成",
+      "summary": "商务部确认对美两起贸易壁垒调查已如期完成，依法得出最终调查结论并将适时公布，涉及美对华两起301调查的对等反制程序。",
+      "beneficiary_sectors": [
+        "稀土永磁",
+        "国产替代",
+        "农业"
+      ],
+      "benefit_reason": "调查结论落地意味着反制工具储备明确，强化自主可控与反制筹码逻辑，利好稀土、国产替代及农业安全相关板块。",
+      "time": "2026-12-27 17:03",
+      "source": "同花顺新闻",
+      "dept": "",
+      "category": "中国政府政策",
+      "url": "https://news.10jqka.com.cn/20261227/c683306865.shtml"
+    },
+    {
+      "id": 9,
       "title": "Trump agrees to sign strict bill against AI chip smuggling to China despite Beijing’s threats - UkrMedia News",
-      "summary": "特朗普同意签署严格法案打击AI芯片走私至中国，尽管北京方面发出威胁。",
+      "summary": "特朗普同意签署严格法案打击对华AI芯片走私，尽管北京方面发出威胁，法案将收紧AI芯片出口管制与走私打击力度。",
       "beneficiary_sectors": [
         "半导体",
-        "国产替代",
-        "信创"
+        "国产算力",
+        "AI芯片"
       ],
-      "benefit_reason": "AI芯片走私管制升级强化自主可控紧迫性，利好国产半导体设备、材料及信创产业链的替代需求。",
+      "benefit_reason": "美方收紧AI芯片出口与走私打击，进一步压缩海外高端芯片获取渠道，强化国产算力与AI芯片自主替代需求，利好半导体设备与国产算力链。",
       "time": "2026-12-27 16:54",
       "source": "UkrMedia News",
       "dept": "美国科技",
@@ -93,15 +95,30 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNemVnQkRaS1pXUFZJSDF6ZVM0V2NpLTU1WjQxMGZXU0syMjEtUm5Dd2JHa2k3N0YzWHNpVFUtZU9uMi1BTnFLbzFOYlUzWjB6V1RVcUZqSHhONmV4ZDYxZ194M3duTkp2S19yZk9UcjFXdjZ3M3hpYVRYLXJMRllkTnBB?oc=5"
     },
     {
-      "id": 5,
+      "id": 3,
+      "title": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance",
+      "summary": "Yahoo Finance报道指出，面向AI投资者筛选出中国业务敞口较低的三只半导体设备股，反映市场对地缘管制风险的规避偏好。",
+      "beneficiary_sectors": [
+        "半导体设备",
+        "国产替代"
+      ],
+      "benefit_reason": "海外资金偏好低中国敞口设备商，间接凸显中国半导体设备自主化必要性，国产设备板块受益于替代逻辑强化。",
+      "time": "2026-12-27 14:07",
+      "source": "Yahoo Finance",
+      "dept": "美国科技",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ2RQaFdsQVRlWE9OVnpwTHFxRlQ4OXN0TmFDZGlkVXJMYmhtSURWZEl5WFBULUZ4SF8yMmNwcm43bU5GOC1CU1VPdUlzZlpQVVFwZk9mcV82UzdvX2psQlFrc0x1czNPMHJZNlU4Wm1SdHhFdHBiaGNiREVwZkpPcnJ0UXpEd0dnemI3bGs3Si1mOXZ3cEJCb1VzMUxjeHNNOGp1TQ?oc=5"
+    },
+    {
+      "id": 4,
       "title": "Wall Street’s value stocks beat growth by widest margin in decades",
-      "summary": "华尔街价值股跑赢成长股幅度创数十年来最大，被视为防御经济下行的股票大涨，AI行情有所退潮。",
+      "summary": "金融时报报道，华尔街价值股相对成长股跑赢幅度创数十年最大，被视为防御经济下行的股票大涨，AI行情出现退潮。",
       "beneficiary_sectors": [
         "银行",
-        "公用事业",
-        "高股息"
+        "高股息",
+        "公用事业"
       ],
-      "benefit_reason": "美股风格切换至价值防御，可能传导至A股，低估值高股息板块相对受益，AI成长股短期承压。",
+      "benefit_reason": "全球风格由成长转向价值，若传导至A股，低估值高股息与防御性板块相对占优，AI成长股情绪或承压，影响待观察。",
       "time": "2026-12-27 13:00",
       "source": "Financial Times",
       "dept": "",
@@ -109,31 +126,30 @@
       "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
     },
     {
-      "id": 11,
-      "title": "银河证券：A股跨年“躁动”概率提升 持续关注“杠铃”策略",
-      "summary": "银河证券策略研报认为，市场下方有政策机制托底叠加ETF承接，下行空间有限；跨年躁动概率提升，建议持续关注“杠铃”策略，一端聚焦成长板块，AI产业链短期存在修复空间。",
+      "id": 12,
+      "title": "White House, Democrats to clash over AI policy in 120th Congress - Carolina Coast Online",
+      "summary": "白宫与民主党将在第120届国会就AI政策展开交锋，AI监管与产业政策成为两党博弈焦点。",
       "beneficiary_sectors": [
-        "证券",
-        "AI算力",
-        "高股息"
+        "AI应用",
+        "算力租赁"
       ],
-      "benefit_reason": "券商研报提示跨年躁动与杠铃策略，利好券商板块情绪，AI产业链修复预期及高股息防御配置受关注。",
-      "time": "2026-12-27 13:12",
-      "source": "同花顺新闻",
-      "dept": "",
-      "category": "中国政府政策",
-      "url": "https://news.10jqka.com.cn/20261227/c683306247.shtml"
+      "benefit_reason": "美国AI政策不确定性上升，可能延缓海外AI监管与投资节奏，对国内AI应用与算力板块形成情绪扰动，方向待观察。",
+      "time": "2026-12-27 04:30",
+      "source": "Carolina Coast Online",
+      "dept": "美国政治",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnZFZFZELTI0RzJZQ216NWJUTHZhRm93UTVocG1COVFRQ1pDMWJJeGVsTXN3eEJKUTR6VE4yYjJlcEtUeFVQMUd5QjVNN1RsTnZuUXlWMkhmRkRQU3ZUdWpSSnUySC1rdzZLb052MEJZZHpvOWExaWJobEp1NGRad2JuV2JPaVhxTzlvYlFvY2VTUmo0RFkzZTVR?oc=5"
     },
     {
-      "id": 9,
+      "id": 10,
       "title": "全国体育系统足球工作会议明确中国足球未来五大工作重点",
-      "summary": "12月27日2026年全国体育系统足球工作会议在重庆召开，明确未来在青训中心扩容提质、大国家队体系建设、职业联赛改革、规范社会足球发展、正风肃纪反腐五方面发力。",
+      "summary": "12月27日2026年全国体育系统足球工作会议在重庆召开，明确未来在青训中心扩容提质、大国家队体系建设、职业联赛改革、规范社会足球发展、持之以恒正风肃纪反腐五方面发力。",
       "beneficiary_sectors": [
         "体育产业",
         "足球概念",
         "文化传媒"
       ],
-      "benefit_reason": "足球改革五大重点推进，青训与联赛改革有望带动体育场馆、赛事运营及体育用品需求，利好体育产业板块。",
+      "benefit_reason": "足球改革五大重点明确，青训扩容与职业联赛改革将带动体育场馆、青训培训及赛事运营需求，利好体育产业与足球概念股。",
       "time": "2026-12-27 16:24:05",
       "source": "东方财富",
       "dept": "",
@@ -141,29 +157,14 @@
       "url": "https://finance.eastmoney.com/a/202612273965227433.html"
     },
     {
-      "id": 15,
-      "title": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
-      "summary": "CNBC报道中国仿款汽车迫使西方车企两线作战，比亚迪就路虎卫士设计权在英国发起挑战，奇瑞Jaecoo 7在英国新车销量榜居首。",
-      "beneficiary_sectors": [
-        "汽车整车",
-        "汽车零部件"
-      ],
-      "benefit_reason": "中国车企海外销量与设计竞争力提升，利好整车出口及零部件配套企业，但设计权纠纷或带来不确定性。",
-      "time": "2026-12-27 14:00",
-      "source": "CNBC Top News",
-      "dept": "",
-      "category": "美国/国际主流媒体",
-      "url": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html"
-    },
-    {
       "id": 16,
       "title": "US Companies' 'Price-Hike Habit' Risks Entrenching 3% Inflation…Fed's Dilemma - BigGo Finance",
-      "summary": "美国企业“涨价习惯”可能使3%通胀根深蒂固，令美联储陷入两难。",
+      "summary": "报道称美国企业“涨价习惯”可能使通胀黏性维持在3%附近，令美联储在降息与控通胀之间面临两难。",
       "beneficiary_sectors": [
         "黄金",
         "有色金属"
       ],
-      "benefit_reason": "通胀黏性强化美联储政策不确定性，避险需求与抗通胀属性利好黄金等贵金属板块。",
+      "benefit_reason": "通胀黏性强化美联储政策不确定性，若降息节奏放缓则美元与利率预期波动加大，黄金等避险资产配置需求或上升，影响待观察。",
       "time": "2026-12-27 03:55",
       "source": "BigGo Finance",
       "dept": "美国产业与市场",
