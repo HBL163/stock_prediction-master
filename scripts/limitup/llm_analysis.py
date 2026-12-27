@@ -37,7 +37,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -577,7 +577,8 @@ def build_messages(
         "sector_performance（整体板块涨跌情况，基于 strong_related_boards 的 index/top_gainers/涨停家数等给定数据）、"
         "related_stocks（板块最相关标的逐只给出最近5个交易日涨跌分析：today_change、five_day_total_pct、five_day_analysis，"
         "five_day_analysis 要说明 5 日累计涨跌、每日走势特征、是否强者恒强/冲高回落、相对板块强弱）。\n"
-        "3.5 每个题材必须梳理「新闻发酵时间线」：fermentation_start 写明最早何时开始发酵（日期+触发事件/政策，来自 theme_timelines 的 first_mention、timeline 最早新闻或 limitup_activity 最早活跃日期），"
+        "3.5 每个题材必须梳理「新闻发酵时间线」：fermentation_start 必须以 theme_timelines 中的 limitup_activity.first_date（历史涨停最早日期）与 timeline 最早新闻时间为依据，"
+        "直接写出这两个日期并列明触发事件；禁止编造或使用未在 theme_timelines 中出现的日期（如果两者日期不一致，写成“历史涨停最早 X；新闻时间线最早 Y”）；"
         "fermentation_stages 写 2-4 个发酵阶段，每阶段 {stage: 阶段名（如 萌芽/首次发酵/政策加码/扩散/高潮/分歧）、period: 起止日期、event: 该阶段核心新闻/政策/事件（引用 timeline）、market_reaction: 该阶段市场与涨停反应（引用 limitup_activity 的日期/涨停数/代表股）}；"
         "只能依据 theme_timelines 数据归纳，数据不足写“数据未提供/待核实”，不得编造历史。\n"
         "4. 不要输出任何风险提示字段；不要分析板块基本面（PE/PB、净利同比、估值分位、估值+盈利背离一律不写）。\n"
