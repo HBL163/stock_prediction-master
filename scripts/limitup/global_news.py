@@ -912,7 +912,7 @@ def _status_for(items: list[dict[str, Any]], channels: set[str]) -> str:
 def fetch_theme_history(query: str, start_date, end_date, language: str = "zh-CN", max_items: int = 14,
                         timeout: float = 12.0, session: requests.Session | None = None) -> list[dict[str, Any]]:
     """抓取最近约 30 天的题材新闻时间线（用于分析新闻从何时开始发酵及阶段）。"""
-    q = query if "when:" in query else f"{query} when:30d"
+    q = query if ("when:" in query or "after:" in query or "before:" in query) else f"{query} when:30d"
     rows, _err = _google_query(q, "zh-CN", "CN", "CN:zh-Hans", language, 25, timeout, session)
     kept = [r for r in rows if within_window(r, start_date, end_date)]
     kept = sorted(kept, key=lambda x: str(x.get("time") or ""))
@@ -1020,6 +1020,7 @@ def theme_timeline_summary(global_news: dict[str, Any] | None, max_events: int =
         out.append(
             {
                 "theme": t.get("keyword"),
+                "group": (t.get("limitup_activity") or {}).get("group") or [t.get("keyword")],
                 "first_mention": t.get("first_mention") or (timeline[0].get("time", "")[:10] if timeline else None),
                 "timeline": [
                     {"date": str(it.get("time") or "")[:16], "title": it.get("title"), "source": it.get("source"),
@@ -1159,9 +1160,11 @@ def collect_global_news(
         group = resolve_keyword_group(kw, report, related_report) or [base]
         if not google_failed:
             or_terms = " OR ".join(group[:4])
+            mid_date = (td - timedelta(days=15)).strftime("%Y-%m-%d")
             queries = [
                 f"({or_terms}) 最新消息 政策 涨停 原因",
                 f"({or_terms}) 产业链 事件 发酵 催化",
+                f"({or_terms}) after:{hist_start.strftime('%Y-%m-%d')} before:{mid_date}",
             ]
             en_alias = THEME_EN_ALIASES.get(kw) or THEME_EN_ALIASES.get(base)
             if en_alias:
@@ -1171,13 +1174,13 @@ def collect_global_news(
                     break
                 rows = fetch_theme_history(q, hist_start, window_end, timeout=timeout, session=session)
                 timeline.extend(rows)
-            timeline = _dedupe_items(sorted(timeline, key=lambda x: str(x.get("time") or "")), limit=36)
+            timeline = _dedupe_items(sorted(timeline, key=lambda x: str(x.get("time") or "")), limit=48)
             for it in timeline:
                 it.setdefault("category", classify_item(it))
         activity = limitup_activity(kw, limitup_full_history, trade_date, group=group)
         first_mention = None
         all_dates = [str(i.get("time") or "")[:10] for i in timeline if i.get("time")]
-        activity_dates = [h["date"] for h in (activity.get("recent") or [])]
+        activity_dates = [h["date"] for h in (activity.get("month_hits") or [])]
         candidates_dates = [d for d in all_dates + activity_dates if d]
         if candidates_dates:
             first_mention = min(candidates_dates)

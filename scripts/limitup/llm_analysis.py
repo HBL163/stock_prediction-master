@@ -37,7 +37,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 10
+PROMPT_VERSION = 11
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -580,8 +580,23 @@ def build_messages(
         }
         for c in (related_report.get("candidates") or [])[:12]
     ]
+    # 必须覆盖的题材分组（同组同义词合并为一条主线，防止漏掉量子科技/抗量子密码等）
+    must_cover: list[list[str]] = []
+    seen_groups: set[tuple[str, ...]] = set()
+    for tl in theme_timelines or []:
+        grp = [str(x) for x in (tl.get("group") or []) if x]
+        if not grp:
+            continue
+        key = tuple(sorted(grp))
+        if key in seen_groups:
+            continue
+        seen_groups.add(key)
+        must_cover.append(grp)
+        if len(must_cover) >= 8:
+            break
     facts = {
         "trade_date": trade_date,
+        "must_cover_theme_groups": must_cover,
         "stats": {
             "total": stats.get("total"),
             "first_board": stats.get("first_board"),
@@ -646,7 +661,8 @@ def build_messages(
         "写明为何是最强发酵点；fermentation_stages 中对应阶段 stage 名以“★最强发酵点”开头，并把 is_peak 设为 true。"
         "只能依据 theme_timelines 数据归纳，数据不足写“数据未提供/待核实”，不得编造历史。\n"
         "4. 不要输出任何风险提示字段；不要分析板块基本面（PE/PB、净利同比、估值分位、估值+盈利背离一律不写）。\n"
-        "5. limit_up_logic 最多 5 条主线（按涨停家数与板块评分优先）；sector_analysis 最多 5 条，board 必须是 strong_related_boards 中的名称；"
+        "5. limit_up_logic 最多 8 条主线，且必须覆盖 must_cover_theme_groups 中的全部分组（同组同义词视为同一主线可合并写一条，例如 量子科技/抗量子密码/后量子密码 合并，网络安全/AI安全/数据安全 合并；不得遗漏任何分组）；"
+        "sector_analysis 最多 5 条，board 必须是 strong_related_boards 中的名称；"
         "watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
         "6. 输出详细但克制：market_overview 150-250字；每条主线 logic 200-350字、chain_analysis 150-300字、"
         "sustainability 80-150字、sector_performance 80-150字，每只 related_stocks 的 five_day_analysis 30-80字；"
