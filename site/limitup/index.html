@@ -20,6 +20,7 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 .cards{display:grid;gap:10px}.ai-card,.board-card{border:1px solid #2a3d57;border-radius:11px;padding:12px 14px;background:#0f1d30}.ai-card h4,.board-card h4{margin:0 0 6px;font-size:14px;color:var(--cyan)}.ai-card p{margin:5px 0;line-height:1.65}.ai-card ul{margin:5px 0;padding-left:18px;font-size:12px}.meta-line{font-size:12px;color:var(--muted);margin-top:6px}.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
 .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px}.board-card .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:12px;margin:6px 0}.board-card .facts b{color:var(--text);font-weight:600}.board-card .line{font-size:12px;margin-top:4px;color:#cfe0f2}
 .news-grid{display:grid;gap:10px}.news-card{border:1px solid #2a3d57;border-radius:11px;padding:11px 13px;background:#0f1d30}.news-card h4{margin:0 0 4px;font-size:14px;color:var(--cyan)}.news-list{margin:6px 0 0;padding-left:18px;font-size:12px}.news-list li{margin:4px 0}.news-list a{color:var(--cyan);text-decoration:none}.news-list a:hover{text-decoration:underline}.status-multi{background:#123526;color:var(--green)!important}.status-has{background:#3a2e1a;color:var(--amber)!important}.status-none{background:#2a2f3a;color:var(--muted)!important}
+.rel-row{font-size:12px;padding:4px 0;border-top:1px dashed #26364b;color:#cfe0f2}.rel-row b{color:var(--text)}.ai-sub{font-size:12px;color:var(--muted);margin:8px 0 2px;font-weight:700;letter-spacing:.3px}.ai-card .chain{margin:5px 0;line-height:1.65}.catalyst-box{margin:6px 0;padding:8px 10px;border-left:3px solid var(--amber);background:#0d192a;border-radius:7px}
 .note{margin-top:14px;padding:12px 14px;border:1px solid #55452b;background:#211d17;border-radius:10px;color:#d9c39d;font-size:12px}.empty{padding:30px;text-align:center;color:var(--muted)}.lesson{margin-top:8px;padding:9px 11px;border:1px solid #2a3d57;border-radius:9px;background:#0d192a;font-size:13px}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){main{padding:20px 12px}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:22px}h1{font-size:24px}.panel{padding:12px}.related-grid{grid-template-columns:1fr}}
 </style></head>
@@ -75,6 +76,7 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 const $=id=>document.getElementById(id);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtNum=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(n);
+const dn=s=>s==null?'':String(s);
 const pct=v=>v==null?'—':fmtNum(v,2)+'%';
 function fmtAmount(v){if(v==null)return '—';const n=Number(v);if(Math.abs(n)>=1e8)return (n/1e8).toFixed(2)+'亿';if(Math.abs(n)>=1e4)return (n/1e4).toFixed(0)+'万';return n.toFixed(0);}
 let report=null,related=null,ai=null,model=null,gnews=null;
@@ -125,7 +127,7 @@ function renderRelated(){
   $('relatedMeta').textContent='行情来源：'+(rm.live_status||'—')+' · 交易日 '+(rm.trade_date||'—')+' · 估值快照 '+(rm.valuation_data_date||rm.stocks_meta_generated_at||'—');
   if(!boards.length){$('relatedBody').innerHTML='<div class="empty">未识别到强相关板块</div>';}else{
     $('relatedBody').innerHTML='<div class="related-grid">'+boards.map(b=>{
-      const v=b.valuation||{},idx=b.index||{};
+      const idx=b.index||{};
       const kw=(b.matched_keywords||[]).map(k=>'<span class="pill">'+safe(k)+'</span>').join('');
       const limitNames=(b.member_limitup_stocks||[]).map(s=>s.name+(s.high_days&&s.high_days!=='首板'?'('+s.high_days+')':'')).join('、')||'—';
       const gainers=(b.top_gainers||[]).map(g=>safe(g.name)+' '+pct(g.change_pct)).join('、')||'—';
@@ -133,14 +135,13 @@ function renderRelated(){
         '<div class="tag-row">'+kw+'</div>'+
         '<div class="facts">'+
           '<div>原因命中涨停：<b>'+b.reason_score+'</b> 只</div><div>板块内涨停：<b>'+b.member_limitup_count+'</b> / '+(b.constituents_count||'—')+' 只'+(b.limitup_ratio_pct!=null?'（'+fmtNum(b.limitup_ratio_pct)+'%）':'')+'</div>'+
-          '<div>PE中位：<b>'+fmtNum(v.pe_dynamic_median)+'</b>'+(v.pe_percentile_5y!=null?'（5年分位 '+fmtNum(v.pe_percentile_5y,1)+'%）':'')+'</div>'+
-          '<div>PB中位：<b>'+fmtNum(v.pb_median)+'</b>'+(v.pb_percentile_5y!=null?'（5年分位 '+fmtNum(v.pb_percentile_5y,1)+'%）':'')+'</div>'+
-          '<div>净利同比中位：<b>'+fmtNum(v.profit_yoy_median_pct)+'%</b></div>'+
           '<div>板块指数：<b>'+(idx.latest_date?safe(idx.latest_date)+' '+pct(idx.change_pct):'—')+'</b></div>'+
+          '<div>成分股数：<b>'+(b.constituents_count||'—')+'</b></div>'+
         '</div>'+
         '<div class="line">涨停股：'+safe(limitNames)+'</div>'+
         '<div class="line">涨幅居前（未涨停）：'+gainers+'</div>'+
-        (v.divergence?'<div class="meta-line">估值/盈利：'+safe(v.divergence)+'（估值日 '+(v.date||'—')+'）</div>':'')+
+        '<div class="line"><b>最相关标的近5日：</b>'+((b.related_stocks||[]).length?(b.related_stocks||[]).map(rs=>{const h=rs.five_day||{};return safe(rs.name)+'('+safe(rs.role||'')+') 当日'+pct(rs.today_change)+' / 5日'+(h.total_pct!=null?(h.total_pct>0?'+':'')+fmtNum(h.total_pct,2)+'%':'—');}).join('；'):'—')+'</div>'+
+        ((b.related_stocks||[]).length?'<div class="line">'+b.related_stocks.map(rs=>{const h=rs.five_day||{};const ds=(h.daily||[]).map(d=>safe(String(d.date).slice(5))+' '+(d.change_pct>0?'+':'')+fmtNum(d.change_pct,2)+'%').join(' → ');return '<div class="rel-row"><b>'+safe(rs.name)+'</b> <span class="muted">'+safe(rs.code)+' · '+safe(rs.role||'')+(rs.high_days?' · '+safe(rs.high_days):'')+'</span> · 5日累计 <b>'+((h.total_pct||0)>0?'+':'')+fmtNum(h.total_pct,2)+'%</b>（'+dn(ds)+'）</div>';}).join('')+'</div>':'')+
       '</div>';
     }).join('')+'</div>';
   }
@@ -156,22 +157,31 @@ function renderAI(){
   $('aiMeta').textContent='状态 '+m.status+' · 模型 '+(m.model||'—')+(m.news_count?' · 参考新闻 '+m.news_count+' 条':'');
   let html='';
   if(m.status!=='ok'||!a){
-    html+='<div class="notice">LLM 分析未生成（状态：'+safe(m.status)+'）。'+(m.error?safe(m.error):'')+'\n当前页面仍展示规则汇总、强相关板块与观察池；配置 LLM_API_KEY（或启用 GitHub Models）后会在下次运行时自动生成 AI 深度分析。</div>';
+    html+='<div class="notice">LLM 分析未生成（状态：'+safe(m.status)+'）。'+(m.error?safe(m.error):'')+'\n当前页面仍展示规则汇总、强相关板块与观察池；配置 LLM_API_KEY 后会在下次运行时自动生成 AI 深度分析。</div>';
   }else{
     if(a.market_overview)html+='<div class="ai-overview">'+safe(a.market_overview)+'</div>';
     if(a.macro_summary)html+='<div class="ai-overview"><b>宏观环境：</b>'+safe(a.macro_summary)+'</div>';
     if((a.limit_up_logic||[]).length){
-      html+='<h3>涨停原因深度解读</h3><div class="cards">'+a.limit_up_logic.map(x=>{
+      html+='<h3>涨停原因深度解读（涨停股 → 板块 → 最强催化 → 最相关标的5日涨跌 → 产业链可持续性）</h3><div class="cards">'+a.limit_up_logic.map(x=>{
         const stocks=(x.stocks||[]).map(s=>'<span class="pill">'+safe(s)+'</span>').join('');
         const cats=(x.catalysts||[]).map(c=>'<li>'+safe(c)+'</li>').join('');
-        return '<div class="ai-card"><h4>'+safe(x.theme||'题材')+'</h4>'+(stocks?'<div class="tag-row">'+stocks+'</div>':'')+'<p>'+safe(x.logic||'')+'</p>'+(cats?'<ul>'+cats+'</ul>':'')+'<div class="meta-line">'+(x.evidence_status?'公开信息核实：'+safe(x.evidence_status)+' · ':'')+(x.sustainability?'持续性：'+safe(x.sustainability)+' · ':'')+(x.risk?'风险：'+safe(x.risk):'')+'</div></div>';
+        const rel=(x.related_stocks||[]).map(rs=>'<div class="rel-row"><b>'+safe(rs.name)+'</b> <span class="muted">'+safe(rs.code||'')+' · '+safe(rs.role||'')+'</span> · 当日 <b>'+pct(rs.today_change)+'</b> · 5日累计 <b>'+pct(rs.five_day_total_pct)+'</b><div class="muted">'+safe(rs.five_day_analysis||'')+'</div></div>').join('');
+        return '<div class="ai-card"><h4>'+safe(x.theme||'题材')+'</h4>'+(stocks?'<div class="tag-row">'+stocks+'</div>':'')+
+          (x.strongest_catalyst?'<div class="catalyst-box"><b>最强相关催化：</b>'+safe(x.strongest_catalyst)+'</div>':'')+
+          (cats?'<div class="ai-sub">催化新闻（最近2天）</div><ul>'+cats+'</ul>':'')+
+          (x.logic?'<div class="ai-sub">涨停逻辑</div><p>'+safe(x.logic)+'</p>':'')+
+          (x.chain_analysis?'<div class="ai-sub">产业链分析</div><p class="chain">'+safe(x.chain_analysis)+'</p>':'')+
+          (x.sustainability?'<div class="ai-sub">新闻主题可持续性（产业链角度）</div><p>'+safe(x.sustainability)+'</p>':'')+
+          (x.sector_performance?'<div class="ai-sub">整体板块涨跌情况</div><p>'+safe(x.sector_performance)+'</p>':'')+
+          (rel?'<div class="ai-sub">最相关标的最近5个交易日涨跌</div>'+rel:'')+
+          '<div class="meta-line">'+(x.evidence_status?'公开信息核实：'+safe(x.evidence_status):'')+'</div></div>';
       }).join('')+'</div>';
     }
     if((a.sector_analysis||[]).length){
-      html+='<h3>重点板块分析</h3><div class="cards">'+a.sector_analysis.map(x=>'<div class="ai-card"><h4>'+safe(x.board)+'</h4><p>'+safe(x.analysis||'')+'</p>'+(x.valuation_note?'<p class="muted">估值：'+safe(x.valuation_note)+'</p>':'')+(x.focus?'<div class="meta-line">跟踪要点：'+safe(x.focus)+'</div>':'')+'</div>').join('')+'</div>';
+      html+='<h3>重点板块分析</h3><div class="cards">'+a.sector_analysis.map(x=>'<div class="ai-card"><h4>'+safe(x.board)+'</h4><p>'+safe(x.analysis||'')+'</p>'+(x.related_stocks_5d?'<div class="ai-sub">最相关标的5日涨跌</div><p>'+safe(x.related_stocks_5d)+'</p>':'')+(x.sustainability_chain?'<div class="ai-sub">产业链可持续性</div><p>'+safe(x.sustainability_chain)+'</p>':'')+'</div>').join('')+'</div>';
     }
     if((a.watchlist||[]).length){
-      html+='<h3>AI 观察名单（来自规则候选池）</h3><div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>所属板块</th><th>当日涨幅</th><th>换手率</th><th>入选逻辑</th><th>后续观察条件</th><th>风险</th></tr></thead><tbody>'+a.watchlist.map(w=>'<tr><td class="code">'+safe(w.code)+'</td><td><b>'+safe(w.name)+'</b></td><td class="reason-cell">'+safe(w.board||'—')+'</td><td class="num up">'+pct(w.change_pct)+'</td><td class="num">'+pct(w.turnover_pct)+'</td><td class="reason-cell">'+safe(w.logic||'—')+'</td><td class="reason-cell">'+safe(w.trigger||'—')+'</td><td class="reason-cell">'+safe(w.risk||'—')+'</td></tr>').join('')+'</tbody></table></div>';
+      html+='<h3>AI 观察名单（来自规则候选池）</h3><div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>最强相关板块</th><th>当日涨幅</th><th>换手率</th><th>入选逻辑</th><th>后续观察条件</th></tr></thead><tbody>'+a.watchlist.map(w=>'<tr><td class="code">'+safe(w.code)+'</td><td><b>'+safe(w.name)+'</b></td><td class="reason-cell">'+safe(w.board||'—')+'</td><td class="num up">'+pct(w.change_pct)+'</td><td class="num">'+pct(w.turnover_pct)+'</td><td class="reason-cell">'+safe(w.logic||'—')+'</td><td class="reason-cell">'+safe(w.trigger||'—')+'</td></tr>').join('')+'</tbody></table></div>';
     }
     if(a.review||a.lesson){
       html+='<h3>复盘与经验</h3>'+(a.review?'<p>'+safe(a.review)+'</p>':'')+(a.lesson?'<div class="lesson">经验记录：'+safe(a.lesson)+'</div>':'');

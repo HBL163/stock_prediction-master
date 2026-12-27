@@ -505,6 +505,86 @@ def build_related_report(
     }
 
 
+def _boards_from_high_days(text: str) -> int:
+    raw = str(text or "")
+    if "首板" in raw:
+        return 1
+    m = re.search(r"(\d+)\s*板", raw)
+    return int(m.group(1)) if m else 0
+
+
+def select_board_related_stocks(board: dict[str, Any], limit: int = 5, max_limitup: int = 3) -> list[dict[str, Any]]:
+    """给每个强相关板块选出最相关标的：最多 max_limitup 只涨停龙头/跟风 + 其余取涨幅居前未涨停股。"""
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    leaders = sorted(
+        board.get("member_limitup_stocks") or [],
+        key=lambda x: (-_boards_from_high_days(x.get("high_days")), -(x.get("seal_to_cap_pct") or 0), x.get("code") or ""),
+    )
+    for item in leaders[:max_limitup]:
+        code = str(item.get("code") or "").zfill(6)
+        if not code or code in seen:
+            continue
+        seen.add(code)
+        out.append(
+            {
+                "code": code,
+                "name": item.get("name") or "",
+                "role": "涨停龙头" if not out else "涨停跟风",
+                "high_days": item.get("high_days") or "",
+                "today_change": None,
+            }
+        )
+    for gi, item in enumerate(board.get("top_gainers") or []):
+        if len(out) >= limit:
+            break
+        code = str(item.get("code") or "").zfill(6)
+        if not code or code in seen:
+            continue
+        seen.add(code)
+        out.append(
+            {
+                "code": code,
+                "name": item.get("name") or "",
+                "role": "涨幅居前未涨停",
+                "high_days": "",
+                "today_change": item.get("change_pct"),
+            }
+        )
+    return out[:limit]
+
+
+def attach_related_stock_history(
+    related_report: dict[str, Any],
+    fetcher: Any,
+    days: int = 5,
+    limit: int = 5,
+) -> dict[str, Any]:
+    """给每个强相关板块附上最相关标的 + 最近 days 个交易日涨跌（fetcher(codes) -> dict）。"""
+    boards = related_report.get("boards") or []
+    picks_by_board: dict[str, list[dict[str, Any]]] = {}
+    codes: list[str] = []
+    for b in boards:
+        picks = select_board_related_stocks(b, limit=limit)
+        picks_by_board[b["key"]] = picks
+        for p in picks:
+            if p["code"] not in codes:
+                codes.append(p["code"])
+    histories = fetcher(codes) if codes else {}
+    for b in boards:
+        rows = []
+        for p in picks_by_board.get(b["key"], []):
+            hist = histories.get(p["code"])
+            item = dict(p)
+            item["five_day"] = hist
+            if hist and hist.get("daily"):
+                item["today_change"] = hist["daily"][-1].get("change_pct")
+            rows.append(item)
+        b["related_stocks"] = rows
+    related_report.setdefault("meta", {})["related_stock_history_days"] = days
+    return related_report
+
+
 def write_related_boards_csv(boards: list[dict[str, Any]], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8-sig", newline="") as fh:

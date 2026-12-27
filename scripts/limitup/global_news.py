@@ -85,6 +85,67 @@ MACRO_CATEGORY_LABELS = {
     "intl_media": "国际媒体涉华",
 }
 
+# 催化来源分类与优先级：中国政府政策 > 美国/国际主流媒体 > 其他媒体
+CATEGORY_GOV = "中国政府政策"
+CATEGORY_US = "美国/国际主流媒体"
+CATEGORY_OTHER = "其他媒体"
+CATEGORY_PRIORITY = {CATEGORY_GOV: 0, CATEGORY_US: 1, CATEGORY_OTHER: 2}
+GOV_SOURCE_KEYS = ("gov.cn", "中国政府网", "新华社", "新华网", "人民网", "央视", "经济日报", "证券时报", "上海证券报", "中国证券报")
+GOV_POLICY_WORDS = ("国务院", "政治局", "中央经济工作会议", "证监会", "央行", "人民银行", "发改委", "工信部", "财政部",
+                    "商务部", "国资委", "金融监管", "部委", "政策", "通知", "意见", "办法", "规划", "试点", "监管", "会议")
+US_MAJOR_KEYS = ("cnbc", "new york times", "nytimes", "wall street journal", "wsj", "bloomberg", "reuters",
+                 "financial times", "ft.com", "the verge", "techcrunch", "bbc", "associated press", "ap news",
+                 "barron", "marketwatch", "nikkei", "scmp", "south china morning post", "washington post",
+                 "politico", "axios", "cnn", "fortune", "forbes", "business insider", "insideevs")
+
+
+def classify_item(item: dict[str, Any]) -> str:
+    """按来源与标题把新闻线索分为 中国政府政策 / 美国/国际主流媒体 / 其他媒体。"""
+    source = str(item.get("source") or item.get("publisher") or "")
+    title = str(item.get("title") or "")
+    channel = str(item.get("channel") or "")
+    if any(k in source or k in channel for k in GOV_SOURCE_KEYS) or "中国官方" in channel:
+        return CATEGORY_GOV
+    if "gov.cn" in str(item.get("url") or "") or any(w in title for w in GOV_POLICY_WORDS) and any(
+        w in title for w in ("国务院", "中央", "证监会", "央行", "发改委", "工信部", "财政部", "商务部", "部委", "政治局")
+    ):
+        return CATEGORY_GOV
+    low = source.lower()
+    if any(k in low for k in US_MAJOR_KEYS):
+        return CATEGORY_US
+    return CATEGORY_OTHER
+
+
+def _item_date(item: dict[str, Any]):
+    text = str(item.get("time") or "").strip()[:10]
+    try:
+        return datetime.strptime(text, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def within_window(item: dict[str, Any], start_date, end_date) -> bool:
+    """只保留最近 2 天窗口内的消息（无法解析日期的剔除）。"""
+    d = _item_date(item)
+    return d is not None and start_date <= d <= end_date
+
+
+def sort_items_by_priority(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    for it in items:
+        it.setdefault("category", classify_item(it))
+    return sorted(items, key=lambda x: (CATEGORY_PRIORITY.get(x.get("category"), 2), _neg_time(x.get("time"))))
+
+
+def _priority_time_key(x: dict[str, Any]):
+    # 先按类别优先级，再按时间倒序（字符串时间降序用负数不可行，用反转技巧）
+    return (CATEGORY_PRIORITY.get(x.get("category"), 2), _neg_time(x.get("time")))
+
+
+def _neg_time(value: Any) -> str:
+    # 生成按时间倒序的排序键：把日期数字取反无法直接做字符串；用 ord 取补
+    s = str(value or "")
+    return "".join(chr(0x10FFFF - ord(ch)) for ch in s)
+
 # 常见涨停题材的中英文对照，用于检索全球英文媒体
 THEME_EN_ALIASES = {
     "AI安全": "AI security",
@@ -286,9 +347,10 @@ def parse_sina_feed_json(payload: Any) -> list[dict[str, Any]]:
 
 def _google_query(keyword: str, hl: str, gl: str, ceid: str, language: str, max_items: int, timeout: float,
                   session: requests.Session | None = None) -> tuple[list[dict[str, Any]], str | None]:
+    query = keyword if "when:" in keyword else f"{keyword} when:2d"
     url = (
         GOOGLE_RSS
-        + "?q=" + quote(keyword)
+        + "?q=" + quote(query)
         + "&hl=" + quote(hl) + "&gl=" + quote(gl) + "&ceid=" + quote(ceid)
     )
     try:
@@ -619,10 +681,21 @@ def collect_global_news(
     env = env if env is not None else os.environ
     plan = build_query_plan(report, related_report, max_themes=max_themes, max_stocks=max_stocks)
     errors: list[str] = []
+    # 最近 2 天窗口：交易日及其前一日；若今天已晚于交易日（周末/补跑）则延伸到今天
+    today_cn = datetime.now(CN_TZ).date()
+    try:
+        td = datetime.strptime(trade_date, "%Y-%m-%d").date()
+    except ValueError:
+        td = today_cn
+    window_start = td - timedelta(days=1)
+    window_end = today_cn if today_cn > td else td
     session = requests.Session()
     if env.get("HTTP_PROXY") or env.get("HTTPS_PROXY"):
         session.trust_env = True
     # 国内公开新闻源各抓一次，供所有题材/个股过滤复用
+    def keep_recent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return [r for r in rows if within_window(r, window_start, window_end)]
+
     ths_items, ths_err = _fetch_ths_feed(int(env.get("NEWS_THS_PAGES", "4") or 4), timeout, session)
     sina_items, sina_err = _fetch_sina_feed(int(env.get("NEWS_SINA_PAGES", "3") or 3), timeout, session)
     em_items, em_err = _fetch_json_feed(
@@ -636,6 +709,8 @@ def collect_global_news(
         {"User-Agent": UA, "Referer": "https://wallstreetcn.com/live/global"}, timeout, session,
         "华尔街见闻", parse_wscn_lives_json)
     errors.extend(ths_err + sina_err + em_err + cls_err + wscn_err)
+    ths_items, sina_items = keep_recent(ths_items), keep_recent(sina_items)
+    em_items, cls_items, wscn_items = keep_recent(em_items), keep_recent(cls_items), keep_recent(wscn_items)
     domestic_items = ths_items + sina_items + em_items + cls_items + wscn_items
     iw_client = _make_iwencai_client(env)
 
@@ -655,7 +730,7 @@ def collect_global_news(
             if "请求失败" in err or "timed out" in err.lower():
                 google_failed = True
             errors.append(err)
-        return rows
+        return keep_recent([dict(r, source=r.get("source") or r.get("publisher") or "") for r in rows])
 
     # 宏观/科技/政治/中国要闻（美国科技、经济、政治 + 中国各大网站）
     macro: dict[str, list[dict[str, Any]]] = {k: [] for k in MACRO_CATEGORY_LABELS}
@@ -663,7 +738,7 @@ def collect_global_news(
         rows, err = _fetch_rss_feed(url, lang, limit, name, timeout, session)
         if err:
             errors.extend(err)
-        macro[cat].extend(rows)
+        macro[cat].extend(keep_recent(rows))
     for cat, query, hl, gl, ceid, lang in MACRO_GOOGLE_QUERIES:
         rows = google(query, hl, gl, ceid, lang)
         for row in rows[:6]:
@@ -676,7 +751,7 @@ def collect_global_news(
         r["channel"] = f'{r.get("channel") or "中国财经"}'
         macro["china"].append(r)
     for cat in macro:
-        macro[cat] = _dedupe_items(macro[cat], limit=10)
+        macro[cat] = sort_items_by_priority(_dedupe_items(macro[cat], limit=12))[:10]
 
     theme_results = []
     for theme in plan["themes"]:
@@ -693,7 +768,7 @@ def collect_global_news(
                 items.extend(_normalize_iwencai_items(resp))
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"问财新闻搜索失败（{kw}）: {type(exc).__name__}: {exc}")
-        deduped = _dedupe_items(items, limit=14)
+        deduped = sort_items_by_priority(_dedupe_items(items, limit=20))[:10]
         channels = {i.get("channel") for i in deduped}
         theme_results.append(
             {
@@ -717,7 +792,7 @@ def collect_global_news(
         items = []
         items.extend(google(stock["zh_query"], "zh-CN", "CN", "CN:zh-Hans", "zh-CN"))
         items.extend(_match_domestic(domestic_items, needles, max_items=4))
-        deduped = _dedupe_items(items, limit=8)
+        deduped = sort_items_by_priority(_dedupe_items(items, limit=12))[:8]
         channels = {i.get("channel") for i in deduped}
         stock_results.append(
             {
@@ -752,8 +827,10 @@ def collect_global_news(
                 "同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）",
             ],
             "source_errors": errors[:10],
+            "recent_window": [str(window_start), str(window_end)],
             "note": (
-                "同花顺提供初始涨停名单与原因标签；原因核实通过 Google News / 同花顺公开新闻 / 新浪财经多源检索，"
+                "同花顺提供初始涨停名单与原因标签；原因核实只保留最近 2 天窗口内的多源新闻（中国政府政策优先，其次美国/国际主流媒体），"
+                "原因核实通过 Google News / 同花顺公开新闻 / 新浪财经 / 东方财富 / 财联社 / 华尔街见闻 / 问财多源检索，"
                 "仅表示是否存在公开信息提及，不代表已证实因果关系，不构成投资建议。"
             ),
         },

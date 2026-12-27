@@ -40,10 +40,12 @@ from global_news import (  # noqa: E402
 )
 from llm_analysis import build_messages, run_ai_analysis  # noqa: E402
 from model import append_sft_record, train_models, update_samples  # noqa: E402
+from stock_history import fetch_many_histories  # noqa: E402
 from related import (  # noqa: E402
     DEFAULT_CANDIDATE_TOP,
     DEFAULT_RELATED_TOP,
     LIVE_TOP_PAGES,
+    attach_related_stock_history,
     build_related_report,
     enrich_related_boards,
     find_related_boards,
@@ -268,6 +270,7 @@ def main() -> None:
         for code, info in (related_report.get("stock_primary_boards") or {}).items()
     }
     write_csv(stocks, output_dir / "limitup.csv", primary_boards=primary_board_map)
+    attach_related_stock_history(related_report, lambda codes: fetch_many_histories(codes, days=5), days=5, limit=5)
     write_json(related_report, output_dir / "related.json")
     write_related_boards_csv(related_report["boards"], output_dir / "related_boards.csv")
     write_candidates_csv(related_report["candidates"], output_dir / "related_candidates.csv")

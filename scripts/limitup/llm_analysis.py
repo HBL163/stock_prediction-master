@@ -36,6 +36,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
+PROMPT_VERSION = 2
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -139,6 +140,12 @@ def _as_str_list(value: Any, max_items: int = 8, max_len: int = 200) -> list[str
     return out
 
 
+def _val(v: Any) -> Any:
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return v
+    return _as_text(v, 40)
+
+
 def sanitize_analysis(
     data: dict[str, Any] | None,
     candidates: list[dict[str, Any]],
@@ -154,21 +161,42 @@ def sanitize_analysis(
         if not isinstance(item, dict):
             continue
         theme = _as_text(item.get("theme"), 80)
-        logic = _as_text(item.get("logic"), 800)
+        logic = _as_text(item.get("logic"), 1800)
         if not theme and not logic:
             continue
+        related_stocks = []
+        for rs in item.get("related_stocks") or []:
+            if not isinstance(rs, dict):
+                continue
+            name = _as_text(rs.get("name"), 40)
+            code = re.sub(r"\D", "", str(rs.get("code") or ""))
+            if not name and not code:
+                continue
+            related_stocks.append(
+                {
+                    "code": code.zfill(6) if code else "",
+                    "name": name,
+                    "role": _as_text(rs.get("role"), 30),
+                    "today_change": _val(rs.get("today_change")),
+                    "five_day_total_pct": _val(rs.get("five_day_total_pct")),
+                    "five_day_analysis": _as_text(rs.get("five_day_analysis"), 600),
+                }
+            )
         logic_items.append(
             {
                 "theme": theme,
                 "stocks": _as_str_list(item.get("stocks"), max_items=12, max_len=40),
-                "logic": logic,
-                "catalysts": _as_str_list(item.get("catalysts"), max_items=5, max_len=260),
+                "strongest_catalyst": _as_text(item.get("strongest_catalyst"), 400),
+                "catalysts": _as_str_list(item.get("catalysts"), max_items=4, max_len=300),
                 "evidence_status": _as_text(item.get("evidence_status"), 60),
-                "sustainability": _as_text(item.get("sustainability"), 30),
-                "risk": _as_text(item.get("risk"), 300),
+                "logic": logic,
+                "chain_analysis": _as_text(item.get("chain_analysis"), 1200),
+                "sustainability": _as_text(item.get("sustainability"), 600),
+                "sector_performance": _as_text(item.get("sector_performance"), 800),
+                "related_stocks": related_stocks[:8],
             }
         )
-        if len(logic_items) >= 12:
+        if len(logic_items) >= 8:
             break
 
     sector_items = []
@@ -178,18 +206,18 @@ def sanitize_analysis(
         board = _as_text(item.get("board"), 80)
         if board_names and board not in board_names:
             continue
-        analysis = _as_text(item.get("analysis"), 800)
+        analysis = _as_text(item.get("analysis"), 1200)
         if not analysis:
             continue
         sector_items.append(
             {
                 "board": board,
                 "analysis": analysis,
-                "valuation_note": _as_text(item.get("valuation_note"), 300),
-                "focus": _as_text(item.get("focus"), 300),
+                "related_stocks_5d": _as_text(item.get("related_stocks_5d"), 1200),
+                "sustainability_chain": _as_text(item.get("sustainability_chain"), 800),
             }
         )
-        if len(sector_items) >= 10:
+        if len(sector_items) >= 8:
             break
 
     watchlist = []
@@ -218,7 +246,6 @@ def sanitize_analysis(
                 "board": board_text or cand.get("primary_board") or "",
                 "logic": _as_text(item.get("logic"), 500),
                 "trigger": _as_text(item.get("trigger"), 300),
-                "risk": _as_text(item.get("risk"), 300),
                 "change_pct": cand.get("change_pct"),
                 "turnover_pct": cand.get("turnover_pct"),
                 "float_market_cap_100m": cand.get("float_market_cap_100m"),
@@ -226,17 +253,17 @@ def sanitize_analysis(
                 "pb": cand.get("pb"),
             }
         )
-        if len(watchlist) >= 10:
+        if len(watchlist) >= 8:
             break
 
     return {
-        "market_overview": _as_text(data.get("market_overview"), 1200),
-        "macro_summary": _as_text(data.get("macro_summary"), 400),
+        "market_overview": _as_text(data.get("market_overview"), 1500),
+        "macro_summary": _as_text(data.get("macro_summary"), 1000),
         "limit_up_logic": logic_items,
         "sector_analysis": sector_items,
         "watchlist": watchlist,
         "review": _as_text(data.get("review"), 1000),
-        "lesson": _as_text(data.get("lesson"), 500),
+        "lesson": _as_text(data.get("lesson"), 400),
         "dropped_watchlist_codes": dropped,
     }
 
@@ -413,25 +440,46 @@ def build_messages(
             "high_days": s.get("high_days"),
             "type": s.get("limit_up_type"),
             "first": s.get("first_limit_up_time"),
+            "seal_amount_yi": round((s.get("seal_amount") or 0) / 1e8, 2) if s.get("seal_amount") is not None else None,
             "seal_cap_pct": s.get("seal_to_cap_pct"),
+            "open_times": s.get("open_times"),
+            "turnover_rate": s.get("turnover_rate"),
             "reason": s.get("reason"),
             "board": (primary_map.get(s["code"]) or {}).get("board"),
         }
-        for s in all_stocks[:25]
+        for s in all_stocks[:30]
     ]
-    if len(all_stocks) > 25:
-        stocks_fact.append({"_note": f"其余 {len(all_stocks) - 25} 只未列出，统计数字已含全部涨停股"})
+    if len(all_stocks) > 30:
+        stocks_fact.append({"_note": f"其余 {len(all_stocks) - 30} 只未列出，统计数字已含全部涨停股"})
     themes_fact = [
         {
             "keyword": t["keyword"],
             "count": t["count"],
-            "stocks": [x.get("name") for x in (t.get("stocks") or [])[:6]],
+            "stocks": [x.get("name") for x in (t.get("stocks") or [])[:8]],
         }
-        for t in (report.get("themes") or [])[:10]
+        for t in (report.get("themes") or [])[:12]
     ]
     boards_fact = []
-    for b in (related_report.get("boards") or [])[:6]:
-        val = b.get("valuation") or {}
+    for b in (related_report.get("boards") or [])[:8]:
+        rel_stocks = []
+        for rs in b.get("related_stocks") or []:
+            hist = rs.get("five_day") or {}
+            rel_stocks.append(
+                {
+                    "code": rs.get("code"),
+                    "name": rs.get("name"),
+                    "role": rs.get("role"),
+                    "high_days": rs.get("high_days") or "",
+                    "today_change": rs.get("today_change"),
+                    "five_day_daily": [
+                        {"date": d.get("date"), "chg": d.get("change_pct")}
+                        for d in (hist.get("daily") or [])
+                    ],
+                    "five_day_total_pct": hist.get("total_pct"),
+                    "up_days": hist.get("up_days"),
+                    "down_days": hist.get("down_days"),
+                }
+            )
         boards_fact.append(
             {
                 "name": b.get("name") or "",
@@ -440,19 +488,17 @@ def build_messages(
                 "reason_score": b.get("reason_score", 0),
                 "matched_keywords": b.get("matched_keywords"),
                 "member_limitup_count": b.get("member_limitup_count", 0),
-                "member_limitup_stocks": [x.get("name") for x in (b.get("member_limitup_stocks") or [])[:6]],
+                "member_limitup_stocks": [x.get("name") for x in (b.get("member_limitup_stocks") or [])[:8]],
                 "constituents_count": b.get("constituents_count"),
-                "valuation": {
-                    k: val.get(k)
-                    for k in (
-                        "pe_dynamic_median", "pb_median", "pe_percentile_5y", "pb_percentile_5y",
-                        "profit_yoy_median_pct", "divergence", "date",
-                    )
+                "index": {
+                    "latest_date": (b.get("index") or {}).get("latest_date"),
+                    "change_pct": (b.get("index") or {}).get("change_pct"),
                 },
                 "top_gainers_not_limitup": [
                     {"name": x.get("name"), "change_pct": x.get("change_pct")}
-                    for x in (b.get("top_gainers") or [])[:3]
+                    for x in (b.get("top_gainers") or [])[:5]
                 ],
+                "related_stocks": rel_stocks,
             }
         )
     candidates_fact = [
@@ -463,9 +509,6 @@ def build_messages(
             "change_pct": c.get("change_pct"),
             "turnover_pct": c.get("turnover_pct"),
             "float_market_cap_100m": c.get("float_market_cap_100m"),
-            "pe": c.get("pe"),
-            "pb": c.get("pb"),
-            "net_profit_yoy_pct": c.get("net_profit_yoy_pct"),
             "strongest_board": c.get("primary_board"),
         }
         for c in (related_report.get("candidates") or [])[:12]
@@ -506,23 +549,39 @@ def build_messages(
         "macro_headlines": macro_headlines or [],
     }
     system = (
-        "你是A股涨停复盘的资料整理与研究助手。必须遵守：\n"
-        "1. 只能依据用户输入的数据归纳，不得编造数据、涨幅、新闻或政策；没有数据支撑时写“数据未提供/待核实”。\n"
-        "2. 初始涨停名单与原因标签来自同花顺，但你必须对照 theme_news_verification 与 news_headlines（全球多源新闻：Google News 中英文、同花顺公开新闻、新浪财经）逐题材核实原因："
-        "在 evidence_status 中标注“多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到公开信息）”，catalysts 必须引用 news_headlines 中的新闻标题、来源与时间；没有新闻支撑就写“仅同花顺标签，待核实”，不得臆造催化剂。\n"
-        "3. 观察名单只能从 watchlist_candidates 中选择代码，不得虚构代码；最多选 8 只。\n"
-        "4. sector_analysis 的 board 必须来自 strong_related_boards 的名称。\n"
-        "5. 所有结论都是研究参考，不做收益承诺，不构成投资建议；要写明风险与后续观察条件。\n"
-        "6. 输出必须精简以节省 token：market_overview 120-200字；limit_up_logic 最多 4 条（每条 logic ≤120字、catalysts ≤2 条、risk ≤40字）；sector_analysis 最多 4 条；watchlist 最多 5 只（logic ≤60字、trigger/risk 各 ≤30字）；review ≤120字；lesson ≤60字。\n"
+        "你是A股涨停复盘的垂直研究助手。分析流程固定为：涨停股 → 强相关板块 → 最近2天最强相关消息催化"
+        "（中国政府单位政策/会议优先，其次美国/国际主流网站，再次其他媒体）→ 板块最相关标的 → "
+        "这些标的最近5个交易日涨跌分析 → 新闻发酵主题可持续性（产业链角度）。必须遵守：\n"
+        "1. 只能依据用户输入的数据归纳，不得编造数据、涨幅、新闻、政策或股票代码；没有数据支撑时写“数据未提供/待核实”。\n"
+        "2. 初始涨停名单与原因标签来自同花顺；news_headlines 已限定最近2天窗口并按类别标注 category。"
+        "每个题材的 strongest_catalyst 必须是 news_headlines 中最强相关的一条催化（优先 category=中国政府政策，其次美国/国际主流媒体），"
+        "catalysts 逐条引用新闻标题+来源+时间+类别；没有相关新闻时 strongest_catalyst 写“仅同花顺标签，待核实”，"
+        "evidence_status 写“仅同花顺标签（未检索到最近2天公开信息）”，不得臆造。\n"
+        "3. 每条 limit_up_logic 必须完整输出以下字段：logic（涨停逻辑：结合原因标签、连板梯队、封单/流通市值、首封时间、换手、个股角色）、"
+        "chain_analysis（产业链视角：上游/中游/下游受益环节、传导路径、催化落在哪个环节，不确定写待核实）、"
+        "sustainability（新闻发酵主题是否可持续：从政策/产业链持续催化、需求与订单、产能/价格、业绩兑现角度判断 强/中/弱/待观察 并给依据）、"
+        "sector_performance（整体板块涨跌情况，基于 strong_related_boards 的 index/top_gainers/涨停家数等给定数据）、"
+        "related_stocks（板块最相关标的逐只给出最近5个交易日涨跌分析：today_change、five_day_total_pct、five_day_analysis，"
+        "five_day_analysis 要说明 5 日累计涨跌、每日走势特征、是否强者恒强/冲高回落、相对板块强弱）。\n"
+        "4. 不要输出任何风险提示字段；不要分析板块基本面（PE/PB、净利同比、估值分位、估值+盈利背离一律不写）。\n"
+        "5. limit_up_logic 最多 5 条主线（按涨停家数与板块评分优先）；sector_analysis 最多 5 条，board 必须是 strong_related_boards 中的名称；"
+        "watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
+        "6. 输出详细但克制：market_overview 150-250字；每条主线 logic 200-350字、chain_analysis 150-300字、"
+        "sustainability 80-150字、sector_performance 80-150字，每只 related_stocks 的 five_day_analysis 30-80字；"
+        "sector_analysis 每条 analysis 150-300字；watchlist logic ≤80字、trigger ≤50字；macro_summary 200-300字；review 120-200字；lesson ≤80字。\n"
         "7. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
         "JSON 结构：{\n"
-        '  "market_overview": "当日涨停情绪与结构概述（150-300字）",\n'
-        '  "limit_up_logic": [{"theme": "题材/主线名", "stocks": ["涨停股名称"], "logic": "为什么这些股票同属该逻辑（结合原因标签、连板结构、封单、多源新闻核实结果）", "catalysts": ["催化因素（必须引用 news_headlines 的标题+来源+时间；没有就写仅同花顺标签待核实）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到公开信息）", "sustainability": "高/中/低", "risk": "风险点"}],\n'
-        '  "sector_analysis": [{"board": "强相关板块名", "analysis": "板块情况与涨停联动分析", "valuation_note": "结合PE/PB分位与盈利同比的估值说明", "focus": "后续跟踪要点"}],\n'
-        '  "watchlist": [{"code": "候选代码", "name": "名称", "board": "所属强相关板块", "logic": "入选逻辑（仅基于给定数据）", "trigger": "后续观察条件", "risk": "风险"}],\n'
-        '  "macro_summary": "美国科技/经济/政治、中国官方会议/部门政策与国际媒体涉华要闻对今日涨停题材的潜在影响（≤150字，仅基于 macro_headlines 标题，不得编造）",\n'
-        '  "review": "对 history_feedback 中上一交易日观察名单命中情况、涨停晋级率、题材延续性的复盘",\n'
-        '  "lesson": "可供下一交易日复盘使用的一条简短经验（只基于本次数据能验证的规律）"\n'
+        '  "market_overview": "当日涨停情绪与结构概述",\n'
+        '  "limit_up_logic": [{"theme": "主线名", "stocks": ["涨停股名称"], "strongest_catalyst": "最强相关催化（来源+时间+类别）", '
+        '"catalysts": ["新闻标题 — 来源 时间（类别）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到最近2天公开信息）", '
+        '"logic": "详细涨停逻辑", "chain_analysis": "产业链分析", "sustainability": "强/中/弱/待观察 + 产业链依据", '
+        '"sector_performance": "整体板块涨跌情况", "related_stocks": [{"code": "代码", "name": "名称", "role": "涨停龙头/涨停跟风/涨幅居前未涨停", '
+        '"today_change": "当日涨跌幅", "five_day_total_pct": "5日累计涨跌幅", "five_day_analysis": "最近5个交易日涨跌分析"}]}],\n'
+        '  "sector_analysis": [{"board": "强相关板块名", "analysis": "板块整体分析", "related_stocks_5d": "最相关标的5日涨跌汇总", "sustainability_chain": "产业链可持续性"}],\n'
+        '  "watchlist": [{"code": "候选代码", "name": "名称", "board": "所属强相关板块", "logic": "入选逻辑", "trigger": "后续观察条件"}],\n'
+        '  "macro_summary": "最近2天美国科技/经济/政治与中国政府政策要闻对今日涨停题材的影响",\n'
+        '  "review": "对 history_feedback 的复盘",\n'
+        '  "lesson": "可供下一交易日使用的简短经验"\n'
         "}"
     )
     user = (
@@ -556,14 +615,14 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
     except ValueError:
         timeout = 90.0
     try:
-        max_tokens = int(env.get("LLM_MAX_TOKENS") or "2200")
+        max_tokens = int(env.get("LLM_MAX_TOKENS") or "3600")
     except ValueError:
-        max_tokens = 2200
+        max_tokens = 3600
     payload = {
         "model": model,
         "messages": messages,
         "temperature": 0.25,
-        "max_tokens": max(500, min(max_tokens, 4000)),
+        "max_tokens": max(600, min(max_tokens, 6000)),
         "stream": False,
     }
     if str(env.get("LLM_JSON_MODE", "1")) != "0":
@@ -662,7 +721,7 @@ def run_ai_analysis(
     verification: list[dict[str, Any]] = []
     macro_headlines: list[dict[str, Any]] = []
     if global_news is not None:
-        news = flatten_news_for_prompt(global_news, max_items=10)
+        news = flatten_news_for_prompt(global_news, max_items=24)
         verification = verification_summary(global_news)
         macro_headlines = flatten_macro_for_prompt(global_news, per_category=2)
     elif fetch_news and str(env.get("LLM_FETCH_NEWS", "1")) != "0":
@@ -677,6 +736,7 @@ def run_ai_analysis(
             isinstance(existing, dict)
             and (existing.get("meta") or {}).get("trade_date") == trade_date
             and (existing.get("meta") or {}).get("status") == "ok"
+            and (existing.get("meta") or {}).get("prompt_version") == PROMPT_VERSION
             and existing.get("analysis")
         ):
             existing["feedback"] = feedback
@@ -736,6 +796,7 @@ def run_ai_analysis(
             "error": error,
             "model": llm.get("model"),
             "endpoint": llm.get("endpoint"),
+            "prompt_version": PROMPT_VERSION,
             "news_count": len(news),
             "verification_count": len(verification),
             "note": (
