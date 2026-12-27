@@ -181,6 +181,7 @@ function renderAI(){
           (x.logic?'<div class="ai-sub">涨停逻辑</div><p>'+safe(x.logic)+'</p>':'')+
           (x.chain_analysis?'<div class="ai-sub">产业链分析</div><p class="chain">'+safe(x.chain_analysis)+'</p>':'')+
           (x.sustainability?'<div class="ai-sub">新闻主题可持续性（产业链角度）</div><p>'+safe(x.sustainability)+'</p>':'')+
+          (x.revenue_order_check?'<div class="ai-sub">真实订单/收入核实</div><p>'+safe(x.revenue_order_check)+'</p>':'')+
           (x.sector_performance?'<div class="ai-sub">整体板块涨跌情况</div><p>'+safe(x.sector_performance)+'</p>':'')+
           (rel?'<div class="ai-sub">最相关标的最近5个交易日涨跌</div>'+rel:'')+
           '<div class="meta-line">'+(x.evidence_status?'公开信息核实：'+safe(x.evidence_status):'')+'</div></div>';
