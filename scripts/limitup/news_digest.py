@@ -21,9 +21,11 @@ from typing import Any
 from llm_analysis import call_llm, extract_json, load_json, save_json
 
 CN_TZ = timezone(timedelta(hours=8))
-DIGEST_PROMPT_VERSION = 1
+DIGEST_PROMPT_VERSION = 2
 MAX_INPUT_ITEMS = 36
 MAX_KEY_NEWS = 10
+ROUNDUP_RE = re.compile(r"周末要闻|要闻汇总|要闻回顾|一周要闻|本周要闻|早间要闻|午间要闻|晚间要闻|财经晚报|盘前必读|盘后复盘|市场周报|周度回顾")
+CHINA_POLICY_DEPTS = {"国务院/政治局", "央行/货币政策", "财政部/财政政策", "证监会/资本市场", "发改委/工信部/商务部", "经济数据/宏观"}
 
 
 def _clean_text(text: Any, limit: int = 200) -> str:
@@ -68,6 +70,16 @@ def collect_digest_items(global_news: dict[str, Any] | None) -> list[dict[str, A
     def add(item: Any) -> None:
         if not isinstance(item, dict) or not item.get("title"):
             return
+        title = str(item.get("title") or "")
+        # 过滤“周末要闻/要闻汇总/回顾”类旧闻盘点
+        if ROUNDUP_RE.search(title):
+            return
+        cat = str(item.get("category") or "")
+        dept = str(item.get("dept") or "")
+        lang = str(item.get("language") or "")
+        # 中国侧只保留政府政策/部门要闻，过滤公司公告等非政策快讯
+        if (dept == "财经快讯/综合") or (cat == "其他媒体" and lang == "zh-CN"):
+            return
         raw_items.append(item)
 
     for it in macro.get("top_stock_relevant") or []:
@@ -75,7 +87,9 @@ def collect_digest_items(global_news: dict[str, Any] | None) -> list[dict[str, A
     for label in ("china", "us"):
         groups = macro.get(label) or {}
         if isinstance(groups, dict):
-            for cat_items in groups.values():
+            for cat_name, cat_items in groups.items():
+                if label == "china" and cat_name not in CHINA_POLICY_DEPTS:
+                    continue
                 for it in (cat_items or [])[:2]:
                     add(it)
     if not raw_items:
@@ -116,11 +130,13 @@ def build_digest_messages(trade_date: str, items: list[dict[str, Any]]) -> list[
         "1. overall_summary：150-220字，概括近24小时最重要的国内外重大新闻（中国政府政策/部门会议、美国政治/经济/科技/产业、国际局势），并点明对A股主线/涨停题材的潜在影响方向；\n"
         "2. china_summary：80-150字，总结中国国务院/央行/财政部/证监会/发改委/工信部/商务部/经济数据相关要点；若输入无中国政策新闻则写“近24小时无新增中国政策要闻”；\n"
         "3. us_summary：80-150字，总结美国及国际政治/经济/科技/产业要点；若无则如实说明；\n"
-        f"4. key_news：挑选最重要的 8-{MAX_KEY_NEWS} 条新闻，每条必须引用输入中的 id（不得编造），格式 {{id, summary, impact}}："
-        "summary 用 1-2 句话写清该新闻的核心事实（40-80字，不要简单重复标题），impact 写对A股/相关板块/涨停题材的潜在影响（≤35字，不确定写“影响待观察”）；\n"
-        "5. 语言简洁明确，区分事实与影响；不要输出风险提示字段；只输出一个 JSON 对象，不要输出 Markdown。\n"
+        f"4. key_news：挑选最重要的 8-{MAX_KEY_NEWS} 条新闻，每条必须引用输入中的 id（不得编造），格式 {{id, summary, beneficiary_sectors, impact}}："
+        "summary 必须摘取该新闻的核心内容（2-3句话、50-120字，说清发生了什么、涉及哪些部门/主体/政策/数据/动作；不能只复述标题，不能编造输入中没有的数字或细节，信息不足则只写已知事实）；"
+        "beneficiary_sectors 给出该新闻利好的A股板块名称数组（2-5个，用常见同花顺行业/概念板块名，如 证券、半导体、算力租赁、创新药、稀土永磁 等；没有明确利好则写空数组 []）；"
+        "impact 写对A股/相关板块/涨停题材的传导影响（≤50字，不确定写“影响待观察”）；\n"
+        "5. 不要选择“周末要闻/要闻汇总/回顾”类旧闻盘点；语言简洁明确，区分事实与影响；不要输出风险提示字段；只输出一个 JSON 对象，不要输出 Markdown。\n"
         "JSON 结构：{\"overall_summary\": \"...\", \"china_summary\": \"...\", \"us_summary\": \"...\", "
-        "\"key_news\": [{\"id\": 0, \"summary\": \"...\", \"impact\": \"...\"}]}"
+        "\"key_news\": [{\"id\": 0, \"summary\": \"...\", \"beneficiary_sectors\": [\"利好板块1\", \"利好板块2\"], \"impact\": \"...\"}]}"
     )
     payload_items = [
         {
@@ -159,12 +175,23 @@ def sanitize_digest(data: dict[str, Any] | None, items: list[dict[str, Any]]) ->
             continue
         seen.add(idx)
         src = by_id[idx]
+        sectors_raw = entry.get("beneficiary_sectors")
+        if isinstance(sectors_raw, str):
+            sectors_raw = re.split(r"[、,，;；/|]+", sectors_raw)
+        sectors = []
+        for sec in sectors_raw or []:
+            name = _clean_text(sec, 24)
+            if name and name not in sectors:
+                sectors.append(name)
+            if len(sectors) >= 5:
+                break
         key_news.append(
             {
                 "id": idx,
                 "title": src.get("title") or "",
-                "summary": _clean_text(entry.get("summary"), 160),
-                "impact": _clean_text(entry.get("impact"), 80),
+                "summary": _clean_text(entry.get("summary"), 220),
+                "beneficiary_sectors": sectors,
+                "impact": _clean_text(entry.get("impact"), 100),
                 "time": src.get("time") or "",
                 "source": src.get("source") or "",
                 "dept": src.get("dept") or "",
@@ -194,7 +221,8 @@ def build_fallback_digest(items: list[dict[str, Any]], macro_summary: str = "", 
             {
                 "id": it.get("id"),
                 "title": it.get("title") or "",
-                "summary": summary[:160],
+                "summary": summary[:220],
+                "beneficiary_sectors": [],
                 "impact": "",
                 "time": it.get("time") or "",
                 "source": it.get("source") or "",

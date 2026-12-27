@@ -59,8 +59,13 @@ def test_collect_items_dedupes_and_cleans_summary():
     # Google News 拼接式摘要与标题重复时清空，保留标题
     assert by_url["https://example.com/a"]["summary"] == ""
     assert by_url["https://example.com/a"]["title"].startswith("财政部")
-    # 有真实正文摘要的保留
-    assert "回购股份" in by_url["https://example.com/c"]["summary"]
+    # 周末要闻/回顾类旧闻与非政策公司公告被过滤
+    assert "https://example.com/b" not in by_url
+    assert "https://example.com/c" not in by_url
+    assert all("周末要闻" not in it["title"] for it in items)
+    # 美国/国际新闻保留，且有真实正文摘要
+    assert "https://example.com/e" in by_url
+    assert "AI rally" in by_url["https://example.com/e"]["summary"]
 
 
 def test_sanitize_digest_filters_invalid_ids():
@@ -70,10 +75,12 @@ def test_sanitize_digest_filters_invalid_ids():
         "china_summary": "中国政策方面，财政部研究新产业税收政策，证监会将谋划增量政策。",
         "us_summary": "美国方面，供应链扰动与AI交易降温值得关注。",
         "key_news": [
-            {"id": 0, "summary": "财政部将深化财税体制改革并研究新产业、新业态税收政策。", "impact": "利好新产业相关板块"},
+            {"id": 0, "summary": "财政部将深化财税体制改革并研究新产业、新业态税收政策。",
+             "beneficiary_sectors": ["证券", "证券", "大金融"], "impact": "利好新产业相关板块"},
             {"id": 999, "summary": "虚构新闻", "impact": "无"},
             {"id": 0, "summary": "重复条目", "impact": "无"},
-            {"id": 2, "summary": "永泰能源拟以5000万元至1亿元回购股份并注销。", "impact": "回购注销增厚每股收益"},
+            {"id": 2, "summary": "美股价值股跑赢成长股，AI行情回落。",
+             "beneficiary_sectors": "出口链, 黄金", "impact": "关注防御风格"},
         ],
     }
     cleaned = nd.sanitize_digest(raw, items)
@@ -86,7 +93,9 @@ def test_sanitize_digest_filters_invalid_ids():
     assert first["time"] == src["time"]
     assert first["source"] == src["source"]
     assert "财税" in first["summary"]
+    assert first["beneficiary_sectors"] == ["证券", "大金融"]
     assert cleaned["key_news"][1]["id"] == 2
+    assert cleaned["key_news"][1]["beneficiary_sectors"] == ["出口链", "黄金"]
 
 
 def test_run_news_digest_fallback_and_cache(tmp_path):
@@ -95,7 +104,7 @@ def test_run_news_digest_fallback_and_cache(tmp_path):
     assert res["meta"]["status"] == "skipped"
     assert "宏观影响总结" in res["overall_summary"]
     assert len(res["key_news"]) >= 1
-    assert all(k["title"] and k["summary"] for k in res["key_news"])
+    assert all(k["title"] and k["summary"] and isinstance(k["beneficiary_sectors"], list) for k in res["key_news"])
     assert out.exists()
 
     # 命中缓存时不调用 LLM
