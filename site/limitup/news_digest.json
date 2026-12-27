@@ -1,103 +1,206 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T18:07:27+08:00",
-    "prompt_version": 5,
-    "cache_key": "f0c8e6185996937878b9cd4c38818deedc9efc64",
-    "item_count": 13,
+    "generated_at": "2026-12-27T18:18:41+08:00",
+    "prompt_version": 8,
+    "cache_key": "112b359fe24e790d09cc64791c3f8d2c306533b9",
+    "item_count": 14,
+    "feedback_count": 0,
+    "feedback_lessons": 0,
     "status": "ok",
     "error": null,
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "近24小时国内政策面，财政部提出持续深化财税体制改革、研究完善新产业新业态税收政策，指向对新兴产业税收支持与制度优化；商务部宣布对美两起贸易壁垒调查如期完成并将适时公布结论，中美经贸摩擦仍存不确定性。美国方面，11月通胀3.8%、GDP增长3.4%，企业涨价习惯或使通胀黏性增强，美联储政策空间受限；华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情持续回撤，海外科技成长估值承压。韩国央行删除进一步加息表述，全球流动性预期边际转松。对A股而言，财税政策利好新产业、新业态相关成长方向，但海外AI回调与中美贸易调查结论待公布，或压制科技成长情绪，资金可能偏向价值与内需防御主线。",
-  "key_news": [
+  "overall_summary": "本期政策主线集中在财税体制改革与新产业税收政策研究，财政部明确将完善新产业、新业态相关税收政策，指向对科技与新兴产业的中长期制度性支持；商务部对美两起贸易壁垒调查如期完成并得出最终结论，中美经贸摩擦进入结论公布窗口，需关注后续反制措施对相关产业链的影响。数据层面，长三角11月末本外币存款余额93.1万亿元、同比增长7.9%，显示区域流动性仍较充裕。海外方面，美国11月通胀3.8%、GDP增长3.4%，通胀黏性强化美联储政策两难；华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情出现回撤，对A股AI算力链估值情绪形成外部压制。整体看，国内政策偏暖、外部科技估值承压，A股主线或向政策受益的财税科技、自主可控及低估值防御方向倾斜。",
+  "sections": [
     {
-      "id": 0,
-      "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
-      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，明确以税收制度优化支持新兴产业和新业态发展。",
-      "beneficiary_sectors": [
-        "人工智能",
-        "数字经济",
-        "新能源",
-        "高端装备"
-      ],
-      "negative_sectors": [],
-      "impact_reason": "财税体制改革与新业态税收政策完善，有望降低新兴产业税负、稳定政策预期，利好人工智能、数字经济等成长板块估值与盈利预期。",
-      "time": "2026-12-27 00:29",
-      "source": "财联社",
-      "dept": "国务院/政治局",
-      "category": "中国政府政策",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
+      "title": "中国重大政策",
+      "summary": "财政部部署深化财税体制改革并研究完善新产业、新业态税收政策；商务部对美两起贸易壁垒调查如期完成并得出最终结论。",
+      "items": [
+        {
+          "id": 0,
+          "headline": "财政部：深化财税体制改革，研究完善新产业、新业态相关税收政策",
+          "document": "",
+          "department": "财政部",
+          "stage": "会议部署",
+          "date": "2026年12月27日",
+          "content": "财政部表示将持续深化财税体制改革；研究完善新产业、新业态相关税收政策；公开摘要未披露具体税种、税率、实施期限及资金规模等细则，待核实。",
+          "beneficiary_sectors": [
+            "财税数字化",
+            "科技服务",
+            "新兴产业"
+          ],
+          "negative_sectors": [],
+          "impact_reason": "财税体制改革与新业态税收政策完善，利好财税信息化服务商及受益于制度性税收支持的科技、新兴产业板块，提升相关企业盈利预期与估值。",
+          "watch": "后续是否出台具体税收优惠文件及覆盖行业范围",
+          "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
+          "time": "2026-12-27 00:29",
+          "source": "财联社",
+          "dept": "国务院/政治局",
+          "category": "中国政府政策",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
+        },
+        {
+          "id": 9,
+          "headline": "商务部：对美两起贸易壁垒调查如期完成，将适时公布最终结论",
+          "document": "",
+          "department": "商务部",
+          "stage": "其他",
+          "date": "2026年12月27日",
+          "content": "针对美相关对华两起301调查，商务部于今年3月27日宣布对等发起两起贸易壁垒调查；9月27日延期3个月至12月27日；截至目前两案调查已如期完成，商务部已依法得出最终调查结论，将适时公布；公开摘要未披露具体结论内容及后续措施，待核实。",
+          "beneficiary_sectors": [
+            "自主可控",
+            "国产替代"
+          ],
+          "negative_sectors": [
+            "出口链"
+          ],
+          "impact_reason": "贸易壁垒调查结论公布可能伴随对美反制措施，强化自主可控与国产替代逻辑，但出口导向型产业链面临贸易摩擦不确定性压制。",
+          "watch": "最终调查结论公布时间及是否出台反制措施",
+          "title": "商务部：对美两起贸易壁垒调查已如期完成",
+          "time": "2026-12-27 17:03",
+          "source": "同花顺新闻",
+          "dept": "",
+          "category": "中国政府政策",
+          "url": "https://news.10jqka.com.cn/20261227/c683306865.shtml"
+        }
+      ]
     },
     {
-      "id": 4,
-      "title": "U.S. inflation up 3.8% in November, GDP 3.4% - Livingston Parish News",
-      "summary": "美国11月通胀同比上升3.8%，GDP增长3.4%，显示美国经济仍具韧性但通胀压力偏高。",
-      "beneficiary_sectors": [],
-      "negative_sectors": [
-        "人工智能",
-        "半导体",
-        "消费电子"
-      ],
-      "impact_reason": "美国通胀偏高或限制美联储降息空间，海外流动性宽松预期受抑，高估值科技成长板块估值承压，对A股AI、半导体等成长方向形成情绪压制。",
-      "time": "2026-12-27 18:00",
-      "source": "Livingston Parish News",
-      "dept": "美国经济",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPa1Q4aERqeWdxTVVTSVg0ZFBHSnFJNmQ1VV9yR21yUnRxbC1wbXM4VUdLT1g4SXptbnlVUVlqNGdiUENodUp0MkJRQ09HVHRETHFmNGNENDItVmFIM3lLUmU0dkhrakR0SUdIdlBNTlNUcDIyNnhtcEpWaHhnUUdmaHQ3amlpUFhoelF1RFBHSV9POTQ?oc=5"
+      "title": "其他中国政策与数据进展",
+      "summary": "人民银行上海总部发布长三角11月货币信贷数据，区域存款保持较快增长。",
+      "items": [
+        {
+          "id": 3,
+          "headline": "人民银行上海总部：11月末长三角本外币存款余额93.1万亿元，同比增长7.9%",
+          "document": "2026年11月长三角地区货币信贷运行情况",
+          "department": "中国人民银行上海总部",
+          "stage": "数据发布",
+          "date": "2026年12月27日",
+          "content": "11月末长三角地区本外币各项存款余额93.1万亿元，同比增长7.9%；其中人民币存款余额90.03万亿元，同比增长8%；外币存款余额4580亿美元，同比增长12.2%；11月长三角地区人民币存款增加2467亿元，同比多增76亿元；住户部门存款增加5026亿元，同比多增。",
+          "beneficiary_sectors": [
+            "银行",
+            "区域金融"
+          ],
+          "negative_sectors": [],
+          "impact_reason": "区域存款余额与住户存款持续多增，反映长三角资金面充裕，利好区域银行负债端稳定性与信贷投放能力，支撑银行板块基本面。",
+          "watch": "后续住户存款向消费与投资转化的节奏",
+          "title": "人民银行上海总部：11月末长三角地区本外币各项存款余额93.1万亿元 同比增长7.9%",
+          "time": "2026-12-27 13:14:20",
+          "source": "东方财富",
+          "dept": "",
+          "category": "中国政府政策",
+          "url": "https://finance.eastmoney.com/a/202612273965192511.html"
+        }
+      ]
     },
     {
-      "id": 1,
-      "title": "Wall Street’s value stocks beat growth by widest margin in decades",
-      "summary": "华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情持续回撤，资金转向防御性价值风格。",
-      "beneficiary_sectors": [
-        "银行",
-        "公用事业",
-        "高股息"
-      ],
-      "negative_sectors": [
-        "人工智能",
-        "算力"
-      ],
-      "impact_reason": "海外风格由成长转向价值，AI行情回撤或传导至A股科技成长板块，资金可能偏向低估值、高股息防御方向。",
-      "time": "2026-12-27 13:00",
-      "source": "Financial Times",
-      "dept": "",
-      "category": "美国/国际主流媒体",
-      "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
+      "title": "美国及全球政策",
+      "summary": "美国11月通胀3.8%、GDP增长3.4%，通胀黏性强化美联储政策两难；白宫与民主党将在第120届国会就AI政策交锋。",
+      "items": [
+        {
+          "id": 6,
+          "headline": "美国11月通胀升至3.8%，GDP增长3.4%",
+          "document": "",
+          "department": "美国经济数据发布机构",
+          "stage": "数据发布",
+          "date": "2026年12月27日",
+          "content": "美国11月通胀上升3.8%；GDP增长3.4%；公开摘要未披露分项通胀数据、核心通胀及统计口径细节，待核实。",
+          "beneficiary_sectors": [],
+          "negative_sectors": [
+            "成长股",
+            "AI算力"
+          ],
+          "impact_reason": "通胀3.8%高于目标水平，强化美联储维持高利率预期，压制全球成长股估值，对A股AI算力等高估值成长板块形成外部情绪压制。",
+          "watch": "美联储后续议息表态及核心通胀走势",
+          "title": "U.S. inflation up 3.8% in November, GDP 3.4% - Livingston Parish News",
+          "time": "2026-12-27 18:00",
+          "source": "Livingston Parish News",
+          "dept": "美国经济",
+          "category": "美国/国际主流媒体",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPa1Q4aERqeWdxTVVTSVg0ZFBHSnFJNmQ1VV9yR21yUnRxbC1wbXM4VUdLT1g4SXptbnlVUVlqNGdiUENodUp0MkJRQ09HVHRETHFmNGNENDItVmFIM3lLUmU0dkhrakR0SUdIdlBNTlNUcDIyNnhtcEpWaHhnUUdmaHQ3amlpUFhoelF1RFBHSV9POTQ?oc=5"
+        },
+        {
+          "id": 5,
+          "headline": "白宫与民主党将在第120届国会就AI政策交锋",
+          "document": "",
+          "department": "美国白宫/国会",
+          "stage": "其他",
+          "date": "2026年12月27日",
+          "content": "白宫与民主党将在第120届国会就AI政策展开交锋；公开摘要未披露具体立法草案、监管措施及时间表，待核实。",
+          "beneficiary_sectors": [],
+          "negative_sectors": [
+            "AI应用"
+          ],
+          "impact_reason": "美国AI政策立法博弈带来监管不确定性，可能延缓AI应用商业化节奏，对A股AI应用相关板块形成情绪与预期压制。",
+          "watch": "第120届国会AI立法进展及监管框架落地",
+          "title": "White House, Democrats to clash over AI policy in 120th Congress - Livingston Parish News",
+          "time": "2026-12-27 18:00",
+          "source": "Livingston Parish News",
+          "dept": "美国政治",
+          "category": "美国/国际主流媒体",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVFVPX1Q2a2NITFRiMldPRUp4MDdoUnF0UjZaVExGNk90a2FkZ3BOc083bW1tSW5SWjhxN3BsYjJTSnV1amk0RVRQQUpLbWpGU2E5LWczQ0d2cno0UGlXT05SSnFud1hSVDVucHBzOHZudWVEZ0h1Zk1ERmZmemtzSjFnWnNqLXA4OF9FRU9rWnI0bjlNWmRzclFhSEdmb3RxcXczRDBjWmpqc21DNEVvdWxUT3Fudw?oc=5"
+        }
+      ]
     },
     {
-      "id": 2,
-      "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
-      "summary": "中美关税暂停使ZIM Integrated Shipping Services获得喘息，航运企业短期关税压力缓解。",
-      "beneficiary_sectors": [
-        "航运",
-        "港口"
-      ],
-      "negative_sectors": [],
-      "impact_reason": "中美关税暂停降低航运企业短期成本与贸易不确定性，利好航运、港口板块盈利预期。",
-      "time": "2026-12-27 05:10",
-      "source": "Simply Wall St",
-      "dept": "美国产业与市场",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF"
+      "title": "全球科技与产业进展",
+      "summary": "华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情出现回撤，全球科技估值风格切换。",
+      "items": [
+        {
+          "id": 4,
+          "headline": "华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情回撤",
+          "document": "",
+          "department": "Financial Times",
+          "stage": "其他",
+          "date": "2026年12月27日",
+          "content": "华尔街价值股相对成长股跑赢幅度创数十年最大；被视为防御经济下行的股票大幅上涨，AI行情出现回撤；公开摘要未披露具体指数涨幅与统计区间，待核实。",
+          "beneficiary_sectors": [
+            "高股息",
+            "低估值蓝筹"
+          ],
+          "negative_sectors": [
+            "AI算力",
+            "成长股"
+          ],
+          "impact_reason": "全球资金从AI成长股向价值防御股切换，压制A股AI算力与高估值成长板块估值情绪，同时利好高股息、低估值蓝筹的防御配置需求。",
+          "watch": "AI行情回撤是否延续及全球资金风格切换持续性",
+          "title": "Wall Street’s value stocks beat growth by widest margin in decades",
+          "time": "2026-12-27 13:00",
+          "source": "Financial Times",
+          "dept": "",
+          "category": "美国/国际主流媒体",
+          "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
+        }
+      ]
+    }
+  ],
+  "watchlist": [
+    {
+      "event": "财政部新产业、新业态税收政策研究",
+      "stage": "会议部署",
+      "variable": "是否出台具体税收优惠文件及覆盖行业"
     },
     {
-      "id": 8,
-      "title": "韩国央行年度声明删除有关利率走向的表述",
-      "summary": "韩国央行在2027年政策方向声明中删除有关可能进一步加息的表述，表示将根据通胀、经济增长和金融稳定情况决定明年利率路径。",
-      "beneficiary_sectors": [
-        "半导体",
-        "消费电子"
-      ],
-      "negative_sectors": [],
-      "impact_reason": "韩国央行删除进一步加息表述，全球流动性预期边际转松，利好对利率敏感的半导体、消费电子等出口链板块。",
-      "time": "2026-12-27 13:52",
-      "source": "环球市场播报",
-      "dept": "",
-      "category": "中国政府政策",
-      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-27/doc-inkfqcii5822886.shtml"
+      "event": "商务部对美贸易壁垒调查最终结论",
+      "stage": "其他",
+      "variable": "结论公布时间及是否出台反制措施"
+    },
+    {
+      "event": "美国11月通胀3.8%",
+      "stage": "数据发布",
+      "variable": "美联储后续议息表态与核心通胀走势"
+    },
+    {
+      "event": "白宫与民主党AI政策交锋",
+      "stage": "其他",
+      "variable": "第120届国会AI立法与监管框架进展"
+    },
+    {
+      "event": "华尔街价值股跑赢成长股创数十年最大",
+      "stage": "其他",
+      "variable": "AI行情回撤是否延续及资金风格切换持续性"
     }
   ]
 }
