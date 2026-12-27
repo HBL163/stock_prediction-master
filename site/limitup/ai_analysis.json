@@ -1,25 +1,24 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T14:13:45+08:00",
+    "generated_at": "2026-12-27T14:23:08+08:00",
     "status": "ok",
     "error": null,
     "model": "deepseek-chat",
     "endpoint": "https://api.deepseek.com/v1/chat/completions",
-    "prompt_version": 10,
+    "prompt_version": 11,
     "news_count": 24,
     "verification_count": 10,
     "note": "LLM 分析仅基于当日同花顺涨停池、强相关板块估值快照、规则候选池、公开新闻标题与历史复盘反馈整理，不是预测，不构成投资建议。"
   },
   "analysis": {
-    "market_overview": "12月25日涨停24只，较前日62只大幅回落，情绪明显降温，但连板梯队仍存，最高4板。结构上，AI安全/数据安全/网络安全主线延续，天融信8天4板、恒宝股份5天4板、格尔软件首板，板块内5只涨停；机器人概念广东鸿图4天4板一字，但板块整体涨停家数从34只锐减至4只，分化加剧；电池/固态电池方向科恒股份20cm涨停带动4只涨停，成为新发酵点；稀土永磁受多重利好刺激盛和资源等3只涨停。整体呈现“老主线分歧、新题材试盘”格局，封单质量一般，炸板率偏高（14只曾开板），资金追高意愿减弱。",
+    "market_overview": "2026-12-25 A股涨停24只，较前日62只大幅回落，情绪明显降温。首板16只，连板8只，最高4板（广东鸿图、天融信、恒宝股份、爱丽家居），封板率偏低，炸板14只，显示资金分歧加大。结构上，AI安全/数据安全/网络安全（天融信、格尔软件、启明星辰等）与量子科技（恒宝股份、浙江东方）延续活跃，机器人概念（广东鸿图4板）与固态电池（科恒股份20cm）局部强势，央企背景（大庆华科、中化装备）穿插。整体呈现“主线退潮、局部抱团”特征，高位股分歧，低位首板补涨。",
     "macro_summary": "",
     "limit_up_logic": [
       {
-        "theme": "AI安全/数据安全/网络安全",
+        "theme": "AI安全/网络安全/数据安全/信息安全（合并）",
         "stocks": [
           "天融信",
-          "恒宝股份",
           "格尔软件",
           "启明星辰",
           "海量数据",
@@ -27,40 +26,40 @@
           "安妮股份"
         ],
         "strongest_catalyst": "AI-Powered Cyberattacks Hit More Than 50 Chinese Payment Firms — Security Affairs 2026-12-27（美国/国际主流媒体）；China Payment Accounts Hit in Christmas Eve Cyberattacks: Caixin — Bloomberg.com 2026-12-27（美国/国际主流媒体）",
-        "core_catalyst": "近一个月核心催化为AI驱动的网络安全事件密集爆发与产业政策共振：12月21日网络安全板块掀涨停潮（东方财富、财联社等报道），12月24日北京首个AI安全产业园开园（新浪网），叠加12月23日Palo Alto Networks收购Terra Security强化AI防御（英为财情）、Cloudflare报告12月网络攻击应急响应呼叫量激增3000%（news.lavx.hu），以及12月27日AI-Powered Cyberattacks Hit More Than 50 Chinese Payment Firms（Security Affairs）和Bloomberg报道中国支付账户圣诞夜遭网络攻击，形成“事件催化—政策加码—产业落地”传导链，直接刺激数据安全、AI安全标的涨停。",
-        "us_market_linkage": "美股网络安全股及科技巨头动作形成联动：Palo Alto Networks收购Terra Security（12月23日）、Cloudflare攻击响应激增3000%（12月24日）、Transmit Security收购RainGuard（12月27日），以及Fortune、Yahoo Finance等对后量子密码支出转移的报道，强化全球网络安全支出扩张预期，映射A股安全板块。",
+        "core_catalyst": "近一个月核心催化为AI驱动的网络安全事件频发与产业政策共振：12月21日网络安全板块掀涨停潮（东方财富、财联社等报道），12月23日Palo Alto Networks收购Terra Security强化AI防御（英为财情），12月24日北京首个AI安全产业园开园（新浪网），叠加12月25日OpenAI再次叫停前沿模型开发、AI+网络安全成国家级战略重点方向（财联社）。海外方面，12月27日Security Affairs报道AI驱动的网络攻击袭击超50家中国支付公司，Bloomberg报道平安夜支付账户遭攻击，事件持续发酵。",
+        "us_market_linkage": "美股网络安全股与AI安全事件联动明显：Palo Alto Networks收购Terra Security（12月23日）、Cloudflare报告12月网络攻击应急响应呼叫量激增3000%（12月24日）、Coinbase圣诞日遭攻击推升网络安全支出（12月27日），海外安全支出预期强化A股网络安全板块映射。",
         "catalysts": [
           "AI-Powered Cyberattacks Hit More Than 50 Chinese Payment Firms — Security Affairs 2026-12-27（美国/国际主流媒体）",
           "China Payment Accounts Hit in Christmas Eve Cyberattacks: Caixin — Bloomberg.com 2026-12-27（美国/国际主流媒体）",
           "多所高校发布紧急通知 — 东方财富 2026-12-27（其他媒体）",
-          "天融信：股票交易异常波动 后量子密码及AI安全业务暂未形成大规模收入 — 大河财立方 2026-12-25（其他媒体）"
+          "Coinbase圣诞日遭攻击 加密盗窃破百亿美元再度推升网络安全支出 — 智通财经APP 2026-12-27（其他媒体）"
         ],
         "evidence_status": "多源公开信息提及",
         "fermentation_start": "2026-11-30（近一个月首次涨停活跃，格尔软件、吉大正元、电科网安涨停；历史更早2026-06-18已出现）",
         "fermentation_active": true,
         "news_chain": [
           {
-            "date": "2026-12-03",
-            "event": "存量博弈下市场热点快速轮动，网络安全概念发酵，化工板块震荡走强",
-            "source": "财联社",
+            "date": "2026-11-30",
+            "event": "格尔软件、吉大正元、电科网安涨停，板块初步异动",
+            "source": "同花顺涨停数据",
             "role": "起点"
           },
           {
-            "date": "2026-12-18",
-            "event": "缩量整固蓄势待发 科技成长与景气方向孕育结构性机会",
-            "source": "ThePaper.cn",
+            "date": "2026-12-03",
+            "event": "存量博弈下网络安全概念发酵，化工板块震荡走强",
+            "source": "财联社",
+            "role": "首次发酵"
+          },
+          {
+            "date": "2026-12-04",
+            "event": "HSBC Shifts Technology Staff to Cyberdefense Over AI Security Warnings",
+            "source": "www.tokenpost.com",
             "role": "发酵"
           },
           {
             "date": "2026-12-21",
-            "event": "创业板指上涨1.65% 全市场近4700股飘红 网络安全概念掀涨停潮",
-            "source": "东方财富",
-            "role": "高潮"
-          },
-          {
-            "date": "2026-12-21",
-            "event": "AI安全催化网络安全板块爆发，三六零等13只成分股涨停",
-            "source": "虎嗅网",
+            "event": "网络安全概念掀涨停潮，AI安全催化板块爆发，三六零等13只成分股涨停",
+            "source": "东方财富/财联社/虎嗅网",
             "role": "高潮"
           },
           {
@@ -71,136 +70,130 @@
           },
           {
             "date": "2026-12-24",
-            "event": "随着 AI 黑客攻击日益增多，Cloudflare 报告称 12 月网络攻击应急响应呼叫量激增 3,000%",
-            "source": "news.lavx.hu",
+            "event": "北京首个AI安全产业园开园",
+            "source": "新浪网",
             "role": "延续"
           },
           {
-            "date": "2026-12-24",
-            "event": "给 AI 安个家，北京首个AI 安全产业园开园",
-            "source": "新浪网",
-            "role": "最新"
-          },
-          {
             "date": "2026-12-25",
-            "event": "天融信：股票交易异常波动 后量子密码及AI安全业务暂未形成大规模收入",
-            "source": "大河财立方",
+            "event": "OpenAI再次叫停前沿模型开发 AI+网络安全成国家级战略重点方向",
+            "source": "财联社",
             "role": "最新"
           }
         ],
         "industry_chain": [
           {
             "segment": "上游",
-            "description": "基础软硬件与密码技术（芯片、数据库、密码模块）",
+            "description": "基础软硬件与密码技术，包括数据库、密码模块、安全芯片等",
             "stocks": [
               {
-                "code": "002104",
-                "name": "恒宝股份",
-                "role": "龙头",
+                "code": "603138",
+                "name": "海量数据",
+                "role": "涨停跟风",
                 "note": ""
               },
               {
-                "code": "603232",
-                "name": "格尔软件",
-                "role": "跟风",
+                "code": "002104",
+                "name": "恒宝股份",
+                "role": "涨停龙头",
                 "note": ""
               }
             ]
           },
           {
             "segment": "中游",
-            "description": "安全产品与解决方案（AI安全、数据安全、网络安全平台）",
+            "description": "安全产品与服务，包括AI安全、数据安全、网络安全解决方案",
             "stocks": [
               {
                 "code": "002212",
                 "name": "天融信",
-                "role": "龙头",
+                "role": "涨停龙头",
+                "note": ""
+              },
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "涨停跟风",
                 "note": ""
               },
               {
                 "code": "002439",
                 "name": "启明星辰",
-                "role": "跟风",
-                "note": ""
-              },
-              {
-                "code": "603138",
-                "name": "海量数据",
-                "role": "跟风",
+                "role": "涨停跟风",
                 "note": ""
               },
               {
                 "code": "002474",
                 "name": "榕基软件",
-                "role": "跟风",
+                "role": "涨停跟风",
                 "note": ""
               }
             ]
           },
           {
             "segment": "下游",
-            "description": "行业应用与数据确权服务（政务、金融、防伪溯源）",
+            "description": "行业应用与数据确权，包括政务、金融、防伪溯源等",
             "stocks": [
               {
                 "code": "002235",
                 "name": "安妮股份",
-                "role": "跟风",
+                "role": "涨停跟风",
                 "note": ""
               }
             ]
           }
         ],
-        "strongest_fermentation_point": "★最强发酵点：2026-12-21（涨停20只/最高3板/附近新闻：网络安全概念掀涨停潮、AI安全催化13只涨停），为近一个月涨停家数最多、新闻密度最高的交易日，标志板块进入高潮。",
+        "strongest_fermentation_point": "★最强发酵点：2026-12-21（涨停20只/最高3板，附近新闻：网络安全概念掀涨停潮、AI安全催化板块爆发等），为近一个月涨停家数最多、新闻密度最高的交易日",
         "fermentation_stages": [
           {
             "stage": "萌芽",
             "period": "2026-11-30至2026-12-02",
-            "event": "格尔软件、吉大正元、电科网安等零星涨停，无重大新闻",
-            "market_reaction": "每日涨停2-3只，最高2板",
+            "event": "格尔软件、吉大正元、电科网安等相继涨停，板块初步异动",
+            "market_reaction": "11-30涨停3只，12-01涨停2只，12-02涨停3只，最高2板",
             "is_peak": false
           },
           {
             "stage": "首次发酵",
             "period": "2026-12-03至2026-12-10",
-            "event": "网络安全概念发酵（财联社12-04），AI安全催化（12-03）",
-            "market_reaction": "12-03涨停11只最高7板，12-09涨停6只最高6板",
+            "event": "网络安全概念发酵，HSBC调整技术团队至网络防御，AI安全警告",
+            "market_reaction": "12-03涨停11只（最高7板），12-09涨停6只（最高6板），格尔软件、电科网安等连续活跃",
             "is_peak": false
           },
           {
             "stage": "★最强发酵点",
             "period": "2026-12-21",
-            "event": "网络安全板块掀涨停潮（东方财富、财联社），AI安全催化13只涨停（虎嗅网）",
-            "market_reaction": "涨停20只，最高3板，天融信、三六零、启明星辰等涨停",
+            "event": "网络安全概念掀涨停潮，AI安全催化板块爆发，三六零等13只成分股涨停",
+            "market_reaction": "涨停20只（最高3板），天融信、启明星辰、吉大正元等涨停",
             "is_peak": true
           },
           {
-            "stage": "分歧延续",
+            "stage": "延续",
             "period": "2026-12-22至2026-12-25",
-            "event": "Palo Alto收购Terra、Cloudflare报告攻击激增、北京AI安全产业园开园",
-            "market_reaction": "涨停家数回落至1-5只，天融信8天4板、恒宝股份5天4板维持热度",
+            "event": "Palo Alto收购Terra Security、北京AI安全产业园开园、OpenAI叫停前沿模型",
+            "market_reaction": "12-24涨停2只，12-25涨停5只（天融信4板、格尔软件等），高位分歧但龙头延续",
             "is_peak": false
           }
         ],
-        "logic": "该主线为当日最强，数据安全板块6只涨停（恒宝股份、海量数据、榕基软件、启明星辰、天融信、格尔软件），网络安全板块6只涨停。天融信8天4板，T字板封单2.65亿，首封09:30:15，换手9.48%，为板块高度龙头；恒宝股份5天4板，T字板封单1.57亿，换手25.66%，兼具抗量子密码与数字人民币属性；格尔软件首板换手30.74%，尾盘14:30封板，显示资金分歧中回封；启明星辰首板但开板4次，封单仅0.61亿，跟风特征明显；海量数据、榕基软件首板早盘封板，属于补涨。整体梯队完整，但炸板率偏高，龙头封单尚可，跟风股封单薄弱。",
-        "chain_analysis": "上游为密码技术、数据库、安全芯片（恒宝股份、格尔软件），中游为AI安全平台、数据安全产品（天融信、启明星辰、海量数据、榕基软件），下游为政务、金融、防伪溯源应用（安妮股份）。催化主要落在中游安全产品与解决方案环节，AI攻击事件直接刺激政府、高校、支付机构采购安全服务，传导路径为“安全事件→监管与客户重视→安全预算增加→中游厂商订单预期”。上游密码技术受后量子密码迁移预期带动，但收入尚未大规模形成（天融信公告提示）。",
-        "sustainability": "中。依据：近一个月板块涨停活跃天数达18-19天，事件催化密集（AI攻击、政策开园、海外并购），产业链中游安全产品需求逻辑清晰；但龙头公司公告提示后量子密码及AI安全业务暂未形成大规模收入，业绩兑现仍需时间，短期情绪驱动为主，后续需观察订单落地与政策细则。",
-        "sector_performance": "数据安全板块指数12月23日跌2.95%，但12月25日成员涨停6只，天融信、恒宝股份等连板；网络安全板块指数跌2.66%，涨停6只；板块内英方软件、博睿数据等涨幅居前未涨停，显示资金向头部集中。",
+        "logic": "AI安全/网络安全/数据安全合并主线，当日涨停6只（天融信8天4板、格尔软件首板、启明星辰首板、海量数据首板、榕基软件首板、安妮股份首板）。天融信T字板09:30:15首封，封单2.65亿，换手9.48%，作为高标龙头带动板块；格尔软件14:30:12尾盘封板，换手30.74%，显示资金分歧后回封；启明星辰换手18.48%多次开板，封单0.61亿偏弱；海量数据早盘09:31封板，封单0.78亿；榕基软件09:46封板，换手19.58%。整体呈现龙头高位震荡、低位首板补涨格局，板块内部分化明显。",
+        "chain_analysis": "产业链上游为数据库、密码模块等基础软硬件（海量数据、恒宝股份），中游为安全产品与服务（天融信、格尔软件、启明星辰、榕基软件），下游为行业应用与数据确权（安妮股份）。催化主要落在中游AI安全与数据安全环节，海外攻击事件与政策推动直接刺激安全产品需求，传导路径为“事件驱动→安全支出预期→中游厂商订单预期”。上游数据库与密码技术受益于信创与抗量子密码升级，下游应用端弹性较大但业绩兑现待观察。",
+        "sustainability": "中。依据：海外AI攻击事件频发（12月27日Security Affairs、Bloomberg报道）与国内政策（AI+网络安全国家级战略）形成持续催化，但天融信公告称后量子密码及AI安全业务暂未形成大规模收入（12月25日大河财立方），业绩兑现仍需时间，短期情绪驱动为主。",
+        "sector_performance": "数据安全板块指数12月23日跌2.95%，但12月25日涨停6只，板块内英方软件涨9.73%、博睿数据涨9.27%、亚信集团涨7.91%，呈现指数调整但个股活跃的分化格局；网络安全板块指数跌2.66%，涨停6只，南凌科技涨7.07%、盛邦安全涨6.86%。",
         "related_stocks": [
           {
             "code": "002104",
             "name": "恒宝股份",
             "role": "涨停龙头",
             "today_change": "9.99%",
-            "five_day_total_pct": "34.7%",
-            "five_day_analysis": "5日累计涨34.7%，4阳1阴，12月22日回调8.02%后连续3日涨停，强者恒强，相对板块显著领涨。"
+            "five_day_total_pct": "34.70%",
+            "five_day_analysis": "5日累计涨34.70%，4阳1阴，12月22日回调8.02%后连续3日涨停，强者恒强，显著强于板块。"
           },
           {
             "code": "002212",
             "name": "天融信",
             "role": "涨停跟风",
-            "today_change": "10.0%",
+            "today_change": "10.00%",
             "five_day_total_pct": "23.46%",
-            "five_day_analysis": "5日累计涨23.46%，4阳1阴，12月22日跌7.42%后连续2日涨停，8天4板，走势强劲但波动加大。"
+            "five_day_analysis": "5日累计涨23.46%，4阳1阴，12月22日跌7.42%后连续2日涨停，T字板显示分歧但封板坚决，强于板块。"
           },
           {
             "code": "002439",
@@ -208,15 +201,15 @@
             "role": "涨停跟风",
             "today_change": "9.98%",
             "five_day_total_pct": "16.14%",
-            "five_day_analysis": "5日累计涨16.14%，3阳2阴，12月22-23日连续回调后12月24-25日反弹涨停，属于跟风修复。"
+            "five_day_analysis": "5日累计涨16.14%，3阳2阴，12月22-23日连续回调后12月24-25日反弹涨停，属于超跌反弹，弱于龙头。"
           },
           {
             "code": "688435",
             "name": "英方软件",
             "role": "涨幅居前未涨停",
             "today_change": "9.73%",
-            "five_day_total_pct": "40.6%",
-            "five_day_analysis": "5日累计涨40.6%，4阳1阴，12月21日涨16.31%后震荡，12月25日涨9.73%未涨停，相对板块最强。"
+            "five_day_total_pct": "40.60%",
+            "five_day_analysis": "5日累计涨40.60%，4阳1阴，12月21日涨16.31%后震荡，12月25日涨9.73%未封板，弹性最大但波动剧烈。"
           },
           {
             "code": "688229",
@@ -224,193 +217,201 @@
             "role": "涨幅居前未涨停",
             "today_change": "9.27%",
             "five_day_total_pct": "14.62%",
-            "five_day_analysis": "5日累计涨14.62%，4阳1阴，12月25日涨9.27%但未封板，走势稳健但弹性弱于龙头。"
+            "five_day_analysis": "5日累计涨14.62%，4阳1阴，走势相对平稳，12月25日涨9.27%跟涨，弱于英方软件。"
           }
         ]
       },
       {
-        "theme": "机器人概念",
+        "theme": "抗量子密码/后量子密码/量子安全/量子科技/量子计算（合并）",
         "stocks": [
-          "广东鸿图",
-          "中化装备",
-          "华宏科技",
-          "东方嘉盛"
+          "恒宝股份",
+          "格尔软件",
+          "浙江东方"
         ],
-        "strongest_catalyst": "特斯拉Optimus进入量产阶段，北京出台具身智能商业落地行动计划 — www.caiwennews.com 2026-12-02（其他媒体）",
-        "core_catalyst": "近一个月核心催化为特斯拉Optimus进入量产阶段与北京出台具身智能商业落地行动计划（12月2日caiwennews），以及宇树科技创始人表态、奇瑞跨界人形机器人（11月30日机器人大讲堂）、美中科技战扩展至人形机器人领域（12月7日ABC News）等产业事件密集，叠加12月24日板块涨停34只的扩散效应，但12月25日仅4只涨停，催化边际减弱。",
-        "us_market_linkage": "特斯拉Optimus量产进展（12月2日）及美中机器人领域竞争（12月7日ABC News）构成海外联动，但12月21日Yicai Global报道中国特斯拉供应商否认Optimus工厂检查后回吐涨幅，显示海外映射存在波动。",
+        "strongest_catalyst": "USCC Urges Congress to Mandate Binding Federal Post-Quantum Cryptography Migration — Quantum Computing Report 2026-12-27（美国/国际主流媒体）；Palo Alto Networks Stock and 2 Security Names in the Post Quantum Spending Shift — Yahoo Finance 2026-12-27（美国/国际主流媒体）",
+        "core_catalyst": "近一个月核心催化为科技巨头联合呼吁后量子密码迁移与政策预期：12月3日OpenAI、苹果、微软等8大科技巨头联名，美国三大部门联合发声加速后量子密码迁移（QQ News），Cloudflare将后量子截止日期提前两年至2027年底（ruibao.news），引发量子概念异动，神州信息直线涨停（21财经）。12月21日量子科技板块迎来重要消息，机构看好潜力股（证券时报），12月22日抗量子密码概念涨停但五家公司称尚无规模收入（同花顺）。海外方面，12月27日USCC敦促国会强制联邦后量子密码迁移（Quantum Computing Report），Palo Alto Networks等安全股受关注（Yahoo Finance）。",
+        "us_market_linkage": "美股后量子密码支出预期升温：USCC敦促国会立法强制迁移（12月27日Quantum Computing Report）、Palo Alto Networks等安全股被提及（Yahoo Finance 12月27日）、Cloudflare提前截止日期，海外政策与产业动作直接映射A股抗量子密码板块。",
         "catalysts": [
-          "特斯拉Optimus进入量产阶段，北京出台具身智能商业落地行动计划 — www.caiwennews.com 2026-12-02（其他媒体）",
-          "美中科技战扩展至人形机器人领域 中国企业主导全球市场 — ABC News 2026-12-07（其他媒体）",
-          "奇瑞汽车跨界制造人形机器人 老牌车企押注具身智能新赛道 — 机器人大讲堂 2026-11-30（其他媒体）",
-          "Chinese Tesla Suppliers Pare Gains After Denying Knowledge of Optimus Factory Checks — Yicai Global 2026-12-21（其他媒体）"
+          "USCC Urges Congress to Mandate Binding Federal Post-Quantum Cryptography Migration — Quantum Computing Report 2026-12-27（美国/国际主流媒体）",
+          "Palo Alto Networks Stock and 2 Security Names in the Post Quantum Spending Shift — Yahoo Finance 2026-12-27（美国/国际主流媒体）",
+          "We thought quantum computing was encryption’s next big threat. Then came AI — Fortune 2026-12-26（美国/国际主流媒体）",
+          "RaCSS Uses Rank Metric For Smaller Keys In Post-quantum Crypto — Quantum Zeitgeist 2026-12-27（其他媒体）"
         ],
-        "evidence_status": "多源公开信息提及",
-        "fermentation_start": "2026-11-25（近一个月首次涨停活跃，九阳股份等7只涨停；历史更早2026-06-18已出现）",
+        "evidence_status": "有公开信息提及",
+        "fermentation_start": "2026-11-27（神州信息涨停，量子科技概念首次活跃；历史更早2026-07-01已出现）",
         "fermentation_active": true,
         "news_chain": [
           {
             "date": "2026-11-27",
-            "event": "Profitability Isn’t Absolute Criterion for Judging Robotic Firms, Unitree Founder Says",
-            "source": "Yicai Global",
+            "event": "神州信息涨停，量子科技概念初步异动",
+            "source": "同花顺涨停数据",
             "role": "起点"
           },
           {
-            "date": "2026-11-30",
-            "event": "奇瑞汽车跨界制造人形机器人 老牌车企押注具身智能新赛道",
-            "source": "机器人大讲堂",
-            "role": "发酵"
+            "date": "2026-12-03",
+            "event": "科技巨头敦促后量子密码升级，量子概念异动，神州信息直线涨停",
+            "source": "21财经",
+            "role": "首次发酵"
           },
           {
-            "date": "2026-12-02",
-            "event": "特斯拉Optimus进入量产阶段，北京出台具身智能商业落地行动计划",
-            "source": "www.caiwennews.com",
+            "date": "2026-12-04",
+            "event": "量子科技概念早盘冲高回落，8股盘中涨停，3股炸板",
+            "source": "21财经",
             "role": "发酵"
           },
           {
             "date": "2026-12-07",
-            "event": "美中科技战扩展至人形机器人领域 中国企业主导全球市场",
-            "source": "ABC News",
-            "role": "发酵"
-          },
-          {
-            "date": "2026-12-14",
-            "event": "刚刚，直线拉升！20%涨停！这个赛道，传来大消息",
-            "source": "证券之星",
+            "event": "Quantum technology concept stocks continue to rise, Geer Software and Shenzhou Information among limit up",
+            "source": "富途牛牛",
             "role": "发酵"
           },
           {
             "date": "2026-12-21",
-            "event": "Chinese Tesla Suppliers Pare Gains After Denying Knowledge of Optimus Factory Checks",
-            "source": "Yicai Global",
+            "event": "量子科技板块迎来重要消息，机构看好这些潜力股",
+            "source": "证券时报",
+            "role": "高潮"
+          },
+          {
+            "date": "2026-12-22",
+            "event": "抗量子密码概念涨停 五家公司称尚无规模收入",
+            "source": "同花顺",
+            "role": "分歧"
+          },
+          {
+            "date": "2026-12-25",
+            "event": "恒宝股份5天4板，格尔软件、浙江东方涨停",
+            "source": "同花顺涨停数据",
             "role": "最新"
           }
         ],
         "industry_chain": [
           {
             "segment": "上游",
-            "description": "核心零部件（关节模组壳体、减速器、电机）",
+            "description": "量子计算硬件与密码算法基础研究",
             "stocks": [
               {
-                "code": "002101",
-                "name": "广东鸿图",
-                "role": "龙头",
-                "note": ""
-              },
-              {
-                "code": "002645",
-                "name": "华宏科技",
-                "role": "跟风",
+                "code": "600120",
+                "name": "浙江东方",
+                "role": "涨停跟风",
                 "note": ""
               }
             ]
           },
           {
             "segment": "中游",
-            "description": "机器人本体与装备制造（储能装备、自动化）",
+            "description": "抗量子密码产品与安全解决方案",
             "stocks": [
               {
-                "code": "600579",
-                "name": "中化装备",
-                "role": "跟风",
+                "code": "002104",
+                "name": "恒宝股份",
+                "role": "涨停龙头",
+                "note": ""
+              },
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "涨停跟风",
                 "note": ""
               }
             ]
           },
           {
             "segment": "下游",
-            "description": "供应链服务与智慧仓储",
+            "description": "金融、政务等应用场景迁移",
             "stocks": [
               {
-                "code": "002889",
-                "name": "东方嘉盛",
-                "role": "跟风",
+                "code": "002439",
+                "name": "启明星辰",
+                "role": "涨停跟风",
                 "note": ""
               }
             ]
           }
         ],
-        "strongest_fermentation_point": "★最强发酵点：2026-11-27（涨停82只/最高6板/附近新闻：Unitree创始人表态），为近一个月涨停家数最多、情绪最高点。",
+        "strongest_fermentation_point": "★最强发酵点：2026-12-04（涨停10只/最高4板，附近新闻：科技巨头敦促后量子密码升级、尾盘直线涨停等），为近一个月涨停家数最多、新闻密度最高的交易日",
         "fermentation_stages": [
           {
             "stage": "萌芽",
-            "period": "2026-11-25至2026-11-26",
-            "event": "无重大新闻，板块零星涨停",
-            "market_reaction": "11-25涨停7只最高5板，11-26涨停10只最高3板",
+            "period": "2026-11-27至2026-12-02",
+            "event": "神州信息涨停，格尔软件等异动",
+            "market_reaction": "11-27涨停1只，11-30涨停2只，12-02涨停1只，最高2板",
+            "is_peak": false
+          },
+          {
+            "stage": "首次发酵",
+            "period": "2026-12-03至2026-12-04",
+            "event": "科技巨头敦促后量子密码升级，量子概念异动，神州信息直线涨停",
+            "market_reaction": "12-03涨停8只（最高3板），12-04涨停10只（最高4板），格尔软件、电科网安等连续涨停",
             "is_peak": false
           },
           {
             "stage": "★最强发酵点",
-            "period": "2026-11-27",
-            "event": "Unitree创始人表态（Yicai Global）",
-            "market_reaction": "涨停82只，最高6板，克来机电等批量涨停",
+            "period": "2026-12-04",
+            "event": "量子科技概念早盘冲高回落，8股盘中涨停，3股炸板；科技巨头联名催化",
+            "market_reaction": "涨停10只（最高4板），为近一个月峰值",
             "is_peak": true
           },
           {
-            "stage": "扩散",
-            "period": "2026-11-30至2026-12-17",
-            "event": "特斯拉Optimus量产、北京行动计划、美中竞争",
-            "market_reaction": "每日涨停3-70只，12-08涨停24只，12-17涨停18只",
-            "is_peak": false
-          },
-          {
-            "stage": "分歧",
+            "stage": "高潮与分歧",
             "period": "2026-12-21至2026-12-25",
-            "event": "特斯拉供应商否认Optimus工厂检查（12-21）",
-            "market_reaction": "12-24涨停34只后12-25仅4只，广东鸿图4天4板独强",
+            "event": "量子科技板块迎来重要消息（证券时报），抗量子密码概念涨停但五家公司称尚无规模收入",
+            "market_reaction": "12-21涨停10只（最高3板），12-22调整，12-25涨停3只（恒宝股份4板、格尔软件、浙江东方）",
             "is_peak": false
           }
         ],
-        "logic": "机器人概念当日涨停4只（广东鸿图、中化装备、华宏科技、东方嘉盛），但板块整体涨停家数从12月24日的34只锐减至4只，分化剧烈。广东鸿图4天4板，一字板封单2.19亿，首封09:25:00，换手仅2.21%，显示筹码锁定良好，为板块绝对龙头；中化装备2天2板，换手7.41%，尾盘14:13封板，跟风特征；华宏科技首板，叠加稀土永磁，封单0.67亿；东方嘉盛3天2板，T字板换手16.53%，封单0.47亿，分歧较大。整体看，龙头强者恒强，但跟风股封单薄弱，板块效应减弱。",
-        "chain_analysis": "上游为关节模组壳体、减速器、电机等核心零部件（广东鸿图、华宏科技），中游为机器人本体与装备制造（中化装备），下游为供应链服务与智慧仓储（东方嘉盛）。催化主要落在上游零部件环节，特斯拉Optimus量产预期直接拉动关节模组壳体需求，但12月21日供应商否认工厂检查后，上游逻辑出现分歧。中游装备制造受储能与自动化叠加驱动，下游物流服务受益于智慧仓需求。",
-        "sustainability": "待观察。依据：近一个月板块涨停活跃天数达23天，产业催化密集（特斯拉量产、政策行动计划），但12月25日涨停家数骤降至4只，龙头广东鸿图一字板但跟风不足，且海外映射出现反复（供应商否认检查），短期需观察龙头能否持续打开空间及新催化出现。",
-        "sector_performance": "机器人概念板块指数12月23日跌2.71%，12月25日成员涨停4只，广东鸿图4天4板，但板块内麦克奥迪、联域股份等涨幅居前未涨停，整体呈现龙头独强、跟风分化的格局。",
+        "logic": "抗量子密码/量子科技合并主线，当日涨停3只（恒宝股份5天4板、格尔软件首板、浙江东方首板）。恒宝股份T字板09:25:00首封，封单1.57亿，换手25.66%，作为高标龙头反复活跃；格尔软件14:30:12尾盘封板，换手30.74%，显示资金博弈激烈；浙江东方10:34封板，封单0.55亿，换手6.40%，跟风属性明显。板块整体呈现龙头恒宝股份强者恒强、低位股轮动补涨特征，但12月22日五家公司公告尚无规模收入，基本面支撑不足，情绪驱动为主。",
+        "chain_analysis": "产业链上游为量子计算硬件与算法研究（浙江东方参股量子科技），中游为抗量子密码产品与安全解决方案（恒宝股份、格尔软件），下游为金融、政务等应用迁移（启明星辰等）。催化主要落在中游密码迁移环节，海外科技巨头联名与USCC立法建议直接刺激抗量子密码需求预期，传导路径为“海外政策→国内安全厂商订单预期→中游标的”。上游硬件与下游应用受益程度待核实。",
+        "sustainability": "待观察。依据：海外政策催化持续（USCC敦促立法、科技巨头联名），但国内公司公告称抗量子密码业务尚无规模收入（12月22日同花顺），业绩兑现遥远，短期以主题炒作为主，需观察后续订单落地。",
+        "sector_performance": "量子科技板块指数12月23日跌2.81%，但12月25日涨停3只，板块内盛邦安全涨6.86%、楚天龙涨6.47%、吉大正元涨5.99%，呈现指数调整但个股活跃的分化格局。",
         "related_stocks": [
           {
-            "code": "002101",
-            "name": "广东鸿图",
+            "code": "002104",
+            "name": "恒宝股份",
             "role": "涨停龙头",
-            "today_change": "10.01%",
-            "five_day_total_pct": "49.73%",
-            "five_day_analysis": "5日累计涨49.73%，5连阳，12月22日起连续4日涨停，一字板加速，强者恒强，为板块绝对核心。"
+            "today_change": "9.99%",
+            "five_day_total_pct": "34.70%",
+            "five_day_analysis": "5日累计涨34.70%，4阳1阴，12月22日回调后连续3日涨停，强者恒强，显著强于板块。"
           },
           {
-            "code": "002889",
-            "name": "东方嘉盛",
+            "code": "002212",
+            "name": "天融信",
             "role": "涨停跟风",
-            "today_change": "10.02%",
-            "five_day_total_pct": "24.77%",
-            "five_day_analysis": "5日累计涨24.77%，4阳1阴，12月23日涨停后震荡，12月25日T字板回封，跟风但分歧较大。"
+            "today_change": "10.00%",
+            "five_day_total_pct": "23.46%",
+            "five_day_analysis": "5日累计涨23.46%，4阳1阴，12月22日跌7.42%后连续2日涨停，T字板显示分歧但封板坚决，强于板块。"
           },
           {
-            "code": "300341",
-            "name": "麦克奥迪",
-            "role": "涨幅居前未涨停",
-            "today_change": "12.39%",
-            "five_day_total_pct": "13.53%",
-            "five_day_analysis": "5日累计涨13.53%，3阳2阴，12月25日涨12.39%未封板，走势弱于龙头但弹性尚可。"
+            "code": "002439",
+            "name": "启明星辰",
+            "role": "涨停跟风",
+            "today_change": "9.98%",
+            "five_day_total_pct": "16.14%",
+            "five_day_analysis": "5日累计涨16.14%，3阳2阴，12月22-23日连续回调后12月24-25日反弹涨停，属于超跌反弹，弱于龙头。"
           },
           {
-            "code": "001326",
-            "name": "联域股份",
+            "code": "688651",
+            "name": "盛邦安全",
             "role": "涨幅居前未涨停",
-            "today_change": "9.74%",
-            "five_day_total_pct": "22.79%",
-            "five_day_analysis": "5日累计涨22.79%，3阳2阴，12月24日涨停后12月25日涨9.74%未封板，跟风特征明显。"
+            "today_change": "6.86%",
+            "five_day_total_pct": "11.46%",
+            "five_day_analysis": "5日累计涨11.46%，3阳2阴，12月21日涨14.31%后连续回调，12月25日反弹6.86%未封板，波动较大。"
+          },
+          {
+            "code": "003040",
+            "name": "楚天龙",
+            "role": "涨幅居前未涨停",
+            "today_change": "6.47%",
+            "five_day_total_pct": "17.51%",
+            "five_day_analysis": "5日累计涨17.51%，4阳1阴，12月22日跌9.6%后连续反弹，12月25日涨6.47%跟涨，弹性较好。"
           }
         ]
       },
       {
-        "theme": "电池/固态电池",
-        "stocks": [
-          "科恒股份",
-          "龙蟠科技",
-          "维科技术",
-          "金龙羽"
-        ],
-        "strongest_catalyst": "固态电池国标立项，多氟多涨停！量产前夜催化密集 — Jiemian.com 2026-12-02（其他媒体）",
-        "core_catalyst": "近一个月核心催化为固态电池国标立项（12月2日Jiemian.com报道多氟多涨停，量产前夜催化密集），叠加12月25日电池板块再度走高（大河财立方）、固态电池概念股拉升科恒股份20cm涨停（中国基金报），以及MG新能源转型（12月23日Gasgoo）等产业事件，形成“标准制定—量产预期—个股涨停”传导。",
-        "us_market_linkage": "数据未提供直接美股联动报道，但固态电池全球产业化趋势（如MG新能源转型）构成间接映射。",
+        "theme": "央企/央企背景（合并）",
+        "stocks": [],
+        "strongest_catalyst": "",
+        "core_catalyst": "",
+        "us_market_linkage": "",
         "catalysts": [],
         "evidence_status": "",
         "fermentation_start": "",
