@@ -218,8 +218,6 @@ function renderModel(){
   if((model.promotion_feature_weights||[]).length){html+='<div class="tag-row">'+model.promotion_feature_weights.map(x=>'<span class="pill">'+safe(x.feature)+' '+fmtNum(x.weight,3)+'</span>').join('')+'</div>';}
   if(pm.note)html+='<div class="meta-line">'+safe(pm.note)+'</div>';
   html+='</div><div class="ai-card"><h4>观察池模型（候选股 → 次日涨停概率）</h4><p>状态：<b>'+safe(wm.status||'—')+'</b> · 已标注样本 '+wmM.labeled_samples+' 条 · 正样本 '+wmM.positives+' 条</p>'+(wm.note?'<div class="meta-line">'+safe(wm.note)+'</div>':'')+'</div></div>';
-  const themes=model.theme_promotion||[];
-  if(themes.length){html+='<h3>题材历史晋级率（同花顺涨停原因关键词，基于已标注历史样本）</h3><div class="table-wrap"><table><thead><tr><th>关键词</th><th>历史涨停样本</th><th>次日晋级</th><th>晋级率</th></tr></thead><tbody>'+themes.slice(0,12).map(t=>'<tr><td>'+safe(t.keyword)+'</td><td class="num">'+t.total+'</td><td class="num">'+t.promoted+'</td><td class="num">'+fmtNum(t.rate_pct,1)+'%</td></tr>').join('')+'</tbody></table></div>';}
   $('modelBody').innerHTML=html;
 }
 function render(){
