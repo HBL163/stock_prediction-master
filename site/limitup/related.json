@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T16:34:25+08:00",
+    "generated_at": "2026-12-27T17:01:28+08:00",
     "source": "同花顺涨停池 + 同花顺板块目录/成分股/估值快照/板块详情页",
     "live_status": "live",
     "live_note": "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）",
@@ -2051,8 +2051,9 @@
             "down_days": 3,
             "max_daily_pct": 9.99,
             "min_daily_pct": -0.98,
-            "name": "金龙羽",
-            "code": "002882"
+            "code": "002882",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
