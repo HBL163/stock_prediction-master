@@ -3,12 +3,12 @@
 """涨停股低位首板放量筛选（纯规则筛选，仅用于复盘信息汇总，不构成投资建议）。
 
 筛选条件（针对前一交易日涨停股）：
-1. 最近 120 个交易日首次涨停：涨停日之前 120 个交易日内无涨停；
-2. 涨停日成交量 ≥ 涨停日前 120 个交易日平均成交量的 2 倍；
-3. 涨停日前 120 个交易日每日成交均价的最大值与最小值波动 ≤ 10%；
-4. 最近 5 年最高价（前复权）≥ 涨停日前 120 个交易日平均成交均价的 3 倍；
+1. 最近 60 个交易日首次涨停：涨停日之前 60 个交易日内无涨停；
+2. 涨停日成交量 ≥ 涨停日前 60 个交易日平均成交量的 2 倍；
+3. 涨停日前 60 个交易日每日成交均价的最大值与最小值波动 ≤ 10%；
+4. 最近 5 年最高价（前复权）≥ 涨停日前 60 个交易日平均成交均价的 3 倍；
 5. 筑底：股价处于近 5 年底部区域（当前收盘价位于 5 年最高/最低价区间底部 20%），
-   且当前波动较小（近 120 个交易日日涨跌幅标准差 ≤ 2.5%）。
+   且当前波动较小（近 60 个交易日日涨跌幅标准差 ≤ 2.5%）。
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from typing import Any
 CN_TZ = timezone(timedelta(hours=8))
 
 DEFAULT_CRITERIA: dict[str, Any] = {
-    "lookback_trading_days": 120,
+    "lookback_trading_days": 60,
     "volume_ratio_min": 2.0,
     "price_fluctuation_max_pct": 10.0,
     "five_year_high_multiple_min": 3.0,
@@ -31,11 +31,11 @@ DEFAULT_CRITERIA: dict[str, Any] = {
 }
 
 CRITERIA_TEXT = [
-    "近120个交易日首次涨停（涨停日前120个交易日无涨停）",
-    "涨停日成交量 ≥ 前120个交易日平均成交量 × 2",
-    "涨停日前120个交易日每日成交均价最大值与最小值波动 ≤ 10%（(max-min)/min）",
-    "近5年最高价（前复权） ≥ 涨停日前120个交易日平均成交均价 × 3",
-    "筑底：当前收盘价处于近5年价格区间底部20%，且近120个交易日日涨跌幅标准差 ≤ 2.5%",
+    "近60个交易日首次涨停（涨停日前60个交易日无涨停）",
+    "涨停日成交量 ≥ 前60个交易日平均成交量 × 2",
+    "涨停日前60个交易日每日成交均价最大值与最小值波动 ≤ 10%（(max-min)/min）",
+    "近5年最高价（前复权） ≥ 涨停日前60个交易日平均成交均价 × 3",
+    "筑底：当前收盘价处于近5年价格区间底部20%，且近60个交易日日涨跌幅标准差 ≤ 2.5%",
 ]
 
 
@@ -151,7 +151,7 @@ def evaluate_stock(
     volume_ratio = day_volume / avg_volume if avg_volume > 0 else None
     volume_ok = volume_ratio is not None and volume_ratio >= float(c["volume_ratio_min"])
 
-    # 近月横盘以涨停日之前的120个交易日衡量（避免把涨停日突破本身算入波动）
+    # 近月横盘以涨停日之前的60个交易日衡量（避免把涨停日突破本身算入波动）
     avg_prices = [daily_avg_price(b) for b in prior_month]
     avg_prices = [p for p in avg_prices if p > 0]
     if avg_prices:
@@ -201,17 +201,17 @@ def evaluate_stock(
     }
     failed = []
     if not first_ok:
-        failed.append("近120个交易日内已有涨停（非首次）")
+        failed.append("近60个交易日内已有涨停（非首次）")
     if not volume_ok:
-        failed.append("涨停日成交量未达前120日均量2倍")
+        failed.append("涨停日成交量未达前60日均量2倍")
     if not price_ok:
-        failed.append("涨停日前120日成交均价波动超过10%")
+        failed.append("涨停日前60日成交均价波动超过10%")
     if not five_ok:
-        failed.append("5年最高价未达120日均价3倍")
+        failed.append("5年最高价未达60日均价3倍")
     if not bottom_ok:
         failed.append("股价不在近5年底部区域（5年价格位置>20%）")
     if not vol_ok:
-        failed.append("近120日波动偏大（日涨跌幅标准差>2.5%）")
+        failed.append("近60日波动偏大（日涨跌幅标准差>2.5%）")
     row["failed_checks"] = failed
     row["metrics"] = {
         "limit_up_threshold_pct": threshold,
@@ -265,7 +265,7 @@ def screen_stocks(
             "total_limit_up": len(rows),
             "matched_count": len(matched),
             "missed_data_count": sum(1 for r in rows if not r.get("bars_count")),
-            "note": "纯规则筛选，仅用于信息收集与复盘研究，不构成投资建议。价格区间/量能/波动按涨停日前120个交易日、5年高低点按近5年前复权日线计算；日均价优先成交额/成交量，备用源用(高+低+收)/3近似。",
+            "note": "纯规则筛选，仅用于信息收集与复盘研究，不构成投资建议。价格区间/量能/波动按涨停日前60个交易日、5年高低点按近5年前复权日线计算；日均价优先成交额/成交量，备用源用(高+低+收)/3近似。",
         },
         "matched": matched,
         "rows": rows,

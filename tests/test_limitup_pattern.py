@@ -38,7 +38,7 @@ def _bar(d: str, *, close=10.0, high=10.2, low=9.8, open_=10.0, volume=1000.0, a
 
 
 def _history(extra: list[dict] | None = None, current_volume: float = 2500.0, current_chg: float = 10.0):
-    bars = [_bar(d) for d in _prior_dates(120)]
+    bars = [_bar(d) for d in _prior_dates(60)]
     bars.append(_bar(TRADE_DATE, close=11.0, high=11.0, low=10.5, open_=10.5, volume=current_volume, amount=2_750_000.0, chg=current_chg))
     bars.extend(extra or [])
     bars.sort(key=lambda b: b["date"])
@@ -108,9 +108,9 @@ def test_pattern_screen_each_condition_can_fail():
     assert row["passed"] is False and row["checks"]["bottoming"] is False
     assert any("底部区域" in x for x in row["failed_checks"])
 
-    # 6) 近120日波动偏大（日涨跌幅标准差超过2.5%）
+    # 6) 近60日波动偏大（日涨跌幅标准差超过2.5%）
     hist = _history(extra)
-    for i in range(1, 120, 2):
+    for i in range(1, 60, 2):
         hist["bars"][i] = dict(hist["bars"][i], change_pct=-8.0)
     row = ps.evaluate_stock(stock, hist, TRADE_DATE)
     assert row["passed"] is False and row["checks"]["bottoming"] is False
