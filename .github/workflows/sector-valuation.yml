@@ -6,9 +6,7 @@ on:
     paths:
       - ".github/workflows/sector-valuation.yml"
       - "scripts/valuation/**"
-      - "site/valuation/index.html"
       - "site/index.html"
-      - "dashboard/valuation/index.html"
   schedule:
     - cron: "30 8 * * *" # 北京时间每天 16:30 自动更新（收盘后）；非交易日自动沿用最近交易日数据
     - cron: "10 16 * * *" # 北京时间每天 00:10 自动更新（利用新一天问财额度补充官方分位与历史序列）
@@ -132,8 +130,7 @@ jobs:
           PY
       - name: 安装最终前端页面
         run: |
-          mkdir -p site/valuation site/limitup
-          cp dashboard/valuation/index.html site/valuation/index.html
+          mkdir -p site/limitup
           cp dashboard/limitup/index.html site/limitup/index.html
       - name: 保存每日历史快照与板块详情
         run: |
