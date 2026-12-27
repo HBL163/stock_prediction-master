@@ -1,22 +1,22 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T14:50:52+08:00",
+    "generated_at": "2026-12-27T14:54:21+08:00",
     "status": "ok",
     "error": null,
     "model": "deepseek-chat",
     "endpoint": "https://api.deepseek.com/v1/chat/completions",
-    "prompt_version": 19,
+    "prompt_version": 22,
     "news_count": 24,
     "verification_count": 10,
     "note": "LLM 分析仅基于当日同花顺涨停池、强相关板块估值快照、规则候选池、公开新闻标题与历史复盘反馈整理，不是预测，不构成投资建议。"
   },
   "analysis": {
-    "market_overview": "12月25日涨停24只，较前日62只锐减38只，情绪明显退潮；首板16只、连板8只，最高4板，T字板3只、一字板1只、换手板20只，早封15只但炸板回封14只，分歧加大。结构上数据安全/网络安全/AI安全（5只）与机器人概念（4只）为双主线，电池/固态电池（4只）活跃，国企改革（3只）受央企政策催化，量子科技（2只）延续，储能、稀土永磁、家居、食品零星表现。",
+    "market_overview": "12月25日涨停24只，较前日62只锐减38只，首板16只、连板8只，最高4板，情绪明显退潮。结构上，数据安全/网络安全（5只涨停）与机器人概念（4只）为最强主线，电池/固态电池（4只）活跃，国企改革（3只）延续，量子科技（2只）跟风。早盘封板15只，但炸板14只，显示分歧加大。",
     "macro_summary": "",
     "limit_up_logic": [
       {
-        "theme": "数据安全/网络安全/AI安全/信息安全/信创",
+        "theme": "网络安全/数据安全/AI安全/信创",
         "stocks": [
           "天融信",
           "格尔软件",
@@ -25,19 +25,22 @@
           "榕基软件",
           "安妮股份"
         ],
-        "fermentation_start": "2026-11-27（数据安全/网络安全组最早活跃日，触发事件：The Hacker News报道东南亚黑客活动；历史更早2026-06-18已出现）",
+        "fermentation_start": "2026-11-27 海外AI安全事件发酵（历史更早2026-06-18已出现）",
+        "activity_level": "活跃发酵",
         "fermentation_active": true,
         "news_chain": [
           {
             "date": "2026-11-27",
-            "event": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign",
+            "event": "海外报道AI攻击速度提升，安全防护需实时更新",
             "source": "The Hacker News",
             "role": "起点",
-            "chain_impact": "下游安全服务需求预期升温",
+            "market_reaction": "当日网络安全概念涨停2只（诚迈科技、海量数据），最高1板",
+            "is_peak": false,
+            "chain_impact": "催化下游安全运营与数据安全需求",
             "stocks": [
               {
-                "code": "002212",
-                "name": "天融信",
+                "code": "603138",
+                "name": "海量数据",
                 "role": "",
                 "note": ""
               }
@@ -45,10 +48,12 @@
           },
           {
             "date": "2026-11-30",
-            "event": "格尔软件、吉大正元、电科网安涨停，数据安全板块启动",
+            "event": "格尔软件、吉大正元、电科网安涨停，板块初步发酵",
             "source": "同花顺",
             "role": "首次发酵",
-            "chain_impact": "中游安全软件与密码产品受关注",
+            "market_reaction": "涨停3只，最高1板",
+            "is_peak": false,
+            "chain_impact": "中游密码与安全软件先行",
             "stocks": [
               {
                 "code": "603232",
@@ -59,26 +64,30 @@
             ]
           },
           {
-            "date": "2026-12-03",
-            "event": "存量博弈下市场热点快速轮动，网络安全概念发酵",
-            "source": "财联社",
+            "date": "2026-12-01",
+            "event": "英国调查疑似AI驱动的养老金部门网络攻击",
+            "source": "BleepingComputer",
             "role": "发酵",
-            "chain_impact": "中游安全厂商订单预期提升",
+            "market_reaction": "涨停2只，最高2板",
+            "is_peak": false,
+            "chain_impact": "下游政务安全需求升温",
             "stocks": [
               {
-                "code": "002439",
-                "name": "启明星辰",
+                "code": "002268",
+                "name": "电科网安",
                 "role": "",
                 "note": ""
               }
             ]
           },
           {
-            "date": "2026-12-04",
-            "event": "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies",
-            "source": "The New York Times",
+            "date": "2026-12-03",
+            "event": "科技巨头呼吁升级AI安全防护，网络安全概念发酵",
+            "source": "BBC/财联社",
             "role": "发酵",
-            "chain_impact": "AI安全需求强化，下游政企采购预期",
+            "market_reaction": "涨停12只，最高7板，荣联科技等领涨",
+            "is_peak": false,
+            "chain_impact": "全产业链情绪扩散",
             "stocks": [
               {
                 "code": "002212",
@@ -89,11 +98,47 @@
             ]
           },
           {
+            "date": "2026-12-04",
+            "event": "纽约时报报道AI辅助黑客攻击美机构，数据安全受关注",
+            "source": "The New York Times",
+            "role": "发酵",
+            "market_reaction": "涨停2只，最高4板",
+            "is_peak": false,
+            "chain_impact": "数据安全与密码改造预期强化",
+            "stocks": [
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-09",
+            "event": "电科网安等6股涨停，板块持续活跃",
+            "source": "同花顺",
+            "role": "发酵",
+            "market_reaction": "涨停6只，最高6板",
+            "is_peak": false,
+            "chain_impact": "中游安全设备与密码产品",
+            "stocks": [
+              {
+                "code": "002268",
+                "name": "电科网安",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
             "date": "2026-12-17",
-            "event": "Chinese ‘Terminator’ bot ARTEX breaches 81 US government servers in ‘unprecedented’ AI crime wave",
+            "event": "AI犯罪潮报道，二六三等6股涨停",
             "source": "New York Post",
             "role": "发酵",
-            "chain_impact": "AI攻击事件催化安全防护升级",
+            "market_reaction": "涨停6只，最高6板",
+            "is_peak": false,
+            "chain_impact": "下游金融、政务安全",
             "stocks": [
               {
                 "code": "002212",
@@ -105,10 +150,12 @@
           },
           {
             "date": "2026-12-21",
-            "event": "网络安全概念掀涨停潮，三六零等13只成分股涨停",
-            "source": "虎嗅网",
-            "role": "高潮",
-            "chain_impact": "全产业链情绪高潮，中下游安全服务集体涨停",
+            "event": "★最强发酵点：网络安全板块掀涨停潮，创业板指涨1.65%，近4700股飘红",
+            "source": "东方财富/财联社",
+            "role": "★最强发酵点",
+            "market_reaction": "涨停20只（近月峰值），最高3板，太极股份、天融信、三六零、吉大正元、启明星辰等领涨；多源新闻集中报道，情绪与资金共振",
+            "is_peak": true,
+            "chain_impact": "全产业链共振，上游芯片到下游运营均受益",
             "stocks": [
               {
                 "code": "002212",
@@ -125,26 +172,13 @@
             ]
           },
           {
-            "date": "2026-12-23",
-            "event": "China-aligned hacking group reportedly deploys agentic AI attacks against chipmakers and government agencies in the US",
-            "source": "Tom's Hardware",
+            "date": "2026-12-22",
+            "event": "AI安全行情爆发，40股上涨13股涨停",
+            "source": "中华网",
             "role": "延续",
-            "chain_impact": "AI代理攻击新形态，安全防护需求延续",
-            "stocks": [
-              {
-                "code": "603232",
-                "name": "格尔软件",
-                "role": "",
-                "note": ""
-              }
-            ]
-          },
-          {
-            "date": "2026-12-24",
-            "event": "China Data Protection and Cybersecurity Regulations: 2026 Year in Review",
-            "source": "China Briefing",
-            "role": "延续",
-            "chain_impact": "数据合规政策回顾，下游合规需求",
+            "market_reaction": "涨停1只，最高2板",
+            "is_peak": false,
+            "chain_impact": "中游安全软件",
             "stocks": [
               {
                 "code": "603138",
@@ -155,15 +189,58 @@
             ]
           },
           {
-            "date": "2026-12-25",
-            "event": "天融信：股票交易异常波动 后量子密码及AI安全业务暂未形成大规模收入",
-            "source": "大河财立方",
-            "role": "最新",
-            "chain_impact": "公司澄清收入未大规模形成，短期情绪受抑",
+            "date": "2026-12-24",
+            "event": "天融信、启明信息等涨停，板块维持热度",
+            "source": "同花顺",
+            "role": "延续",
+            "market_reaction": "涨停3只，最高3板",
+            "is_peak": false,
+            "chain_impact": "下游数据安全",
             "stocks": [
               {
                 "code": "002212",
                 "name": "天融信",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-25",
+            "event": "天融信8天4板，格尔软件、海量数据、启明星辰、榕基软件涨停；数据安全板块指数12-23跌2.95%但个股强势",
+            "source": "同花顺",
+            "role": "最新",
+            "market_reaction": "涨停5只，最高4板；天融信T字板封单2.65亿，格尔软件换手30.7%；英方软件涨9.73%未涨停",
+            "is_peak": false,
+            "chain_impact": "中游密码与数据安全软件领涨",
+            "stocks": [
+              {
+                "code": "002212",
+                "name": "天融信",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "603138",
+                "name": "海量数据",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "002439",
+                "name": "启明星辰",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "002474",
+                "name": "榕基软件",
                 "role": "",
                 "note": ""
               }
@@ -173,12 +250,48 @@
         "industry_chain": [
           {
             "segment": "上游",
-            "description": "基础软硬件、芯片、数据库（研究资料：密码芯片、服务器等）",
+            "description": "密码芯片、安全芯片、基础硬件（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-11-27 安全事件起点",
-              "2026-12-03 网络安全概念发酵"
+              "2026-12-03",
+              "2026-12-21"
             ],
             "stocks": [
+              {
+                "code": "002268",
+                "name": "电科网安",
+                "role": "未涨停",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "segment": "中游",
+            "description": "安全软件、密码系统、数据安全平台、AI安全检测（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-11-30",
+              "2026-12-03",
+              "2026-12-21",
+              "2026-12-25"
+            ],
+            "stocks": [
+              {
+                "code": "002212",
+                "name": "天融信",
+                "role": "龙头",
+                "note": ""
+              },
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "跟风",
+                "note": ""
+              },
+              {
+                "code": "002439",
+                "name": "启明星辰",
+                "role": "跟风",
+                "note": ""
+              },
               {
                 "code": "603138",
                 "name": "海量数据",
@@ -194,39 +307,12 @@
             ]
           },
           {
-            "segment": "中游",
-            "description": "安全软件、密码产品、安全服务（研究资料：PQC算法SDK、PKI、安全网关）",
-            "catalyst_dates": [
-              "2026-12-03 发酵",
-              "2026-12-21 涨停潮高潮"
-            ],
-            "stocks": [
-              {
-                "code": "002212",
-                "name": "天融信",
-                "role": "龙头",
-                "note": ""
-              },
-              {
-                "code": "603232",
-                "name": "格尔软件",
-                "role": "跟风",
-                "note": ""
-              },
-              {
-                "code": "002439",
-                "name": "启明星辰",
-                "role": "跟风",
-                "note": ""
-              }
-            ]
-          },
-          {
             "segment": "下游",
-            "description": "政企、金融、电信等终端安全采购（研究资料：银行、政务、运营商存量系统改造）",
+            "description": "政务、金融、电信、能源等安全运营与数据确权（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-12-04 美方指控AI黑客",
-              "2026-12-23 AI代理攻击事件"
+              "2026-12-01",
+              "2026-12-17",
+              "2026-12-25"
             ],
             "stocks": [
               {
@@ -236,89 +322,6 @@
                 "note": ""
               }
             ]
-          }
-        ],
-        "strongest_fermentation_point": "★最强发酵点：2026-12-21（涨停20只/最高3板，附近新闻：网络安全概念掀涨停潮、三六零等13只成分股涨停），为近月涨停家数最多、新闻密度最高的一天",
-        "fermentation_stages": [
-          {
-            "stage": "萌芽",
-            "period": "2026-11-27至2026-12-02",
-            "event": "东南亚黑客活动报道、网络安全概念发酵",
-            "market_reaction": "11-30涨停3只（格尔软件等），12-02涨停3只（启明星辰等）",
-            "is_peak": false
-          },
-          {
-            "stage": "首次发酵",
-            "period": "2026-12-03至2026-12-10",
-            "event": "财联社报道网络安全概念发酵、美方指控AI黑客",
-            "market_reaction": "12-03涨停11只（最高7板），12-09涨停6只",
-            "is_peak": false
-          },
-          {
-            "stage": "扩散",
-            "period": "2026-12-16至2026-12-18",
-            "event": "AI攻击事件持续、科技成长结构性机会",
-            "market_reaction": "12-17涨停6只（最高6板），12-18涨停2只",
-            "is_peak": false
-          },
-          {
-            "stage": "★最强发酵点",
-            "period": "2026-12-21",
-            "event": "网络安全概念掀涨停潮，三六零等13只成分股涨停",
-            "market_reaction": "涨停20只（最高3板），天融信、启明星辰等涨停",
-            "is_peak": true
-          },
-          {
-            "stage": "分歧延续",
-            "period": "2026-12-22至2026-12-25",
-            "event": "AI代理攻击新形态、天融信澄清收入未大规模形成",
-            "market_reaction": "12-25涨停5只（天融信8天4板、格尔软件等），最高4板",
-            "is_peak": false
-          }
-        ],
-        "logic": "数据安全/网络安全/AI安全为当日最强主线，5只涨停（天融信8天4板T字板封单2.65亿、格尔软件首板换手30.7%、海量数据首板、启明星辰首板、榕基软件首板），安妮股份首板属网络安全。天融信早盘09:30封板但T字板显示分歧，格尔软件尾盘14:30封板，启明星辰4次开板，整体封单偏小、换手偏高，属高位分歧中的主线延续。",
-        "chain_analysis": "研究资料显示产业链分四层：上游密码算法与芯片、中游密码软件/SDK与安全设备、下游政企存量系统改造。当前催化集中在AI攻击事件与安全政策，传导路径为“攻击事件→安全支出预期→中游安全厂商订单预期→上游芯片/数据库”，但天融信公告称后量子密码及AI安全业务暂未形成大规模收入，实际业绩兑现待核实。",
-        "sector_performance": "数据安全板块指数12-23跌2.95%，网络安全跌2.66%，但12-25成分股涨停6只，板块内部分化明显，资金聚焦龙头。",
-        "related_stocks": [
-          {
-            "code": "002212",
-            "name": "天融信",
-            "role": "涨停龙头",
-            "today_change": "10.00%",
-            "five_day_total_pct": "23.46%",
-            "five_day_analysis": "5日累计+23.46%，4阳1阴，12-22大跌7.42%后连续涨停，强者恒强但T字板显分歧。"
-          },
-          {
-            "code": "002104",
-            "name": "恒宝股份",
-            "role": "涨停龙头",
-            "today_change": "9.99%",
-            "five_day_total_pct": "34.70%",
-            "five_day_analysis": "5日+34.70%，4阳1阴，12-22跌8.02%后三连板，板块最强，但换手25.7%高位分歧。"
-          },
-          {
-            "code": "002439",
-            "name": "启明星辰",
-            "role": "涨停跟风",
-            "today_change": "9.98%",
-            "five_day_total_pct": "16.14%",
-            "five_day_analysis": "5日+16.14%，3阳2阴，12-22、12-23连跌后12-25涨停，属跟风修复。"
-          },
-          {
-            "code": "688435",
-            "name": "英方软件",
-            "role": "涨幅居前未涨停",
-            "today_change": "9.73%",
-            "five_day_total_pct": "40.60%",
-            "five_day_analysis": "5日+40.60%，4阳1阴，12-21大涨16.31%，12-25涨9.73%未涨停，强于板块。"
-          },
-          {
-            "code": "688229",
-            "name": "博睿数据",
-            "role": "涨幅居前未涨停",
-            "today_change": "9.27%",
-            "five_day_total_pct": "14.62%",
-            "five_day_analysis": "5日+14.62%，4阳1阴，12-25涨9.27%未涨停，走势稳健但弹性弱于龙头。"
           }
         ]
       },
@@ -331,15 +334,18 @@
           "华宏科技",
           "金龙羽"
         ],
-        "fermentation_start": "2026-11-25（机器人概念组最早活跃日，触发事件：机器人概念涨停7只；历史更早2026-06-18已出现）",
+        "fermentation_start": "2026-11-25 机器人概念活跃（历史更早2026-06-18已出现）",
+        "activity_level": "活跃发酵",
         "fermentation_active": true,
         "news_chain": [
           {
             "date": "2026-11-25",
-            "event": "机器人概念涨停7只（九阳股份等），板块启动",
+            "event": "机器人概念7股涨停，板块启动",
             "source": "同花顺",
             "role": "起点",
-            "chain_impact": "中游零部件与整机预期升温",
+            "market_reaction": "涨停7只，最高5板",
+            "is_peak": false,
+            "chain_impact": "中游零部件",
             "stocks": [
               {
                 "code": "002101",
@@ -351,10 +357,12 @@
           },
           {
             "date": "2026-11-27",
-            "event": "机器人概念涨停82只（克来机电等），最高6板",
+            "event": "★最强发酵点：机器人概念82股涨停，最高6板",
             "source": "同花顺",
-            "role": "高潮",
-            "chain_impact": "全产业链情绪高潮，零部件集体涨停",
+            "role": "★最强发酵点",
+            "market_reaction": "涨停82只（近月峰值），最高6板，克来机电、利君股份等领涨；情绪高潮",
+            "is_peak": true,
+            "chain_impact": "全产业链爆发",
             "stocks": [
               {
                 "code": "002101",
@@ -366,10 +374,12 @@
           },
           {
             "date": "2026-11-30",
-            "event": "China Curbs Some Humanoid Robot Exports Over Security Concerns",
-            "source": "Bloomberg.com",
+            "event": "中国限制人形机器人出口，板块分化",
+            "source": "Bloomberg/CNBC",
             "role": "发酵",
-            "chain_impact": "出口管制强化国产替代逻辑，中游零部件受益",
+            "market_reaction": "涨停70只，最高5板",
+            "is_peak": false,
+            "chain_impact": "出口限制影响下游应用预期",
             "stocks": [
               {
                 "code": "002101",
@@ -380,11 +390,13 @@
             ]
           },
           {
-            "date": "2026-12-03",
-            "event": "China seeks to regulate relationships between humans and robots",
-            "source": "BBC",
+            "date": "2026-12-02",
+            "event": "特斯拉Optimus进入量产，北京出台具身智能行动计划",
+            "source": "caiwennews",
             "role": "发酵",
-            "chain_impact": "监管标准出台预期，下游应用规范",
+            "market_reaction": "涨停17只，最高5板",
+            "is_peak": false,
+            "chain_impact": "中游关节模组、壳体需求",
             "stocks": [
               {
                 "code": "002101",
@@ -396,10 +408,12 @@
           },
           {
             "date": "2026-12-14",
-            "event": "机器人赛道直线拉升，20%涨停",
+            "event": "机器人概念12股涨停，20%涨停股出现",
             "source": "证券之星",
             "role": "发酵",
-            "chain_impact": "中游零部件再度活跃",
+            "market_reaction": "涨停12只，最高4板",
+            "is_peak": false,
+            "chain_impact": "中游零部件",
             "stocks": [
               {
                 "code": "002101",
@@ -410,11 +424,13 @@
             ]
           },
           {
-            "date": "2026-12-23",
-            "event": "机器人概念突然拉升！600843直线涨停",
-            "source": "证券时报",
+            "date": "2026-12-21",
+            "event": "机器人概念21股涨停，海能达等领涨",
+            "source": "同花顺",
             "role": "发酵",
-            "chain_impact": "板块情绪回暖",
+            "market_reaction": "涨停21只，最高3板",
+            "is_peak": false,
+            "chain_impact": "下游应用",
             "stocks": [
               {
                 "code": "002101",
@@ -428,8 +444,10 @@
             "date": "2026-12-24",
             "event": "人形机器人概念股持续活跃，多股涨停",
             "source": "中国基金报",
-            "role": "延续",
-            "chain_impact": "零部件与整机延续活跃",
+            "role": "发酵",
+            "market_reaction": "涨停34只，最高3板",
+            "is_peak": false,
+            "chain_impact": "中游电池、壳体",
             "stocks": [
               {
                 "code": "002101",
@@ -441,14 +459,40 @@
           },
           {
             "date": "2026-12-25",
-            "event": "广东鸿图4天4板一字板，机器人概念涨停4只",
+            "event": "广东鸿图4天4板一字板，中化装备、东方嘉盛、华宏科技、金龙羽涨停；机器人概念指数12-23跌2.71%但个股强势",
             "source": "同花顺",
             "role": "最新",
-            "chain_impact": "龙头一字板带动中游零部件",
+            "market_reaction": "涨停4只，最高4板；广东鸿图封单2.19亿，换手2.2%；麦克奥迪涨12.39%未涨停",
+            "is_peak": false,
+            "chain_impact": "中游关节模组壳体、电池",
             "stocks": [
               {
                 "code": "002101",
                 "name": "广东鸿图",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "600579",
+                "name": "中化装备",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "002889",
+                "name": "东方嘉盛",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "002645",
+                "name": "华宏科技",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "002882",
+                "name": "金龙羽",
                 "role": "",
                 "note": ""
               }
@@ -458,10 +502,10 @@
         "industry_chain": [
           {
             "segment": "上游",
-            "description": "稀土永磁材料、电池材料（研究资料：机器人电池、关节模组壳体材料）",
+            "description": "稀土永磁材料、传感器、芯片（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-11-27 涨停潮高潮",
-              "2026-12-25 稀土永磁催化"
+              "2026-11-27",
+              "2026-12-25"
             ],
             "stocks": [
               {
@@ -469,27 +513,28 @@
                 "name": "华宏科技",
                 "role": "涨停跟风",
                 "note": ""
-              },
-              {
-                "code": "002882",
-                "name": "金龙羽",
-                "role": "涨停跟风",
-                "note": ""
               }
             ]
           },
           {
             "segment": "中游",
-            "description": "关节模组壳体、零部件、装备（研究资料：机器人关节模组壳体）",
+            "description": "关节模组壳体、电池、伺服系统、减速器（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-11-30 出口管制",
-              "2026-12-24 人形机器人活跃"
+              "2026-12-02",
+              "2026-12-24",
+              "2026-12-25"
             ],
             "stocks": [
               {
                 "code": "002101",
                 "name": "广东鸿图",
                 "role": "龙头",
+                "note": ""
+              },
+              {
+                "code": "002882",
+                "name": "金龙羽",
+                "role": "跟风",
                 "note": ""
               },
               {
@@ -502,10 +547,10 @@
           },
           {
             "segment": "下游",
-            "description": "整机、智慧仓、供应链服务（研究资料：人形机器人应用）",
+            "description": "人形机器人整机、工业机器人、物流自动化（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-12-03 监管标准",
-              "2026-12-25 最新"
+              "2026-11-30",
+              "2026-12-21"
             ],
             "stocks": [
               {
@@ -515,74 +560,6 @@
                 "note": ""
               }
             ]
-          }
-        ],
-        "strongest_fermentation_point": "★最强发酵点：2026-11-27（涨停82只/最高6板，附近新闻0条），为近月涨停家数最多的一天",
-        "fermentation_stages": [
-          {
-            "stage": "萌芽",
-            "period": "2026-11-25至2026-11-26",
-            "event": "机器人概念涨停7只、10只",
-            "market_reaction": "11-25涨停7只（最高5板），11-26涨停10只",
-            "is_peak": false
-          },
-          {
-            "stage": "★最强发酵点",
-            "period": "2026-11-27",
-            "event": "机器人概念涨停82只（克来机电等），最高6板",
-            "market_reaction": "涨停82只，全产业链高潮",
-            "is_peak": true
-          },
-          {
-            "stage": "扩散",
-            "period": "2026-12-01至2026-12-17",
-            "event": "出口管制、监管标准、人形机器人视频",
-            "market_reaction": "12-08涨停24只，12-17涨停18只",
-            "is_peak": false
-          },
-          {
-            "stage": "延续",
-            "period": "2026-12-21至2026-12-25",
-            "event": "人形机器人概念持续活跃，广东鸿图4天4板",
-            "market_reaction": "12-24涨停34只，12-25涨停4只（最高4板）",
-            "is_peak": false
-          }
-        ],
-        "logic": "机器人概念当日4只涨停，广东鸿图4天4板一字板（封单2.19亿、换手仅2.2%）为绝对龙头，中化装备2天2板（14:13封板）、东方嘉盛3天2板T字板、华宏科技首板（稀土永磁+机器人）。板块12-24涨停34只后12-25仅4只，龙头一字板但跟风减少，属高潮后分化，资金向龙头集中。",
-        "chain_analysis": "研究资料显示产业链上游为稀土永磁材料与电池材料，中游为关节模组壳体、零部件与装备，下游为整机与智慧仓应用。当前催化为出口管制与监管标准，传导路径为“政策规范→国产替代预期→中游零部件订单预期→上游材料”，但实际订单与收入待核实。",
-        "sector_performance": "机器人概念板块指数12-23跌2.71%，但12-24涨停34只、12-25涨停4只，板块内部分化，龙头一字板强于跟风。",
-        "related_stocks": [
-          {
-            "code": "002101",
-            "name": "广东鸿图",
-            "role": "涨停龙头",
-            "today_change": "10.01%",
-            "five_day_total_pct": "49.73%",
-            "five_day_analysis": "5日+49.73%，5连阳，12-22起连续涨停，一字板加速，强者恒强。"
-          },
-          {
-            "code": "002889",
-            "name": "东方嘉盛",
-            "role": "涨停跟风",
-            "today_change": "10.02%",
-            "five_day_total_pct": "24.77%",
-            "five_day_analysis": "5日+24.77%，4阳1阴，12-23涨停后震荡，12-25T字板，跟风但分歧。"
-          },
-          {
-            "code": "300341",
-            "name": "麦克奥迪",
-            "role": "涨幅居前未涨停",
-            "today_change": "12.39%",
-            "five_day_total_pct": "13.53%",
-            "five_day_analysis": "5日+13.53%，3阳2阴，12-25大涨12.39%未涨停，弹性强于跟风。"
-          },
-          {
-            "code": "001326",
-            "name": "联域股份",
-            "role": "涨幅居前未涨停",
-            "today_change": "9.74%",
-            "five_day_total_pct": "22.79%",
-            "five_day_analysis": "5日+22.79%，3阳2阴，12-21、12-24涨停，12-25涨9.74%未涨停，波动大。"
           }
         ]
       },
@@ -594,15 +571,18 @@
           "科恒股份",
           "金龙羽"
         ],
-        "fermentation_start": "2026-11-27（电池组最早活跃日，触发事件：东风固态电池车型亮相；历史更早2026-06-18已出现）",
+        "fermentation_start": "2026-11-27 东风固态电池车型亮相（历史更早2026-06-18已出现）",
+        "activity_level": "活跃发酵",
         "fermentation_active": true,
         "news_chain": [
           {
             "date": "2026-11-27",
-            "event": "Dongfeng eπ EP7 debuts at Guangzhou Auto Show with plans for 1,010 km solid-state battery model",
-            "source": "CarNewsChina.com",
+            "event": "东风eπ EP7亮相，计划推出1010km固态电池车型",
+            "source": "CarNewsChina",
             "role": "起点",
-            "chain_impact": "下游整车固态电池预期，中游材料受益",
+            "market_reaction": "涨停5只，最高1板",
+            "is_peak": false,
+            "chain_impact": "下游整车应用预期",
             "stocks": [
               {
                 "code": "603906",
@@ -614,10 +594,12 @@
           },
           {
             "date": "2026-12-02",
-            "event": "固态电池国标立项，多氟多涨停！量产前夜催化密集",
-            "source": "Jiemian.com",
-            "role": "首次发酵",
-            "chain_impact": "政策标准催化，中游材料与装备",
+            "event": "固态电池国标立项，北京出台新政策，量产前夜催化密集",
+            "source": "Jiemian/BigGo",
+            "role": "发酵",
+            "market_reaction": "涨停1只，最高1板",
+            "is_peak": false,
+            "chain_impact": "中游材料与装备",
             "stocks": [
               {
                 "code": "603906",
@@ -628,26 +610,13 @@
             ]
           },
           {
-            "date": "2026-12-02",
-            "event": "Beijing Rolls Out New Solid-State Battery Policy as Mass Production Nears",
-            "source": "BigGo Finance",
+            "date": "2026-12-15",
+            "event": "尚水智能、上海洗霸等3股涨停，固态电池装备受关注",
+            "source": "同花顺",
             "role": "发酵",
-            "chain_impact": "地方政策加码，产业链预期提升",
-            "stocks": [
-              {
-                "code": "300340",
-                "name": "科恒股份",
-                "role": "",
-                "note": ""
-              }
-            ]
-          },
-          {
-            "date": "2026-12-23",
-            "event": "Toyota Says Its 621-Mile Solid-State EV Battery Is On Track For 2027 Or 2028",
-            "source": "InsideEVs",
-            "role": "发酵",
-            "chain_impact": "海外龙头进展，中游材料关注度提升",
+            "market_reaction": "涨停3只，最高1板",
+            "is_peak": false,
+            "chain_impact": "中游装备",
             "stocks": [
               {
                 "code": "300340",
@@ -659,29 +628,34 @@
           },
           {
             "date": "2026-12-25",
-            "event": "电池板块再度走高，维科技术涨停",
-            "source": "大河财立方",
-            "role": "延续",
-            "chain_impact": "中游电池与材料活跃",
+            "event": "电池板块再度走高，维科技术涨停；固态电池概念拉升，科恒股份20cm涨停；电池指数12-23跌2.0%但个股强势",
+            "source": "大河财立方/中国基金报",
+            "role": "最新",
+            "market_reaction": "涨停4只，最高1板；科恒股份20cm，龙蟠科技、金龙羽首板；宏工科技涨10.76%未涨停",
+            "is_peak": false,
+            "chain_impact": "中游材料、装备、电芯",
             "stocks": [
+              {
+                "code": "300340",
+                "name": "科恒股份",
+                "role": "",
+                "note": ""
+              },
               {
                 "code": "600152",
                 "name": "维科技术",
                 "role": "",
                 "note": ""
-              }
-            ]
-          },
-          {
-            "date": "2026-12-25",
-            "event": "固态电池概念股拉升，科恒股份20cm涨停",
-            "source": "中国基金报",
-            "role": "最新",
-            "chain_impact": "装备环节20cm涨停，情绪扩散",
-            "stocks": [
+              },
               {
-                "code": "300340",
-                "name": "科恒股份",
+                "code": "603906",
+                "name": "龙蟠科技",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "002882",
+                "name": "金龙羽",
                 "role": "",
                 "note": ""
               }
@@ -691,32 +665,27 @@
         "industry_chain": [
           {
             "segment": "上游",
-            "description": "锂矿、电解质材料（研究资料：固态电池材料）",
+            "description": "锂矿、电解质材料、稀土（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-12-02 国标立项",
-              "2026-12-25 固态电池拉升"
+              "2026-12-02",
+              "2026-12-25"
             ],
             "stocks": [
               {
                 "code": "603906",
                 "name": "龙蟠科技",
-                "role": "涨停跟风",
-                "note": ""
-              },
-              {
-                "code": "002882",
-                "name": "金龙羽",
-                "role": "涨停跟风",
+                "role": "跟风",
                 "note": ""
               }
             ]
           },
           {
             "segment": "中游",
-            "description": "电池制造、装备（研究资料：固态电池装备、消费电池）",
+            "description": "固态电解质、正负极材料、电池装备、电芯（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-12-02 北京政策",
-              "2026-12-25 维科技术涨停"
+              "2026-12-02",
+              "2026-12-15",
+              "2026-12-25"
             ],
             "stocks": [
               {
@@ -730,100 +699,23 @@
                 "name": "维科技术",
                 "role": "跟风",
                 "note": ""
+              },
+              {
+                "code": "002882",
+                "name": "金龙羽",
+                "role": "跟风",
+                "note": ""
               }
             ]
           },
           {
             "segment": "下游",
-            "description": "整车、储能应用（研究资料：机器人电池、储能）",
+            "description": "新能源汽车、储能、消费电子（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-11-27 东风固态电池车型",
-              "2026-12-23 丰田进展"
+              "2026-11-27",
+              "2026-12-25"
             ],
-            "stocks": [
-              {
-                "code": "600152",
-                "name": "维科技术",
-                "role": "跟风",
-                "note": ""
-              }
-            ]
-          }
-        ],
-        "strongest_fermentation_point": "★最强发酵点：2026-11-27（涨停5只/最高1板，附近新闻：东风固态电池车型），为近月涨停家数最多的一天",
-        "fermentation_stages": [
-          {
-            "stage": "★最强发酵点",
-            "period": "2026-11-27",
-            "event": "东风固态电池车型亮相，电池组涨停5只",
-            "market_reaction": "涨停5只（科达利等），最高1板",
-            "is_peak": true
-          },
-          {
-            "stage": "首次发酵",
-            "period": "2026-12-02至2026-12-03",
-            "event": "固态电池国标立项、北京政策",
-            "market_reaction": "12-02多氟多涨停，12-03紫竹高科涨停",
-            "is_peak": false
-          },
-          {
-            "stage": "扩散",
-            "period": "2026-12-15至2026-12-22",
-            "event": "固态电池装备与材料活跃",
-            "market_reaction": "12-15涨停3只，12-21涨停2只",
-            "is_peak": false
-          },
-          {
-            "stage": "延续",
-            "period": "2026-12-25",
-            "event": "电池板块再度走高，科恒股份20cm涨停",
-            "market_reaction": "涨停4只（龙蟠科技、维科技术、科恒股份、金龙羽），最高1板",
-            "is_peak": false
-          }
-        ],
-        "logic": "电池/固态电池当日4只涨停，科恒股份20cm涨停（固态电池装备+稀土永磁+珠海国资，封单0.17亿、换手15.7%）、龙蟠科技首板（磷酸铁锂+宁德时代产业链+固态电池材料）、维科技术首板（钠离子储能+3GWh项目）、金龙羽首板（固态电池+电解质+机器人电池）。均为首板，封单偏小，属板块轮动补涨，龙头科恒股份弹性最大。",
-        "chain_analysis": "研究资料显示产业链上游为锂矿与电解质材料，中游为电池制造与装备，下游为整车与储能。当前催化为国标立项与地方政策，传导路径为“政策标准→量产预期→中游材料与装备订单预期→上游锂资源”，但实际量产进度与订单待核实。",
-        "sector_performance": "电池板块指数12-23跌2.0%，固态电池跌2.48%，但12-25成分股涨停4只，板块内部分化，资金聚焦固态电池装备与材料。",
-        "related_stocks": [
-          {
-            "code": "300340",
-            "name": "科恒股份",
-            "role": "涨停龙头",
-            "today_change": "20.03%",
-            "five_day_total_pct": "17.46%",
-            "five_day_analysis": "5日+17.46%，2阳3阴，12-25 20cm涨停，属超跌反弹，弹性最大。"
-          },
-          {
-            "code": "600152",
-            "name": "维科技术",
-            "role": "涨停跟风",
-            "today_change": "9.95%",
-            "five_day_total_pct": "18.22%",
-            "five_day_analysis": "5日+18.22%，4阳1阴，12-23起连续走强，12-25涨停，跟风转强。"
-          },
-          {
-            "code": "603906",
-            "name": "龙蟠科技",
-            "role": "涨停跟风",
-            "today_change": "10.04%",
-            "five_day_total_pct": "9.96%",
-            "five_day_analysis": "5日+9.96%，3阳2阴，12-22涨5.32%后回落，12-25涨停，波动较大。"
-          },
-          {
-            "code": "301662",
-            "name": "宏工科技",
-            "role": "涨幅居前未涨停",
-            "today_change": "10.76%",
-            "five_day_total_pct": "8.35%",
-            "five_day_analysis": "5日+8.35%，3阳2阴，12-25涨10.76%未涨停，弹性强于跟风。"
-          },
-          {
-            "code": "688778",
-            "name": "厦钨新能",
-            "role": "涨幅居前未涨停",
-            "today_change": "9.03%",
-            "five_day_total_pct": "16.02%",
-            "five_day_analysis": "5日+16.02%，5连阳，12-25涨9.03%未涨停，走势稳健。"
+            "stocks": []
           }
         ]
       },
@@ -832,66 +724,45 @@
         "stocks": [
           "大庆华科",
           "三峡新材",
-          "五矿发展"
+          "五矿发展",
+          "中化装备"
         ],
-        "fermentation_start": "2026-11-25（央企组最早活跃日，触发事件：中视传媒涨停；历史更早2026-06-18已出现）",
+        "fermentation_start": "2026-11-25 央企概念活跃（历史更早2026-06-18已出现）",
+        "activity_level": "活跃发酵",
         "fermentation_active": true,
         "news_chain": [
           {
             "date": "2026-11-25",
-            "event": "央企组最早活跃日（中视传媒涨停）",
+            "event": "中视传媒涨停，央企概念启动",
             "source": "同花顺",
             "role": "起点",
-            "chain_impact": "央企改革预期升温",
-            "stocks": [
-              {
-                "code": "000985",
-                "name": "大庆华科",
-                "role": "",
-                "note": ""
-              }
-            ]
+            "market_reaction": "涨停1只，最高0板",
+            "is_peak": false,
+            "chain_impact": "央企改革预期",
+            "stocks": []
           },
           {
             "date": "2026-11-27",
-            "event": "央企涨停9只（有研新材、中国软件等）",
+            "event": "有研新材、中国软件等9股涨停，央企概念发酵",
             "source": "同花顺",
-            "role": "高潮",
-            "chain_impact": "央企板块情绪高潮",
-            "stocks": [
-              {
-                "code": "000985",
-                "name": "大庆华科",
-                "role": "",
-                "note": ""
-              }
-            ]
-          },
-          {
-            "date": "2026-12-02",
-            "event": "A new central state-owned enterprise is here! China Special Chemical Group has been approved for establishment.",
-            "source": "ChemNet News",
             "role": "发酵",
-            "chain_impact": "新央企成立，化工类央企受益",
-            "stocks": [
-              {
-                "code": "000985",
-                "name": "大庆华科",
-                "role": "",
-                "note": ""
-              }
-            ]
+            "market_reaction": "涨停9只，最高1板",
+            "is_peak": false,
+            "chain_impact": "科技央企",
+            "stocks": []
           },
           {
             "date": "2026-12-03",
-            "event": "第101家央企落地，化工板块掀涨停潮",
+            "event": "第101家央企中国特种化工集团获批，化工板块涨停潮",
             "source": "搜狐网",
             "role": "发酵",
-            "chain_impact": "化工央企重组预期",
+            "market_reaction": "涨停3只，最高1板",
+            "is_peak": false,
+            "chain_impact": "化工央企重组",
             "stocks": [
               {
-                "code": "000985",
-                "name": "大庆华科",
+                "code": "600579",
+                "name": "中化装备",
                 "role": "",
                 "note": ""
               }
@@ -899,14 +770,22 @@
           },
           {
             "date": "2026-12-25",
-            "event": "中央企业负责人会议圈定明年六大任务 奋力实现“两增一控三提升”",
-            "source": "21财经",
+            "event": "央企总资产首破100万亿元，中央企业负责人会议圈定明年六大任务",
+            "source": "Global Times/21财经",
             "role": "最新",
-            "chain_impact": "政策定调，央企改革与市值管理预期",
+            "market_reaction": "涨停3只，最高3板；大庆华科4天3板封单3.37亿，中化装备2连板，五矿发展首板",
+            "is_peak": false,
+            "chain_impact": "央企重组与资产注入预期",
             "stocks": [
               {
                 "code": "000985",
                 "name": "大庆华科",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "600579",
+                "name": "中化装备",
                 "role": "",
                 "note": ""
               },
@@ -922,10 +801,10 @@
         "industry_chain": [
           {
             "segment": "上游",
-            "description": "资源与原材料（研究资料：石油树脂、聚丙烯、铁矿）",
+            "description": "石油化工、金属矿产等资源类央企（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-12-02 新央企成立",
-              "2026-12-25 央企会议"
+              "2026-12-03",
+              "2026-12-25"
             ],
             "stocks": [
               {
@@ -944,10 +823,25 @@
           },
           {
             "segment": "中游",
-            "description": "化工、玻璃、金属贸易（研究资料：央企重组）",
+            "description": "化工装备、材料加工（研究资料/背景知识）",
             "catalyst_dates": [
-              "2026-12-03 化工涨停潮",
-              "2026-12-25 政策定调"
+              "2026-12-03",
+              "2026-12-25"
+            ],
+            "stocks": [
+              {
+                "code": "600579",
+                "name": "中化装备",
+                "role": "跟风",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "segment": "下游",
+            "description": "建筑玻璃、贸易等（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-12-25"
             ],
             "stocks": [
               {
@@ -957,86 +851,520 @@
                 "note": ""
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "theme": "储能",
+        "stocks": [
+          "梅雁吉祥",
+          "凯恩股份",
+          "中化装备",
+          "维科技术"
+        ],
+        "fermentation_start": "2026-12-25 储能概念零星涨停（历史更早2026-06-18已出现）",
+        "activity_level": "零星发酵",
+        "fermentation_active": true,
+        "news_chain": [
           {
-            "segment": "下游",
-            "description": "应用与消费（数据未提供/待核实）",
-            "catalyst_dates": [
-              "2026-12-25 央企会议"
-            ],
+            "date": "2026-12-25",
+            "event": "梅雁吉祥（锑银矿+水电）、凯恩股份（特种纸）涨停，储能概念零星活跃；储能指数12-23跌2.58%",
+            "source": "同花顺",
+            "role": "最新",
+            "market_reaction": "涨停2只（储能概念），最高1板；三川智慧涨15.03%未涨停",
+            "is_peak": false,
+            "chain_impact": "上游资源与材料",
             "stocks": [
               {
-                "code": "600058",
-                "name": "五矿发展",
-                "role": "跟风",
+                "code": "600868",
+                "name": "梅雁吉祥",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "002012",
+                "name": "凯恩股份",
+                "role": "",
                 "note": ""
               }
             ]
           }
         ],
-        "strongest_fermentation_point": "★最强发酵点：2026-11-27（涨停9只/最高1板，附近新闻0条），为近月涨停家数最多的一天",
-        "fermentation_stages": [
+        "industry_chain": [
           {
-            "stage": "萌芽",
-            "period": "2026-11-25至2026-11-26",
-            "event": "央企组零星涨停",
-            "market_reaction": "11-25涨停1只，11-26涨停1只",
-            "is_peak": false
+            "segment": "上游",
+            "description": "矿产、特种材料（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-12-25"
+            ],
+            "stocks": [
+              {
+                "code": "600868",
+                "name": "梅雁吉祥",
+                "role": "跟风",
+                "note": ""
+              },
+              {
+                "code": "002012",
+                "name": "凯恩股份",
+                "role": "跟风",
+                "note": ""
+              }
+            ]
           },
           {
-            "stage": "★最强发酵点",
-            "period": "2026-11-27",
-            "event": "央企涨停9只（有研新材等）",
-            "market_reaction": "涨停9只，最高1板",
-            "is_peak": true
+            "segment": "中游",
+            "description": "储能设备、电池（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-12-25"
+            ],
+            "stocks": [
+              {
+                "code": "600579",
+                "name": "中化装备",
+                "role": "跟风",
+                "note": ""
+              },
+              {
+                "code": "600152",
+                "name": "维科技术",
+                "role": "跟风",
+                "note": ""
+              }
+            ]
           },
           {
-            "stage": "发酵",
-            "period": "2026-12-02至2026-12-04",
-            "event": "新央企中国特种化工集团成立",
-            "market_reaction": "12-03涨停3只，12-04涨停2只",
-            "is_peak": false
+            "segment": "下游",
+            "description": "电力运营、储能电站（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-12-25"
+            ],
+            "stocks": []
+          }
+        ]
+      },
+      {
+        "theme": "量子科技/抗量子密码/后量子密码/量子安全",
+        "stocks": [
+          "恒宝股份",
+          "浙江东方",
+          "格尔软件",
+          "天融信",
+          "启明星辰"
+        ],
+        "fermentation_start": "2026-11-27 神州信息涨停，量子安全概念启动（历史更早2026-07-01已出现）",
+        "activity_level": "活跃发酵",
+        "fermentation_active": true,
+        "news_chain": [
+          {
+            "date": "2026-11-27",
+            "event": "神州信息涨停，抗量子密码概念异动",
+            "source": "同花顺",
+            "role": "起点",
+            "market_reaction": "涨停1只，最高1板",
+            "is_peak": false,
+            "chain_impact": "中游密码软件",
+            "stocks": [
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "",
+                "note": ""
+              }
+            ]
           },
           {
-            "stage": "延续",
-            "period": "2026-12-25",
-            "event": "中央企业负责人会议圈定明年六大任务",
-            "market_reaction": "涨停3只（大庆华科4天3板、三峡新材2天2板、五矿发展首板）",
-            "is_peak": false
+            "date": "2026-11-30",
+            "event": "Anthropic准备后量子加密报告，格尔软件、三未信安涨停",
+            "source": "PYMNTS",
+            "role": "发酵",
+            "market_reaction": "涨停2只，最高1板",
+            "is_peak": false,
+            "chain_impact": "中游密码算法",
+            "stocks": [
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-01",
+            "event": "Anthropic公布方法理论上可破解后量子加密，引发讨论",
+            "source": "Al Jazeera",
+            "role": "发酵",
+            "market_reaction": "涨停2只，最高2板",
+            "is_peak": false,
+            "chain_impact": "密码升级预期",
+            "stocks": [
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-02",
+            "event": "NSA建议立即向后量子密码迁移，9家科技巨头联合呼吁",
+            "source": "NSA/Reuters",
+            "role": "发酵",
+            "market_reaction": "涨停1只，最高2板",
+            "is_peak": false,
+            "chain_impact": "政策驱动",
+            "stocks": [
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-03",
+            "event": "科技巨头敦促后量子密码升级，量子概念异动，神州信息直线涨停",
+            "source": "21财经",
+            "role": "发酵",
+            "market_reaction": "涨停8只，最高3板",
+            "is_peak": false,
+            "chain_impact": "全产业链",
+            "stocks": [
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-04",
+            "event": "★最强发酵点：抗量子密码概念10股涨停，最高4板",
+            "source": "同花顺",
+            "role": "★最强发酵点",
+            "market_reaction": "涨停10只（近月峰值），最高4板，格尔软件、电科网安、三未信安、神州信息等领涨；多源新闻集中报道",
+            "is_peak": true,
+            "chain_impact": "全产业链共振",
+            "stocks": [
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-21",
+            "event": "量子科技10股涨停，海能达、吉大正元等领涨",
+            "source": "同花顺",
+            "role": "发酵",
+            "market_reaction": "涨停10只，最高3板",
+            "is_peak": false,
+            "chain_impact": "中游密码与安全",
+            "stocks": [
+              {
+                "code": "002104",
+                "name": "恒宝股份",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-24",
+            "event": "恒宝股份、天融信等4股涨停",
+            "source": "同花顺",
+            "role": "发酵",
+            "market_reaction": "涨停4只，最高3板",
+            "is_peak": false,
+            "chain_impact": "中游密码应用",
+            "stocks": [
+              {
+                "code": "002104",
+                "name": "恒宝股份",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-25",
+            "event": "恒宝股份5天4板，浙江东方、格尔软件涨停；量子科技指数12-23跌2.81%但个股强势",
+            "source": "同花顺",
+            "role": "最新",
+            "market_reaction": "涨停3只，最高4板；恒宝股份T字板封单1.57亿，换手25.7%；盛邦安全涨6.86%未涨停",
+            "is_peak": false,
+            "chain_impact": "中游密码与金融科技",
+            "stocks": [
+              {
+                "code": "002104",
+                "name": "恒宝股份",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "600120",
+                "name": "浙江东方",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "",
+                "note": ""
+              }
+            ]
           }
         ],
-        "logic": "国企改革/央企当日3只涨停，大庆华科4天3板（石油树脂+聚丙烯+央企背景，封单3.37亿、封单占流通14.01%为当日最高）、三峡新材2天2板（重组方案调整+锂电电解液）、五矿发展首板（金属贸易+铁矿资产注入+央企）。大庆华科封单强度最高，属龙头；政策催化为中央企业负责人会议，板块属政策驱动。",
-        "chain_analysis": "研究资料显示央企产业链上游为资源与原材料，中游为化工、玻璃、金属贸易，下游为应用。当前催化为央企会议定调与新央企成立，传导路径为“政策定调→重组与资产注入预期→中游化工与贸易受益”，实际重组进展待核实。",
-        "sector_performance": "国企改革板块指数数据未提供，但12-25成分股涨停3只，大庆华科封单占流通14.01%显示资金聚焦。",
-        "related_stocks": [
+        "industry_chain": [
           {
-            "code": "000985",
-            "name": "大庆华科",
-            "role": "涨停龙头",
-            "today_change": "10.00%",
-            "five_day_total_pct": "数据未提供",
-            "five_day_analysis": "5日数据未提供，12-25 4天3板，封单3.37亿，龙头地位明确。"
+            "segment": "上游",
+            "description": "密码芯片、算法IP（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-12-02",
+              "2026-12-04"
+            ],
+            "stocks": [
+              {
+                "code": "002268",
+                "name": "电科网安",
+                "role": "未涨停",
+                "note": ""
+              }
+            ]
           },
           {
-            "code": "600293",
-            "name": "三峡新材",
-            "role": "涨停跟风",
-            "today_change": "10.00%",
-            "five_day_total_pct": "数据未提供",
-            "five_day_analysis": "5日数据未提供，12-25 2天2板，跟风。"
+            "segment": "中游",
+            "description": "密码软件、SDK、PKI系统、安全设备（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-11-30",
+              "2026-12-03",
+              "2026-12-04",
+              "2026-12-25"
+            ],
+            "stocks": [
+              {
+                "code": "002104",
+                "name": "恒宝股份",
+                "role": "龙头",
+                "note": ""
+              },
+              {
+                "code": "603232",
+                "name": "格尔软件",
+                "role": "跟风",
+                "note": ""
+              },
+              {
+                "code": "002212",
+                "name": "天融信",
+                "role": "跟风",
+                "note": ""
+              },
+              {
+                "code": "002439",
+                "name": "启明星辰",
+                "role": "跟风",
+                "note": ""
+              }
+            ]
           },
           {
-            "code": "600058",
-            "name": "五矿发展",
-            "role": "",
-            "today_change": "",
-            "five_day_total_pct": "",
-            "five_day_analysis": ""
+            "segment": "下游",
+            "description": "金融、政务、电信系统改造（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-12-25"
+            ],
+            "stocks": [
+              {
+                "code": "600120",
+                "name": "浙江东方",
+                "role": "跟风",
+                "note": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "theme": "稀土永磁/稀土",
+        "stocks": [
+          "盛和资源",
+          "华宏科技",
+          "科恒股份"
+        ],
+        "fermentation_start": "2026-12-22 英洛华涨停，稀土永磁概念启动（历史更早2026-06-18已出现）",
+        "activity_level": "活跃发酵",
+        "fermentation_active": true,
+        "news_chain": [
+          {
+            "date": "2026-12-22",
+            "event": "英洛华涨停，稀土永磁概念异动",
+            "source": "同花顺",
+            "role": "起点",
+            "market_reaction": "涨停1只，最高1板",
+            "is_peak": false,
+            "chain_impact": "中游磁材",
+            "stocks": [
+              {
+                "code": "002645",
+                "name": "华宏科技",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-23",
+            "event": "英洛华2连板，板块延续",
+            "source": "同花顺",
+            "role": "发酵",
+            "market_reaction": "涨停1只，最高2板",
+            "is_peak": false,
+            "chain_impact": "中游磁材",
+            "stocks": [
+              {
+                "code": "002645",
+                "name": "华宏科技",
+                "role": "",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "date": "2026-12-25",
+            "event": "★最强发酵点：稀土板块迎多重利好，盛和资源直线涨停，稀土指数涨4.65%",
+            "source": "凤凰网财经/东方财富",
+            "role": "★最强发酵点",
+            "market_reaction": "涨停3只（近月峰值），最高1板；盛和资源封单1.7亿，华宏科技、科恒股份跟风；九菱科技涨16.65%未涨停",
+            "is_peak": true,
+            "chain_impact": "上游资源与中游磁材共振",
+            "stocks": [
+              {
+                "code": "600392",
+                "name": "盛和资源",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "002645",
+                "name": "华宏科技",
+                "role": "",
+                "note": ""
+              },
+              {
+                "code": "300340",
+                "name": "科恒股份",
+                "role": "",
+                "note": ""
+              }
+            ]
+          }
+        ],
+        "industry_chain": [
+          {
+            "segment": "上游",
+            "description": "稀土矿开采、冶炼分离（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-12-25"
+            ],
+            "stocks": [
+              {
+                "code": "600392",
+                "name": "盛和资源",
+                "role": "龙头",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "segment": "中游",
+            "description": "稀土永磁材料、氧化物（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-12-22",
+              "2026-12-25"
+            ],
+            "stocks": [
+              {
+                "code": "002645",
+                "name": "华宏科技",
+                "role": "跟风",
+                "note": ""
+              },
+              {
+                "code": "300340",
+                "name": "科恒股份",
+                "role": "跟风",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "segment": "下游",
+            "description": "新能源车、风电、机器人（研究资料/背景知识）",
+            "catalyst_dates": [
+              "2026-12-25"
+            ],
+            "stocks": []
+          }
+        ]
+      },
+      {
+        "theme": "家居用品",
+        "stocks": [
+          "爱丽家居"
+        ],
+        "fermentation_start": "数据未提供",
+        "activity_level": "近期无明显发酵",
+        "fermentation_active": false,
+        "news_chain": [],
+        "industry_chain": [
+          {
+            "segment": "上游",
+            "description": "PVC原料（研究资料/背景知识）",
+            "catalyst_dates": [],
+            "stocks": []
+          },
+          {
+            "segment": "中游",
+            "description": "PVC地板制造（研究资料/背景知识）",
+            "catalyst_dates": [],
+            "stocks": [
+              {
+                "code": "603221",
+                "name": "爱丽家居",
+                "role": "龙头",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "segment": "下游",
+            "description": "家居零售（研究资料/背景知识）",
+            "catalyst_dates": [],
+            "stocks": []
           }
         ]
       }
     ],
-    "sector_analysis": [],
+    "sector_analysis": [
+      {
+        "board": "数据安全",
+        "analysis": "板块指数12-23跌2.95%，但12-25涨停5只，天融信8天4板、格尔软件首板，资金聚焦AI安全与数据安全，情绪逆指数走强。",
+        "related_stocks_5d": "恒宝股份+34.7%，天融信+23.5%，启明星辰+16.1%，英方软件+40.6%"
+      },
+      {
+        "board": "机器人概念",
+        "analysis": "板块指数12-23跌2.71%，但广东鸿图4连板一字，中化装备2",
+        "related_stocks_5d": ""
+      }
+    ],
     "watchlist": [],
     "review": "",
     "lesson": "",
