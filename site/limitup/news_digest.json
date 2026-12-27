@@ -1,24 +1,24 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T17:02:47+08:00",
+    "generated_at": "2026-12-27T17:05:54+08:00",
     "prompt_version": 1,
-    "cache_key": "903128f22d18c693d15cbd55ab24e643ff1a9623",
-    "item_count": 17,
-    "status": "skipped",
-    "error": "未配置 LLM_API_KEY，已跳过 LLM 分析",
+    "cache_key": "add28a017499d795377bb8e5eff2cec4b75fe3e7",
+    "item_count": 19,
+    "status": "ok",
+    "error": null,
     "model": "deepseek-chat",
-    "note": "LLM 摘要不可用，已回退为原始新闻摘要；仅为信息汇总，不构成投资建议。"
+    "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "近24小时共采集 17 条宏观/政策/国际新闻（LLM 摘要暂不可用，以下展示原始摘要）。",
-  "china_summary": "LLM 摘要暂不可用，请查看下方重点新闻摘要。",
-  "us_summary": "LLM 摘要暂不可用，请查看下方重点新闻摘要。",
+  "overall_summary": "近24小时国内政策信号偏暖：财政部提出深化财税体制改革并研究新产业、新业态税收政策，证监会、央行等部门将谋划更多资本市场增量政策，商务部对美两起贸易壁垒调查如期完成。美国方面，特朗普同意签署严控AI芯片走私至中国的法案，白宫与民主党将在新一届国会就AI政策交锋，华尔街价值股跑赢成长股幅度创数十年之最，美国企业涨价习惯或令通胀黏在3%附近。对A股而言，增量政策预期利好券商、金融及新产业税收受益方向，AI芯片国产替代与自主可控主线受外部限制催化，回购注销与高分红个股具防御属性。",
+  "china_summary": "财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策；证监会、央行等部门将谋划出台更多资本市场增量政策；商务部称对美两起贸易壁垒调查已如期完成并将适时公布结论。整体政策取向偏积极，聚焦资本市场稳定与新产业支持。",
+  "us_summary": "特朗普同意签署严格法案打击AI芯片走私至中国，白宫与民主党将在第120届国会就AI政策交锋；华尔街价值股跑赢成长股幅度创数十年最大，AI行情有所退潮；美国企业涨价习惯或使通胀维持在3%附近，令美联储面临两难；中美关税暂停令航运股获喘息。",
   "key_news": [
     {
       "id": 0,
       "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
-      "summary": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社。（该来源仅提供标题，未提供正文摘要；命中关键词：财政、关税）",
-      "impact": "",
+      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，释放支持新兴产业的财税信号。",
+      "impact": "利好新产业、新业态相关板块，税收优惠预期升温",
       "time": "2026-12-27 00:29",
       "source": "财联社",
       "dept": "国务院/政治局",
@@ -28,8 +28,8 @@
     {
       "id": 1,
       "title": "周末要闻汇总：事关资本市场，证监会、央行等部门将谋划出台更多增量政策 - 财联社电报",
-      "summary": "周末要闻汇总：事关资本市场，证监会、央行等部门将谋划出台更多增量政策 - 财联社电报。（该来源仅提供标题，未提供正文摘要；命中关键词：资本市场、证监会）",
-      "impact": "",
+      "summary": "周末要闻汇总显示，证监会、央行等部门将谋划出台更多增量政策，资本市场政策预期持续升温。",
+      "impact": "利好券商、金融板块，提振市场风险偏好",
       "time": "2026-12-27 00:01",
       "source": "财联社电报",
       "dept": "国务院/政治局",
@@ -37,32 +37,54 @@
       "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE0zY09NdmZ4bEZqeUp1bU9ZeXJrbTJfcWNxMlNXazAyX2F5T2pKWWxzV2J3YmVoRXBPZkJHTEd1cmxyX3RHemc?oc=5"
     },
     {
-      "id": 2,
-      "title": "永泰能源：拟以5000万元至1亿元回购股份用于注销",
-      "summary": "永泰能源公告，公司第十三届董事会第九次会议审议通过回购股份方案，拟使用5000万元至1亿元自有资金及自筹资金，以集中竞价交易方式回购公司已发行的部分人民币普通股（A股）股票，回购价格不超过1.9元/股，用于注销以减少注册资本。该议案需提请公司2027年第一次临时股东会审议，股东会定于2027年1月12日召开。",
-      "impact": "",
-      "time": "2026-12-27 16:28",
+      "id": 6,
+      "title": "商务部：对美两起贸易壁垒调查已如期完成",
+      "summary": "商务部就对美两起贸易壁垒调查答记者问，称两案调查已如期完成并依法得出最终结论，将适时公布。",
+      "impact": "中美贸易摩擦相关板块影响待观察",
+      "time": "2026-12-27 17:03",
       "source": "同花顺新闻",
       "dept": "",
-      "category": "其他媒体",
-      "url": "https://news.10jqka.com.cn/20261227/c683306765.shtml"
+      "category": "中国政府政策",
+      "url": "https://news.10jqka.com.cn/20261227/c683306865.shtml"
     },
     {
-      "id": 3,
-      "title": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance",
-      "summary": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance。（该来源仅提供标题，未提供正文摘要；命中关键词：AI、semiconductor、stocks）",
-      "impact": "",
-      "time": "2026-12-27 14:07",
-      "source": "Yahoo Finance",
+      "id": 7,
+      "title": "Trump agrees to sign strict bill against AI chip smuggling to China despite Beijing’s threats - UkrMedia News",
+      "summary": "特朗普同意签署严格法案打击AI芯片走私至中国，尽管北京方面发出威胁，美方对华芯片管控进一步收紧。",
+      "impact": "催化AI芯片国产替代与自主可控主线",
+      "time": "2026-12-27 16:54",
+      "source": "UkrMedia News",
       "dept": "美国科技",
       "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ2RQaFdsQVRlWE9OVnpwTHFxRlQ4OXN0TmFDZGlkVXJMYmhtSURWZEl5WFBULUZ4SF8yMmNwcm43bU5GOC1CU1VPdUlzZlpQVVFwZk9mcV82UzdvX2psQlFrc0x1czNPMHJZNlU4Wm1SdHhFdHBiaGNiREVwZkpPcnJ0UXpEd0dnemI3bGs3Si1mOXZ3cEJCb1VzMUxjeHNNOGp1TQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNemVnQkRaS1pXUFZJSDF6ZVM0V2NpLTU1WjQxMGZXU0syMjEtUm5Dd2JHa2k3N0YzWHNpVFUtZU9uMi1BTnFLbzFOYlUzWjB6V1RVcUZqSHhONmV4ZDYxZ194M3duTkp2S19yZk9UcjFXdjZ3M3hpYVRYLXJMRllkTnBB?oc=5"
+    },
+    {
+      "id": 9,
+      "title": "Trump’s latest crackdown is a body blow to China’s AI campaign - AFR",
+      "summary": "外媒称特朗普最新对华打压措施对中国AI发展构成重大打击，中美科技博弈持续升级。",
+      "impact": "强化半导体设备、算力自主可控题材",
+      "time": "2026-12-27 13:00",
+      "source": "AFR",
+      "dept": "美国科技",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR1h2cFhyaHE1TTh3T2FFYmc3eEkyQV9BRHdOeFZFNVRfVEdnVHg3OGc2QzhOa1NOcWlTTWtySkI3dE5sYkt1V2VHRWRyR3g3c1pEei1MbWlybzVRUm54ZFpRVnBpTDNVMnB5UzlJWFF0R1pYZnRNeS11YlhXOS1oRjZyZXhPaTJvT21vVWVkbGhUOHdCQ1BCZmJuQVVkTTh1STJ5Ung4U250ampqOEE?oc=5"
+    },
+    {
+      "id": 13,
+      "title": "China’s push to build its own AI chip supply chain faces a critical test in 2028 - The Business Times",
+      "summary": "报道称中国推动构建自主AI芯片供应链，2028年将面临关键考验，国产替代进程受关注。",
+      "impact": "利好国产AI芯片及供应链相关标的",
+      "time": "2026-12-27 09:27",
+      "source": "The Business Times",
+      "dept": "美国科技",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQOEJPbVQ2Q1hUSllXcXpzbnZNbGlXVHlrVU5CRHJSNWd3TDlSSUFVSnZoZXdSTDBHckdsZzlnOTloNUdaUXpwOGIyTEw1YkpjNlppWnZ5WnhKbGNNQ0xrTHNueDVrVFZnMzhKWW1lOVgxbUdEMUQzTG1xZTVjUklkbnNiU3ZlUVRvNm9Uc3I0a29JdklhSjNhdlBBT0lwOG96U0xJb18ycWJjTjRGREs3VGxNRW9fSHl0Z3BaTG16UERvbzg?oc=5"
     },
     {
       "id": 4,
       "title": "Wall Street’s value stocks beat growth by widest margin in decades",
-      "summary": "Stocks seen as protection against downturns have soared as AI rally has unwound",
-      "impact": "",
+      "summary": "华尔街价值股跑赢成长股幅度创数十年之最，AI行情退潮下防御型股票大幅走强。",
+      "impact": "风格或向低估值防御板块倾斜",
       "time": "2026-12-27 13:00",
       "source": "Financial Times",
       "dept": "",
@@ -70,59 +92,37 @@
       "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
     },
     {
-      "id": 5,
-      "title": "Analysts are divided on whether the seasonal \"Santa rally\" will boost the stock market amid inflation and AI concerns. See link below ⬇️ 📸 Brendan McDermid, Reuters - Facebook",
-      "summary": "Analysts are divided on whether the seasonal \"Santa rally\" will boost the stock market amid inflation and AI concerns. See link below ⬇️ 📸 Brendan McDermid, Reu",
-      "impact": "",
-      "time": "2026-12-27 11:00",
-      "source": "Facebook",
-      "dept": "美国经济",
-      "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNVWhEZm53S0Q4M0hud1dMaF9ZeG9aLWtyYUROemFWSXBaVEMtcnR6cGJQRUI4dmZtb3c5SnhUTWFiZ3dtX3hDWTVORXcycHFfeGZQd3lkMkIxV1NJVl9lcWdyTlpEdGNVZzk3ZG5QRFhFc0loeC1YbVYtUjRqRXlqYlBFZkpnRjd4bDB3VzlVeDRNbVJEeTJ3b1JoeGt4cTZ0Q3ZSckFSOTBsMjhOQUNMOFd2UnpXWE9xVEJlMjBSVUZFU3VONHNEc21PUXZ6Z1NpWmIyVURJc1ZZZjEwREJEeA?oc=5"
-    },
-    {
-      "id": 6,
-      "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
-      "summary": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St。（该来源仅提供标题，未提供正文摘要；命中关键词：PPI、AI、tariff）",
-      "impact": "",
-      "time": "2026-12-27 05:10",
-      "source": "Simply Wall St",
+      "id": 18,
+      "title": "US Companies' 'Price-Hike Habit' Risks Entrenching 3% Inflation…Fed's Dilemma - BigGo Finance",
+      "summary": "美国企业涨价习惯可能使通胀黏在3%附近，令美联储在降息与控通胀之间面临两难。",
+      "impact": "影响全球流动性预期，影响待观察",
+      "time": "2026-12-27 03:55",
+      "source": "BigGo Finance",
       "dept": "美国产业与市场",
       "category": "美国/国际主流媒体",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF"
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB2ZExZVVBTX1I4VU15S2NBbGlDUUlWRVpfX2E3UlNYbS16WkMxYkQ1a1hQU25CbFc1MGNiUmxyVWF1NDVtRjBPWFQ3QnR2cDQ4RnFOYzJIcDBrbmhpc0lKUkFWZnNkLUdTZVk1ZWdaYXVRMWF5Z3c?oc=5"
     },
     {
-      "id": 7,
+      "id": 2,
+      "title": "永泰能源：拟以5000万元至1亿元回购股份用于注销",
+      "summary": "永泰能源拟以5000万元至1亿元回购股份用于注销以减少注册资本，回购价格不超1.9元/股。",
+      "impact": "回购注销提振个股信心，利好能源板块情绪",
+      "time": "2026-12-27 16:28",
+      "source": "同花顺新闻",
+      "dept": "",
+      "category": "其他媒体",
+      "url": "https://news.10jqka.com.cn/20261227/c683306765.shtml"
+    },
+    {
+      "id": 8,
       "title": "生益科技：2026年前三季度每10股派现金红利6元，合计拟派14.55亿元",
-      "summary": "生益科技公告，公司2026年第二次临时股东会审议通过2026年前三季度利润分配方案，本次实施差异化分红送转。以股权登记日登记在册的全体股东股数扣减公司回购专用证券账户中股份为基数，向全体股东每10股派现金红利6元（含税），即A股每股现金红利0.60元。截至公告披露日，公司总股本24.29亿股，扣减回购专用证券账户所持4",
-      "impact": "",
+      "summary": "生益科技2026年前三季度每10股派现6元，合计拟派发现金红利14.55亿元，实施差异化分红。",
+      "impact": "高分红强化电子材料板块防御属性",
       "time": "2026-12-27 15:35",
       "source": "同花顺新闻",
       "dept": "",
       "category": "其他媒体",
       "url": "https://news.10jqka.com.cn/20261227/c683306560.shtml"
-    },
-    {
-      "id": 8,
-      "title": "Inside Ukraine’s $12bn scam call centre industry",
-      "summary": "In a country at war, Dmytro found work in an ‘office’ with all the trappings of an ordinary corporate job. But he had walked into a criminal underworld",
-      "impact": "",
-      "time": "2026-12-27 13:00",
-      "source": "Financial Times",
-      "dept": "",
-      "category": "美国/国际主流媒体",
-      "url": "https://www.ft.com/content/7d3612fb-a1e5-4bb0-bb82-91c6a6107d0b?syn-25a6b1a6=1"
-    },
-    {
-      "id": 9,
-      "title": "Top trader raises alarm on ‘Balkanisation’ of food supply",
-      "summary": "New American and Chinese trading blocs reshape global food market, says Olam Agri boss",
-      "impact": "",
-      "time": "2026-12-27 13:00",
-      "source": "Financial Times",
-      "dept": "",
-      "category": "美国/国际主流媒体",
-      "url": "https://www.ft.com/content/c33093f5-6156-467f-97ab-842d99cb154c?syn-25a6b1a6=1"
     }
   ]
 }
