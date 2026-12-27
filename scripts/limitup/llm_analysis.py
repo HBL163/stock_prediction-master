@@ -37,7 +37,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 4
+PROMPT_VERSION = 5
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -577,9 +577,9 @@ def build_messages(
         "sector_performance（整体板块涨跌情况，基于 strong_related_boards 的 index/top_gainers/涨停家数等给定数据）、"
         "related_stocks（板块最相关标的逐只给出最近5个交易日涨跌分析：today_change、five_day_total_pct、five_day_analysis，"
         "five_day_analysis 要说明 5 日累计涨跌、每日走势特征、是否强者恒强/冲高回落、相对板块强弱）。\n"
-        "3.5 每个题材必须梳理「新闻发酵时间线」：fermentation_start 必须以 theme_timelines 中的 limitup_activity.first_date（历史涨停最早日期）与 timeline 最早新闻时间为依据，"
-        "直接写出这两个日期并列明触发事件；禁止编造或使用未在 theme_timelines 中出现的日期（如果两者日期不一致，写成“历史涨停最早 X；新闻时间线最早 Y”）；"
-        "fermentation_stages 写 2-4 个发酵阶段，每阶段 {stage: 阶段名（如 萌芽/首次发酵/政策加码/扩散/高潮/分歧）、period: 起止日期、event: 该阶段核心新闻/政策/事件（引用 timeline）、market_reaction: 该阶段市场与涨停反应（引用 limitup_activity 的日期/涨停数/代表股）}；"
+        "3.5 每个题材必须梳理「最近一个月（约30天）的新闻发酵过程」：theme_timelines.timeline 已给出近30天新闻时间线，limitup_activity.month_hits/active_days_month 给出近30天历史涨停活跃日期。"
+        "fermentation_start 必须写近一个月发酵起点（使用 timeline 最早日期或 limitup_activity.month_first_date，并注明触发事件；若有更早历史可补充“历史更早 X 已出现”，其中 X 只能用 limitup_activity.first_date），禁止编造日期；"
+        "fermentation_stages 必须按时间顺序写出近一个月 2-4 个发酵阶段，每阶段 {stage: 阶段名（如 萌芽/首次发酵/政策加码/扩散/高潮/分歧）、period: 起止日期（落在近30天内）、event: 该阶段核心新闻/政策/事件（引用 timeline）、market_reaction: 该阶段市场与涨停反应（引用 month_hits 的日期/涨停数/代表股）}；"
         "只能依据 theme_timelines 数据归纳，数据不足写“数据未提供/待核实”，不得编造历史。\n"
         "4. 不要输出任何风险提示字段；不要分析板块基本面（PE/PB、净利同比、估值分位、估值+盈利背离一律不写）。\n"
         "5. limit_up_logic 最多 5 条主线（按涨停家数与板块评分优先）；sector_analysis 最多 5 条，board 必须是 strong_related_boards 中的名称；"
@@ -592,8 +592,8 @@ def build_messages(
         '  "market_overview": "当日涨停情绪与结构概述",\n'
         '  "limit_up_logic": [{"theme": "主线名", "stocks": ["涨停股名称"], "strongest_catalyst": "最强相关催化（来源+时间+类别）", '
         '"catalysts": ["新闻标题 — 来源 时间（类别）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到最近2天公开信息）", '
-        '"fermentation_start": "最早发酵日期 + 触发事件", '
-        '"fermentation_stages": [{"stage": "阶段名", "period": "起止日期", "event": "核心新闻/政策/事件", "market_reaction": "市场与涨停反应"}], '
+        '"fermentation_start": "近一个月发酵起点 + 触发事件（可注明历史更早日期）", '
+        '"fermentation_stages": [{"stage": "阶段名", "period": "近30天内的起止日期", "event": "核心新闻/政策/事件", "market_reaction": "该阶段市场与涨停反应"}], '
         '"logic": "详细涨停逻辑", "chain_analysis": "产业链分析", "sustainability": "强/中/弱/待观察 + 产业链依据", '
         '"sector_performance": "整体板块涨跌情况", "related_stocks": [{"code": "代码", "name": "名称", "role": "涨停龙头/涨停跟风/涨幅居前未涨停", '
         '"today_change": "当日涨跌幅", "five_day_total_pct": "5日累计涨跌幅", "five_day_analysis": "最近5个交易日涨跌分析"}]}],\n'
@@ -745,7 +745,7 @@ def run_ai_analysis(
         news = flatten_news_for_prompt(global_news, max_items=24)
         verification = verification_summary(global_news)
         macro_headlines = flatten_macro_for_prompt(global_news, per_category=2)
-        theme_timelines = theme_timeline_summary(global_news, max_events=10)
+        theme_timelines = theme_timeline_summary(global_news, max_events=12)
     elif fetch_news and str(env.get("LLM_FETCH_NEWS", "1")) != "0":
         top_keywords = [t["keyword"] for t in (report.get("themes") or [])[:10]]
         names = [s["name"] for s in (report.get("stocks") or [])[:12]]

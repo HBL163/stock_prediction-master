@@ -666,7 +666,7 @@ def _status_for(items: list[dict[str, Any]], channels: set[str]) -> str:
     return "有公开信息提及"
 
 
-def fetch_theme_history(query: str, start_date, end_date, language: str = "zh-CN", max_items: int = 12,
+def fetch_theme_history(query: str, start_date, end_date, language: str = "zh-CN", max_items: int = 14,
                         timeout: float = 12.0, session: requests.Session | None = None) -> list[dict[str, Any]]:
     """抓取最近约 30 天的题材新闻时间线（用于分析新闻从何时开始发酵及阶段）。"""
     q = query if "when:" in query else f"{query} when:30d"
@@ -676,7 +676,7 @@ def fetch_theme_history(query: str, start_date, end_date, language: str = "zh-CN
     deduped = _dedupe_items(kept, limit=40)
     if len(deduped) <= max_items:
         return deduped
-    return deduped[:4] + deduped[-(max_items - 4):]
+    return deduped[:5] + deduped[-(max_items - 5):]
 
 
 def _split_reason(text: Any) -> list[str]:
@@ -684,8 +684,13 @@ def _split_reason(text: Any) -> list[str]:
 
 
 def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_date: str, max_days: int = 20) -> dict[str, Any]:
-    """从回填的历史涨停池里统计该题材关键词的涨停活跃日期（用于发酵阶段判断）。"""
+    """从回填的历史涨停池里统计该题材关键词的涨停活跃日期（用于发酵阶段判断，另给出近30天窗口）。"""
     days = (full_history or {}).get("days") if isinstance(full_history, dict) else {}
+    try:
+        td_date = datetime.strptime(trade_date, "%Y-%m-%d").date()
+    except ValueError:
+        td_date = datetime.now(CN_TZ).date()
+    month_start = (td_date - timedelta(days=30)).strftime("%Y-%m-%d")
     hits = []
     for d in sorted(days or {}):
         if d > trade_date:
@@ -704,14 +709,19 @@ def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_da
                     "max_board": max([int(s.get("boards") or 0) for s in days[d].get("stocks") or [] if keyword in (s.get("reasons") or _split_reason(s.get("reason")))] or [0]),
                 }
             )
+    month_hits = [h for h in hits if h["date"] >= month_start]
     return {
         "first_date": hits[0]["date"] if hits else None,
         "active_days": len(hits),
+        "month_start": month_start,
+        "month_first_date": month_hits[0]["date"] if month_hits else None,
+        "active_days_month": len(month_hits),
+        "month_hits": month_hits,
         "recent": hits[-max_days:],
     }
 
 
-def theme_timeline_summary(global_news: dict[str, Any] | None, max_events: int = 10) -> list[dict[str, Any]]:
+def theme_timeline_summary(global_news: dict[str, Any] | None, max_events: int = 12) -> list[dict[str, Any]]:
     """给 LLM 的题材发酵时间线摘要：最早发酵日期、新闻时间线、历史涨停活跃记录。"""
     if not isinstance(global_news, dict):
         return []
