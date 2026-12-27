@@ -48,6 +48,9 @@ def _global_news():
                 {"title": "商务部就对美两起贸易壁垒调查有关情况答记者问", "summary": "商务部答记者问。",
                  "url": "https://example.com/f", "time": "2026-12-27 17:00", "source": "东方财富", "dept": "发改委/工信部/商务部", "category": "中国政府政策",
                  "relevance_score": 9, "matched_keywords": ["贸易"]},
+                {"title": "专家分析：明年“两新”政策将有进有退 持续优化", "summary": "专家分析两新政策。",
+                 "url": "https://example.com/g", "time": "2026-12-27 14:30", "source": "同花顺新闻", "dept": "国务院/政治局", "category": "中国政府政策",
+                 "relevance_score": 8, "matched_keywords": ["政策"]},
             ],
         },
     }
@@ -67,7 +70,9 @@ def test_collect_items_dedupes_and_cleans_summary():
     assert "https://example.com/c" not in by_url
     # 例行答记者问/笼统通报类新闻被过滤
     assert "https://example.com/f" not in by_url
+    assert "https://example.com/g" not in by_url
     assert all("答记者问" not in it["title"] for it in items)
+    assert all("专家" not in it["title"] for it in items)
     assert all("周末要闻" not in it["title"] for it in items)
     # 美国/国际新闻保留，且有真实正文摘要
     assert "https://example.com/e" in by_url
