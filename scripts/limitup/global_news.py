@@ -91,6 +91,41 @@ CATEGORY_US = "美国/国际主流媒体"
 CATEGORY_OTHER = "其他媒体"
 CATEGORY_PRIORITY = {CATEGORY_GOV: 0, CATEGORY_US: 1, CATEGORY_OTHER: 2}
 
+# 公司公告类新闻（回购/分红/业绩等）与政府政策新闻识别
+COMPANY_ANNOUNCE_RE = re.compile(
+    r"回购|增持|减持|派现|现金红利|每10股|分红|送转|董事会|监事会|股东会|股东大会|"
+    r"拟收购|拟出售|中标|签订合同|业绩预告|业绩快报|解禁|质押|问询函|停牌|复牌"
+)
+POLICY_NEWS_RE = re.compile(
+    r"国务院|中共中央|政治局|中央经济工作会议|全国人大|政协|央行|人民银行|财政部|证监会|"
+    r"金融监管总局|发改委|工信部|商务部|统计局|国资委|外汇局|海关总署|最高人民法院|"
+    r"政策|通知|意见|办法|条例|规划|会议|税收|降准|降息|LPR|MLF|专项债|国债|监管|改革|十五五|十五五规划"
+)
+
+
+def is_company_announcement(item: dict[str, Any] | None) -> bool:
+    """是否为上市公司回购/分红/业绩等公司公告类快讯。"""
+    if not isinstance(item, dict):
+        return False
+    title = str(item.get("title") or "")
+    if COMPANY_ANNOUNCE_RE.search(title):
+        return True
+    # “XX股份：拟以...” / “XX：关于...” 这类公司公告格式
+    if re.match(r"^[\u4e00-\u9fa5A-Za-z0-9*]{2,12}[：:]\s*(拟|关于|公告|签订|收到)", title):
+        if not re.search(r"国务院|央行|财政部|证监会|发改委|工信部|商务部|统计局|国资委", title):
+            return True
+    return False
+
+
+def is_policy_news(item: dict[str, Any] | None) -> bool:
+    """中国侧重大新闻仅保留政府政策/部门要闻，过滤公司公告等非政策快讯。"""
+    if not isinstance(item, dict) or not item.get("title"):
+        return False
+    if is_company_announcement(item):
+        return False
+    text = f"{item.get('title') or ''} {item.get('summary') or ''}"
+    return bool(POLICY_NEWS_RE.search(text))
+
 # 同义/上下游密切相关的关键词组：统计历史涨停活跃与时间线时合并考虑
 KEYWORD_GROUPS = {
     "抗量子密码": ["抗量子密码", "后量子密码", "量子安全", "量子科技", "量子计算"],
@@ -727,11 +762,13 @@ def collect_macro_24h(
     us: dict[str, list[dict[str, Any]]] = {"美国政治": [], "美国经济": [], "美国科技": [], "美国产业与市场": [], "国际媒体": []}
     errors: list[str] = []
 
-    # RSS 源（已抓取的国内快讯 + 海外RSS）
+    # RSS 源（国内快讯只保留政府政策类，过滤公司回购/分红/业绩等公告；海外RSS照常）
     for it in domestic_items or []:
         if keep(it):
             r = dict(it)
-            r["category"] = r.get("category") or classify_item(r)
+            if not is_policy_news(r):
+                continue
+            r["category"] = CATEGORY_GOV
             china.setdefault("财经快讯/综合", [])
             china["财经快讯/综合"].append(r)
     for cat, name, url, lang, limit in MACRO_RSS_FEEDS:
@@ -748,15 +785,19 @@ def collect_macro_24h(
         elif cat == "intl_media":
             us["国际媒体"].extend(rows)
         else:
+            rows = [r for r in rows if is_policy_news(r)]
+            rows = [dict(r, category=CATEGORY_GOV) for r in rows]
             china.setdefault("财经快讯/综合", [])
             china["财经快讯/综合"].extend(rows)
 
-    # 中国部门 24h 查询（中文）
+    # 中国部门 24h 查询（中文）：仅保留政府政策/部门要闻
     for label, query in CN_DEPT_QUERIES:
         rows = google_fn(query, "zh-CN", "CN", "CN:zh-Hans", "zh-CN", filter_fn=keep)
         for r in rows:
             r = dict(r)
-            r["category"] = r.get("category") or classify_item(r)
+            if not is_policy_news(r):
+                continue
+            r["category"] = CATEGORY_GOV
             r["dept"] = label
             china[label].append(r)
     # 美国 24h 查询（英文）

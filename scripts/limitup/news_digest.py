@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from llm_analysis import call_llm, extract_json, load_json, save_json
+from global_news import is_company_announcement, is_policy_news
 
 CN_TZ = timezone(timedelta(hours=8))
 DIGEST_PROMPT_VERSION = 3
@@ -74,11 +75,17 @@ def collect_digest_items(global_news: dict[str, Any] | None) -> list[dict[str, A
         # 过滤“周末要闻/要闻汇总/回顾”类旧闻盘点
         if ROUNDUP_RE.search(title):
             return
+        # 过滤公司回购/分红/业绩等公告类快讯
+        if is_company_announcement(item):
+            return
         cat = str(item.get("category") or "")
         dept = str(item.get("dept") or "")
         lang = str(item.get("language") or "")
-        # 中国侧只保留政府政策/部门要闻，过滤公司公告等非政策快讯
-        if (dept == "财经快讯/综合") or (cat == "其他媒体" and lang == "zh-CN"):
+        # 中国侧只保留政府政策/部门要闻，过滤其他中文非政策快讯
+        if lang.startswith("zh") and cat not in ("中国政府政策", "美国/国际主流媒体", "美股") and not dept:
+            if not is_policy_news(item):
+                return
+        if cat == "其他媒体":
             return
         raw_items.append(item)
 

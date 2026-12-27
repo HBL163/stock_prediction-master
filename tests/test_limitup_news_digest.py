@@ -125,3 +125,15 @@ def test_run_news_digest_fallback_and_cache(tmp_path):
     assert res2["meta"]["status"] == "ok"
     assert res2["overall_summary"] == "缓存中的总结"
     assert res2["meta"].get("reused_existing") is True
+
+
+def test_company_announcements_excluded_from_policy_news():
+    import global_news as gn
+
+    assert gn.is_company_announcement({"title": "永泰能源：拟以5000万元至1亿元回购股份用于注销"})
+    assert gn.is_company_announcement({"title": "重庆钢铁：拟以5亿元-10亿元回购公司A股股份"})
+    assert gn.is_company_announcement({"title": "生益科技：2026年前三季度每10股派现金红利6元，合计拟派14.55亿元"})
+    assert not gn.is_policy_news({"title": "永泰能源：拟以5000万元至1亿元回购股份用于注销"})
+    assert not gn.is_policy_news({"title": "重庆钢铁：拟以5亿元-10亿元回购公司A股股份"})
+    assert gn.is_policy_news({"title": "商务部：对美两起贸易壁垒调查已如期完成", "summary": ""})
+    assert gn.is_policy_news({"title": "财政部：将持续深化财税体制改革", "summary": "研究完善新产业、新业态相关税收政策"})
