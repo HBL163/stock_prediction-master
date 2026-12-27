@@ -572,22 +572,194 @@ def _fetch_rss_feed(url: str, language: str, max_items: int, default_source: str
 
 
 def flatten_macro_for_prompt(global_news: dict[str, Any] | None, per_category: int = 2) -> list[dict[str, Any]]:
-    """把宏观/科技/政治/中国要闻压平为提示词用的精简标题列表。"""
+    """把最近24小时重大新闻压平为提示词用的精简列表（优先与股市最相关 Top 新闻）。"""
     if not isinstance(global_news, dict):
         return []
+    m24 = global_news.get("macro_24h")
+    if isinstance(m24, dict):
+        out = []
+        for item in (m24.get("top_stock_relevant") or [])[:12]:
+            out.append(
+                {
+                    "category": item.get("category"),
+                    "title": item.get("title"),
+                    "source": item.get("source"),
+                    "time": item.get("time"),
+                    "relevance_score": item.get("relevance_score"),
+                    "matched_keywords": item.get("matched_keywords"),
+                }
+            )
+        return out
     macro = global_news.get("macro") or {}
     out = []
     for cat, label in MACRO_CATEGORY_LABELS.items():
         for item in (macro.get(cat) or [])[:per_category]:
-            out.append(
-                {
-                    "category": label,
-                    "title": item.get("title"),
-                    "source": item.get("source"),
-                    "time": item.get("time"),
-                }
-            )
+            out.append({"category": label, "title": item.get("title"), "source": item.get("source"), "time": item.get("time")})
     return out
+
+
+CN_DEPT_QUERIES = [
+    ("国务院/政治局", "国务院 常务会议 政治局会议 中央经济工作会议 政策 when:1d"),
+    ("央行/货币政策", "央行 人民银行 货币政策 降准 降息 LPR MLF 逆回购 人民币 when:1d"),
+    ("财政部/财政政策", "财政部 专项债 国债 减税 退税 补贴 政府采购 政策 when:1d"),
+    ("证监会/资本市场", "证监会 资本市场 A股 IPO 注册制 再融资 减持 回购 分红 政策 when:1d"),
+    ("发改委/工信部/商务部", "发改委 工信部 商务部 产业政策 出口管制 规划 新质生产力 when:1d"),
+    ("经济数据/宏观", "中国 GDP CPI PPI PMI 社融 进出口 消费 工业增加值 经济数据 when:1d"),
+]
+US_CATEGORY_QUERIES = [
+    ("美国政治", "US politics White House Congress policy Trump when:1d", "en-US", "US", "US:en", "en"),
+    ("美国经济", "US economy Federal Reserve inflation jobs GDP stocks when:1d", "en-US", "US", "US:en", "en"),
+    ("美国科技", "US technology AI chips Big Tech semiconductors when:1d", "en-US", "US", "US:en", "en"),
+    ("美国产业与市场", "US stocks market earnings tariffs industry supply chain when:1d", "en-US", "US", "US:en", "en"),
+]
+STOCK_RELEVANT_KEYWORDS = (
+    "股市", "A股", "资本市场", "证监会", "IPO", "注册制", "再融资", "减持", "回购", "分红", "市值管理",
+    "降准", "降息", "LPR", "MLF", "逆回购", "国债", "专项债", "财政", "减税", "退税", "补贴",
+    "关税", "美联储", "Fed", "rate cut", "rate hike", "inflation", "CPI", "PPI", "PMI", "GDP", "社融",
+    "非农", "就业", "消费", "地产", "房地产", "出口", "外贸", "汇率", "人民币", "芯片", "半导体",
+    "AI", "人工智能", "算力", "新能源", "汽车", "医药", "军工", "能源", "黄金", "原油", "stimulus",
+    "tariff", "semiconductor", "chip", "earnings", "buyback", "market", "stocks", "S&P", "Nasdaq",
+    "Dow", "Treasury", "yield", "policy", "election", "sanctions", "export control",
+)
+CORE_POLICY_WORDS = (
+    "国务院", "政治局", "央行", "人民银行", "财政部", "证监会", "发改委", "工信部", "商务部",
+    "金融监管", "国资委", "中央", "政策", "会议", "规划", "意见", "通知", "办法",
+)
+
+
+def _parse_item_dt(item: dict[str, Any]):
+    text = str(item.get("time") or "").strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(text[: len(datetime.now().strftime(fmt))] if fmt == "%Y-%m-%d" else text[:19], fmt).replace(tzinfo=CN_TZ)
+        except ValueError:
+            continue
+    return None
+
+
+def within_datetime_window(item: dict[str, Any], start_dt: datetime, end_dt: datetime) -> bool:
+    dt = _parse_item_dt(item)
+    return dt is not None and start_dt <= dt <= end_dt
+
+
+def score_stock_relevance(item: dict[str, Any]) -> tuple[int, list[str]]:
+    """规则打分：新闻与股市/宏观政策的相关度（关键词命中 + 核心政策词 + 来源类别）。"""
+    text = f"{item.get('title') or ''} {item.get('summary') or ''}"
+    low = text.lower()
+    hits = []
+    for kw in STOCK_RELEVANT_KEYWORDS:
+        k = kw.lower()
+        if (kw in text or k in low) and kw not in hits:
+            hits.append(kw)
+    score = len(hits) * 2
+    if any(w in str(item.get("title") or "") for w in CORE_POLICY_WORDS):
+        score += 4
+    if item.get("category") in (CATEGORY_GOV, CATEGORY_US):
+        score += 2
+    return score, hits[:8]
+
+
+def collect_macro_24h(
+    *,
+    trade_date: str,
+    domestic_items: list[dict[str, Any]],
+    hours: int,
+    timeout: float,
+    google_fn: Any,
+    session: requests.Session | None = None,
+) -> dict[str, Any]:
+    """搜集最近24小时中国各大部门（国务院/央行/财政部/证监会等）与美股政治经济科技产业新闻，并提取与股市最相关新闻。"""
+    now_cn = datetime.now(CN_TZ)
+    start_dt = now_cn - timedelta(hours=hours)
+    end_dt = now_cn + timedelta(hours=1)
+
+    def keep(item: dict[str, Any]) -> bool:
+        return within_datetime_window(item, start_dt, end_dt)
+
+    china: dict[str, list[dict[str, Any]]] = {label: [] for label, _ in CN_DEPT_QUERIES}
+    us: dict[str, list[dict[str, Any]]] = {"美国政治": [], "美国经济": [], "美国科技": [], "美国产业与市场": [], "国际媒体": []}
+    errors: list[str] = []
+
+    # RSS 源（已抓取的国内快讯 + 海外RSS）
+    for it in domestic_items or []:
+        if keep(it):
+            r = dict(it)
+            r["category"] = r.get("category") or classify_item(r)
+            china.setdefault("财经快讯/综合", [])
+            china["财经快讯/综合"].append(r)
+    for cat, name, url, lang, limit in MACRO_RSS_FEEDS:
+        rows, err = _fetch_rss_feed(url, lang, limit, name, timeout, session)
+        if err:
+            errors.extend(err)
+        rows = [dict(r, category=classify_item(r)) for r in rows if keep(r)]
+        if cat == "us_tech":
+            us["美国科技"].extend(rows)
+        elif cat == "us_economy":
+            us["美国经济"].extend(rows)
+        elif cat == "us_politics":
+            us["美国政治"].extend(rows)
+        elif cat == "intl_media":
+            us["国际媒体"].extend(rows)
+        else:
+            china.setdefault("财经快讯/综合", [])
+            china["财经快讯/综合"].extend(rows)
+
+    # 中国部门 24h 查询（中文）
+    for label, query in CN_DEPT_QUERIES:
+        rows = google_fn(query, "zh-CN", "CN", "CN:zh-Hans", "zh-CN", filter_fn=keep)
+        for r in rows:
+            r = dict(r)
+            r["category"] = r.get("category") or classify_item(r)
+            r["dept"] = label
+            china[label].append(r)
+    # 美国 24h 查询（英文）
+    for label, query, hl, gl, ceid, lang in US_CATEGORY_QUERIES:
+        rows = google_fn(query, hl, gl, ceid, lang, filter_fn=keep)
+        for r in rows:
+            r = dict(r)
+            r["category"] = r.get("category") or CATEGORY_US
+            r["dept"] = label
+            us[label].append(r)
+
+    for bucket in (china, us):
+        for key in list(bucket):
+            items = _dedupe_items(bucket[key], limit=20)
+            for it in items:
+                sc, hits = score_stock_relevance(it)
+                it["relevance_score"] = sc
+                it["matched_keywords"] = hits
+            bucket[key] = sorted(items, key=lambda x: (-int(x.get("relevance_score") or 0), _neg_time(x.get("time"))))[:10]
+
+    all_items = []
+    for label, items in china.items():
+        for it in items:
+            r = dict(it)
+            r.setdefault("category", label)
+            all_items.append(r)
+    for label, items in us.items():
+        for it in items:
+            r = dict(it)
+            r.setdefault("category", f"美股/{label}")
+            all_items.append(r)
+    top = _dedupe_items(all_items, limit=100)
+    top_scored = []
+    for it in top:
+        sc, hits = score_stock_relevance(it)
+        it["relevance_score"] = sc
+        it["matched_keywords"] = hits
+        top_scored.append(it)
+    top_scored.sort(key=lambda x: (-int(x.get("relevance_score") or 0), _neg_time(x.get("time"))))
+    top_relevant = top_scored[:15]
+
+    return {
+        "window": [start_dt.isoformat(timespec="seconds"), end_dt.isoformat(timespec="seconds")],
+        "hours": hours,
+        "china": china,
+        "us": us,
+        "top_stock_relevant": top_relevant,
+        "source_errors": errors[:5],
+        "note": "最近24小时中国国务院/央行/财政部/证监会/发改委/工信部/商务部/经济数据与美股政治/经济/科技/产业新闻；按关键词与来源规则打分选出与股市最相关新闻，仅作信息汇总，不构成投资建议。",
+    }
 
 
 def build_query_plan(
@@ -869,7 +1041,7 @@ def collect_global_news(
 
     google_failed = False
 
-    def google(query: str, hl: str, gl: str, ceid: str, language: str) -> list[dict[str, Any]]:
+    def google(query: str, hl: str, gl: str, ceid: str, language: str, filter_fn=None) -> list[dict[str, Any]]:
         nonlocal google_failed
         if google_failed:
             return []
@@ -878,28 +1050,41 @@ def collect_global_news(
             if "请求失败" in err or "timed out" in err.lower():
                 google_failed = True
             errors.append(err)
-        return keep_recent([dict(r, source=r.get("source") or r.get("publisher") or "") for r in rows])
+        normalized = [dict(r, source=r.get("source") or r.get("publisher") or "") for r in rows]
+        if filter_fn is not None:
+            return [r for r in normalized if filter_fn(r)]
+        return keep_recent(normalized)
 
-    # 宏观/科技/政治/中国要闻（美国科技、经济、政治 + 中国各大网站）
-    macro: dict[str, list[dict[str, Any]]] = {k: [] for k in MACRO_CATEGORY_LABELS}
-    for cat, name, url, lang, limit in MACRO_RSS_FEEDS:
-        rows, err = _fetch_rss_feed(url, lang, limit, name, timeout, session)
-        if err:
-            errors.extend(err)
-        macro[cat].extend(keep_recent(rows))
-    for cat, query, hl, gl, ceid, lang in MACRO_GOOGLE_QUERIES:
-        rows = google(query, hl, gl, ceid, lang)
-        for row in rows[:6]:
-            row = dict(row)
-            row["channel"] = f"Google News 主题({MACRO_CATEGORY_LABELS[cat]})"
-            macro[cat].append(row)
-    # 中国要闻补充：同花顺/新浪/东方财富/财联社/华尔街见闻当日快讯
-    for row in (ths_items[:8] + sina_items[:8] + em_items[:8] + cls_items[:8] + wscn_items[:8]):
-        r = dict(row)
-        r["channel"] = f'{r.get("channel") or "中国财经"}'
-        macro["china"].append(r)
+    # 最近24小时重大新闻（中国各大部门政策/会议 + 美国政治/经济/科技/产业）
+    try:
+        macro_hours = int(env.get("NEWS_MACRO_HOURS", "24") or 24)
+    except ValueError:
+        macro_hours = 24
+    macro_24h = collect_macro_24h(
+        trade_date=trade_date,
+        domestic_items=ths_items + sina_items + em_items + cls_items + wscn_items,
+        hours=macro_hours,
+        timeout=timeout,
+        google_fn=google,
+        session=session,
+    )
+    errors.extend(macro_24h.get("source_errors") or [])
+    # 兼容旧字段 macro（供现有函数/模型使用）
+    macro = {
+        "us_tech": macro_24h["us"].get("美国科技", []),
+        "us_economy": macro_24h["us"].get("美国经济", []),
+        "us_politics": macro_24h["us"].get("美国政治", []),
+        "china": macro_24h["china"].get("财经快讯/综合", []),
+        "china_policy": (
+            macro_24h["china"].get("国务院/政治局", [])
+            + macro_24h["china"].get("央行/货币政策", [])
+            + macro_24h["china"].get("财政部/财政政策", [])
+            + macro_24h["china"].get("证监会/资本市场", [])
+        )[:10],
+        "intl_media": macro_24h["us"].get("国际媒体", []),
+    }
     for cat in macro:
-        macro[cat] = sort_items_by_priority(_dedupe_items(macro[cat], limit=12))[:10]
+        macro[cat] = sort_items_by_priority(_dedupe_items(macro[cat], limit=10))[:10]
 
     theme_results = []
     for theme_idx, theme in enumerate(plan["themes"]):
@@ -1022,6 +1207,7 @@ def collect_global_news(
             ),
         },
         "macro": macro,
+        "macro_24h": macro_24h,
         "themes": theme_results,
         "stocks": stock_results,
         "global_headlines": global_items[:15],
