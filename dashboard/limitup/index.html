@@ -48,7 +48,6 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <div class="table-wrap"><table><thead><tr><th>#</th><th>代码</th><th>名称</th><th>当日涨幅</th><th>换手率</th><th>流通市值</th><th>PE</th><th>PB</th><th>净利同比</th><th>模型概率</th><th>最强相关板块</th><th>板块涨停数</th></tr></thead><tbody id="candidateRows"><tr><td colspan="12" class="empty">加载中…</td></tr></tbody></table></div></section>
 
 <div class="layout">
-  <section class="panel"><div class="panel-head"><h2>涨停原因 / 题材统计</h2><span class="muted" id="themeCount">—</span></div><div class="themes" id="themes"><div class="empty">加载中…</div></div></section>
   <section class="panel"><div class="panel-head"><h2>连板梯队</h2><span class="muted" id="ladderCount">—</span></div><div class="ladder" id="ladder"><div class="empty">加载中…</div></div></section>
 </div>
 <section class="panel"><div class="panel-head"><h2>涨停名单</h2><span class="muted" id="stockCount">—</span></div>
@@ -74,15 +73,6 @@ const dn=s=>s==null?'':String(s);
 const pct=v=>v==null?'—':fmtNum(v,2)+'%';
 function fmtAmount(v){if(v==null)return '—';const n=Number(v);if(Math.abs(n)>=1e8)return (n/1e8).toFixed(2)+'亿';if(Math.abs(n)>=1e4)return (n/1e4).toFixed(0)+'万';return n.toFixed(0);}
 let report=null,related=null,ai=null,model=null,gnews=null;
-function renderThemes(){
-  const themes=report.themes||[];
-  $('themeCount').textContent='共 '+themes.length+' 个关键词（出现 2 只及以上 '+report.stats.main_theme_count+' 个）';
-  if(!themes.length){$('themes').innerHTML='<div class="empty">暂无题材数据</div>';return;}
-  $('themes').innerHTML=themes.map(t=>{
-    const names=t.stocks.map(s=>s.name+(s.high_days&&s.high_days!=='首板'?'('+s.high_days+')':'')).join('、');
-    return '<div class="theme"><div class="theme-head"><span class="kw">'+safe(t.keyword)+'</span><span class="pill">'+t.count+' 只</span></div><div class="names muted">'+safe(names)+'</div></div>';
-  }).join('');
-}
 function renderLadder(){
   const ladder=report.ladder||[];
   if(!ladder.length){$('ladder').innerHTML='<div class="empty">暂无连板数据</div>';$('ladderCount').textContent='';return;}
@@ -193,7 +183,7 @@ function render(){
   $('mYiziSub').textContent='早盘封板 '+st.early_seal_count+' · 开板回封 '+st.reopened_count;
   $('summary').innerHTML=(report.summary||[]).map(x=>'<li>'+safe(x)+'</li>').join('');
   $('method').textContent=m.note||$('method').textContent;
-  renderThemes();renderLadder();renderTable();renderRelated();renderModel();renderAI();
+  renderLadder();renderTable();renderRelated();renderModel();renderAI();
 }
 $('search').addEventListener('input',renderTable);
 $('sort').addEventListener('change',renderTable);
@@ -207,7 +197,6 @@ async function load(){
   }catch(e){
     $('stamp').textContent='数据加载失败：'+e.message;
     $('summary').innerHTML='<li>数据文件读取失败，请检查 Actions 是否已生成 limitup.json</li>';
-    $('themes').innerHTML='<div class="empty">数据加载失败</div>';
     $('ladder').innerHTML='<div class="empty">数据加载失败</div>';
     $('rows').innerHTML='<tr><td colspan="13" class="empty">数据文件读取失败</td></tr>';
   }
