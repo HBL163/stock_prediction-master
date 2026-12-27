@@ -1,13 +1,14 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-26T16:49:29+08:00",
+    "generated_at": "2026-12-27T13:33:17+08:00",
     "source": "同花顺涨停池 + 同花顺板块目录/成分股/估值快照/板块详情页",
     "live_status": "live",
     "live_note": "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）",
     "stocks_meta_generated_at": "2026-12-24T06:13:39.943909+08:00",
     "valuation_data_date": "2026-12-24",
-    "note": "强相关板块由涨停原因关键词匹配同花顺板块名 + 板块内涨停股数量综合打分；观察池为强相关板块中当日上涨且未涨停、涨幅居前的个股（剔除 ST、流通市值 < 30 亿）。全部为规则筛选的信息汇总，不是预测，不构成投资建议。"
+    "note": "强相关板块由涨停原因关键词匹配同花顺板块名 + 板块内涨停股数量综合打分；观察池为强相关板块中当日上涨且未涨停、涨幅居前的个股（剔除 ST、流通市值 < 30 亿）。全部为规则筛选的信息汇总，不是预测，不构成投资建议。",
+    "related_stock_history_days": 5
   },
   "boards": [
     {
@@ -163,6 +164,233 @@
           "float_market_cap_100m": 15.6,
           "pe": null
         }
+      ],
+      "related_stocks": [
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "role": "涨停龙头",
+          "high_days": "5天4板",
+          "today_change": 9.99,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 10.97,
+                "change_pct": 10.03
+              },
+              {
+                "date": "2026-12-22",
+                "close": 10.09,
+                "change_pct": -8.02
+              },
+              {
+                "date": "2026-12-23",
+                "close": 11.1,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-24",
+                "close": 12.21,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 13.43,
+                "change_pct": 9.99
+              }
+            ],
+            "total_pct": 34.7,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.03,
+            "min_daily_pct": -8.02,
+            "code": "002104",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002212",
+          "name": "天融信",
+          "role": "涨停跟风",
+          "high_days": "8天4板",
+          "today_change": 10.0,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.55,
+                "change_pct": 10.06
+              },
+              {
+                "date": "2026-12-22",
+                "close": 6.99,
+                "change_pct": -7.42
+              },
+              {
+                "date": "2026-12-23",
+                "close": 7.0,
+                "change_pct": 0.14
+              },
+              {
+                "date": "2026-12-24",
+                "close": 7.7,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.47,
+                "change_pct": 10.0
+              }
+            ],
+            "total_pct": 23.46,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.06,
+            "min_daily_pct": -7.42,
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002439",
+          "name": "启明星辰",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 9.98,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 16.49,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-22",
+                "close": 15.63,
+                "change_pct": -5.22
+              },
+              {
+                "date": "2026-12-23",
+                "close": 15.08,
+                "change_pct": -3.52
+              },
+              {
+                "date": "2026-12-24",
+                "close": 15.83,
+                "change_pct": 4.97
+              },
+              {
+                "date": "2026-12-25",
+                "close": 17.41,
+                "change_pct": 9.98
+              }
+            ],
+            "total_pct": 16.14,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 10.01,
+            "min_daily_pct": -5.22,
+            "code": "002439",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "688435",
+          "name": "英方软件",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 9.73,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 31.17,
+                "change_pct": 16.31
+              },
+              {
+                "date": "2026-12-22",
+                "close": 34.2,
+                "change_pct": 9.72
+              },
+              {
+                "date": "2026-12-23",
+                "close": 31.2,
+                "change_pct": -8.77
+              },
+              {
+                "date": "2026-12-24",
+                "close": 34.34,
+                "change_pct": 10.06
+              },
+              {
+                "date": "2026-12-25",
+                "close": 37.68,
+                "change_pct": 9.73
+              }
+            ],
+            "total_pct": 40.6,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 16.31,
+            "min_daily_pct": -8.77,
+            "code": "688435",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "688229",
+          "name": "博睿数据",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 9.27,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 56.71,
+                "change_pct": 6.7
+              },
+              {
+                "date": "2026-12-22",
+                "close": 56.72,
+                "change_pct": 0.02
+              },
+              {
+                "date": "2026-12-23",
+                "close": 55.3,
+                "change_pct": -2.5
+              },
+              {
+                "date": "2026-12-24",
+                "close": 55.75,
+                "change_pct": 0.81
+              },
+              {
+                "date": "2026-12-25",
+                "close": 60.92,
+                "change_pct": 9.27
+              }
+            ],
+            "total_pct": 14.62,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 9.27,
+            "min_daily_pct": -2.5,
+            "code": "688229",
+            "source": "tencent",
+            "name": ""
+          }
+        }
       ]
     },
     {
@@ -314,6 +542,233 @@
           "float_market_cap_100m": 241.28,
           "pe": null
         }
+      ],
+      "related_stocks": [
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "role": "涨停龙头",
+          "high_days": "5天4板",
+          "today_change": 9.99,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 10.97,
+                "change_pct": 10.03
+              },
+              {
+                "date": "2026-12-22",
+                "close": 10.09,
+                "change_pct": -8.02
+              },
+              {
+                "date": "2026-12-23",
+                "close": 11.1,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-24",
+                "close": 12.21,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 13.43,
+                "change_pct": 9.99
+              }
+            ],
+            "total_pct": 34.7,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.03,
+            "min_daily_pct": -8.02,
+            "code": "002104",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002212",
+          "name": "天融信",
+          "role": "涨停跟风",
+          "high_days": "8天4板",
+          "today_change": 10.0,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.55,
+                "change_pct": 10.06
+              },
+              {
+                "date": "2026-12-22",
+                "close": 6.99,
+                "change_pct": -7.42
+              },
+              {
+                "date": "2026-12-23",
+                "close": 7.0,
+                "change_pct": 0.14
+              },
+              {
+                "date": "2026-12-24",
+                "close": 7.7,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.47,
+                "change_pct": 10.0
+              }
+            ],
+            "total_pct": 23.46,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.06,
+            "min_daily_pct": -7.42,
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002235",
+          "name": "安妮股份",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 10.0,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 6.71,
+                "change_pct": 2.91
+              },
+              {
+                "date": "2026-12-22",
+                "close": 6.39,
+                "change_pct": -4.77
+              },
+              {
+                "date": "2026-12-23",
+                "close": 6.5,
+                "change_pct": 1.72
+              },
+              {
+                "date": "2026-12-24",
+                "close": 6.6,
+                "change_pct": 1.54
+              },
+              {
+                "date": "2026-12-25",
+                "close": 7.26,
+                "change_pct": 10.0
+              }
+            ],
+            "total_pct": 11.34,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.0,
+            "min_daily_pct": -4.77,
+            "code": "002235",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "688225",
+          "name": "亚信集团",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 7.91,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 17.86,
+                "change_pct": 20.03
+              },
+              {
+                "date": "2026-12-22",
+                "close": 16.82,
+                "change_pct": -5.82
+              },
+              {
+                "date": "2026-12-23",
+                "close": 16.35,
+                "change_pct": -2.79
+              },
+              {
+                "date": "2026-12-24",
+                "close": 16.95,
+                "change_pct": 3.67
+              },
+              {
+                "date": "2026-12-25",
+                "close": 18.29,
+                "change_pct": 7.91
+              }
+            ],
+            "total_pct": 22.93,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 20.03,
+            "min_daily_pct": -5.82,
+            "code": "688225",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "300921",
+          "name": "南凌科技",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 7.07,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 16.06,
+                "change_pct": 20.03
+              },
+              {
+                "date": "2026-12-22",
+                "close": 15.58,
+                "change_pct": -2.99
+              },
+              {
+                "date": "2026-12-23",
+                "close": 15.48,
+                "change_pct": -0.64
+              },
+              {
+                "date": "2026-12-24",
+                "close": 15.99,
+                "change_pct": 3.29
+              },
+              {
+                "date": "2026-12-25",
+                "close": 17.12,
+                "change_pct": 7.07
+              }
+            ],
+            "total_pct": 27.95,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 20.03,
+            "min_daily_pct": -2.99,
+            "code": "300921",
+            "source": "tencent",
+            "name": ""
+          }
+        }
       ]
     },
     {
@@ -456,6 +911,233 @@
           "turnover_pct": 4.58,
           "float_market_cap_100m": 121.41,
           "pe": null
+        }
+      ],
+      "related_stocks": [
+        {
+          "code": "300340",
+          "name": "科恒股份",
+          "role": "涨停龙头",
+          "high_days": "首板",
+          "today_change": 20.03,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.15,
+                "change_pct": 2.29
+              },
+              {
+                "date": "2026-12-22",
+                "close": 7.09,
+                "change_pct": -0.84
+              },
+              {
+                "date": "2026-12-23",
+                "close": 6.91,
+                "change_pct": -2.54
+              },
+              {
+                "date": "2026-12-24",
+                "close": 6.84,
+                "change_pct": -1.01
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.21,
+                "change_pct": 20.03
+              }
+            ],
+            "total_pct": 17.46,
+            "up_days": 2,
+            "down_days": 3,
+            "max_daily_pct": 20.03,
+            "min_daily_pct": -2.54,
+            "code": "300340",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "600152",
+          "name": "维科技术",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 9.95,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 6.05,
+                "change_pct": 1.17
+              },
+              {
+                "date": "2026-12-22",
+                "close": 5.99,
+                "change_pct": -0.99
+              },
+              {
+                "date": "2026-12-23",
+                "close": 6.24,
+                "change_pct": 4.17
+              },
+              {
+                "date": "2026-12-24",
+                "close": 6.43,
+                "change_pct": 3.04
+              },
+              {
+                "date": "2026-12-25",
+                "close": 7.07,
+                "change_pct": 9.95
+              }
+            ],
+            "total_pct": 18.22,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 9.95,
+            "min_daily_pct": -0.99,
+            "code": "600152",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 10.04,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 13.72,
+                "change_pct": 1.18
+              },
+              {
+                "date": "2026-12-22",
+                "close": 14.45,
+                "change_pct": 5.32
+              },
+              {
+                "date": "2026-12-23",
+                "close": 13.87,
+                "change_pct": -4.01
+              },
+              {
+                "date": "2026-12-24",
+                "close": 13.55,
+                "change_pct": -2.31
+              },
+              {
+                "date": "2026-12-25",
+                "close": 14.91,
+                "change_pct": 10.04
+              }
+            ],
+            "total_pct": 9.96,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 10.04,
+            "min_daily_pct": -4.01,
+            "code": "603906",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "301662",
+          "name": "宏工科技",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 10.76,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 58.13,
+                "change_pct": 1.45
+              },
+              {
+                "date": "2026-12-22",
+                "close": 56.89,
+                "change_pct": -2.13
+              },
+              {
+                "date": "2026-12-23",
+                "close": 54.91,
+                "change_pct": -3.48
+              },
+              {
+                "date": "2026-12-24",
+                "close": 56.05,
+                "change_pct": 2.08
+              },
+              {
+                "date": "2026-12-25",
+                "close": 62.08,
+                "change_pct": 10.76
+              }
+            ],
+            "total_pct": 8.35,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 10.76,
+            "min_daily_pct": -3.48,
+            "code": "301662",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "688778",
+          "name": "厦钨新能",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 9.03,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 40.32,
+                "change_pct": 0.65
+              },
+              {
+                "date": "2026-12-22",
+                "close": 40.72,
+                "change_pct": 0.99
+              },
+              {
+                "date": "2026-12-23",
+                "close": 41.18,
+                "change_pct": 1.13
+              },
+              {
+                "date": "2026-12-24",
+                "close": 42.63,
+                "change_pct": 3.52
+              },
+              {
+                "date": "2026-12-25",
+                "close": 46.48,
+                "change_pct": 9.03
+              }
+            ],
+            "total_pct": 16.02,
+            "up_days": 5,
+            "down_days": 0,
+            "max_daily_pct": 9.03,
+            "min_daily_pct": 0.65,
+            "code": "688778",
+            "source": "tencent",
+            "name": ""
+          }
         }
       ]
     },
@@ -603,6 +1285,233 @@
           "turnover_pct": 14.82,
           "float_market_cap_100m": 60.54,
           "pe": null
+        }
+      ],
+      "related_stocks": [
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "role": "涨停龙头",
+          "high_days": "5天4板",
+          "today_change": 9.99,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 10.97,
+                "change_pct": 10.03
+              },
+              {
+                "date": "2026-12-22",
+                "close": 10.09,
+                "change_pct": -8.02
+              },
+              {
+                "date": "2026-12-23",
+                "close": 11.1,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-24",
+                "close": 12.21,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 13.43,
+                "change_pct": 9.99
+              }
+            ],
+            "total_pct": 34.7,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.03,
+            "min_daily_pct": -8.02,
+            "code": "002104",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002212",
+          "name": "天融信",
+          "role": "涨停跟风",
+          "high_days": "8天4板",
+          "today_change": 10.0,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.55,
+                "change_pct": 10.06
+              },
+              {
+                "date": "2026-12-22",
+                "close": 6.99,
+                "change_pct": -7.42
+              },
+              {
+                "date": "2026-12-23",
+                "close": 7.0,
+                "change_pct": 0.14
+              },
+              {
+                "date": "2026-12-24",
+                "close": 7.7,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.47,
+                "change_pct": 10.0
+              }
+            ],
+            "total_pct": 23.46,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.06,
+            "min_daily_pct": -7.42,
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002439",
+          "name": "启明星辰",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 9.98,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 16.49,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-22",
+                "close": 15.63,
+                "change_pct": -5.22
+              },
+              {
+                "date": "2026-12-23",
+                "close": 15.08,
+                "change_pct": -3.52
+              },
+              {
+                "date": "2026-12-24",
+                "close": 15.83,
+                "change_pct": 4.97
+              },
+              {
+                "date": "2026-12-25",
+                "close": 17.41,
+                "change_pct": 9.98
+              }
+            ],
+            "total_pct": 16.14,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 10.01,
+            "min_daily_pct": -5.22,
+            "code": "002439",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "688651",
+          "name": "盛邦安全",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 6.86,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 34.03,
+                "change_pct": 14.31
+              },
+              {
+                "date": "2026-12-22",
+                "close": 31.55,
+                "change_pct": -7.29
+              },
+              {
+                "date": "2026-12-23",
+                "close": 29.66,
+                "change_pct": -5.99
+              },
+              {
+                "date": "2026-12-24",
+                "close": 31.05,
+                "change_pct": 4.69
+              },
+              {
+                "date": "2026-12-25",
+                "close": 33.18,
+                "change_pct": 6.86
+              }
+            ],
+            "total_pct": 11.46,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 14.31,
+            "min_daily_pct": -7.29,
+            "code": "688651",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "003040",
+          "name": "楚天龙",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 6.47,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 12.92,
+                "change_pct": 7.22
+              },
+              {
+                "date": "2026-12-22",
+                "close": 11.68,
+                "change_pct": -9.6
+              },
+              {
+                "date": "2026-12-23",
+                "close": 12.09,
+                "change_pct": 3.51
+              },
+              {
+                "date": "2026-12-24",
+                "close": 13.3,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-25",
+                "close": 14.16,
+                "change_pct": 6.47
+              }
+            ],
+            "total_pct": 17.51,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.01,
+            "min_daily_pct": -9.6,
+            "code": "003040",
+            "source": "tencent",
+            "name": ""
+          }
         }
       ]
     },
@@ -756,6 +1665,233 @@
           "float_market_cap_100m": 133.88,
           "pe": 147.06
         }
+      ],
+      "related_stocks": [
+        {
+          "code": "002101",
+          "name": "广东鸿图",
+          "role": "涨停龙头",
+          "high_days": "4天4板",
+          "today_change": 10.01,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.28,
+                "change_pct": 2.25
+              },
+              {
+                "date": "2026-12-22",
+                "close": 8.01,
+                "change_pct": 10.03
+              },
+              {
+                "date": "2026-12-23",
+                "close": 8.81,
+                "change_pct": 9.99
+              },
+              {
+                "date": "2026-12-24",
+                "close": 9.69,
+                "change_pct": 9.99
+              },
+              {
+                "date": "2026-12-25",
+                "close": 10.66,
+                "change_pct": 10.01
+              }
+            ],
+            "total_pct": 49.73,
+            "up_days": 5,
+            "down_days": 0,
+            "max_daily_pct": 10.03,
+            "min_daily_pct": 2.25,
+            "code": "002101",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002212",
+          "name": "天融信",
+          "role": "涨停跟风",
+          "high_days": "8天4板",
+          "today_change": 10.0,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.55,
+                "change_pct": 10.06
+              },
+              {
+                "date": "2026-12-22",
+                "close": 6.99,
+                "change_pct": -7.42
+              },
+              {
+                "date": "2026-12-23",
+                "close": 7.0,
+                "change_pct": 0.14
+              },
+              {
+                "date": "2026-12-24",
+                "close": 7.7,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.47,
+                "change_pct": 10.0
+              }
+            ],
+            "total_pct": 23.46,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.06,
+            "min_daily_pct": -7.42,
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002889",
+          "name": "东方嘉盛",
+          "role": "涨停跟风",
+          "high_days": "3天2板",
+          "today_change": 10.02,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 14.93,
+                "change_pct": 1.63
+              },
+              {
+                "date": "2026-12-22",
+                "close": 14.92,
+                "change_pct": -0.07
+              },
+              {
+                "date": "2026-12-23",
+                "close": 16.41,
+                "change_pct": 9.99
+              },
+              {
+                "date": "2026-12-24",
+                "close": 16.66,
+                "change_pct": 1.52
+              },
+              {
+                "date": "2026-12-25",
+                "close": 18.33,
+                "change_pct": 10.02
+              }
+            ],
+            "total_pct": 24.77,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.02,
+            "min_daily_pct": -0.07,
+            "code": "002889",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "300341",
+          "name": "麦克奥迪",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 12.39,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 11.32,
+                "change_pct": 3.38
+              },
+              {
+                "date": "2026-12-22",
+                "close": 11.08,
+                "change_pct": -2.12
+              },
+              {
+                "date": "2026-12-23",
+                "close": 11.0,
+                "change_pct": -0.72
+              },
+              {
+                "date": "2026-12-24",
+                "close": 11.06,
+                "change_pct": 0.55
+              },
+              {
+                "date": "2026-12-25",
+                "close": 12.43,
+                "change_pct": 12.39
+              }
+            ],
+            "total_pct": 13.53,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 12.39,
+            "min_daily_pct": -2.12,
+            "code": "300341",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "001326",
+          "name": "联域股份",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 9.74,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 62.8,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-22",
+                "close": 61.8,
+                "change_pct": -1.59
+              },
+              {
+                "date": "2026-12-23",
+                "close": 58.07,
+                "change_pct": -6.04
+              },
+              {
+                "date": "2026-12-24",
+                "close": 63.88,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-25",
+                "close": 70.1,
+                "change_pct": 9.74
+              }
+            ],
+            "total_pct": 22.79,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 10.01,
+            "min_daily_pct": -6.04,
+            "code": "001326",
+            "source": "tencent",
+            "name": ""
+          }
+        }
       ]
     },
     {
@@ -897,6 +2033,233 @@
           "turnover_pct": 4.58,
           "float_market_cap_100m": 121.41,
           "pe": null
+        }
+      ],
+      "related_stocks": [
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "role": "涨停龙头",
+          "high_days": "首板",
+          "today_change": 9.99,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 19.46,
+                "change_pct": 2.58
+              },
+              {
+                "date": "2026-12-22",
+                "close": 19.27,
+                "change_pct": -0.98
+              },
+              {
+                "date": "2026-12-23",
+                "close": 19.18,
+                "change_pct": -0.47
+              },
+              {
+                "date": "2026-12-24",
+                "close": 19.11,
+                "change_pct": -0.36
+              },
+              {
+                "date": "2026-12-25",
+                "close": 21.02,
+                "change_pct": 9.99
+              }
+            ],
+            "total_pct": 10.8,
+            "up_days": 2,
+            "down_days": 3,
+            "max_daily_pct": 9.99,
+            "min_daily_pct": -0.98,
+            "code": "002882",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "300340",
+          "name": "科恒股份",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 20.03,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.15,
+                "change_pct": 2.29
+              },
+              {
+                "date": "2026-12-22",
+                "close": 7.09,
+                "change_pct": -0.84
+              },
+              {
+                "date": "2026-12-23",
+                "close": 6.91,
+                "change_pct": -2.54
+              },
+              {
+                "date": "2026-12-24",
+                "close": 6.84,
+                "change_pct": -1.01
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.21,
+                "change_pct": 20.03
+              }
+            ],
+            "total_pct": 17.46,
+            "up_days": 2,
+            "down_days": 3,
+            "max_daily_pct": 20.03,
+            "min_daily_pct": -2.54,
+            "code": "300340",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "600152",
+          "name": "维科技术",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 9.95,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 6.05,
+                "change_pct": 1.17
+              },
+              {
+                "date": "2026-12-22",
+                "close": 5.99,
+                "change_pct": -0.99
+              },
+              {
+                "date": "2026-12-23",
+                "close": 6.24,
+                "change_pct": 4.17
+              },
+              {
+                "date": "2026-12-24",
+                "close": 6.43,
+                "change_pct": 3.04
+              },
+              {
+                "date": "2026-12-25",
+                "close": 7.07,
+                "change_pct": 9.95
+              }
+            ],
+            "total_pct": 18.22,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 9.95,
+            "min_daily_pct": -0.99,
+            "code": "600152",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "301662",
+          "name": "宏工科技",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 10.76,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 58.13,
+                "change_pct": 1.45
+              },
+              {
+                "date": "2026-12-22",
+                "close": 56.89,
+                "change_pct": -2.13
+              },
+              {
+                "date": "2026-12-23",
+                "close": 54.91,
+                "change_pct": -3.48
+              },
+              {
+                "date": "2026-12-24",
+                "close": 56.05,
+                "change_pct": 2.08
+              },
+              {
+                "date": "2026-12-25",
+                "close": 62.08,
+                "change_pct": 10.76
+              }
+            ],
+            "total_pct": 8.35,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 10.76,
+            "min_daily_pct": -3.48,
+            "code": "301662",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "688778",
+          "name": "厦钨新能",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 9.03,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 40.32,
+                "change_pct": 0.65
+              },
+              {
+                "date": "2026-12-22",
+                "close": 40.72,
+                "change_pct": 0.99
+              },
+              {
+                "date": "2026-12-23",
+                "close": 41.18,
+                "change_pct": 1.13
+              },
+              {
+                "date": "2026-12-24",
+                "close": 42.63,
+                "change_pct": 3.52
+              },
+              {
+                "date": "2026-12-25",
+                "close": 46.48,
+                "change_pct": 9.03
+              }
+            ],
+            "total_pct": 16.02,
+            "up_days": 5,
+            "down_days": 0,
+            "max_daily_pct": 9.03,
+            "min_daily_pct": 0.65,
+            "code": "688778",
+            "source": "tencent",
+            "name": ""
+          }
         }
       ]
     },
@@ -1045,6 +2408,233 @@
           "float_market_cap_100m": 22.02,
           "pe": null
         }
+      ],
+      "related_stocks": [
+        {
+          "code": "002212",
+          "name": "天融信",
+          "role": "涨停龙头",
+          "high_days": "8天4板",
+          "today_change": 10.0,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.55,
+                "change_pct": 10.06
+              },
+              {
+                "date": "2026-12-22",
+                "close": 6.99,
+                "change_pct": -7.42
+              },
+              {
+                "date": "2026-12-23",
+                "close": 7.0,
+                "change_pct": 0.14
+              },
+              {
+                "date": "2026-12-24",
+                "close": 7.7,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.47,
+                "change_pct": 10.0
+              }
+            ],
+            "total_pct": 23.46,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.06,
+            "min_daily_pct": -7.42,
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "600579",
+          "name": "中化装备",
+          "role": "涨停跟风",
+          "high_days": "2天2板",
+          "today_change": 9.95,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 6.32,
+                "change_pct": 1.12
+              },
+              {
+                "date": "2026-12-22",
+                "close": 6.21,
+                "change_pct": -1.74
+              },
+              {
+                "date": "2026-12-23",
+                "close": 6.03,
+                "change_pct": -2.9
+              },
+              {
+                "date": "2026-12-24",
+                "close": 6.63,
+                "change_pct": 9.95
+              },
+              {
+                "date": "2026-12-25",
+                "close": 7.29,
+                "change_pct": 9.95
+              }
+            ],
+            "total_pct": 16.63,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 9.95,
+            "min_daily_pct": -2.9,
+            "code": "600579",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002012",
+          "name": "凯恩股份",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 10.04,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 5.57,
+                "change_pct": -0.36
+              },
+              {
+                "date": "2026-12-22",
+                "close": 5.39,
+                "change_pct": -3.23
+              },
+              {
+                "date": "2026-12-23",
+                "close": 5.19,
+                "change_pct": -3.71
+              },
+              {
+                "date": "2026-12-24",
+                "close": 5.18,
+                "change_pct": -0.19
+              },
+              {
+                "date": "2026-12-25",
+                "close": 5.7,
+                "change_pct": 10.04
+              }
+            ],
+            "total_pct": 1.97,
+            "up_days": 1,
+            "down_days": 4,
+            "max_daily_pct": 10.04,
+            "min_daily_pct": -3.71,
+            "code": "002012",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "300066",
+          "name": "三川智慧",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 15.02,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 4.14,
+                "change_pct": 3.76
+              },
+              {
+                "date": "2026-12-22",
+                "close": 4.24,
+                "change_pct": 2.42
+              },
+              {
+                "date": "2026-12-23",
+                "close": 4.15,
+                "change_pct": -2.12
+              },
+              {
+                "date": "2026-12-24",
+                "close": 4.06,
+                "change_pct": -2.17
+              },
+              {
+                "date": "2026-12-25",
+                "close": 4.67,
+                "change_pct": 15.02
+              }
+            ],
+            "total_pct": 17.05,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 15.02,
+            "min_daily_pct": -2.17,
+            "code": "300066",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "001326",
+          "name": "联域股份",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 9.74,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 62.8,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-22",
+                "close": 61.8,
+                "change_pct": -1.59
+              },
+              {
+                "date": "2026-12-23",
+                "close": 58.07,
+                "change_pct": -6.04
+              },
+              {
+                "date": "2026-12-24",
+                "close": 63.88,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-25",
+                "close": 70.1,
+                "change_pct": 9.74
+              }
+            ],
+            "total_pct": 22.79,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 10.01,
+            "min_daily_pct": -6.04,
+            "code": "001326",
+            "source": "tencent",
+            "name": ""
+          }
+        }
       ]
     },
     {
@@ -1180,6 +2770,233 @@
           "turnover_pct": 11.03,
           "float_market_cap_100m": 7.0,
           "pe": 173.65
+        }
+      ],
+      "related_stocks": [
+        {
+          "code": "002645",
+          "name": "华宏科技",
+          "role": "涨停龙头",
+          "high_days": "首板",
+          "today_change": 9.99,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 12.22,
+                "change_pct": 2.0
+              },
+              {
+                "date": "2026-12-22",
+                "close": 12.32,
+                "change_pct": 0.82
+              },
+              {
+                "date": "2026-12-23",
+                "close": 12.1,
+                "change_pct": -1.79
+              },
+              {
+                "date": "2026-12-24",
+                "close": 12.31,
+                "change_pct": 1.74
+              },
+              {
+                "date": "2026-12-25",
+                "close": 13.54,
+                "change_pct": 9.99
+              }
+            ],
+            "total_pct": 13.02,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 9.99,
+            "min_daily_pct": -1.79,
+            "code": "002645",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "300340",
+          "name": "科恒股份",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 20.03,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.15,
+                "change_pct": 2.29
+              },
+              {
+                "date": "2026-12-22",
+                "close": 7.09,
+                "change_pct": -0.84
+              },
+              {
+                "date": "2026-12-23",
+                "close": 6.91,
+                "change_pct": -2.54
+              },
+              {
+                "date": "2026-12-24",
+                "close": 6.84,
+                "change_pct": -1.01
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.21,
+                "change_pct": 20.03
+              }
+            ],
+            "total_pct": 17.46,
+            "up_days": 2,
+            "down_days": 3,
+            "max_daily_pct": 20.03,
+            "min_daily_pct": -2.54,
+            "code": "300340",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "600392",
+          "name": "盛和资源",
+          "role": "涨停跟风",
+          "high_days": "首板",
+          "today_change": 9.98,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 14.49,
+                "change_pct": 2.77
+              },
+              {
+                "date": "2026-12-22",
+                "close": 14.74,
+                "change_pct": 1.73
+              },
+              {
+                "date": "2026-12-23",
+                "close": 14.51,
+                "change_pct": -1.56
+              },
+              {
+                "date": "2026-12-24",
+                "close": 14.23,
+                "change_pct": -1.93
+              },
+              {
+                "date": "2026-12-25",
+                "close": 15.65,
+                "change_pct": 9.98
+              }
+            ],
+            "total_pct": 11.0,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 9.98,
+            "min_daily_pct": -1.93,
+            "code": "600392",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "920505",
+          "name": "九菱科技",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 16.65,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 25.44,
+                "change_pct": 4.48
+              },
+              {
+                "date": "2026-12-22",
+                "close": 27.8,
+                "change_pct": 9.28
+              },
+              {
+                "date": "2026-12-23",
+                "close": 28.09,
+                "change_pct": 1.04
+              },
+              {
+                "date": "2026-12-24",
+                "close": 28.11,
+                "change_pct": 0.07
+              },
+              {
+                "date": "2026-12-25",
+                "close": 32.79,
+                "change_pct": 16.65
+              }
+            ],
+            "total_pct": 34.67,
+            "up_days": 5,
+            "down_days": 0,
+            "max_daily_pct": 16.65,
+            "min_daily_pct": 0.07,
+            "code": "920505",
+            "source": "sina",
+            "name": ""
+          }
+        },
+        {
+          "code": "300066",
+          "name": "三川智慧",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 15.02,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 4.14,
+                "change_pct": 3.76
+              },
+              {
+                "date": "2026-12-22",
+                "close": 4.24,
+                "change_pct": 2.42
+              },
+              {
+                "date": "2026-12-23",
+                "close": 4.15,
+                "change_pct": -2.12
+              },
+              {
+                "date": "2026-12-24",
+                "close": 4.06,
+                "change_pct": -2.17
+              },
+              {
+                "date": "2026-12-25",
+                "close": 4.67,
+                "change_pct": 15.02
+              }
+            ],
+            "total_pct": 17.05,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 15.02,
+            "min_daily_pct": -2.17,
+            "code": "300066",
+            "source": "tencent",
+            "name": ""
+          }
         }
       ]
     },
@@ -1331,6 +3148,233 @@
           "float_market_cap_100m": 27.72,
           "pe": 101.07
         }
+      ],
+      "related_stocks": [
+        {
+          "code": "002101",
+          "name": "广东鸿图",
+          "role": "涨停龙头",
+          "high_days": "4天4板",
+          "today_change": 10.01,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.28,
+                "change_pct": 2.25
+              },
+              {
+                "date": "2026-12-22",
+                "close": 8.01,
+                "change_pct": 10.03
+              },
+              {
+                "date": "2026-12-23",
+                "close": 8.81,
+                "change_pct": 9.99
+              },
+              {
+                "date": "2026-12-24",
+                "close": 9.69,
+                "change_pct": 9.99
+              },
+              {
+                "date": "2026-12-25",
+                "close": 10.66,
+                "change_pct": 10.01
+              }
+            ],
+            "total_pct": 49.73,
+            "up_days": 5,
+            "down_days": 0,
+            "max_daily_pct": 10.03,
+            "min_daily_pct": 2.25,
+            "code": "002101",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "role": "涨停跟风",
+          "high_days": "5天4板",
+          "today_change": 9.99,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 10.97,
+                "change_pct": 10.03
+              },
+              {
+                "date": "2026-12-22",
+                "close": 10.09,
+                "change_pct": -8.02
+              },
+              {
+                "date": "2026-12-23",
+                "close": 11.1,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-24",
+                "close": 12.21,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 13.43,
+                "change_pct": 9.99
+              }
+            ],
+            "total_pct": 34.7,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.03,
+            "min_daily_pct": -8.02,
+            "code": "002104",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "002212",
+          "name": "天融信",
+          "role": "涨停跟风",
+          "high_days": "8天4板",
+          "today_change": 10.0,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.55,
+                "change_pct": 10.06
+              },
+              {
+                "date": "2026-12-22",
+                "close": 6.99,
+                "change_pct": -7.42
+              },
+              {
+                "date": "2026-12-23",
+                "close": 7.0,
+                "change_pct": 0.14
+              },
+              {
+                "date": "2026-12-24",
+                "close": 7.7,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.47,
+                "change_pct": 10.0
+              }
+            ],
+            "total_pct": 23.46,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.06,
+            "min_daily_pct": -7.42,
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "300066",
+          "name": "三川智慧",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 15.02,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 4.14,
+                "change_pct": 3.76
+              },
+              {
+                "date": "2026-12-22",
+                "close": 4.24,
+                "change_pct": 2.42
+              },
+              {
+                "date": "2026-12-23",
+                "close": 4.15,
+                "change_pct": -2.12
+              },
+              {
+                "date": "2026-12-24",
+                "close": 4.06,
+                "change_pct": -2.17
+              },
+              {
+                "date": "2026-12-25",
+                "close": 4.67,
+                "change_pct": 15.02
+              }
+            ],
+            "total_pct": 17.05,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 15.02,
+            "min_daily_pct": -2.17,
+            "code": "300066",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "688435",
+          "name": "英方软件",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 9.73,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 31.17,
+                "change_pct": 16.31
+              },
+              {
+                "date": "2026-12-22",
+                "close": 34.2,
+                "change_pct": 9.72
+              },
+              {
+                "date": "2026-12-23",
+                "close": 31.2,
+                "change_pct": -8.77
+              },
+              {
+                "date": "2026-12-24",
+                "close": 34.34,
+                "change_pct": 10.06
+              },
+              {
+                "date": "2026-12-25",
+                "close": 37.68,
+                "change_pct": 9.73
+              }
+            ],
+            "total_pct": 40.6,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 16.31,
+            "min_daily_pct": -8.77,
+            "code": "688435",
+            "source": "tencent",
+            "name": ""
+          }
+        }
       ]
     },
     {
@@ -1480,6 +3524,232 @@
           "turnover_pct": 11.37,
           "float_market_cap_100m": 45.29,
           "pe": null
+        }
+      ],
+      "related_stocks": [
+        {
+          "code": "002101",
+          "name": "广东鸿图",
+          "role": "涨停龙头",
+          "high_days": "4天4板",
+          "today_change": 10.01,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 7.28,
+                "change_pct": 2.25
+              },
+              {
+                "date": "2026-12-22",
+                "close": 8.01,
+                "change_pct": 10.03
+              },
+              {
+                "date": "2026-12-23",
+                "close": 8.81,
+                "change_pct": 9.99
+              },
+              {
+                "date": "2026-12-24",
+                "close": 9.69,
+                "change_pct": 9.99
+              },
+              {
+                "date": "2026-12-25",
+                "close": 10.66,
+                "change_pct": 10.01
+              }
+            ],
+            "total_pct": 49.73,
+            "up_days": 5,
+            "down_days": 0,
+            "max_daily_pct": 10.03,
+            "min_daily_pct": 2.25,
+            "code": "002101",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "000985",
+          "name": "大庆华科",
+          "role": "涨停跟风",
+          "high_days": "4天3板",
+          "today_change": 10.02,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 14.97,
+                "change_pct": 2.82
+              },
+              {
+                "date": "2026-12-22",
+                "close": 16.47,
+                "change_pct": 10.02
+              },
+              {
+                "date": "2026-12-23",
+                "close": 15.33,
+                "change_pct": -6.92
+              },
+              {
+                "date": "2026-12-24",
+                "close": 16.86,
+                "change_pct": 9.98
+              },
+              {
+                "date": "2026-12-25",
+                "close": 18.55,
+                "change_pct": 10.02
+              }
+            ],
+            "total_pct": 27.41,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.02,
+            "min_daily_pct": -6.92,
+            "code": "000985",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "600293",
+          "name": "三峡新材",
+          "role": "涨停跟风",
+          "high_days": "2天2板",
+          "today_change": 9.9,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 2.96,
+                "change_pct": 1.02
+              },
+              {
+                "date": "2026-12-22",
+                "close": 2.84,
+                "change_pct": -4.05
+              },
+              {
+                "date": "2026-12-23",
+                "close": 2.75,
+                "change_pct": -3.17
+              },
+              {
+                "date": "2026-12-24",
+                "close": 3.03,
+                "change_pct": 10.18
+              },
+              {
+                "date": "2026-12-25",
+                "close": 3.33,
+                "change_pct": 9.9
+              }
+            ],
+            "total_pct": 13.65,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 10.18,
+            "min_daily_pct": -4.05,
+            "name": "三峡新材",
+            "code": "600293"
+          }
+        },
+        {
+          "code": "300341",
+          "name": "麦克奥迪",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 12.39,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 11.32,
+                "change_pct": 3.38
+              },
+              {
+                "date": "2026-12-22",
+                "close": 11.08,
+                "change_pct": -2.12
+              },
+              {
+                "date": "2026-12-23",
+                "close": 11.0,
+                "change_pct": -0.72
+              },
+              {
+                "date": "2026-12-24",
+                "close": 11.06,
+                "change_pct": 0.55
+              },
+              {
+                "date": "2026-12-25",
+                "close": 12.43,
+                "change_pct": 12.39
+              }
+            ],
+            "total_pct": 13.53,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 12.39,
+            "min_daily_pct": -2.12,
+            "code": "300341",
+            "source": "tencent",
+            "name": ""
+          }
+        },
+        {
+          "code": "688778",
+          "name": "厦钨新能",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 9.03,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-21",
+                "close": 40.32,
+                "change_pct": 0.65
+              },
+              {
+                "date": "2026-12-22",
+                "close": 40.72,
+                "change_pct": 0.99
+              },
+              {
+                "date": "2026-12-23",
+                "close": 41.18,
+                "change_pct": 1.13
+              },
+              {
+                "date": "2026-12-24",
+                "close": 42.63,
+                "change_pct": 3.52
+              },
+              {
+                "date": "2026-12-25",
+                "close": 46.48,
+                "change_pct": 9.03
+              }
+            ],
+            "total_pct": 16.02,
+            "up_days": 5,
+            "down_days": 0,
+            "max_daily_pct": 9.03,
+            "min_daily_pct": 0.65,
+            "code": "688778",
+            "source": "tencent",
+            "name": ""
+          }
         }
       ]
     }
