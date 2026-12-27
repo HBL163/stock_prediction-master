@@ -166,16 +166,16 @@ function renderAI(){
         const stocks=(x.stocks||[]).map(s=>'<span class="pill">'+safe(s)+'</span>').join('');
         const cats=(x.catalysts||[]).map(c=>'<li>'+safe(c)+'</li>').join('');
         const rel=(x.related_stocks||[]).map(rs=>'<div class="rel-row"><b>'+safe(rs.name)+'</b> <span class="muted">'+safe(rs.code||'')+' · '+safe(rs.role||'')+'</span> · 当日 <b>'+pct(rs.today_change)+'</b> · 5日累计 <b>'+pct(rs.five_day_total_pct)+'</b><div class="muted">'+safe(rs.five_day_analysis||'')+'</div></div>').join('');
-        const chainRows=(x.news_chain||[]).map(nc=>'<div class="rel-row"><b>'+safe(nc.date||'')+'</b> <span class="pill">'+safe(nc.role||'')+'</span> '+safe(nc.event||'')+' <span class="muted">'+safe(nc.source||'')+'</span></div>').join('');
-        const indCards=(x.industry_chain||[]).map(seg=>'<div class="board-card"><h4>'+safe(seg.segment||'')+'</h4>'+(seg.description?'<p class="muted">'+safe(seg.description)+'</p>':'')+'<div class="tag-row">'+(seg.stocks||[]).map(st=>'<span class="pill">'+safe(st.name||'')+' '+safe(st.role||'')+'</span>').join('')+'</div></div>').join('');
+        const chainRows=(x.news_chain||[]).map(nc=>'<div class="rel-row"><b>'+safe(nc.date||'')+'</b> <span class="pill">'+safe(nc.role||'')+'</span> '+safe(nc.event||'')+' <span class="muted">'+safe(nc.source||'')+'</span>'+((nc.chain_impact||(nc.stocks||[]).length)?'<div class="muted">影响环节：'+safe(nc.chain_impact||'—')+((nc.stocks||[]).length?' · 相关标的：'+safe((nc.stocks||[]).map(s=>s.name||s.code).join('、')):'')+'</div>':'')+'</div>').join('');
+        const indCards=(x.industry_chain||[]).map(seg=>'<div class="board-card"><h4>'+safe(seg.segment||'')+'</h4>'+(seg.description?'<p class="muted">'+safe(seg.description)+'</p>':'')+((seg.catalyst_dates||[]).length?'<div class="meta-line">对应时间轴催化：'+safe((seg.catalyst_dates||[]).join('；'))+'</div>':'')+'<div class="tag-row">'+(seg.stocks||[]).map(st=>'<span class="pill">'+safe(st.name||'')+' '+safe(st.role||'')+'</span>').join('')+'</div></div>').join('');
         return '<div class="ai-card"><h4>'+safe(x.theme||'题材')+(x.activity_level?' <span class="pill '+(x.fermentation_active?'status-multi':'status-none')+'">'+safe(x.activity_level)+'</span>':'')+'</h4>'+(stocks?'<div class="tag-row">'+stocks+'</div>':'')+
           (x.core_catalyst?'<div class="catalyst-box" style="border-left-color:var(--violet)"><b>★核心催化（近一月）：</b>'+safe(x.core_catalyst)+'</div>':'')+
           (x.strongest_catalyst?'<div class="catalyst-box"><b>最近2天最强催化：</b>'+safe(x.strongest_catalyst)+'</div>':'')+
           (cats?'<div class="ai-sub">催化新闻（最近2天）</div><ul>'+cats+'</ul>':'')+
           (x.us_market_linkage?'<div class="ai-sub">美股/海外市场联动</div><p>'+safe(x.us_market_linkage)+'</p>':'')+
           (x.fermentation_start?'<div class="ai-sub">近一个月发酵起始</div><p>'+safe(x.fermentation_start)+'</p>':'')+
-          (chainRows?'<div class="ai-sub">发酵新闻链（按时间顺序）</div><div>'+chainRows+'</div>':'')+
-          (indCards?'<div class="ai-sub">产业链（最强相关标的）</div><div class="news-grid">'+indCards+'</div>':'')+
+          (chainRows?'<div class="ai-sub">近一个月发酵时间轴 / 新闻链（按时间顺序）</div><div>'+chainRows+'</div>':'')+
+          (indCards?'<div class="ai-sub">产业链（按时间链路标注催化日期 + 最强相关标的）</div><div class="news-grid">'+indCards+'</div>':'')+
           (x.strongest_fermentation_point?'<div class="peak-box">'+safe(x.strongest_fermentation_point)+'</div>':'')+
           ((x.fermentation_stages||[]).length?'<div class="ai-sub">近一个月新闻发酵阶段</div><div>'+(x.fermentation_stages||[]).map((st,i)=>'<div class="'+(st.is_peak?'peak-stage':'rel-row')+'"><b>'+(i+1)+'. '+safe(st.stage||'阶段')+'</b> <span class="muted">'+safe(st.period||'')+'</span><div>事件：'+safe(st.event||'—')+'</div><div class="muted">市场反应：'+safe(st.market_reaction||'—')+'</div></div>').join('')+'</div>':'')+
           (x.logic?'<div class="ai-sub">涨停逻辑</div><p>'+safe(x.logic)+'</p>':'')+

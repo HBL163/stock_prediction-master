@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 12
+PROMPT_VERSION = 13
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -232,14 +232,17 @@ def sanitize_analysis(
                         "event": _as_text(nc.get("event") or nc.get("title"), 300),
                         "source": _as_text(nc.get("source"), 50),
                         "role": _as_text(nc.get("role"), 30),
+                        "chain_impact": _as_text(nc.get("chain_impact"), 300),
+                        "stocks": [s for s in (_fmt_stock(x) for x in (nc.get("stocks") or [])) if s][:6],
                     }
                     for nc in (item.get("news_chain") or [])
                     if isinstance(nc, dict)
-                ][:12],
+                ][:20],
                 "industry_chain": [
                     {
                         "segment": _as_text(seg.get("segment"), 30),
                         "description": _as_text(seg.get("description"), 500),
+                        "catalyst_dates": _as_str_list(seg.get("catalyst_dates"), max_items=8, max_len=80),
                         "stocks": [s for s in (_fmt_stock(x) for x in (seg.get("stocks") or [])) if s][:8],
                     }
                     for seg in (item.get("industry_chain") or [])
@@ -652,8 +655,11 @@ def build_messages(
         "related_stocks（板块最相关标的逐只给出最近5个交易日涨跌分析：today_change、five_day_total_pct、five_day_analysis，"
         "five_day_analysis 要说明 5 日累计涨跌、每日走势特征、是否强者恒强/冲高回落、相对板块强弱）。\n"
         "3.4 当 theme_timelines 显示题材最近有发酵（fermentation_active=true / activity_level=活跃发酵或零星发酵）时，必须整理两条链："
-        "① news_chain：按时间顺序整理「发酵新闻链」，每条 {date, event: 新闻标题/事件, source, role: 起点/首次发酵/发酵/高潮/延续/最新}，全部来自 theme_timelines.timeline，不得编造；"
-        "② industry_chain：列出【上游、中游、下游】3 个环节，每环节 {segment, description, stocks: [{code,name,role}]}，把最强相关标的放到对应环节；"
+        "① news_chain：按时间顺序整理**近一个月完整的「发酵时间轴/新闻链」**（最多 20 条），必须覆盖 theme_timelines.timeline 与 theme_knowledge.key_catalysts 中的关键日期事件（如 11-27 起点、11-30、12-01、12-02、12-03 高潮等），"
+        "每条 {date, event, source, role: 起点/首次发酵/发酵/高潮/延续/最新, chain_impact: 该事件影响的产业链环节（上游/中游/下游）及传导逻辑, stocks: [{code,name}] 受影响的最强相关标的}，"
+        "来源只能是 theme_timelines.timeline 或 theme_knowledge.key_catalysts，不得编造日期或新闻；"
+        "② industry_chain：列出【上游、中游、下游】3 个环节，每环节 {segment, description, catalyst_dates: 该环节对应的关键催化日期/事件（引用 news_chain）, stocks: [{code,name,role}]}，"
+        "让产业链也沿着发酵时间链路展示：每个环节标注它在时间轴的哪些日期被催化、对应哪些最强相关标的；"
         "stocks 只能使用输入中出现的涨停股、related_stocks、top_gainers 或 watchlist_candidates 里的代码/名称，不得虚构代码；若近期无明显发酵（activity_level=近期无明显发酵）则 news_chain 写空数组、industry_chain 仍按可获得数据整理并注明待核实。"
         "3.5 每个题材必须梳理「最近一个月（约30天）的新闻发酵过程」：theme_timelines.timeline 已给出近30天新闻时间线，limitup_activity.month_hits/active_days_month 给出近30天历史涨停活跃日期。"
         "fermentation_start 必须写近一个月发酵起点（使用 timeline 最早日期或 limitup_activity.month_first_date，并注明触发事件；若有更早历史可补充“历史更早 X 已出现”，其中 X 只能用 limitup_activity.first_date），禁止编造日期；"
@@ -681,8 +687,8 @@ def build_messages(
         '  "limit_up_logic": [{"theme": "主线名", "stocks": ["涨停股名称"], "core_catalyst": "近一个月核心催化（1-2个核心事件，引用多条 timeline 新闻）", "us_market_linkage": "美股/海外市场联动逻辑", "strongest_catalyst": "最近2天最强相关催化（来源+时间+类别）", '
         '"catalysts": ["新闻标题 — 来源 时间（类别）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到最近2天公开信息）", '
         '"fermentation_active": true, "activity_level": "活跃发酵/零星发酵/近期无明显发酵", '
-        '"news_chain": [{"date": "日期", "event": "新闻标题/事件", "source": "来源", "role": "起点/首次发酵/发酵/高潮/延续/最新"}], '
-        '"industry_chain": [{"segment": "上游/中游/下游", "description": "环节说明", "stocks": [{"code": "代码", "name": "名称", "role": "龙头/跟风/未涨停"}]}], '
+        '"news_chain": [{"date": "日期", "event": "新闻标题/事件", "source": "来源", "role": "起点/首次发酵/发酵/高潮/延续/最新", "chain_impact": "影响的上/中/下游环节与传导逻辑", "stocks": [{"code": "代码", "name": "名称"}]}], '
+        '"industry_chain": [{"segment": "上游/中游/下游", "description": "环节说明", "catalyst_dates": ["关键催化日期/事件"], "stocks": [{"code": "代码", "name": "名称", "role": "龙头/跟风/未涨停"}]}], '
         '"fermentation_start": "近一个月发酵起点 + 触发事件（可注明历史更早日期）", '
         '"strongest_fermentation_point": "★最强发酵点：日期（涨停N只/最高M板/附近新闻）及原因", '
         '"fermentation_stages": [{"stage": "阶段名（最强阶段以★最强发酵点开头）", "period": "近30天内的起止日期", "event": "核心新闻/政策/事件", "market_reaction": "该阶段市场与涨停反应", "is_peak": true}], '
@@ -727,14 +733,14 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
     except ValueError:
         timeout = 90.0
     try:
-        max_tokens = int(env.get("LLM_MAX_TOKENS") or "5200")
+        max_tokens = int(env.get("LLM_MAX_TOKENS") or "6000")
     except ValueError:
-        max_tokens = 5200
+        max_tokens = 6000
     payload = {
         "model": model,
         "messages": messages,
         "temperature": 0.25,
-        "max_tokens": max(600, min(max_tokens, 9000)),
+        "max_tokens": max(600, min(max_tokens, 10000)),
         "stream": False,
     }
     if str(env.get("LLM_JSON_MODE", "1")) != "0":
