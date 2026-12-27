@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 15
+PROMPT_VERSION = 16
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -587,45 +587,52 @@ def build_messages(
         }
         for c in (related_report.get("candidates") or [])[:12]
     ]
-    # 必须覆盖的题材分组：按强相关板块评分取前 8 个板块，合并同义词组后最多 6 组（控制输出长度避免截断）
+    # 必须覆盖的题材分组：以「每只涨停股的最强相关板块」为依据，保证每只涨停股的板块都被分析到
     timeline_groups = [
         [str(x) for x in (tl.get("group") or []) if x]
         for tl in (theme_timelines or [])
     ]
-    must_cover: list[list[str]] = []
-    seen_groups: set[tuple[str, ...]] = set()
 
-    def _group_for_board(board_name: str, matched: list[str]) -> list[str]:
-        tokens = {board_name} | set(matched or [])
+    def _group_for_name(name: str) -> list[str]:
+        tokens = {name}
         best = []
         for grp in timeline_groups:
-            if any(tok in grp for tok in tokens):
+            if any(tok == g or tok in g or g in tok for tok in tokens for g in grp if len(g) >= 2 and len(tok) >= 2):
                 if len(grp) > len(best):
                     best = grp
-        return best or [board_name]
+        return best or [name]
 
-    for b in (related_report.get("boards") or [])[:8]:
-        grp = _group_for_board(str(b.get("name") or ""), list(b.get("matched_keywords") or []))
-        if not grp or not grp[0]:
+    primary_map = related_report.get("stock_primary_boards") or {}
+    sector_stats: dict[str, dict[str, Any]] = {}
+    for s in report.get("stocks") or []:
+        info = primary_map.get(s.get("code")) or {}
+        bname = str(info.get("board") or "").strip()
+        if not bname:
             continue
+        rec = sector_stats.setdefault(bname, {"board": bname, "stock_count": 0, "stocks": [], "via": info.get("via")})
+        rec["stock_count"] += 1
+        rec["stocks"].append(s.get("name") or s.get("code"))
+    sectors_sorted = sorted(sector_stats.values(), key=lambda x: (-x["stock_count"], x["board"]))[:10]
+    must_cover: list[list[str]] = []
+    seen_groups: set[tuple[str, ...]] = set()
+    for rec in sectors_sorted:
+        grp = _group_for_name(rec["board"])
         key = tuple(sorted(grp))
         if key in seen_groups:
             continue
         seen_groups.add(key)
         must_cover.append(grp)
-        if len(must_cover) >= 6:
-            break
-    for grp in timeline_groups:
-        if len(must_cover) >= 6:
-            break
-        if not grp:
-            continue
-        key = tuple(sorted(grp))
-        if key not in seen_groups:
-            seen_groups.add(key)
-            must_cover.append(grp)
+    if not must_cover:
+        for b in (related_report.get("boards") or [])[:6]:
+            grp = _group_for_name(str(b.get("name") or ""))
+            key = tuple(sorted(grp))
+            if key not in seen_groups:
+                seen_groups.add(key)
+                must_cover.append(grp)
+    must_cover_sectors = sectors_sorted
     facts = {
         "trade_date": trade_date,
+        "must_cover_sectors": must_cover_sectors,
         "must_cover_theme_groups": must_cover,
         "stats": {
             "total": stats.get("total"),
@@ -700,7 +707,8 @@ def build_messages(
         "但必须标注为“研究资料/背景知识”，不得写成已中标、已获订单或已形成收入；"
         "并在每条主线的 revenue_order_check 中写明“真实订单/收入核实”情况：只能基于输入数据说明利润/营收同比或写“数据未提供，需核实订单与收入兑现”，重点回答相关公司是否真正把PQC技术变成订单与收入。\n"
         "4. 不要输出任何风险提示字段；不要分析板块基本面（PE/PB、净利同比、估值分位、估值+盈利背离一律不写）。\n"
-        "5. limit_up_logic 必须覆盖 must_cover_theme_groups 中的全部分组（最多 6 组，同组同义词合并写一条，例如 量子科技/抗量子密码/后量子密码 合并，网络安全/AI安全/数据安全 合并；不得遗漏任何分组），不要输出多余的组；"
+        "5. 分析以「每只涨停股的最强相关板块」为起点（must_cover_sectors 列出当日所有涨停股的最强相关板块及对应涨停股，股票表里 board 字段也是该股最强相关板块）；"
+        "limit_up_logic 必须覆盖 must_cover_theme_groups 中的全部分组（同组同义词合并写一条，例如 量子科技/抗量子密码/后量子密码 合并，网络安全/AI安全/数据安全 合并；不得遗漏任何分组），不要输出多余的组；"
         "sector_analysis 可省略（最多 2 条）；watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
         "6. 输出精炼以防截断：market_overview 120-180字；每条主线 logic 150-220字、chain_analysis 100-180字、"
         "sustainability 60-100字、sector_performance 50-100字、revenue_order_check 30-60字；news_chain 最多 12 条（每条 event ≤60字、chain_impact ≤40字）；"
