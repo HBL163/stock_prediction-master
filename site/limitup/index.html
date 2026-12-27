@@ -57,8 +57,8 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <section class="panel" id="lowValPanel"><div class="panel-head"><h2>近10年PE估值通道低位板块 Top5</h2><span class="muted" id="lowValMeta">—</span></div>
 <div class="notice">口径对齐同花顺估值通道默认 PE Bands：取同花顺问财板块指数最近10年每日 PE(TTM) 序列，<b>最低市盈率估值线（E线）= 10年窗口 PE(TTM) 历史最低值</b>；筛选当前 PE / 最低线 ≤ 1.05（处于或非常接近最低线）的板块，按该比值由低到高取前 5 个。仅为估值信息汇总，<b>不构成投资建议</b>。</div>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>板块名称</th><th>类别</th><th>当前PE(TTM)</th><th>10年最低PE线(E线)</th><th>当前/最低线</th><th>高于最低线</th><th>10年PE分位</th><th>数据覆盖</th><th>状态</th></tr></thead><tbody id="lowValBody"><tr><td colspan="10" class="empty">加载中…</td></tr></tbody></table></div></section>
-<section class="panel" id="macroPanel"><div class="panel-head"><h2>每日重大新闻（近24小时）</h2><span class="muted" id="macroMeta">—</span></div>
-<div class="notice">自动汇总近24小时中国国务院/央行/财政部/证监会/发改委/工信部/商务部/经济数据等政府政策要闻，以及美国政治/经济/科技/产业与国际主流媒体新闻；已过滤“周末要闻/要闻汇总/回顾”类旧闻、公司公告及例行答记者问/专家解读等笼统新闻，只保留与宏观经济/资本市场/产业直接相关且有具体政策措施的政府政策/部门要闻，体育/文娱/社会活动等一律过滤。每条重点新闻给出具体政策/核心内容、利好/利空板块及影响逻辑。仅为信息汇总，<b>不构成投资建议</b>。</div>
+<section class="panel" id="macroPanel"><div class="panel-head"><h2>全球重大政策与科技产业简报（近24小时）</h2><span class="muted" id="macroMeta">—</span></div>
+<div class="notice">自动汇总近24小时全球政府政策、监管动态与科技产业新闻，按“中国重大政策 / 其他中国政策与数据进展 / 美国及全球政策 / 全球科技与产业进展”分节整理：每条给出具体政策文件与核心内容、利好/利空板块、影响逻辑与后续跟踪变量，并附本期总体判断和重点观察表。已过滤旧闻盘点、公司公告、例行答记者问、专家解读及体育文娱等无关新闻。仅为信息汇总，<b>不构成投资建议</b>。</div>
 <div id="macroBody"><div class="empty">加载中…</div></div></section>
 <div class="note" id="method">口径说明：数据来自同花顺涨停池公开接口；涨停原因按同花顺 reason_type 标签以“+”拆分后统计。强相关板块与观察池为规则筛选；LLM 分析由模型基于给定数据整理。本页仅做信息收集与规则汇总，不含预测，不构成投资建议。</div>
 </main>
@@ -86,17 +86,42 @@ function renderMacroNews(){
   const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'';
   const timeShort=t=>String(t||'').slice(5,16);
   const cleanSm=(title,sm)=>{sm=String(sm||'').trim();if(!sm)return '';if(sm===title||sm.startsWith(title)&&sm.length<=title.length+12)return '';return sm;};
+  const pills=arr=> (arr||[]).map(x=>'<span class="pill amber">'+safe(x)+'</span>').join(' ');
+  const negPills=arr=> (arr||[]).map(x=>'<span class="pill" style="background:#3a1f24;color:#f07878">'+safe(x)+'</span>').join(' ');
+  const renderItem=it=>{
+    const u=safeUrl(it.url);
+    const meta=[it.department,it.stage,it.date].filter(Boolean).map(safe).join(' · ');
+    return '<div class="ai-card">'+
+      '<h4>'+safe(it.headline||it.title||'')+'</h4>'+
+      '<div class="meta-line">'+(meta?meta+' · ':'')+safe(it.source||'')+(u?' · <a href="'+safe(u)+'" target="_blank" rel="noreferrer">原文</a>':'')+'</div>'+
+      (it.document?'<div class="meta-line">政策/文件：'+safe(it.document)+'</div>':'')+
+      (it.content?'<p><b>具体政策/核心内容：</b>'+safe(it.content)+'</p>':'')+
+      ((it.beneficiary_sectors||[]).length?'<div class="meta-line">利好板块：'+pills(it.beneficiary_sectors)+'</div>':'')+
+      ((it.negative_sectors||[]).length?'<div class="meta-line">利空板块：'+negPills(it.negative_sectors)+'</div>':'')+
+      (it.impact_reason?'<p class="muted">影响逻辑：'+safe(it.impact_reason)+'</p>':'')+
+      (it.watch?'<div class="meta-line">后续跟踪：'+safe(it.watch)+'</div>':'')+
+      '</div>';
+  };
   let html='';
   if(win)html+='<div class="meta-line">统计窗口：'+safe(win)+'（北京时间）'+(dm.error?' · 摘要错误：'+safe(dm.error):'')+'</div>';
-  if(d.overall_summary)html+='<div class="ai-overview"><b>AI 总结：</b>'+safe(d.overall_summary)+'</div>';
-  const keys=d.key_news||[];
-  if(keys.length){
-    html+='<div class="ai-sub">重点新闻摘要与影响（AI 整理）</div>';
-    html+=keys.map(it=>{const u=safeUrl(it.url);const secs=(it.beneficiary_sectors||[]).map(x=>'<span class="pill amber">'+safe(x)+'</span>').join(' ');const negs=(it.negative_sectors||[]).map(x=>'<span class="pill" style="background:#3a1f24;color:#f07878">'+safe(x)+'</span>').join(' ');const reason=it.impact_reason||it.benefit_reason||it.impact||'';return '<div class="rel-row"><b>'+safe(timeShort(it.time))+'</b> <span class="pill">'+safe(it.dept||it.category||'')+'</span> <b>'+safe(it.title||'')+'</b> <span class="muted">'+safe(it.source||'')+(u?' · <a href="'+safe(u)+'" target="_blank" rel="noreferrer">原文</a>':'')+'</span>'+(it.summary?'<div style="margin-top:3px"><b>具体政策/核心内容：</b>'+safe(it.summary)+'</div>':'')+(secs?'<div class="meta-line">利好板块：'+secs+'</div>':'')+(negs?'<div class="meta-line">利空板块：'+negs+'</div>':'')+(reason?'<div class="meta-line">影响逻辑：'+safe(reason)+'</div>':'')+'</div>';}).join('');
+  if(d.overall_summary)html+='<div class="ai-overview"><b>本期总体判断：</b>'+safe(d.overall_summary)+'</div>';
+  const sections=d.sections||[];
+  if(sections.length){
+    html+=sections.map(sec=>'<h3>'+safe(sec.title||'')+'</h3>'+(sec.summary?'<div class="meta-line" style="margin-bottom:6px">'+safe(sec.summary)+'</div>':'')+'<div class="cards">'+(sec.items||[]).map(renderItem).join('')+'</div>').join('');
   }else{
-    const top=m.top_stock_relevant||[];
-    html+='<div class="ai-sub">重点新闻摘要（规则兜底）</div>';
-    html+=top.length?top.slice(0,15).map(it=>{const sm=cleanSm(String(it.title||''),it.summary);return '<div class="rel-row"><b>'+safe(timeShort(it.time))+'</b> <span class="pill">'+safe(it.dept||it.category||'')+'</span> <b>'+safe(it.title||'')+'</b> <span class="muted">'+safe(it.source||'')+'</span>'+(sm?'<div>'+safe(sm)+'</div>':'')+'</div>';}).join(''):'<div class="empty">近24小时暂无相关新闻</div>';
+    const keys=d.key_news||[];
+    if(keys.length){
+      html+='<div class="ai-sub">重点新闻摘要与影响（AI 整理）</div>';
+      html+=keys.map(it=>{const u=safeUrl(it.url);const reason=it.impact_reason||it.benefit_reason||it.impact||'';return '<div class="rel-row"><b>'+safe(timeShort(it.time))+'</b> <span class="pill">'+safe(it.dept||it.category||'')+'</span> <b>'+safe(it.title||'')+'</b> <span class="muted">'+safe(it.source||'')+(u?' · <a href="'+safe(u)+'" target="_blank" rel="noreferrer">原文</a>':'')+'</span>'+(it.summary?'<div style="margin-top:3px"><b>具体政策/核心内容：</b>'+safe(it.summary)+'</div>':'')+((it.beneficiary_sectors||[]).length?'<div class="meta-line">利好板块：'+pills(it.beneficiary_sectors)+'</div>':'')+((it.negative_sectors||[]).length?'<div class="meta-line">利空板块：'+negPills(it.negative_sectors)+'</div>':'')+(reason?'<div class="meta-line">影响逻辑：'+safe(reason)+'</div>':'')+'</div>';}).join('');
+    }else{
+      const top=m.top_stock_relevant||[];
+      html+='<div class="ai-sub">重点新闻摘要（规则兜底）</div>';
+      html+=top.length?top.slice(0,15).map(it=>{const sm=cleanSm(String(it.title||''),it.summary);return '<div class="rel-row"><b>'+safe(timeShort(it.time))+'</b> <span class="pill">'+safe(it.dept||it.category||'')+'</span> <b>'+safe(it.title||'')+'</b> <span class="muted">'+safe(it.source||'')+'</span>'+(sm?'<div>'+safe(sm)+'</div>':'')+'</div>';}).join(''):'<div class="empty">近24小时暂无相关新闻</div>';
+    }
+  }
+  const wl=d.watchlist||[];
+  if(wl.length){
+    html+='<h3>今日重点观察表</h3><div class="table-wrap"><table><thead><tr><th>#</th><th>事件</th><th>目前阶段</th><th>最值得跟踪的变量</th></tr></thead><tbody>'+wl.map((w,i)=>'<tr><td class="num">'+(i+1)+'</td><td class="reason-cell">'+safe(w.event||'')+'</td><td>'+safe(w.stage||'—')+'</td><td class="reason-cell">'+safe(w.variable||'—')+'</td></tr>').join('')+'</tbody></table></div>';
   }
   body.innerHTML=html;
 }

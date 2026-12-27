@@ -87,38 +87,65 @@ def test_collect_items_dedupes_and_cleans_summary():
 def test_sanitize_digest_filters_invalid_ids():
     items = nd.collect_digest_items(_global_news())
     raw = {
-        "overall_summary": "总体总结：财政部税收政策与证监会增量政策，叠加美国供应链与AI链波动。",
-        "china_summary": "中国政策方面，财政部研究新产业税收政策，证监会将谋划增量政策。",
-        "us_summary": "美国方面，供应链扰动与AI交易降温值得关注。",
-        "key_news": [
-            {"id": 0, "summary": "财政部将深化财税体制改革并研究新产业、新业态税收政策。",
-             "beneficiary_sectors": ["证券", "证券", "大金融"], "negative_sectors": [],
-             "impact_reason": "政策预期提升交投活跃度，券商直接受益"},
-            {"id": 999, "summary": "虚构新闻", "impact_reason": "无"},
-            {"id": 0, "summary": "重复条目", "impact_reason": "无"},
-            {"id": 2, "summary": "美股价值股跑赢成长股，AI行情回落。",
-             "beneficiary_sectors": "出口链, 黄金", "negative_sectors": ["AI算力", "AI算力"],
-             "impact_reason": "避险情绪升温，黄金配置需求上升"},
+        "overall_summary": "总体判断：财政部税收政策与证监会增量政策，叠加美国供应链与AI链波动。",
+        "sections": [
+            {
+                "title": "中国重大政策",
+                "summary": "财政部释放新产业税收政策信号。",
+                "items": [
+                    {"id": 0, "headline": "财政部完善新产业税收政策", "document": "财税体制改革部署",
+                     "department": "财政部", "stage": "正式通知", "date": "12月27日",
+                     "content": "财政部将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策。",
+                     "beneficiary_sectors": ["证券", "证券", "大金融"], "negative_sectors": ["大金融"],
+                     "impact_reason": "政策预期提升交投活跃度，券商直接受益", "watch": "关注政策落地细则"},
+                    {"id": 999, "headline": "虚构新闻", "content": "无"},
+                    {"id": 0, "headline": "重复条目", "content": "无"},
+                ],
+            },
+            {
+                "title": "全球科技与产业进展",
+                "summary": "海外市场风格变化。",
+                "items": [
+                    {"id": 2, "headline": "美股价值股跑赢成长股", "department": "Financial Times",
+                     "stage": "数据发布", "date": "12月27日", "content": "美股价值股跑赢成长股，AI行情回落。",
+                     "beneficiary_sectors": "出口链, 黄金", "negative_sectors": "AI算力, AI算力",
+                     "impact_reason": "避险情绪升温，黄金配置需求上升", "watch": "观察风格切换持续性"},
+                ],
+            },
+        ],
+        "watchlist": [
+            {"event": "财政部新产业税收政策", "stage": "正式通知", "variable": "具体税收优惠细则"},
+            {"event": "", "stage": "", "variable": ""},
         ],
     }
     cleaned = nd.sanitize_digest(raw, items)
-    assert cleaned["overall_summary"].startswith("总体总结")
-    assert len(cleaned["key_news"]) == 2
-    first = cleaned["key_news"][0]
+    assert cleaned["overall_summary"].startswith("总体判断")
+    assert len(cleaned["sections"]) == 2
+    sec0 = cleaned["sections"][0]
+    assert sec0["title"] == "中国重大政策"
+    assert len(sec0["items"]) == 1
+    first = sec0["items"][0]
     src = items[0]
     assert first["title"] == src["title"]
     assert first["url"] == src["url"]
     assert first["time"] == src["time"]
     assert first["source"] == src["source"]
-    assert "财税" in first["summary"]
-    assert first["beneficiary_sectors"] == ["证券", "大金融"]
-    assert first["negative_sectors"] == []
+    assert first["document"] == "财税体制改革部署"
+    assert "财税" in first["content"]
+    # 同一板块同时出现利好/利空时利空优先，从利好里剔除
+    assert first["beneficiary_sectors"] == ["证券"]
+    assert first["negative_sectors"] == ["大金融"]
     assert "券商直接受益" in first["impact_reason"]
+    assert first["watch"] == "关注政策落地细则"
+    sec1 = cleaned["sections"][1]
+    item1 = sec1["items"][0]
+    assert item1["id"] == 2
+    assert item1["beneficiary_sectors"] == ["出口链", "黄金"]
+    assert item1["negative_sectors"] == ["AI算力"]
+    assert "黄金配置" in item1["impact_reason"]
+    assert len(cleaned["watchlist"]) == 1
+    assert cleaned["watchlist"][0]["event"] == "财政部新产业税收政策"
     assert "china_summary" not in cleaned and "us_summary" not in cleaned
-    assert cleaned["key_news"][1]["id"] == 2
-    assert cleaned["key_news"][1]["beneficiary_sectors"] == ["出口链", "黄金"]
-    assert cleaned["key_news"][1]["negative_sectors"] == ["AI算力"]
-    assert "黄金配置" in cleaned["key_news"][1]["impact_reason"]
 
 
 def test_run_news_digest_fallback_and_cache(tmp_path):
@@ -126,8 +153,10 @@ def test_run_news_digest_fallback_and_cache(tmp_path):
     res = nd.run_news_digest("2026-12-25", _global_news(), out, env={"LLM_API_KEY": ""}, macro_summary="宏观影响总结")
     assert res["meta"]["status"] == "skipped"
     assert "宏观影响总结" in res["overall_summary"]
-    assert len(res["key_news"]) >= 1
-    assert all(k["title"] and k["summary"] and isinstance(k["beneficiary_sectors"], list) and isinstance(k["negative_sectors"], list) for k in res["key_news"])
+    assert len(res["sections"]) >= 1
+    fb_items = res["sections"][0]["items"]
+    assert len(fb_items) >= 1
+    assert all(k["title"] and k["content"] and isinstance(k["beneficiary_sectors"], list) and isinstance(k["negative_sectors"], list) for k in fb_items)
     assert out.exists()
 
     # 命中缓存时不调用 LLM
