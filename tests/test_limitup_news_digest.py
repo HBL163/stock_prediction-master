@@ -76,11 +76,13 @@ def test_sanitize_digest_filters_invalid_ids():
         "us_summary": "美国方面，供应链扰动与AI交易降温值得关注。",
         "key_news": [
             {"id": 0, "summary": "财政部将深化财税体制改革并研究新产业、新业态税收政策。",
-             "beneficiary_sectors": ["证券", "证券", "大金融"], "benefit_reason": "政策预期提升交投活跃度，券商直接受益"},
-            {"id": 999, "summary": "虚构新闻", "impact": "无"},
-            {"id": 0, "summary": "重复条目", "impact": "无"},
+             "beneficiary_sectors": ["证券", "证券", "大金融"], "negative_sectors": [],
+             "impact_reason": "政策预期提升交投活跃度，券商直接受益"},
+            {"id": 999, "summary": "虚构新闻", "impact_reason": "无"},
+            {"id": 0, "summary": "重复条目", "impact_reason": "无"},
             {"id": 2, "summary": "美股价值股跑赢成长股，AI行情回落。",
-             "beneficiary_sectors": "出口链, 黄金", "benefit_reason": "避险情绪升温，黄金配置需求上升"},
+             "beneficiary_sectors": "出口链, 黄金", "negative_sectors": ["AI算力", "AI算力"],
+             "impact_reason": "避险情绪升温，黄金配置需求上升"},
         ],
     }
     cleaned = nd.sanitize_digest(raw, items)
@@ -94,11 +96,13 @@ def test_sanitize_digest_filters_invalid_ids():
     assert first["source"] == src["source"]
     assert "财税" in first["summary"]
     assert first["beneficiary_sectors"] == ["证券", "大金融"]
-    assert "券商直接受益" in first["benefit_reason"]
+    assert first["negative_sectors"] == []
+    assert "券商直接受益" in first["impact_reason"]
     assert "china_summary" not in cleaned and "us_summary" not in cleaned
     assert cleaned["key_news"][1]["id"] == 2
     assert cleaned["key_news"][1]["beneficiary_sectors"] == ["出口链", "黄金"]
-    assert "黄金配置" in cleaned["key_news"][1]["benefit_reason"]
+    assert cleaned["key_news"][1]["negative_sectors"] == ["AI算力"]
+    assert "黄金配置" in cleaned["key_news"][1]["impact_reason"]
 
 
 def test_run_news_digest_fallback_and_cache(tmp_path):
@@ -107,7 +111,7 @@ def test_run_news_digest_fallback_and_cache(tmp_path):
     assert res["meta"]["status"] == "skipped"
     assert "宏观影响总结" in res["overall_summary"]
     assert len(res["key_news"]) >= 1
-    assert all(k["title"] and k["summary"] and isinstance(k["beneficiary_sectors"], list) for k in res["key_news"])
+    assert all(k["title"] and k["summary"] and isinstance(k["beneficiary_sectors"], list) and isinstance(k["negative_sectors"], list) for k in res["key_news"])
     assert out.exists()
 
     # 命中缓存时不调用 LLM

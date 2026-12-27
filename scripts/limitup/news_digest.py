@@ -22,7 +22,7 @@ from llm_analysis import call_llm, extract_json, load_json, save_json
 from global_news import is_company_announcement, is_policy_news
 
 CN_TZ = timezone(timedelta(hours=8))
-DIGEST_PROMPT_VERSION = 3
+DIGEST_PROMPT_VERSION = 4
 MAX_INPUT_ITEMS = 36
 MAX_KEY_NEWS = 10
 ROUNDUP_RE = re.compile(r"周末要闻|要闻汇总|要闻回顾|一周要闻|本周要闻|早间要闻|午间要闻|晚间要闻|财经晚报|盘前必读|盘后复盘|市场周报|周度回顾")
@@ -135,13 +135,15 @@ def build_digest_messages(trade_date: str, items: list[dict[str, Any]]) -> list[
         "你是A股复盘新闻简报助手。请只依据输入的新闻条目整理近24小时重大新闻摘要与总结，不得编造新闻、数据、政策或链接。\n"
         "要求：\n"
         "1. overall_summary：150-220字，概括近24小时最重要的国内外重大新闻（中国政府政策/部门会议、美国政治/经济/科技/产业、国际局势），并点明对A股主线/涨停题材的潜在影响方向；\n"
-        f"2. key_news：挑选最重要的 8-{MAX_KEY_NEWS} 条新闻，每条必须引用输入中的 id（不得编造），格式 {{id, summary, beneficiary_sectors, benefit_reason}}："
-        "summary 必须摘取该新闻的具体政策/核心内容（2-3句话、50-120字，写清涉及部门/主体、政策文件或会议、具体措施、数据或时间节点；禁止只写“释放信号/政策预期升温/将谋划更多政策”等空话；输入信息不足时只写已知事实，不得编造数字或细节）；"
-        "beneficiary_sectors 给出该新闻直接利好的A股板块名称数组（2-5个，用常见同花顺行业/概念板块名，如 证券、银行、半导体、算力租赁、创新药、稀土永磁 等；没有明确利好则写空数组 []）；"
-        "benefit_reason 必须说明为什么利好这些板块（30-80字，写清传导逻辑：政策/事件→业务需求/成本/估值变化→板块受益；不确定写“影响待观察”）；\n"
+        f"2. key_news：挑选最重要的 8-{MAX_KEY_NEWS} 条新闻，每条必须引用输入中的 id（不得编造），格式 {{id, summary, beneficiary_sectors, negative_sectors, impact_reason}}："
+        "summary 必须摘取该新闻的具体政策/核心内容（2-3句话、60-140字，写清涉及部门/主体、政策文件或会议、具体措施、数据或时间节点；禁止只写“释放信号/政策预期升温/将谋划更多政策”等空话；输入信息不足时只写已知事实，不得编造数字或细节）；"
+        "beneficiary_sectors 给出该新闻真正利好的A股板块名称数组（0-5个，常见同花顺行业/概念板块名；必须基于传导逻辑判断，没有明确受益板块就写空数组 []，严禁把新闻中提到的板块直接当利好）；"
+        "negative_sectors 给出该新闻明确利空/压制的A股板块名称数组（0-5个；如补贴退坡、需求下滑、监管收紧、加税/限制/调查等，必须放入这里而不是 beneficiary_sectors；没有则写 []）；"
+        "例如“家电补贴退坡、家电家具零售额下降”应把家电、家居用品放入 negative_sectors，绝不能把家电放进 beneficiary_sectors；"
+        "impact_reason 说明影响逻辑（30-100字）：政策/事件→业务需求/成本/估值变化→哪些板块受益或承压；方向必须与 beneficiary_sectors/negative_sectors 一致，不确定写“影响待观察”；\n"
         "3. 不要选择“周末要闻/要闻汇总/回顾”类旧闻盘点；语言简洁明确，区分事实与影响；不要输出风险提示字段；只输出一个 JSON 对象，不要输出 Markdown。\n"
         "JSON 结构：{\"overall_summary\": \"...\", "
-        "\"key_news\": [{\"id\": 0, \"summary\": \"具体政策/核心内容\", \"beneficiary_sectors\": [\"利好板块1\", \"利好板块2\"], \"benefit_reason\": \"为什么利好这些板块\"}]}"
+        "\"key_news\": [{\"id\": 0, \"summary\": \"具体政策/核心内容\", \"beneficiary_sectors\": [\"利好板块\"], \"negative_sectors\": [\"利空板块\"], \"impact_reason\": \"影响逻辑/为什么利好或利空\"}]}"
     )
     payload_items = [
         {
@@ -180,23 +182,31 @@ def sanitize_digest(data: dict[str, Any] | None, items: list[dict[str, Any]]) ->
             continue
         seen.add(idx)
         src = by_id[idx]
-        sectors_raw = entry.get("beneficiary_sectors")
-        if isinstance(sectors_raw, str):
-            sectors_raw = re.split(r"[、,，;；/|]+", sectors_raw)
-        sectors = []
-        for sec in sectors_raw or []:
-            name = _clean_text(sec, 24)
-            if name and name not in sectors:
-                sectors.append(name)
-            if len(sectors) >= 5:
-                break
+
+        def parse_sectors(raw: Any) -> list[str]:
+            if isinstance(raw, str):
+                raw = re.split(r"[、,，;；/|]+", raw)
+            out: list[str] = []
+            for sec in raw or []:
+                name = _clean_text(sec, 24)
+                if name and name not in out:
+                    out.append(name)
+                if len(out) >= 5:
+                    break
+            return out
+
+        neg_sectors = parse_sectors(entry.get("negative_sectors"))
+        pos_sectors = [x for x in parse_sectors(entry.get("beneficiary_sectors")) if x not in neg_sectors]
         key_news.append(
             {
                 "id": idx,
                 "title": src.get("title") or "",
-                "summary": _clean_text(entry.get("summary"), 260),
-                "beneficiary_sectors": sectors,
-                "benefit_reason": _clean_text(entry.get("benefit_reason") or entry.get("impact"), 200),
+                "summary": _clean_text(entry.get("summary"), 300),
+                "beneficiary_sectors": pos_sectors,
+                "negative_sectors": neg_sectors,
+                "impact_reason": _clean_text(
+                    entry.get("impact_reason") or entry.get("benefit_reason") or entry.get("impact"), 240
+                ),
                 "time": src.get("time") or "",
                 "source": src.get("source") or "",
                 "dept": src.get("dept") or "",
@@ -224,9 +234,10 @@ def build_fallback_digest(items: list[dict[str, Any]], macro_summary: str = "", 
             {
                 "id": it.get("id"),
                 "title": it.get("title") or "",
-                "summary": summary[:260],
+                "summary": summary[:300],
                 "beneficiary_sectors": [],
-                "benefit_reason": "",
+                "negative_sectors": [],
+                "impact_reason": "",
                 "time": it.get("time") or "",
                 "source": it.get("source") or "",
                 "dept": it.get("dept") or "",
