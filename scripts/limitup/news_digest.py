@@ -19,10 +19,10 @@ from pathlib import Path
 from typing import Any
 
 from llm_analysis import call_llm, extract_json, load_json, save_json
-from global_news import is_company_announcement, is_policy_news
+from global_news import is_company_announcement, is_market_policy_news, is_policy_news, NON_MARKET_RE
 
 CN_TZ = timezone(timedelta(hours=8))
-DIGEST_PROMPT_VERSION = 5
+DIGEST_PROMPT_VERSION = 6
 MAX_INPUT_ITEMS = 36
 MAX_KEY_NEWS = 10
 ROUNDUP_RE = re.compile(r"周末要闻|要闻汇总|要闻回顾|一周要闻|本周要闻|早间要闻|午间要闻|晚间要闻|财经晚报|盘前必读|盘后复盘|市场周报|周度回顾")
@@ -85,12 +85,17 @@ def collect_digest_items(global_news: dict[str, Any] | None) -> list[dict[str, A
         # 过滤公司回购/分红/业绩等公告类快讯
         if is_company_announcement(item):
             return
+        # 过滤体育/文娱/社会活动等与资本市场无关的新闻
+        if NON_MARKET_RE.search(title):
+            return
         cat = str(item.get("category") or "")
         dept = str(item.get("dept") or "")
         lang = str(item.get("language") or "")
-        # 中国侧只保留政府政策/部门要闻，过滤其他中文非政策快讯
+        # 中国侧只保留与宏观经济/资本市场/产业相关的政府政策要闻
+        if cat == "中国政府政策" and not is_market_policy_news(item):
+            return
         if lang.startswith("zh") and cat not in ("中国政府政策", "美国/国际主流媒体", "美股") and not dept:
-            if not is_policy_news(item):
+            if not is_market_policy_news(item):
                 return
         if cat == "其他媒体":
             return
@@ -143,8 +148,9 @@ def build_digest_messages(trade_date: str, items: list[dict[str, Any]]) -> list[
         "要求：\n"
         "1. overall_summary：150-220字，概括近24小时最重要的国内外重大新闻（中国政府政策/部门会议、美国政治/经济/科技/产业、国际局势），并点明对A股主线/涨停题材的潜在影响方向；\n"
         f"2. key_news：挑选 0-{MAX_KEY_NEWS} 条有明确具体政策内容的新闻（宁缺毋滥，没有就少选，不要为了凑数选空话新闻），每条必须引用输入中的 id（不得编造），格式 {{id, summary, beneficiary_sectors, negative_sectors, impact_reason}}："
-        "只选具体政策/措施/数据类新闻：必须有新发布的政策文件、具体措施、资金规模、数字目标、明确时间表或实质性监管动作；"
+        "只选具体政策/措施/数据类新闻：必须有新发布的政策文件、具体措施、资金规模、数字目标、明确时间表或实质性监管动作，且必须与A股/资本市场/宏观经济/产业直接相关；"
         "禁止选择例行答记者问、调查进展通报、发布会表态、专家解读/分析、会议会见、传闻预期等笼统新闻（例如“商务部就对美两起贸易壁垒调查有关情况答记者问”这类无具体新政策的通报不要选）；"
+        "体育、文化、娱乐、教育、社会活动等与股票市场无关的新闻一律不要选（例如足球工作会议、文体活动等）；无法说清受益/利空板块及传导逻辑的新闻不要选；"
         "summary 必须摘取该新闻的具体政策/核心内容（2-3句话、60-140字，写清涉及部门/主体、政策文件或会议、具体措施、数据或时间节点；禁止只写“释放信号/政策预期升温/将谋划更多政策”等空话；输入信息不足时只写已知事实，不得编造数字或细节）；"
         "beneficiary_sectors 给出该新闻真正利好的A股板块名称数组（0-5个，常见同花顺行业/概念板块名；必须基于传导逻辑判断，没有明确受益板块就写空数组 []，严禁把新闻中提到的板块直接当利好）；"
         "negative_sectors 给出该新闻明确利空/压制的A股板块名称数组（0-5个；如补贴退坡、需求下滑、监管收紧、加税/限制/调查等，必须放入这里而不是 beneficiary_sectors；没有则写 []）；"

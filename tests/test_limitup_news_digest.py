@@ -51,6 +51,9 @@ def _global_news():
                 {"title": "专家分析：明年“两新”政策将有进有退 持续优化", "summary": "专家分析两新政策。",
                  "url": "https://example.com/g", "time": "2026-12-27 14:30", "source": "同花顺新闻", "dept": "国务院/政治局", "category": "中国政府政策",
                  "relevance_score": 8, "matched_keywords": ["政策"]},
+                {"title": "全国体育系统足球工作会议明确中国足球未来五大工作重点", "summary": "足球工作会议在重庆召开。",
+                 "url": "https://example.com/h", "time": "2026-12-27 16:24", "source": "东方财富", "dept": "国务院/政治局", "category": "中国政府政策",
+                 "relevance_score": 8, "matched_keywords": ["改革"]},
             ],
         },
     }
@@ -71,8 +74,10 @@ def test_collect_items_dedupes_and_cleans_summary():
     # 例行答记者问/笼统通报类新闻被过滤
     assert "https://example.com/f" not in by_url
     assert "https://example.com/g" not in by_url
+    assert "https://example.com/h" not in by_url
     assert all("答记者问" not in it["title"] for it in items)
     assert all("专家" not in it["title"] for it in items)
+    assert all("足球" not in it["title"] for it in items)
     assert all("周末要闻" not in it["title"] for it in items)
     # 美国/国际新闻保留，且有真实正文摘要
     assert "https://example.com/e" in by_url
@@ -152,3 +157,5 @@ def test_company_announcements_excluded_from_policy_news():
     assert not gn.is_policy_news({"title": "重庆钢铁：拟以5亿元-10亿元回购公司A股股份"})
     assert gn.is_policy_news({"title": "商务部：对美两起贸易壁垒调查已如期完成", "summary": ""})
     assert gn.is_policy_news({"title": "财政部：将持续深化财税体制改革", "summary": "研究完善新产业、新业态相关税收政策"})
+    assert not gn.is_market_policy_news({"title": "全国体育系统足球工作会议明确中国足球未来五大工作重点", "summary": "足球工作会议召开"})
+    assert gn.is_market_policy_news({"title": "财政部：将持续深化财税体制改革", "summary": "研究完善新产业、新业态相关税收政策"})

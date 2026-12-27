@@ -103,6 +103,34 @@ POLICY_NEWS_RE = re.compile(
 )
 
 
+NON_MARKET_RE = re.compile(
+    r"体育|足球|篮球|排球|乒乓球|羽毛球|网球|奥运|亚运|全运会|马拉松|演唱会|演艺|影视|电影|电视剧|"
+    r"综艺|明星|饭圈|校园|教师|考试|招生|医院|疾控|景区|文物|非遗|宗教|慈善|公益|气候|天气"
+)
+MARKET_POLICY_RE = re.compile(
+    r"经济|金融|资本市场|股市|A股|证券|银行|保险|基金|货币|财政|税收|税率|关税|债券|信贷|贷款|"
+    r"利率|汇率|外汇|通胀|CPI|PPI|GDP|PMI|工业|制造业|产业链|供应链|芯片|半导体|集成电路|"
+    r"人工智能|AI|算力|数据要素|数字经济|平台经济|能源|电力|煤炭|石油|天然气|新能源|光伏|风电|"
+    r"储能|电池|汽车|房地产|楼市|基建|投资|消费|以旧换新|补贴|外贸|进出口|出口|进口|贸易|"
+    r"上市公司|IPO|再融资|并购|重组|央行|财政部|证监会|发改委|工信部|商务部|统计局|国资委|"
+    r"金融监管总局|外汇局|国务院常务会议|政治局会议|中央经济工作会议|十五五|专项债|国债|"
+    r"降准|降息|LPR|MLF|新质生产力|科技|创新药"
+)
+
+
+def is_market_policy_news(item: dict[str, Any] | None) -> bool:
+    """政府政策新闻需与宏观经济/资本市场/产业直接相关，过滤体育文娱等无关新闻。"""
+    if not is_policy_news(item):
+        return False
+    if not isinstance(item, dict):
+        return False
+    title = str(item.get("title") or "")
+    if NON_MARKET_RE.search(title):
+        return False
+    text = f"{title} {item.get('summary') or ''}"
+    return bool(MARKET_POLICY_RE.search(text))
+
+
 def is_company_announcement(item: dict[str, Any] | None) -> bool:
     """是否为上市公司回购/分红/业绩等公司公告类快讯。"""
     if not isinstance(item, dict):
@@ -766,7 +794,7 @@ def collect_macro_24h(
     for it in domestic_items or []:
         if keep(it):
             r = dict(it)
-            if not is_policy_news(r):
+            if not is_market_policy_news(r):
                 continue
             r["category"] = CATEGORY_GOV
             china.setdefault("财经快讯/综合", [])
@@ -785,7 +813,7 @@ def collect_macro_24h(
         elif cat == "intl_media":
             us["国际媒体"].extend(rows)
         else:
-            rows = [r for r in rows if is_policy_news(r)]
+            rows = [r for r in rows if is_market_policy_news(r)]
             rows = [dict(r, category=CATEGORY_GOV) for r in rows]
             china.setdefault("财经快讯/综合", [])
             china["财经快讯/综合"].extend(rows)
@@ -795,7 +823,7 @@ def collect_macro_24h(
         rows = google_fn(query, "zh-CN", "CN", "CN:zh-Hans", "zh-CN", filter_fn=keep)
         for r in rows:
             r = dict(r)
-            if not is_policy_news(r):
+            if not is_market_policy_news(r):
                 continue
             r["category"] = CATEGORY_GOV
             r["dept"] = label
