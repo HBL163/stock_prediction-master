@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 24
+PROMPT_VERSION = 25
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -671,6 +671,9 @@ def build_messages(
         "① news_chain：按时间顺序整理**近一个月完整的「发酵时间轴/新闻链」**（最多 10 条），必须覆盖 theme_timelines.timeline 与 theme_knowledge.key_catalysts 中的关键日期事件（如 11-27 起点、11-30、12-01、12-02、12-03 高潮等），"
         "每条 {date, event: 催化新闻/事件（最强发酵点条目前加“★最强发酵点：”）, source, role: 起点/首次发酵/发酵/★最强发酵点/延续/最新（最强发酵点 role 写“★最强发酵点”且 is_peak=true）, market_reaction: 当日A股市场表现（涨停N只/最高M板/代表涨停股、龙头连板高度/封单/换手/首封时间等涨停逻辑、板块指数涨跌及涨幅居前未涨停股，引用 month_hits、strongest_point、strong_related_boards 等输入数据，不得编造，无数据写“市场数据未提供”）, is_peak: true/false, chain_impact: 该事件影响的产业链环节（上游/中游/下游）及传导逻辑, stocks: [{code, name, role: 涨停龙头/涨停跟风/涨幅居前未涨停等, note: 仅最新一条和★最强发酵点标的写最近5个交易日涨跌（5日累计涨跌、阳线/阴线天数、关键日期走势、相对板块强弱），引用 strong_related_boards.related_stocks，不得编造}] 相关标的}，"
         "必须把发酵阶段、涨停逻辑、产业链分析、整体板块涨跌情况、最相关标的最近5个交易日涨跌全部整合进时间轴：每条时间轴记录同时写明事件催化、当日市场表现与龙头特征、产业链传导逻辑；相关标的的5日涨跌表现写入最新一条（必要时加★最强发酵点条）的 stocks[].note，最新条目覆盖核心相关标的 3-5 只，其余条目 stocks 只写 code/name/role、不写 note；板块指数涨跌与指数弱个股强等整体结论写入最新一条或对应日期条目的 market_reaction（不再单独输出阶段/逻辑/板块涨跌/最相关标的5日涨跌等字段）；"
+        "**每条 event 必须具体写出发酵的新闻催化内容**：从 theme_timelines.timeline（或 theme_knowledge.key_catalysts）中该日期前后（±1天）的新闻里选取最相关 1-2 条，写明“媒体/机构：具体事件或政策要点”（如报道了什么攻击事件、哪家机构发布什么报告/政策、哪些科技巨头呼吁什么），source 写对应媒体名；"
+        "禁止用“XX概念启动/板块发酵/再度活跃/走强/掀涨停潮”等空泛概括代替新闻，也不要把涨停股名单当作 event（涨停名单放 market_reaction）；"
+        "若该日期在 theme_timelines.timeline 中确实没有对应新闻，event 写“无明确新闻催化（仅涨停数据异动）”，source 写“同花顺涨停数据”；"
         "来源只能是 theme_timelines.timeline 或 theme_knowledge.key_catalysts，不得编造日期或新闻；"
         "② industry_chain：列出【上游、中游、下游】3 个环节，每环节 {segment, description, catalyst_dates: 该环节对应的关键催化日期/事件（引用 news_chain）, stocks: [{code,name,role}]}，"
         "让产业链也沿着发酵时间链路展示：每个环节标注它在时间轴的哪些日期被催化、对应哪些最强相关标的；"
@@ -697,7 +700,7 @@ def build_messages(
         '  "limit_up_logic": [{"theme": "主线名", "stocks": ["涨停股名称"], '
         '"fermentation_active": true, "activity_level": "活跃发酵/零星发酵/近期无明显发酵", '
         '"fermentation_start": "近一个月发酵起点 + 触发事件（可注明历史更早日期）", '
-        '"news_chain": [{"date": "日期", "event": "新闻标题/事件（最强发酵点条目前加★最强发酵点：）", "source": "来源", "role": "起点/首次发酵/发酵/★最强发酵点/延续/最新", "market_reaction": "当日市场表现（涨停N只/最高M板/代表股、龙头连板/封单/换手、板块指数涨跌与领涨未涨停股）", "is_peak": true, "chain_impact": "影响的上/中/下游环节与传导逻辑", "stocks": [{"code": "代码", "name": "名称", "role": "涨停龙头/涨停跟风/涨幅居前未涨停", "note": "最近5个交易日涨跌：5日累计、阳线数、关键日走势、相对强弱"}]}], '
+        '"news_chain": [{"date": "日期", "event": "具体催化新闻（媒体/机构：事件或政策要点；最强发酵点条目前加★最强发酵点：）", "source": "来源媒体", "role": "起点/首次发酵/发酵/★最强发酵点/延续/最新", "market_reaction": "当日市场表现（涨停N只/最高M板/代表股、龙头连板/封单/换手、板块指数涨跌与领涨未涨停股）", "is_peak": true, "chain_impact": "影响的上/中/下游环节与传导逻辑", "stocks": [{"code": "代码", "name": "名称", "role": "涨停龙头/涨停跟风/涨幅居前未涨停", "note": "最近5个交易日涨跌：5日累计、阳线数、关键日走势、相对强弱"}]}], '
         '"industry_chain": [{"segment": "上游/中游/下游", "description": "环节说明", "catalyst_dates": ["关键催化日期/事件"], "stocks": [{"code": "代码", "name": "名称", "role": "龙头/跟风/未涨停"}]}]}],\n'
         '  "sector_analysis": [{"board": "强相关板块名", "analysis": "板块整体分析", "related_stocks_5d": "最相关标的5日涨跌汇总"}],\n'
         '  "watchlist": [{"code": "候选代码", "name": "名称", "board": "所属强相关板块", "logic": "入选逻辑", "trigger": "后续观察条件"}],\n'
