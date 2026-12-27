@@ -88,12 +88,26 @@ function renderMacroNews(){
   const cleanSm=(title,sm)=>{sm=String(sm||'').trim();if(!sm)return '';if(sm===title||sm.startsWith(title)&&sm.length<=title.length+12)return '';return sm;};
   const pills=arr=> (arr||[]).map(x=>'<span class="pill amber">'+safe(x)+'</span>').join(' ');
   const negPills=arr=> (arr||[]).map(x=>'<span class="pill" style="background:#3a1f24;color:#f07878">'+safe(x)+'</span>').join(' ');
+  const briefDate=String((gnews.meta||{}).trade_date||(report&&report.meta&&report.meta.trade_date)||'').slice(0,10);
+  const feedbackUrl=(it,rating)=>{
+    const repo='HBL163/stock_prediction-master';
+    const title='[新闻点评]['+(rating||'点评')+'] '+briefDate+' | '+String(it.headline||it.title||'').slice(0,60);
+    const body=['新闻日期：'+briefDate,'新闻标题：'+(it.headline||it.title||''),'原文：'+(it.url||''),
+      'AI利好板块：'+((it.beneficiary_sectors||[]).join('、')||'无'),
+      'AI利空板块：'+((it.negative_sectors||[]).join('、')||'无'),
+      'AI影响逻辑：'+(it.impact_reason||''),'',
+      '我的点评/修正：'+(rating==='准确'?'准确':rating==='不准确'?'不准确':'')].join('\n');
+    return 'https://github.com/'+repo+'/issues/new?labels=news-feedback&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+  };
   const renderItem=it=>{
     const u=safeUrl(it.url);
     const meta=[it.department,it.stage,it.date].filter(Boolean).map(safe).join(' · ');
     return '<div class="ai-card">'+
       '<h4>'+safe(it.headline||it.title||'')+'</h4>'+
-      '<div class="meta-line">'+(meta?meta+' · ':'')+safe(it.source||'')+(u?' · <a href="'+safe(u)+'" target="_blank" rel="noreferrer">原文</a>':'')+'</div>'+
+      '<div class="meta-line">'+(meta?meta+' · ':'')+safe(it.source||'')+(u?' · <a href="'+safe(u)+'" target="_blank" rel="noreferrer">原文</a>':'')+
+      ' · <a href="'+safe(feedbackUrl(it,'准确'))+'" target="_blank" rel="noreferrer">👍 准确</a>'+
+      ' · <a href="'+safe(feedbackUrl(it,'不准确'))+'" target="_blank" rel="noreferrer">👎 不准确</a>'+
+      ' · <a href="'+safe(feedbackUrl(it,''))+'" target="_blank" rel="noreferrer">✍️ 点评/纠错</a></div>'+
       (it.document?'<div class="meta-line">政策/文件：'+safe(it.document)+'</div>':'')+
       (it.content?'<p><b>具体政策/核心内容：</b>'+safe(it.content)+'</p>':'')+
       ((it.beneficiary_sectors||[]).length?'<div class="meta-line">利好板块：'+pills(it.beneficiary_sectors)+'</div>':'')+

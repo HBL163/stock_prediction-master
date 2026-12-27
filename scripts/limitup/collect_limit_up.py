@@ -41,6 +41,7 @@ from global_news import (  # noqa: E402
 )
 from llm_analysis import build_messages, run_ai_analysis  # noqa: E402
 from news_digest import run_news_digest  # noqa: E402
+from news_feedback import fetch_github_feedback, load_feedback_store, merge_feedback_store  # noqa: E402
 from model import append_sft_record, train_models, update_samples  # noqa: E402
 from stock_history import fetch_many_histories, fetch_many_long_histories  # noqa: E402
 from pattern_screen import screen_stocks, write_pattern_csv  # noqa: E402
@@ -323,6 +324,13 @@ def main() -> None:
         global_news=global_news_report if not args.no_news else None,
     )
 
+    # ---------------- 用户点评反馈读取（GitHub issue → 偏好记忆 / SFT 数据） ----------------
+    feedback_path = ROOT / "data" / "news_feedback.jsonl"
+    feedback_records = load_feedback_store(feedback_path)
+    fetched_feedback = fetch_github_feedback(env)
+    if fetched_feedback:
+        feedback_records = merge_feedback_store(feedback_path, fetched_feedback)
+
     # ---------------- 每日重大新闻 AI 摘要与总结 ----------------
     news_digest = run_news_digest(
         trade_date,
@@ -330,6 +338,8 @@ def main() -> None:
         output_dir / "news_digest.json",
         env=env,
         macro_summary=((ai_result.get("analysis") or {}).get("macro_summary") or ""),
+        feedback_records=feedback_records,
+        sft_path=ROOT / "data" / "news_sft.jsonl",
     )
 
     # ---------------- 每个交易日收盘后更新的轻量垂直模型 ----------------
@@ -383,7 +393,8 @@ def main() -> None:
     ai_meta = ai_result.get("meta") or {}
     print(f"- LLM 分析状态：{ai_meta.get('status')}（模型 {ai_meta.get('model')}）" + (f"，{ai_meta.get('error')}" if ai_meta.get("error") else ""))
     nd_meta = news_digest.get("meta") or {}
-    print(f"- 每日重大新闻摘要：{nd_meta.get('status')}（重点新闻 {len(news_digest.get('key_news') or [])} 条）" + (f"，{nd_meta.get('error')}" if nd_meta.get("error") else ""))
+    nd_items = sum(len(sec.get("items") or []) for sec in (news_digest.get("sections") or []))
+    print(f"- 每日重大新闻简报：{nd_meta.get('status')}（分节 {len(news_digest.get('sections') or [])} 个 / 重点 {nd_items} 条 / 用户点评 {nd_meta.get('feedback_count', 0)} 条）" + (f"，{nd_meta.get('error')}" if nd_meta.get("error") else ""))
     pm = model_report.get("promotion_model") or {}
     wm = model_report.get("watchlist_model") or {}
     print(f"- 连板晋级模型：{pm.get('status')}（已标注 {pm.get('metrics', {}).get('labeled_samples')} 条，正样本 {pm.get('metrics', {}).get('positives')} 条）")

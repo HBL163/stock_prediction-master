@@ -56,6 +56,8 @@ jobs:
               )
           print("GPU:", torch.cuda.get_device_name(0))
           PY
+      - name: 生成最新 SFT 数据集（含每日新闻简报与用户点评偏好）
+        run: python scripts/limitup/build_finetune_data.py
       - name: LoRA 微调
         env:
           HF_ENDPOINT: ${{ vars.HF_ENDPOINT }}

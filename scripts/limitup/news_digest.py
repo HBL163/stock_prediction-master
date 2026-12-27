@@ -20,9 +20,10 @@ from typing import Any
 
 from llm_analysis import call_llm, extract_json, load_json, save_json
 from global_news import is_company_announcement, is_market_policy_news, is_policy_news, NON_MARKET_RE
+from news_feedback import feedback_lessons as build_feedback_lessons
 
 CN_TZ = timezone(timedelta(hours=8))
-DIGEST_PROMPT_VERSION = 7
+DIGEST_PROMPT_VERSION = 8
 MAX_INPUT_ITEMS = 36
 MAX_KEY_NEWS = 10
 ROUNDUP_RE = re.compile(r"周末要闻|要闻汇总|要闻回顾|一周要闻|本周要闻|早间要闻|午间要闻|晚间要闻|财经晚报|盘前必读|盘后复盘|市场周报|周度回顾")
@@ -142,7 +143,7 @@ def collect_digest_items(global_news: dict[str, Any] | None) -> list[dict[str, A
     return items
 
 
-def build_digest_messages(trade_date: str, items: list[dict[str, Any]]) -> list[dict[str, str]]:
+def build_digest_messages(trade_date: str, items: list[dict[str, Any]], feedback_lessons: list[str] | None = None) -> list[dict[str, str]]:
     system = (
         "你是资深A股宏观与政策研究员。请只依据输入的新闻条目，整理一份结构化的《全球重大政策与科技产业简报》，不得编造新闻、数据、政策、文件名称或链接。\n"
         "一、筛选原则（宁缺毋滥）：\n"
@@ -172,6 +173,11 @@ def build_digest_messages(trade_date: str, items: list[dict[str, Any]]) -> list[
         "\"beneficiary_sectors\": [\"利好板块\"], \"negative_sectors\": [\"利空板块\"], \"impact_reason\": \"...\", \"watch\": \"...\"}]}], "
         "\"watchlist\": [{\"event\": \"...\", \"stage\": \"...\", \"variable\": \"...\"}]}"
     )
+    if feedback_lessons:
+        system += (
+            "\n三、用户历史点评与偏好（来自之前发布内容的纠错，必须遵守，优先级高于默认规则）：\n"
+            + "\n".join(f"- {x}" for x in feedback_lessons[:20])
+        )
     payload_items = [
         {
             "id": it["id"],
@@ -318,13 +324,60 @@ def build_fallback_digest(items: list[dict[str, Any]], macro_summary: str = "", 
     }
 
 
-def _digest_key(items: list[dict[str, Any]], trade_date: str) -> str:
+def _digest_key(items: list[dict[str, Any]], trade_date: str, feedback_lessons: list[str] | None = None) -> str:
     sig = {
         "date": trade_date,
         "version": DIGEST_PROMPT_VERSION,
         "items": [(it.get("id"), it.get("title"), it.get("time"), it.get("url")) for it in items],
+        "feedback": list(feedback_lessons or []),
     }
     return hashlib.sha1(json.dumps(sig, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def append_news_sft_record(
+    path: Path,
+    *,
+    trade_date: str,
+    messages: list[dict[str, str]],
+    result: dict[str, Any],
+    feedback_lessons: list[str] | None = None,
+) -> None:
+    """把当天新闻简报的完整输入、输出与用户偏好写入 SFT JSONL（按 cache_key 去重）。"""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    meta = result.get("meta") or {}
+    cache_key = str(meta.get("cache_key") or "")
+    if not cache_key:
+        return
+    existing_keys: set[str] = set()
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict) and row.get("cache_key"):
+                existing_keys.add(str(row.get("cache_key")))
+    if cache_key in existing_keys:
+        return
+    completion = {
+        "overall_summary": result.get("overall_summary") or "",
+        "sections": result.get("sections") or [],
+        "watchlist": result.get("watchlist") or [],
+    }
+    record = {
+        "task": "news_brief",
+        "trade_date": trade_date,
+        "generated_at": meta.get("generated_at") or "",
+        "model": meta.get("model") or "",
+        "prompt_version": meta.get("prompt_version"),
+        "cache_key": cache_key,
+        "feedback_lessons": list(feedback_lessons or []),
+        "messages": messages,
+        "completion": json.dumps(completion, ensure_ascii=False),
+    }
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
 def run_news_digest(
@@ -333,19 +386,24 @@ def run_news_digest(
     output_path: Path,
     env: dict[str, str] | None = None,
     macro_summary: str = "",
+    feedback_records: list[dict[str, Any]] | None = None,
+    sft_path: Path | None = None,
 ) -> dict[str, Any]:
-    """生成/复用近24小时重大新闻摘要与总结，写 news_digest.json。"""
+    """生成/复用近24小时重大新闻摘要与总结，写 news_digest.json；可选写入 SFT 数据集。"""
     env = env if env is not None else os.environ
     output_path = Path(output_path)
     items = collect_digest_items(global_news)
     now = datetime.now(CN_TZ).isoformat(timespec="seconds")
-    key = _digest_key(items, trade_date)
+    lessons = build_feedback_lessons(feedback_records or [])
+    key = _digest_key(items, trade_date, lessons)
     meta_base = {
         "trade_date": trade_date,
         "generated_at": now,
         "prompt_version": DIGEST_PROMPT_VERSION,
         "cache_key": key,
         "item_count": len(items),
+        "feedback_count": len(feedback_records or []),
+        "feedback_lessons": len(lessons),
     }
     if not items:
         result = {
@@ -367,7 +425,7 @@ def run_news_digest(
             save_json(output_path, existing)
             return existing
 
-    messages = build_digest_messages(trade_date, items)
+    messages = build_digest_messages(trade_date, items, lessons)
     digest_env = dict(env)
     digest_env.setdefault("LLM_MAX_TOKENS", "6000")
     digest_env.setdefault("LLM_TIMEOUT", "120")
@@ -389,6 +447,14 @@ def run_news_digest(
                 error = "新闻摘要 LLM 返回结构为空"
             else:
                 result = {"meta": {**meta_base, "status": "ok", "error": None, "model": llm.get("model"), "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"}, **cleaned}
+                if sft_path is not None:
+                    append_news_sft_record(
+                        Path(sft_path),
+                        trade_date=trade_date,
+                        messages=messages,
+                        result=result,
+                        feedback_lessons=lessons,
+                    )
                 save_json(output_path, result)
                 return result
     elif llm.get("skipped"):

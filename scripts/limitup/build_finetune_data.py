@@ -258,6 +258,36 @@ def build_examples_for_day(
     return examples
 
 
+def load_news_sft_examples(path: str | Path) -> list[dict[str, Any]]:
+    """读取每日新闻简报 SFT 记录（data/news_sft.jsonl），转换为 chat 训练样本。"""
+    path = Path(path)
+    if not path.exists():
+        return []
+    rows: list[dict[str, Any]] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(rec, dict) or rec.get("task") != "news_brief":
+            continue
+        messages = rec.get("messages") or []
+        completion = str(rec.get("completion") or "")
+        if len(messages) < 2 or not completion:
+            continue
+        rows.append(
+            {
+                "task": "news_brief",
+                "trade_date": str(rec.get("trade_date") or ""),
+                "messages": list(messages) + [{"role": "assistant", "content": completion}],
+            }
+        )
+    return rows
+
+
 def build_dataset(
     history_full: dict[str, Any],
     *,
@@ -306,9 +336,12 @@ def main() -> None:
     parser.add_argument("--history", default=str(ROOT / "data" / "limitup_history_full.json"))
     parser.add_argument("--out-dir", default=str(ROOT / "data" / "finetune"))
     parser.add_argument("--val-ratio", type=float, default=0.1)
+    parser.add_argument("--news-sft", default=str(ROOT / "data" / "news_sft.jsonl"), help="每日新闻简报SFT记录")
     args = parser.parse_args()
     history = json.loads(Path(args.history).read_text(encoding="utf-8"))
-    train, val, stats = build_dataset(history, val_ratio=args.val_ratio)
+    news_examples = load_news_sft_examples(args.news_sft)
+    train, val, stats = build_dataset(history, val_ratio=args.val_ratio, extra_review_examples=news_examples)
+    stats["news_brief_examples"] = len(news_examples)
     out_dir = Path(args.out_dir)
     write_jsonl(out_dir / "train.jsonl", train)
     write_jsonl(out_dir / "val.jsonl", val)

@@ -19,6 +19,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: limit-up-pages
@@ -52,6 +53,8 @@ jobs:
           LLM_TIMEOUT: "90"
           IWENCAI_API_KEY: ${{ secrets.IWENCAI_API_KEY }}
           NEWS_IWENCAI_CALLS: "6"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: python -u scripts/limitup/collect_limit_up.py --output site/limitup --history data/limitup_history.json
       - name: 校验涨停池数据完整性
         run: |

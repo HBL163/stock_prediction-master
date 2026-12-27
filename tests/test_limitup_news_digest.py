@@ -188,3 +188,65 @@ def test_company_announcements_excluded_from_policy_news():
     assert gn.is_policy_news({"title": "财政部：将持续深化财税体制改革", "summary": "研究完善新产业、新业态相关税收政策"})
     assert not gn.is_market_policy_news({"title": "全国体育系统足球工作会议明确中国足球未来五大工作重点", "summary": "足球工作会议召开"})
     assert gn.is_market_policy_news({"title": "财政部：将持续深化财税体制改革", "summary": "研究完善新产业、新业态相关税收政策"})
+
+
+def test_feedback_issue_parsing_and_lessons(tmp_path):
+    import news_feedback as nf
+
+    issue = {
+        "number": 12,
+        "title": "[新闻点评][不准确] 2026-12-27 | 专家分析：两新政策有进有退",
+        "body": (
+            "新闻日期：2026-12-27\n新闻标题：专家分析：两新政策有进有退\n原文：https://example.com/x\n"
+            "AI利好板块：家电、家居用品\nAI利空板块：无\nAI影响逻辑：补贴退坡或压制需求\n\n"
+            "我的点评/修正：家电补贴退坡是利空家电家居，不是利好；专家分析类新闻不要选。"
+        ),
+        "created_at": "2026-12-27T18:00:00Z",
+        "updated_at": "2026-12-27T18:00:00Z",
+        "html_url": "https://github.com/HBL163/stock_prediction-master/issues/12",
+    }
+    rec = nf.parse_issue(issue, [{"body": "以后不要选专家分析", "created_at": "2026-12-27T18:05:00Z"}])
+    assert rec["date"] == "2026-12-27"
+    assert rec["headline"].startswith("专家分析")
+    assert "不是利好" in rec["feedback"]
+    assert "以后不要选专家分析" in rec["feedback"]
+    assert rec["body_ai"]["beneficiary_sectors"] == "家电、家居用品"
+    store = tmp_path / "news_feedback.jsonl"
+    merged = nf.merge_feedback_store(store, [rec])
+    assert len(merged) == 1 and store.exists()
+    # 同一 issue 再次写入不重复
+    merged = nf.merge_feedback_store(store, [rec])
+    assert len(merged) == 1
+    lessons = nf.feedback_lessons(merged)
+    assert lessons and "不是利好" in lessons[0]
+
+
+def test_digest_feedback_injection_and_sft_record(tmp_path):
+    items = nd.collect_digest_items(_global_news())
+    msgs = nd.build_digest_messages("2026-12-25", items, ["2026-12-27 用户点评：不要选专家分析"])
+    assert "不要选专家分析" in msgs[0]["content"]
+    key1 = nd._digest_key(items, "2026-12-25", [])
+    key2 = nd._digest_key(items, "2026-12-25", ["不要选专家分析"])
+    assert key1 != key2
+    sft = tmp_path / "news_sft.jsonl"
+    result = {
+        "meta": {"cache_key": "k1", "generated_at": "2026-12-27T18:00:00+08:00", "model": "deepseek-chat", "prompt_version": 8},
+        "overall_summary": "总结",
+        "sections": [{"title": "中国重大政策", "summary": "", "items": [{"id": 0, "headline": "x"}]}],
+        "watchlist": [],
+    }
+    nd.append_news_sft_record(sft, trade_date="2026-12-25", messages=msgs, result=result, feedback_lessons=["不要选专家分析"])
+    nd.append_news_sft_record(sft, trade_date="2026-12-25", messages=msgs, result=result, feedback_lessons=["不要选专家分析"])
+    lines = sft.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1
+    rec = json.loads(lines[0])
+    assert rec["task"] == "news_brief"
+    assert rec["cache_key"] == "k1"
+    assert rec["feedback_lessons"] == ["不要选专家分析"]
+    assert json.loads(rec["completion"])["overall_summary"] == "总结"
+
+    # build_finetune_data 可读取 news_sft 并转为 chat 样本
+    import build_finetune_data as bfd
+    rows = bfd.load_news_sft_examples(sft)
+    assert len(rows) == 1 and rows[0]["task"] == "news_brief"
+    assert rows[0]["messages"][-1]["role"] == "assistant"

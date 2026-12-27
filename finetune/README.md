@@ -16,6 +16,7 @@
   ```
   输出 `train.jsonl`、`val.jsonl`、`stats.json`（chat 格式，两个任务：`review` 涨停复盘、`promotion` 次日晋级预测，按日期切分验证集）。
 - 每日运行还会持续追加 `data/limitup_sft.jsonl`（含多源新闻核实与 LLM 复盘），后续可合并进训练集。
+- 每日新闻简报会自动写入 `data/news_sft.jsonl`（任务类型 `news_brief`：输入 = 当天采集新闻 + 用户历史点评偏好，输出 = 结构化《全球重大政策与科技产业简报》）；页面每条新闻卡片有「👍 准确 / 👎 不准确 / ✍️ 点评/纠错」，点击打开带 `news-feedback` 标签的 GitHub Issue 填写点评；每日工作流读取 issue 与评论写入 `data/news_feedback.jsonl`，把用户偏好注入下次提示词并进入 SFT 训练样本。`build_finetune_data.py` 会把 `news_sft.jsonl` 一起合并进 `data/finetune/`。
 
 ## 2. 环境（GPU 机器）
 ```bash
