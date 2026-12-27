@@ -37,7 +37,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 9
+PROMPT_VERSION = 10
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -151,11 +151,41 @@ def sanitize_analysis(
     data: dict[str, Any] | None,
     candidates: list[dict[str, Any]],
     related_boards: list[dict[str, Any]],
+    extra_stocks: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """校验并裁剪 LLM 输出：观察池只能来自规则候选池，板块只能来自强相关板块。"""
+    """校验并裁剪 LLM 输出：观察池只能来自规则候选池，板块只能来自强相关板块，产业链个股只能来自给定标的。"""
     data = data if isinstance(data, dict) else {}
     candidate_by_code = {str(c.get("code")): c for c in candidates or []}
     board_names = {str(b.get("name")) for b in related_boards or []}
+    allowed_names = {str(x.get("code")).zfill(6): str(x.get("name") or "") for x in extra_stocks or [] if x.get("code")}
+    for b in related_boards or []:
+        for x in (b.get("related_stocks") or []) + (b.get("member_limitup_stocks") or []) + (b.get("top_gainers") or []):
+            if isinstance(x, dict) and x.get("code"):
+                allowed_names.setdefault(str(x["code"]).zfill(6), str(x.get("name") or ""))
+    for x in candidates or []:
+        if isinstance(x, dict) and x.get("code"):
+            allowed_names.setdefault(str(x["code"]).zfill(6), str(x.get("name") or ""))
+    allowed_name_to_code = {}
+    for c, n in allowed_names.items():
+        if n:
+            allowed_name_to_code.setdefault(n, c)
+
+    def _fmt_stock(x: Any) -> dict[str, Any] | None:
+        if not isinstance(x, dict):
+            return None
+        code = re.sub(r"\D", "", str(x.get("code") or ""))
+        code = code.zfill(6) if code else ""
+        name = _as_text(x.get("name"), 40)
+        if not code and name in allowed_name_to_code:
+            code = allowed_name_to_code[name]
+        if not code or code not in allowed_names:
+            return None
+        return {
+            "code": code,
+            "name": name or allowed_names.get(code) or "",
+            "role": _as_text(x.get("role"), 30),
+            "note": _as_text(x.get("note"), 200),
+        }
 
     logic_items = []
     for item in data.get("limit_up_logic") or []:
@@ -193,6 +223,26 @@ def sanitize_analysis(
                 "catalysts": _as_str_list(item.get("catalysts"), max_items=4, max_len=300),
                 "evidence_status": _as_text(item.get("evidence_status"), 60),
                 "fermentation_start": _as_text(item.get("fermentation_start"), 400),
+                "fermentation_active": bool(item.get("fermentation_active")) if item.get("fermentation_active") is not None else None,
+                "news_chain": [
+                    {
+                        "date": _as_text(nc.get("date"), 30),
+                        "event": _as_text(nc.get("event") or nc.get("title"), 300),
+                        "source": _as_text(nc.get("source"), 50),
+                        "role": _as_text(nc.get("role"), 30),
+                    }
+                    for nc in (item.get("news_chain") or [])
+                    if isinstance(nc, dict)
+                ][:12],
+                "industry_chain": [
+                    {
+                        "segment": _as_text(seg.get("segment"), 30),
+                        "description": _as_text(seg.get("description"), 500),
+                        "stocks": [s for s in (_fmt_stock(x) for x in (seg.get("stocks") or [])) if s][:8],
+                    }
+                    for seg in (item.get("industry_chain") or [])
+                    if isinstance(seg, dict)
+                ][:5],
                 "strongest_fermentation_point": _as_text(item.get("strongest_fermentation_point"), 500),
                 "fermentation_stages": [
                     {
@@ -581,6 +631,10 @@ def build_messages(
         "sector_performance（整体板块涨跌情况，基于 strong_related_boards 的 index/top_gainers/涨停家数等给定数据）、"
         "related_stocks（板块最相关标的逐只给出最近5个交易日涨跌分析：today_change、five_day_total_pct、five_day_analysis，"
         "five_day_analysis 要说明 5 日累计涨跌、每日走势特征、是否强者恒强/冲高回落、相对板块强弱）。\n"
+        "3.4 当 theme_timelines 显示题材最近有发酵（fermentation_active=true / activity_level=活跃发酵或零星发酵）时，必须整理两条链："
+        "① news_chain：按时间顺序整理「发酵新闻链」，每条 {date, event: 新闻标题/事件, source, role: 起点/首次发酵/发酵/高潮/延续/最新}，全部来自 theme_timelines.timeline，不得编造；"
+        "② industry_chain：列出【上游、中游、下游】3 个环节，每环节 {segment, description, stocks: [{code,name,role}]}，把最强相关标的放到对应环节；"
+        "stocks 只能使用输入中出现的涨停股、related_stocks、top_gainers 或 watchlist_candidates 里的代码/名称，不得虚构代码；若近期无明显发酵（activity_level=近期无明显发酵）则 news_chain 写空数组、industry_chain 仍按可获得数据整理并注明待核实。"
         "3.5 每个题材必须梳理「最近一个月（约30天）的新闻发酵过程」：theme_timelines.timeline 已给出近30天新闻时间线，limitup_activity.month_hits/active_days_month 给出近30天历史涨停活跃日期。"
         "fermentation_start 必须写近一个月发酵起点（使用 timeline 最早日期或 limitup_activity.month_first_date，并注明触发事件；若有更早历史可补充“历史更早 X 已出现”，其中 X 只能用 limitup_activity.first_date），禁止编造日期；"
         "fermentation_stages 必须按时间顺序写出近一个月 2-4 个发酵阶段，每阶段 {stage: 阶段名（如 萌芽/首次发酵/政策加码/扩散/高潮/分歧）、period: 起止日期（落在近30天内）、event: 该阶段核心新闻/政策/事件（引用 timeline）、market_reaction: 该阶段市场与涨停反应（引用 month_hits 的日期/涨停数/代表股）}；"
@@ -602,6 +656,9 @@ def build_messages(
         '  "market_overview": "当日涨停情绪与结构概述",\n'
         '  "limit_up_logic": [{"theme": "主线名", "stocks": ["涨停股名称"], "core_catalyst": "近一个月核心催化（1-2个核心事件，引用多条 timeline 新闻）", "us_market_linkage": "美股/海外市场联动逻辑", "strongest_catalyst": "最近2天最强相关催化（来源+时间+类别）", '
         '"catalysts": ["新闻标题 — 来源 时间（类别）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到最近2天公开信息）", '
+        '"fermentation_active": true, "activity_level": "活跃发酵/零星发酵/近期无明显发酵", '
+        '"news_chain": [{"date": "日期", "event": "新闻标题/事件", "source": "来源", "role": "起点/首次发酵/发酵/高潮/延续/最新"}], '
+        '"industry_chain": [{"segment": "上游/中游/下游", "description": "环节说明", "stocks": [{"code": "代码", "name": "名称", "role": "龙头/跟风/未涨停"}]}], '
         '"fermentation_start": "近一个月发酵起点 + 触发事件（可注明历史更早日期）", '
         '"strongest_fermentation_point": "★最强发酵点：日期（涨停N只/最高M板/附近新闻）及原因", '
         '"fermentation_stages": [{"stage": "阶段名（最强阶段以★最强发酵点开头）", "period": "近30天内的起止日期", "event": "核心新闻/政策/事件", "market_reaction": "该阶段市场与涨停反应", "is_peak": true}], '
@@ -646,14 +703,14 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
     except ValueError:
         timeout = 90.0
     try:
-        max_tokens = int(env.get("LLM_MAX_TOKENS") or "4600")
+        max_tokens = int(env.get("LLM_MAX_TOKENS") or "5200")
     except ValueError:
-        max_tokens = 4600
+        max_tokens = 5200
     payload = {
         "model": model,
         "messages": messages,
         "temperature": 0.25,
-        "max_tokens": max(600, min(max_tokens, 8000)),
+        "max_tokens": max(600, min(max_tokens, 9000)),
         "stream": False,
     }
     if str(env.get("LLM_JSON_MODE", "1")) != "0":
@@ -814,6 +871,7 @@ def run_ai_analysis(
                 parsed,
                 related_report.get("candidates") or [],
                 related_report.get("boards") or [],
+                extra_stocks=report.get("stocks") or [],
             )
     elif llm.get("skipped"):
         status = "skipped"

@@ -1028,6 +1028,8 @@ def theme_timeline_summary(global_news: dict[str, Any] | None, max_events: int =
                 ],
                 "limitup_activity": {k: v for k, v in (t.get("limitup_activity") or {}).items() if k != "recent"},
                 "strongest_point": t.get("strongest_point"),
+                "fermentation_active": t.get("fermentation_active"),
+                "activity_level": t.get("activity_level"),
             }
         )
     return out
@@ -1180,6 +1182,9 @@ def collect_global_news(
         if candidates_dates:
             first_mention = min(candidates_dates)
         strongest_point = compute_strongest_point(activity.get("month_hits") or [], timeline)
+        month_days = int(activity.get("active_days_month") or 0)
+        fermentation_active = month_days >= 2 or len(timeline) >= 3
+        activity_level = "活跃发酵" if month_days >= 2 else ("零星发酵" if month_days == 1 else "近期无明显发酵")
         theme_results.append(
             {
                 "keyword": kw,
@@ -1193,6 +1198,8 @@ def collect_global_news(
                 "timeline": timeline,
                 "limitup_activity": activity,
                 "strongest_point": strongest_point,
+                "fermentation_active": fermentation_active,
+                "activity_level": activity_level,
                 "items": deduped,
             }
         )
