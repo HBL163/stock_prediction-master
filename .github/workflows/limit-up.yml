@@ -91,7 +91,7 @@ jobs:
           if not (root / "pattern.csv").exists():
               raise SystemExit("pattern.csv 缺失")
           digest = json.loads((root / "news_digest.json").read_text(encoding="utf-8"))
-          if not isinstance(digest.get("meta"), dict) or not isinstance(digest.get("key_news"), list):
+          if not isinstance(digest.get("meta"), dict) or not isinstance(digest.get("sections"), list):
               raise SystemExit("news_digest.json 结构异常")
           lowval = json.loads((root / "low_valuation.json").read_text(encoding="utf-8"))
           if not isinstance(lowval.get("meta"), dict) or not isinstance(lowval.get("top"), list):
