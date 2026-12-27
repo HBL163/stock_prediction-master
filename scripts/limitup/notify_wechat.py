@@ -10,7 +10,7 @@
 - Server酱（个人微信，SENDKEY）：SERVERCHAN_SENDKEY
 
 未配置任何通道时只打印摘要并正常退出（不阻断工作流）。
-同一交易日只推送一次（状态记录在 data/limitup_notify_state.json，--force 可强制重发）。
+按「北京时间日期 + 时段（早/晚）」去重：每天早晚各推送一次，同一时段重复运行不重发（状态记录在 data/limitup_notify_state.json，--force 可强制重发）。
 """
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -293,11 +294,24 @@ def env_presence(env: dict[str, str] | None = None) -> dict[str, bool]:
     return {k: bool(str(env.get(k) or "").strip()) for k in ENV_KEYS}
 
 
-def should_skip_send(state: dict[str, Any] | None, trade_date: str, force: bool = False) -> bool:
-    """同一交易日已成功推送过则跳过。"""
-    if force or not trade_date or not isinstance(state, dict):
+def current_push_slot(now: datetime | None = None) -> tuple[str, str]:
+    """返回 (本地日期, 时段)：14 点前为 morning，否则为 evening。"""
+    tz = timezone(timedelta(hours=8))
+    now = now.astimezone(tz) if now is not None else datetime.now(tz)
+    slot = "morning" if now.hour < 14 else "evening"
+    return now.strftime("%Y-%m-%d"), slot
+
+
+def build_push_key(trade_date: str, now: datetime | None = None) -> str:
+    day, slot = current_push_slot(now)
+    return f"{day}|{slot}|{trade_date}"
+
+
+def should_skip_send(state: dict[str, Any] | None, push_key: str, force: bool = False) -> bool:
+    """同一日期+时段已成功推送过则跳过（每天早晚各推一次）。"""
+    if force or not push_key or not isinstance(state, dict):
         return False
-    return state.get("last_trade_date") == trade_date and state.get("status") == "sent"
+    return state.get("last_push_key") == push_key and state.get("status") == "sent"
 
 
 def main() -> None:
@@ -320,8 +334,9 @@ def main() -> None:
     if args.dry_run:
         print(message)
         return
-    if should_skip_send(state, trade_date, force=args.force):
-        print(f"[微信推送] {trade_date} 已推送过，今日不再重复推送（--force 可强制）")
+    push_key = build_push_key(trade_date)
+    if should_skip_send(state, push_key, force=args.force):
+        print(f"[微信推送] 本时段（{push_key}）已推送过，不再重复推送（--force 可强制）")
         return
     mp_fields = {
         "date": trade_date,
@@ -334,6 +349,7 @@ def main() -> None:
     print(f"[微信推送] 状态={status}：{detail}")
     # 无论成功/跳过/失败都记录状态（不含任何密钥），便于在仓库中排查推送问题
     save_payload = {
+        "last_push_key": push_key,
         "last_trade_date": trade_date,
         "status": status,
         "detail": detail,

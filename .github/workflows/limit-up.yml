@@ -10,7 +10,9 @@ on:
       - "dashboard/limitup/**"
       - "site/limitup/**"
   schedule:
+    - cron: "0 0 * * *" # 北京时间每天 08:00（早间推送）
     - cron: "35 8 * * 1-5" # 北京时间交易日 16:35，收盘后采集最新交易日涨停池
+    - cron: "0 12 * * *" # 北京时间每天 20:00（晚间推送）
   workflow_dispatch:
 
 permissions:
