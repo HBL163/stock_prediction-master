@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 18
+PROMPT_VERSION = 19
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -219,11 +219,7 @@ def sanitize_analysis(
             {
                 "theme": theme,
                 "stocks": _as_str_list(item.get("stocks"), max_items=12, max_len=40),
-                "strongest_catalyst": _as_text(item.get("strongest_catalyst"), 400),
-                "core_catalyst": _as_text(item.get("core_catalyst"), 800),
-                "us_market_linkage": _as_text(item.get("us_market_linkage"), 500),
-                "catalysts": _as_str_list(item.get("catalysts"), max_items=4, max_len=300),
-                "evidence_status": _as_text(item.get("evidence_status"), 60),
+
                 "fermentation_start": _as_text(item.get("fermentation_start"), 400),
                 "fermentation_active": bool(item.get("fermentation_active")) if item.get("fermentation_active") is not None else None,
                 "news_chain": [
@@ -671,10 +667,7 @@ def build_messages(
         "（中国政府单位政策/会议优先，其次美国/国际主流网站，再次其他媒体）→ 板块最相关标的 → "
         "这些标的最近5个交易日涨跌分析 → 新闻发酵主题可持续性（产业链角度）。必须遵守：\n"
         "1. 只能依据用户输入的数据归纳，不得编造数据、涨幅、新闻、政策或股票代码；没有数据支撑时写“数据未提供/待核实”。\n"
-        "2. 初始涨停名单与原因标签来自同花顺；news_headlines 已限定最近2天窗口并按类别标注 category。"
-        "每个题材的 strongest_catalyst 必须是 news_headlines 中最强相关的一条催化（优先 category=中国政府政策，其次美国/国际主流媒体），"
-        "catalysts 逐条引用新闻标题+来源+时间+类别；没有相关新闻时 strongest_catalyst 写“仅同花顺标签，待核实”，"
-        "evidence_status 写“仅同花顺标签（未检索到最近2天公开信息）”，不得臆造。\n"
+        "2. 初始涨停名单与原因标签来自同花顺；news_headlines 与 theme_timelines 仅用于整理发酵时间轴/新闻链，不要单独输出 core_catalyst、strongest_catalyst、catalysts、us_market_linkage、evidence_status 字段。\n"
         "3. 每条 limit_up_logic 必须完整输出以下字段：logic（涨停逻辑：结合原因标签、连板梯队、封单/流通市值、首封时间、换手、个股角色）、"
         "chain_analysis（产业链视角：上游/中游/下游受益环节、传导路径、催化落在哪个环节，不确定写待核实）、"
         "sector_performance（整体板块涨跌情况，基于 strong_related_boards 的 index/top_gainers/涨停家数等给定数据）、"
@@ -693,9 +686,6 @@ def build_messages(
         "fermentation_start 必须写近一个月发酵起点（使用 timeline 最早日期或 limitup_activity.month_first_date，并注明触发事件；若有更早历史可补充“历史更早 X 已出现”，其中 X 只能用 limitup_activity.first_date），禁止编造日期；"
         "fermentation_stages 必须按时间顺序写出近一个月 2-4 个发酵阶段，每阶段 {stage: 阶段名（如 萌芽/首次发酵/政策加码/扩散/高潮/分歧）、period: 起止日期（落在近30天内）、event: 该阶段核心新闻/政策/事件（引用 timeline）、market_reaction: 该阶段市场与涨停反应（引用 month_hits 的日期/涨停数/代表股）}；"
         "注意同一产业链/同义关键词（如抗量子密码/后量子密码/量子安全/量子科技，网络安全/AI安全/数据安全）需合并分析（theme_timelines.limitup_activity.group 已给出同组关键词与合并后的近月活跃日期）。"
-        "还必须找出「核心催化」：core_catalyst 要综合近一个月 timeline 全部新闻，提炼贯穿/引爆行情的 1-2 个最核心事件（如政策、产业技术突破、海外巨头/监管动作、重大安全事件），"
-        "必须引用多条 timeline 新闻标题+来源+日期，并说明它如何传导到涨停股；优先多源重复报道、政府政策与权威媒体，不能只看最近2天；"
-        "us_market_linkage 写明时间线中与美股/海外市场相关的报道及联动逻辑（如海外网络安全股大涨、科技巨头动作），没有就写“数据未提供”。"
         "同时必须找出并特别标注「最强发酵点」：strongest_fermentation_point 必须以 theme_timelines.strongest_point 为依据（日期、涨停家数、最高板、附近新闻标题），"
         "写明为何是最强发酵点；fermentation_stages 中对应阶段 stage 名以“★最强发酵点”开头，并把 is_peak 设为 true。"
         "只能依据 theme_timelines 数据归纳，数据不足写“数据未提供/待核实”，不得编造历史。\n"
@@ -712,8 +702,7 @@ def build_messages(
         "7. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
         "JSON 结构：{\n"
         '  "market_overview": "当日涨停情绪与结构概述",\n'
-        '  "limit_up_logic": [{"theme": "主线名", "stocks": ["涨停股名称"], "core_catalyst": "近一个月核心催化（1-2个核心事件，引用多条 timeline 新闻）", "us_market_linkage": "美股/海外市场联动逻辑", "strongest_catalyst": "最近2天最强相关催化（来源+时间+类别）", '
-        '"catalysts": ["新闻标题 — 来源 时间（类别）"], "evidence_status": "多源公开信息提及/有公开信息提及/仅同花顺标签（未检索到最近2天公开信息）", '
+        '  "limit_up_logic": [{"theme": "主线名", "stocks": ["涨停股名称"], '
         '"fermentation_active": true, "activity_level": "活跃发酵/零星发酵/近期无明显发酵", '
         '"news_chain": [{"date": "日期", "event": "新闻标题/事件", "source": "来源", "role": "起点/首次发酵/发酵/高潮/延续/最新", "chain_impact": "影响的上/中/下游环节与传导逻辑", "stocks": [{"code": "代码", "name": "名称"}]}], '
         '"industry_chain": [{"segment": "上游/中游/下游", "description": "环节说明", "catalyst_dates": ["关键催化日期/事件"], "stocks": [{"code": "代码", "name": "名称", "role": "龙头/跟风/未涨停"}]}], '
