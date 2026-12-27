@@ -43,9 +43,6 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <section class="panel" id="modelPanel"><div class="panel-head"><h2>每日更新模型（轻量垂直模型）</h2><span class="muted" id="modelMeta">—</span></div>
 <div id="modelBody"><div class="empty">加载中…</div></div></section>
 
-<section class="panel" id="newsPanel"><div class="panel-head"><h2>全球信息核实 / 原因线索</h2><span class="muted" id="newsMeta">—</span></div>
-<div id="newsBody"><div class="empty">加载中…</div></div></section>
-
 <section class="panel" id="candidatesPanel"><div class="panel-head"><h2>同板块未涨停观察池（规则筛选）</h2><span class="muted" id="candidateCount">—</span></div>
 <div class="notice">筛选规则：属于上方强相关板块、当日上涨且未涨停、涨幅居前（同花顺板块详情页按涨跌幅排序），剔除 ST 与流通市值 &lt; 30 亿；排序为“所属强相关板块评分之和 → 当日涨幅”，表格中只展示最强相关板块。仅为信息汇总与观察名单，<b>不是预测，不构成投资建议</b>。</div>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>代码</th><th>名称</th><th>当日涨幅</th><th>换手率</th><th>流通市值</th><th>PE</th><th>PB</th><th>净利同比</th><th>模型概率</th><th>最强相关板块</th><th>板块涨停数</th></tr></thead><tbody id="candidateRows"><tr><td colspan="12" class="empty">加载中…</td></tr></tbody></table></div></section>
@@ -183,23 +180,6 @@ function renderAI(){
   }
   $('aiBody').innerHTML=html;
 }
-function renderNews(){
-  if(!gnews){$('newsMeta').textContent='未生成';$('newsBody').innerHTML='<div class="empty">未找到 global_news.json（全球信息核实）</div>';return;}
-  const gm=gnews.meta||{},themes=gnews.themes||[],stocks=gnews.stocks||[];
-  const ok=themes.filter(t=>t.item_count>0).length;
-  $('newsMeta').textContent='题材核实 '+ok+'/'+themes.length+' 有公开信息 · 交易日 '+(gm.trade_date||'—')+' · 初始来源 同花顺 · 核实来源 Google News(中/英) / 同花顺新闻 / 新浪财经';
-  function itemsHtml(items){return '<ul class="news-list">'+(items||[]).slice(0,8).map(it=>'<li><a href="'+safe(it.url||'#')+'" target="_blank" rel="noopener">'+safe(it.title||'')+'</a> <span class="muted">'+safe(it.source||'')+' · '+safe(it.time||'')+' · '+safe(it.channel||'')+(it.language?' · '+safe(it.language):'')+'</span></li>').join('')+'</ul>';}
-  function statusCls(s){return s==='多源公开信息提及'?'status-multi':s&&s.indexOf('有公开')>=0?'status-has':'status-none';}
-  let html='';
-  const macro=gnews.macro||{},mlabels=[['us_tech','美国科技'],['us_economy','美国经济'],['us_politics','美国政治'],['china','中国要闻'],['china_policy','中国官方/会议/政策'],['intl_media','国际媒体涉华']];
-  const macroHtml=mlabels.filter(x=>(macro[x[0]]||[]).length).map(x=>'<div class="news-card"><h4>'+x[1]+' <span class="pill">'+macro[x[0]].length+' 条</span></h4>'+itemsHtml(macro[x[0]])+'</div>').join('');
-  if(macroHtml){html+='<h3>宏观 / 科技 / 政治 / 中国要闻（每日摘要素材）</h3><div class="news-grid">'+macroHtml+'</div>';}
-  if(themes.length){html+='<h3>题材原因核实（同花顺原因标签 × 全球多源新闻）</h3><div class="news-grid">'+themes.map(t=>'<div class="news-card"><h4>'+safe(t.keyword)+' <span class="pill '+statusCls(t.status)+'">'+safe(t.status||'—')+'</span> <span class="pill">'+t.item_count+' 条</span>'+(t.activity_level?' <span class="pill '+(t.fermentation_active?'status-multi':'status-none')+'">'+safe(t.activity_level)+'</span>':'')+'</h4>'+(t.sources&&t.sources.length?'<div class="meta-line">来源：'+safe(t.sources.slice(0,8).join('、'))+'</div>':'')+(t.items&&t.items.length?itemsHtml(t.items):'<div class="meta-line">未检索到公开信息，仅有同花顺原因标签，请谨慎对待</div>')+((t.latest_round&&t.latest_round.start_date)?'<div class="meta-line"><b>最近一轮发酵：</b>'+safe(t.latest_round.start_date)+' ~ '+safe(t.latest_round.end_date||'—')+' · 活跃 '+t.latest_round.limitup_days+' 天 · 合计涨停 '+t.latest_round.total_limitup+' 只 · 新闻 '+t.latest_round.news_count+' 条 · '+(t.limitup_activity&&t.limitup_activity.first_date?'历史最早 '+safe(t.limitup_activity.first_date)+' · ':'')+'活跃日：'+((t.limitup_activity&&t.limitup_activity.month_hits||[]).map(r=>((t.strongest_point&&String(t.strongest_point.date||'').slice(5)===String(r.date).slice(5))?'★':'')+safe(String(r.date).slice(5))+'('+r.count+')').join('、')||'—')+'</div>':'')+
-          ((t.timeline||[]).length?'<div class="meta-line"><b>近一个月新闻时间线：</b></div><ul class="news-list">'+(t.timeline||[]).map(it=>'<li>'+safe(String(it.time||'').slice(0,10))+' · '+safe(it.title||'')+' <span class="muted">'+safe(it.source||'')+' · '+safe(it.category||'')+'</span></li>').join('')+'</ul>':'')+'</div>').join('')+'</div>';}
-  if(stocks.length){html+='<h3>涨停股相关新闻（部分个股）</h3><div class="news-grid">'+stocks.map(s=>'<div class="news-card"><h4>'+safe(s.name)+' <span class="code">'+safe(s.code)+'</span> <span class="pill '+statusCls(s.status)+'">'+safe(s.status||'—')+'</span> <span class="pill">'+s.item_count+' 条</span></h4>'+(s.items&&s.items.length?itemsHtml(s.items):'<div class="meta-line">未检索到公开信息</div>')+'</div>').join('')+'</div>';}
-  if(gm.source_errors&&gm.source_errors.length){html+='<div class="notice">部分来源检索失败：'+safe(gm.source_errors.slice(0,3).join('；'))+'</div>';}
-  $('newsBody').innerHTML=html||'<div class="empty">暂无核实数据</div>';
-}
 function renderModel(){
   if(!model){$('modelMeta').textContent='未生成';$('modelBody').innerHTML='<div class="empty">未找到 model.json（每日更新模型）</div>';return;}
   const m=model.meta||{},pm=model.promotion_model||{},wm=model.watchlist_model||{},pmM=pm.metrics||{},wmM=wm.metrics||{};
@@ -227,7 +207,7 @@ function render(){
   $('mYiziSub').textContent='早盘封板 '+st.early_seal_count+' · 开板回封 '+st.reopened_count;
   $('summary').innerHTML=(report.summary||[]).map(x=>'<li>'+safe(x)+'</li>').join('');
   $('method').textContent=m.note||$('method').textContent;
-  renderThemes();renderLadder();renderTable();renderRelated();renderModel();renderNews();renderAI();
+  renderThemes();renderLadder();renderTable();renderRelated();renderModel();renderAI();
 }
 $('search').addEventListener('input',renderTable);
 $('sort').addEventListener('change',renderTable);
