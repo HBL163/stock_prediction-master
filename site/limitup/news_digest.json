@@ -1,36 +1,30 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T17:35:40+08:00",
-    "prompt_version": 1,
-    "cache_key": "c3b7c63eb3b854d35c825eb3eb3ff53380094cd1",
-    "item_count": 20,
+    "generated_at": "2026-12-27T17:44:21+08:00",
+    "prompt_version": 2,
+    "cache_key": "45d76242f7a7bbcd77d5e446a32cc5a5862d8326",
+    "item_count": 15,
     "status": "ok",
     "error": null,
     "model": "deepseek-chat",
-    "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。",
-    "reused_existing": true
+    "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "近24小时国内政策面偏暖：证监会、央行等部门表示将谋划出台更多资本市场增量政策，财政部提出深化财税体制改革并研究新产业新业态税收政策，商务部对美两起贸易壁垒调查如期完成。美国方面，特朗普同意签署严格法案打击对华AI芯片走私，中美科技博弈升温；华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情有所退潮；美联储面临企业涨价习惯固化3%通胀的难题。A股主线或围绕资本市场增量政策预期、国产替代与自主可控芯片、回购增持及高股息分红方向演绎，需关注中美科技摩擦对半导体链的扰动。",
-  "china_summary": "证监会、央行等部门将谋划出台更多资本市场增量政策，释放稳市场信号；财政部表示持续深化财税体制改革，研究完善新产业、新业态相关税收政策；商务部宣布对美两起贸易壁垒调查已如期完成并将适时公布结论。此外，永泰能源、重庆钢铁等多家公司披露回购方案，生益科技拟派现14.55亿元，回购增持与分红活跃。",
-  "us_summary": "特朗普同意签署严格法案打击对华AI芯片走私，中美科技博弈升级；华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情退潮；美联储面临企业涨价习惯固化3%通胀的困境；美国中期选举后民主党重夺参众两院，白宫与民主党将在AI政策上博弈；中美关税暂停令航运股获喘息。",
+  "overall_summary": "近24小时国内政策面，财政部提出深化财税体制改革、研究完善新产业新业态税收政策，商务部宣布对美两起贸易壁垒调查如期完成并将适时公布结论，中美经贸摩擦延续但留有谈判空间。美国方面，特朗普同意签署严打AI芯片走私至中国的法案，对华AI技术封锁升级；华尔街价值股跑赢成长股幅度创数十年之最，AI行情出现松动；美国企业涨价习惯令通胀黏性上升，美联储政策两难。国际方面，中美贸易集团化重塑全球粮食市场，英国节礼日零售客流同比下滑11%。对A股而言，芯片自主可控、国产算力、半导体设备等主线受外部封锁催化，财税政策利好新产业新业态，航运与出口链受关税暂停阶段性缓和支撑。",
+  "china_summary": "财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策，指向对创新产业的税收支持。商务部就对美两起贸易壁垒调查答记者问，称两案已如期完成并依法得出最终结论，将适时公布，涉及美对华301调查的对等反制。近24小时无新增央行、证监会、发改委、工信部及经济数据要闻。",
+  "us_summary": "特朗普同意签署严格法案打击AI芯片走私至中国，对华AI技术封锁进一步升级，媒体称此举重创中国AI推进。华尔街价值股跑赢成长股幅度创数十年最大，AI行情出现回撤。美国企业涨价习惯可能固化3%通胀，令美联储陷入两难。民主党将在一周后正式夺回参众两院，白宫与民主党将在新一届国会就AI政策交锋。中美贸易集团化正重塑全球粮食市场。",
   "key_news": [
     {
       "id": 0,
-      "title": "周末要闻:事关资本市场，证监会、央行等部门将谋划出台更多增量政策 - 新浪财经",
-      "summary": "证监会、央行等部门表示将谋划出台更多增量政策，涉及资本市场稳定与改革，释放政策加码信号。",
-      "impact": "利好券商、金融及市场情绪，关注政策落地节奏",
-      "time": "2026-12-27 16:47",
-      "source": "新浪财经",
-      "dept": "国务院/政治局",
-      "category": "中国政府政策",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1GZ3NNWVhzSklYdDVhY2xvbFFTVXhyNFYybUF3NXhMQ2RCUnBJZ2otbmp0anFzWDBNelVYTEtkYzVIRDdyY0R6Vmx5Ty14NUp4Y0w1RjZ0VVBlOHhmb2lRRnhEMHdRSHp6UmRJb3F3?oc=5"
-    },
-    {
-      "id": 1,
       "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
-      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，指向结构性减税与产业支持。",
-      "impact": "利好新产业、新业态相关板块",
+      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，释放对创新产业税收支持的信号。",
+      "beneficiary_sectors": [
+        "新质生产力",
+        "人工智能",
+        "半导体",
+        "专精特新"
+      ],
+      "impact": "财税政策向新产业倾斜，利好科技成长与专精特新题材。",
       "time": "2026-12-27 00:29",
       "source": "财联社",
       "dept": "国务院/政治局",
@@ -38,10 +32,15 @@
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
     },
     {
-      "id": 9,
+      "id": 5,
       "title": "商务部：对美两起贸易壁垒调查已如期完成",
-      "summary": "商务部就对美两起贸易壁垒调查答记者问，称调查已如期完成并依法得出最终结论，将适时公布。",
-      "impact": "中美贸易摩擦预期升温，影响待观察",
+      "summary": "商务部新闻发言人就对美两起贸易壁垒调查答记者问，称针对美对华两起301调查于今年3月27日对等发起调查，9月27日延期3个月至12月27日，目前两案已如期完成并依法得出最终调查结论，将适时公布。",
+      "beneficiary_sectors": [
+        "稀土永磁",
+        "农业",
+        "国产替代"
+      ],
+      "impact": "对美反制调查落地，稀土、农业等反制题材或有情绪催化。",
       "time": "2026-12-27 17:03",
       "source": "同花顺新闻",
       "dept": "",
@@ -49,10 +48,16 @@
       "url": "https://news.10jqka.com.cn/20261227/c683306865.shtml"
     },
     {
-      "id": 10,
+      "id": 6,
       "title": "Trump agrees to sign strict bill against AI chip smuggling to China despite Beijing’s threats - UkrMedia News",
-      "summary": "特朗普同意签署严格法案打击对华AI芯片走私，尽管北京方面发出威胁，中美科技管制进一步收紧。",
-      "impact": "利好国产芯片替代，利空依赖进口算力链",
+      "summary": "特朗普同意签署严格法案，打击AI芯片走私至中国，尽管北京方面发出威胁。该法案强化对华先进芯片出口管控。",
+      "beneficiary_sectors": [
+        "半导体设备",
+        "国产算力",
+        "芯片设计",
+        "信创"
+      ],
+      "impact": "外部封锁升级，催化芯片自主可控与国产算力主线。",
       "time": "2026-12-27 16:54",
       "source": "UkrMedia News",
       "dept": "美国科技",
@@ -60,10 +65,15 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNemVnQkRaS1pXUFZJSDF6ZVM0V2NpLTU1WjQxMGZXU0syMjEtUm5Dd2JHa2k3N0YzWHNpVFUtZU9uMi1BTnFLbzFOYlUzWjB6V1RVcUZqSHhONmV4ZDYxZ194M3duTkp2S19yZk9UcjFXdjZ3M3hpYVRYLXJMRllkTnBB?oc=5"
     },
     {
-      "id": 12,
+      "id": 7,
       "title": "Trump’s latest crackdown is a body blow to China’s AI campaign - AFR",
-      "summary": "外媒称特朗普最新打压措施对中国AI发展构成重大打击，涉及芯片与算力供应链限制。",
-      "impact": "自主可控、国产算力题材或受催化",
+      "summary": "非洲媒体评论称，特朗普最新一轮打压对中国AI推进构成沉重打击，涉及对华AI芯片与技术限制。",
+      "beneficiary_sectors": [
+        "国产算力",
+        "半导体设备",
+        "AI应用"
+      ],
+      "impact": "强化国产替代逻辑，算力与半导体设备板块受关注。",
       "time": "2026-12-27 13:00",
       "source": "AFR",
       "dept": "美国科技",
@@ -71,10 +81,15 @@
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR1h2cFhyaHE1TTh3T2FFYmc3eEkyQV9BRHdOeFZFNVRfVEdnVHg3OGc2QzhOa1NOcWlTTWtySkI3dE5sYkt1V2VHRWRyR3g3c1pEei1MbWlybzVRUm54ZFpRVnBpTDNVMnB5UzlJWFF0R1pYZnRNeS11YlhXOS1oRjZyZXhPaTJvT21vVWVkbGhUOHdCQ1BCZmJuQVVkTTh1STJ5Ung4U250ampqOEE?oc=5"
     },
     {
-      "id": 5,
+      "id": 2,
       "title": "Wall Street’s value stocks beat growth by widest margin in decades",
-      "summary": "华尔街价值股相对成长股跑赢幅度创数十年最大，AI行情退潮推动资金转向防御性资产。",
-      "impact": "或压制A股AI成长风格，利好低估值价值股",
+      "summary": "金融时报报道，华尔街价值股跑赢成长股的幅度创数十年来最大，被视为防御经济下行的股票大涨，AI行情出现回撤。",
+      "beneficiary_sectors": [
+        "银行",
+        "高股息",
+        "公用事业"
+      ],
+      "impact": "全球风格转向价值，A股高股息与低估值板块或受青睐。",
       "time": "2026-12-27 13:00",
       "source": "Financial Times",
       "dept": "",
@@ -82,10 +97,29 @@
       "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
     },
     {
-      "id": 19,
+      "id": 1,
+      "title": "3 Semiconductor Equipment Stocks With Lower China Exposure For AI Investors - Yahoo Finance",
+      "summary": "雅虎财经梳理对华敞口较低的半导体设备股，供AI投资者参考，反映市场关注地缘风险下的设备供应链选择。",
+      "beneficiary_sectors": [
+        "半导体设备",
+        "国产替代"
+      ],
+      "impact": "设备国产化逻辑受关注，利好半导体设备板块。",
+      "time": "2026-12-27 14:07",
+      "source": "Yahoo Finance",
+      "dept": "美国科技",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ2RQaFdsQVRlWE9OVnpwTHFxRlQ4OXN0TmFDZGlkVXJMYmhtSURWZEl5WFBULUZ4SF8yMmNwcm43bU5GOC1CU1VPdUlzZlpQVVFwZk9mcV82UzdvX2psQlFrc0x1czNPMHJZNlU4Wm1SdHhFdHBiaGNiREVwZkpPcnJ0UXpEd0dnemI3bGs3Si1mOXZ3cEJCb1VzMUxjeHNNOGp1TQ?oc=5"
+    },
+    {
+      "id": 14,
       "title": "US Companies' 'Price-Hike Habit' Risks Entrenching 3% Inflation…Fed's Dilemma - BigGo Finance",
-      "summary": "美企涨价习惯可能固化3%通胀，令美联储在降息与控通胀之间陷入两难。",
-      "impact": "影响待观察",
+      "summary": "报道称美国企业存在涨价习惯，可能使3%的通胀水平固化，令美联储在降息与控通胀之间陷入两难。",
+      "beneficiary_sectors": [
+        "黄金",
+        "有色金属"
+      ],
+      "impact": "通胀黏性限制美联储宽松，黄金等避险资产或受支撑。",
       "time": "2026-12-27 03:55",
       "source": "BigGo Finance",
       "dept": "美国产业与市场",
@@ -94,36 +128,50 @@
     },
     {
       "id": 3,
-      "title": "永泰能源：拟以5000万元至1亿元回购股份用于注销",
-      "summary": "永泰能源拟以5000万元至1亿元回购股份用于注销减少注册资本，回购价不超1.9元/股。",
-      "impact": "利好煤炭能源板块回购增持题材",
-      "time": "2026-12-27 16:28",
-      "source": "同花顺新闻",
-      "dept": "",
-      "category": "其他媒体",
-      "url": "https://news.10jqka.com.cn/20261227/c683306765.shtml"
+      "title": "ZIM Integrated Shipping Services (ZIM) Gains A Reprieve From The US China Tariff Pause - Simply Wall St",
+      "summary": "报道称ZIM Integrated Shipping Services因中美关税暂停而获得喘息，航运公司受益于关税阶段性缓和。",
+      "beneficiary_sectors": [
+        "航运",
+        "港口",
+        "出口链"
+      ],
+      "impact": "关税暂停缓和贸易摩擦，航运与出口链情绪改善。",
+      "time": "2026-12-27 05:10",
+      "source": "Simply Wall St",
+      "dept": "美国产业与市场",
+      "category": "美国/国际主流媒体",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQbk0zSGxTWGd1VEpFN1p3dUZPTG5lYlpEcEJMNDVvVkNvbUdjbUUtVldFUDdXRGlfZHJWSjVKQTlkQUVzdDZZUUk4UDFsRHdQb0twOFhKYlR3YndaRnVQck43SmFTaS1hdWtCbjB3YjdTbkFEQnBJcVp4WXpCVHg3UEtMa252eVI4aWhjcTF1VVFnRnN1QVZNVmhhYmRYVXVMRGZYZ2otV2ZLWXFfY1lrNmxvSUw3MEVIS1RQWUVmSGpoOWhNMEdzT3hPSjFJQU1VNHZodTRSWGZlNGlSV3RQdG02cklBc0k3QUHSAe8BQVVfeXFMUFUyMnNUNGNIUDVrQzhweUc0SWU2cVF"
     },
     {
-      "id": 7,
-      "title": "重庆钢铁：拟以5亿元-10亿元回购公司A股股份",
-      "summary": "重庆钢铁拟以5亿元至10亿元回购A股，部分注销、部分减少注册资本，回购价不超1.55元/股。",
-      "impact": "利好钢铁板块回购增持题材",
-      "time": "2026-12-27 17:23",
-      "source": "同花顺新闻",
+      "id": 9,
+      "title": "Top trader raises alarm on ‘Balkanisation’ of food supply",
+      "summary": "Olam Agri负责人警告全球粮食供应出现“巴尔干化”，美中两大贸易集团正在重塑全球粮食市场格局。",
+      "beneficiary_sectors": [
+        "农业种植",
+        "粮食安全",
+        "种业"
+      ],
+      "impact": "粮食贸易集团化，利好粮食安全与种业题材。",
+      "time": "2026-12-27 13:00",
+      "source": "Financial Times",
       "dept": "",
-      "category": "其他媒体",
-      "url": "https://news.10jqka.com.cn/20261227/c683306940.shtml"
+      "category": "美国/国际主流媒体",
+      "url": "https://www.ft.com/content/c33093f5-6156-467f-97ab-842d99cb154c?syn-25a6b1a6=1"
     },
     {
-      "id": 11,
-      "title": "生益科技：2026年前三季度每10股派现金红利6元，合计拟派14.55亿元",
-      "summary": "生益科技2026年前三季度每10股派现6元，合计拟派14.55亿元，实施差异化分红。",
-      "impact": "利好PCB及高股息分红题材",
-      "time": "2026-12-27 15:35",
-      "source": "同花顺新闻",
+      "id": 13,
+      "title": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
+      "summary": "CNBC报道中国仿制车型迫使西方车企两线作战，比亚迪就路虎卫士设计权在英国提出挑战，奇瑞Jaecoo 7外观近似揽胜极光并登顶英国新车榜。",
+      "beneficiary_sectors": [
+        "汽车整车",
+        "汽车零部件"
+      ],
+      "impact": "中国车企海外竞争力提升，利好整车出口链。",
+      "time": "2026-12-27 14:00",
+      "source": "CNBC Top News",
       "dept": "",
-      "category": "其他媒体",
-      "url": "https://news.10jqka.com.cn/20261227/c683306560.shtml"
+      "category": "美国/国际主流媒体",
+      "url": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html"
     }
   ]
 }
