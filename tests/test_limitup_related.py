@@ -181,6 +181,10 @@ def test_enrich_related_boards_and_candidates():
 def test_extract_json_and_sanitize_analysis_filters_hallucinations():
     assert llm_mod.extract_json('```json\n{"a": 1}\n```') == {"a": 1}
     assert llm_mod.extract_json("不是 JSON") is None
+    # 被 max_tokens 截断且停在字段中间/字符串中时，回退到最后一个完整成员并补齐括号
+    assert llm_mod.extract_json('{"a": 1, "b": ') == {"a": 1}
+    assert llm_mod.extract_json('{"a": 1, "b": [{"c": "trunc') == {"a": 1, "b": [{"c": "trunc"}]}
+    assert llm_mod.extract_json('{"a": 1, "b": [{"c": "x", "d": 2}, {"e": ') == {"a": 1, "b": [{"c": "x", "d": 2}]}
     candidates = [
         {"code": "688499", "name": "利元亨", "primary_board": "固态电池", "boards": [{"name": "固态电池"}],
          "change_pct": 7.33, "turnover_pct": 9.72, "float_market_cap_100m": 66.73, "pe": 92.97, "pb": 2.53},

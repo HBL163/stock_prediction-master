@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 23
+PROMPT_VERSION = 24
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -86,11 +86,43 @@ def _close_truncated_json(snippet: str) -> str:
             stack.pop()
     fixed = snippet
     if in_str:
+        if escape:
+            fixed = fixed[:-1]
         fixed += '"'
     fixed = fixed.rstrip().rstrip(",")
     for opener in reversed(stack):
         fixed += "}" if opener == "{" else "]"
     return fixed
+
+
+def _repair_truncated_json(snippet: str) -> dict[str, Any] | None:
+    """修复被 max_tokens 截断的 JSON：优先在最后一个完整成员处截断再补齐括号。"""
+    commas: list[int] = []
+    in_str = False
+    escape = False
+    for i, ch in enumerate(snippet):
+        if in_str:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == ",":
+            commas.append(i)
+    attempts = [snippet] + [snippet[:i] for i in reversed(commas[-120:])]
+    for part in attempts:
+        cand = _close_truncated_json(part)
+        try:
+            data = json.loads(cand)
+        except ValueError:
+            continue
+        if isinstance(data, dict):
+            return data
+    return None
 
 
 def extract_json(text: str) -> dict[str, Any] | None:
@@ -107,7 +139,6 @@ def extract_json(text: str) -> dict[str, Any] | None:
     candidates = []
     if end > start:
         candidates.append(cleaned[start : end + 1])
-    candidates.append(_close_truncated_json(cleaned[start:]))
     for cand in candidates:
         try:
             data = json.loads(cand)
@@ -115,7 +146,7 @@ def extract_json(text: str) -> dict[str, Any] | None:
             continue
         if isinstance(data, dict):
             return data
-    return None
+    return _repair_truncated_json(cleaned[start:])
 
 
 def _as_text(value: Any, max_len: int = 1200) -> str:
@@ -637,9 +668,9 @@ def build_messages(
         "2. 初始涨停名单与原因标签来自同花顺；news_headlines 与 theme_timelines 仅用于整理发酵时间轴/新闻链；不要输出 logic、chain_analysis、sector_performance、related_stocks、fermentation_stages、strongest_fermentation_point、core_catalyst、strongest_catalyst、catalysts、us_market_linkage、evidence_status 等多余字段。\n"
         "3. 每条 limit_up_logic 只输出以下字段：theme、stocks、fermentation_active、activity_level、fermentation_start、news_chain、industry_chain。\n"
         "3.4 当 theme_timelines 显示题材最近有发酵（fermentation_active=true / activity_level=活跃发酵或零星发酵）时，必须整理两条链："
-        "① news_chain：按时间顺序整理**近一个月完整的「发酵时间轴/新闻链」**（最多 20 条），必须覆盖 theme_timelines.timeline 与 theme_knowledge.key_catalysts 中的关键日期事件（如 11-27 起点、11-30、12-01、12-02、12-03 高潮等），"
-        "每条 {date, event: 催化新闻/事件（最强发酵点条目前加“★最强发酵点：”）, source, role: 起点/首次发酵/发酵/★最强发酵点/延续/最新（最强发酵点 role 写“★最强发酵点”且 is_peak=true）, market_reaction: 当日A股市场表现（涨停N只/最高M板/代表涨停股、龙头连板高度/封单/换手/首封时间等涨停逻辑、板块指数涨跌及涨幅居前未涨停股，引用 month_hits、strongest_point、strong_related_boards 等输入数据，不得编造，无数据写“市场数据未提供”）, is_peak: true/false, chain_impact: 该事件影响的产业链环节（上游/中游/下游）及传导逻辑, stocks: [{code, name, role: 涨停龙头/涨停跟风/涨幅居前未涨停等, note: 该标的最近5个交易日涨跌表现（5日累计涨跌、阳线/阴线天数、关键日期走势、相对板块强弱，引用 strong_related_boards.related_stocks 的 five_day_total_pct/five_day_daily/up_days/down_days，不得编造）}] 受影响的最强相关标的}，"
-        "必须把发酵阶段、涨停逻辑、产业链分析、整体板块涨跌情况、最相关标的最近5个交易日涨跌全部整合进时间轴：每条时间轴记录同时写明事件催化、当日市场表现与龙头特征、产业链传导逻辑；相关标的的5日涨跌表现写入其所在时间轴条目的 stocks[].note（每个标的至少在其首次出现或最新条目写一次，最新条目必须覆盖 related_stocks 中的核心标的 3-5 只）；板块指数涨跌与指数弱个股强等整体结论写入最新一条或对应日期条目的 market_reaction（不再单独输出阶段/逻辑/板块涨跌/最相关标的5日涨跌等字段）；"
+        "① news_chain：按时间顺序整理**近一个月完整的「发酵时间轴/新闻链」**（最多 10 条），必须覆盖 theme_timelines.timeline 与 theme_knowledge.key_catalysts 中的关键日期事件（如 11-27 起点、11-30、12-01、12-02、12-03 高潮等），"
+        "每条 {date, event: 催化新闻/事件（最强发酵点条目前加“★最强发酵点：”）, source, role: 起点/首次发酵/发酵/★最强发酵点/延续/最新（最强发酵点 role 写“★最强发酵点”且 is_peak=true）, market_reaction: 当日A股市场表现（涨停N只/最高M板/代表涨停股、龙头连板高度/封单/换手/首封时间等涨停逻辑、板块指数涨跌及涨幅居前未涨停股，引用 month_hits、strongest_point、strong_related_boards 等输入数据，不得编造，无数据写“市场数据未提供”）, is_peak: true/false, chain_impact: 该事件影响的产业链环节（上游/中游/下游）及传导逻辑, stocks: [{code, name, role: 涨停龙头/涨停跟风/涨幅居前未涨停等, note: 仅最新一条和★最强发酵点标的写最近5个交易日涨跌（5日累计涨跌、阳线/阴线天数、关键日期走势、相对板块强弱），引用 strong_related_boards.related_stocks，不得编造}] 相关标的}，"
+        "必须把发酵阶段、涨停逻辑、产业链分析、整体板块涨跌情况、最相关标的最近5个交易日涨跌全部整合进时间轴：每条时间轴记录同时写明事件催化、当日市场表现与龙头特征、产业链传导逻辑；相关标的的5日涨跌表现写入最新一条（必要时加★最强发酵点条）的 stocks[].note，最新条目覆盖核心相关标的 3-5 只，其余条目 stocks 只写 code/name/role、不写 note；板块指数涨跌与指数弱个股强等整体结论写入最新一条或对应日期条目的 market_reaction（不再单独输出阶段/逻辑/板块涨跌/最相关标的5日涨跌等字段）；"
         "来源只能是 theme_timelines.timeline 或 theme_knowledge.key_catalysts，不得编造日期或新闻；"
         "② industry_chain：列出【上游、中游、下游】3 个环节，每环节 {segment, description, catalyst_dates: 该环节对应的关键催化日期/事件（引用 news_chain）, stocks: [{code,name,role}]}，"
         "让产业链也沿着发酵时间链路展示：每个环节标注它在时间轴的哪些日期被催化、对应哪些最强相关标的；"
@@ -657,9 +688,9 @@ def build_messages(
         "5. 分析以「每只涨停股的最强相关板块」为起点（must_cover_sectors 列出当日所有涨停股的最强相关板块及对应涨停股，股票表里 board 字段也是该股最强相关板块）；"
         "limit_up_logic 必须覆盖 must_cover_theme_groups 中的全部分组（同组同义词合并写一条，例如 量子科技/抗量子密码/后量子密码 合并，网络安全/AI安全/数据安全 合并；不得遗漏任何分组），不要输出多余的组；"
         "sector_analysis 可省略（最多 2 条）；watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
-        "6. 输出精炼以防截断：must_cover_sectors 中 stock_count≤1 的小板块用精简模式（news_chain最多5条、industry_chain 每环节 stocks 最多2只）；"
-        "market_overview 120-180字；news_chain 最多 12 条（每条 event ≤70字、market_reaction ≤120字、chain_impact ≤60字、stocks 每条最多5只且每只 note ≤60字）；"
-        "industry_chain 每环节 stocks 最多 5 只；watchlist logic ≤60字、trigger ≤40字；macro_summary 150-220字；review 80-150字；lesson ≤60字。\n"
+        "6. 输出精炼以防截断：must_cover_sectors 中 stock_count≤1 的小板块用精简模式（news_chain最多4条、market_reaction ≤60字、stocks 仅最新条目2只且 note≤35字、industry_chain 每环节 stocks 最多2只）；"
+        "market_overview 100-150字；news_chain 最多 8 条（每条 event ≤50字、market_reaction ≤70字、chain_impact ≤35字；stocks 每条最多2只，仅最新一条最多4只且 note ≤40字）；"
+        "industry_chain 每环节 description ≤80字、stocks 最多 3 只；watchlist logic ≤50字、trigger ≤30字；macro_summary 100-150字；review 60-100字；lesson ≤50字。\n"
         "7. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
         "JSON 结构：{\n"
         '  "market_overview": "当日涨停情绪与结构概述",\n'
@@ -706,9 +737,9 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
     except ValueError:
         timeout = 90.0
     try:
-        max_tokens = int(env.get("LLM_MAX_TOKENS") or "8000")
+        max_tokens = int(env.get("LLM_MAX_TOKENS") or "8192")
     except ValueError:
-        max_tokens = 8000
+        max_tokens = 8192
     payload = {
         "model": model,
         "messages": messages,
@@ -750,11 +781,9 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
                 "endpoint": url,
                 "content": "",
             }
-        content = (
-            (((data.get("choices") or [{}])[0]).get("message") or {}).get("content")
-            if isinstance(data, dict)
-            else ""
-        )
+        choice = (data.get("choices") or [{}])[0] if isinstance(data, dict) else {}
+        content = ((choice.get("message") or {}).get("content")) if isinstance(choice, dict) else ""
+        finish_reason = choice.get("finish_reason") if isinstance(choice, dict) else None
         if not content:
             return {
                 "ok": False,
@@ -771,6 +800,8 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
             "model": model,
             "endpoint": url,
             "content": str(content),
+            "finish_reason": finish_reason,
+            "content_length": len(str(content)),
         }
     except Exception as exc:  # noqa: BLE001 - 外部接口失败不应阻断页面发布
         return {
@@ -872,7 +903,9 @@ def run_ai_analysis(
         parsed = extract_json(llm.get("content") or "")
         if parsed is None:
             status = "error"
-            error = "LLM 返回内容无法解析为 JSON"
+            fr = llm.get("finish_reason")
+            suffix = f"（finish_reason={fr}，输出长度 {llm.get('content_length')}）" if fr or llm.get("content_length") else ""
+            error = "LLM 返回内容无法解析为 JSON" + suffix
         else:
             analysis = sanitize_analysis(
                 parsed,
