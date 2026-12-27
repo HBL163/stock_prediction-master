@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 16
+PROMPT_VERSION = 17
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -710,7 +710,8 @@ def build_messages(
         "5. 分析以「每只涨停股的最强相关板块」为起点（must_cover_sectors 列出当日所有涨停股的最强相关板块及对应涨停股，股票表里 board 字段也是该股最强相关板块）；"
         "limit_up_logic 必须覆盖 must_cover_theme_groups 中的全部分组（同组同义词合并写一条，例如 量子科技/抗量子密码/后量子密码 合并，网络安全/AI安全/数据安全 合并；不得遗漏任何分组），不要输出多余的组；"
         "sector_analysis 可省略（最多 2 条）；watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
-        "6. 输出精炼以防截断：market_overview 120-180字；每条主线 logic 150-220字、chain_analysis 100-180字、"
+        "6. 输出精炼以防截断：must_cover_sectors 中 stock_count≤1 的小板块用精简模式（logic≤80字、chain_analysis≤60字、news_chain最多5条、industry_chain 每环节 stocks 最多2只）；"
+        "market_overview 120-180字；其余主线 logic 150-220字、chain_analysis 100-180字、"
         "sustainability 60-100字、sector_performance 50-100字、revenue_order_check 30-60字；news_chain 最多 12 条（每条 event ≤60字、chain_impact ≤40字）；"
         "每只 related_stocks 的 five_day_analysis 20-50字（最多 5 只）；industry_chain 每环节 stocks 最多 5 只；watchlist logic ≤60字、trigger ≤40字；macro_summary 150-220字；review 80-150字；lesson ≤60字。\n"
         "7. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
