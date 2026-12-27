@@ -1,24 +1,24 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T17:23:45+08:00",
+    "generated_at": "2026-12-27T17:27:01+08:00",
     "prompt_version": 1,
-    "cache_key": "c179c1dc06fe63483581d135e096bf1465f29787",
+    "cache_key": "9868f9b84b51afc3748687caacedea48914fe128",
     "item_count": 20,
     "status": "ok",
     "error": null,
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "近24小时，国内政策面释放积极信号，证监会、央行等部门将谋划出台更多增量政策，财政部研究完善新产业新业态税收政策，商务部对美贸易壁垒调查如期完成。美国方面，特朗普同意签署严格法案打击AI芯片走私，中美科技博弈升级；华尔街价值股跑赢成长股幅度创数十年之最，AI行情退潮；美联储面临企业涨价习惯固化3%通胀的困境。国际方面，中美贸易集团化重塑粮食市场，英国节礼日零售客流下滑。对A股而言，资本市场增量政策预期利好券商及金融板块，AI芯片国产替代主线受外部压力催化，价值风格或阶段性占优，回购分红题材活跃。",
-  "china_summary": "证监会、央行等部门将谋划出台更多增量政策，涉及资本市场；财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策；商务部宣布对美两起贸易壁垒调查已如期完成，将适时公布结论。",
-  "us_summary": "特朗普同意签署严格法案打击AI芯片走私至中国，中美科技摩擦升级；华尔街价值股跑赢成长股幅度创数十年之最，AI行情退潮；美联储面临企业涨价习惯固化3%通胀的困境；中美贸易集团化重塑全球粮食市场；英国节礼日零售客流同比下降11%。",
+  "overall_summary": "近24小时国内政策面释放增量信号：证监会、央行等部门将谋划出台更多资本市场增量政策，财政部提出深化财税体制改革并研究新产业新业态税收政策，商务部宣布对美两起贸易壁垒调查如期完成。美国方面，特朗普同意签署严格法案打击AI芯片走私至中国，白宫与民主党将在新一届国会就AI政策交锋；华尔街价值股跑赢成长股幅度创数十年之最，AI行情出现松动，美国企业涨价习惯或令通胀黏性维持在3%附近，美联储面临两难。对A股而言，资本市场增量政策预期利好券商及大金融，AI芯片管制升级或强化国产算力自主可控主线，回购注销与高分红个股受资金关注。",
+  "china_summary": "证监会、央行等部门将谋划出台更多资本市场增量政策，释放稳市场信号；财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策；商务部宣布对美两起贸易壁垒调查已如期完成并得出最终结论，将适时公布。",
+  "us_summary": "特朗普同意签署严格法案打击AI芯片走私至中国，白宫与民主党将在第120届国会就AI政策交锋；华尔街价值股跑赢成长股幅度创数十年之最，AI行情松动；美国企业涨价习惯或使通胀黏性维持在3%附近，美联储政策面临两难；中美关税暂停令航运股获喘息。",
   "key_news": [
     {
       "id": 0,
       "title": "周末要闻:事关资本市场，证监会、央行等部门将谋划出台更多增量政策 - 新浪财经",
-      "summary": "证监会、央行等部门将谋划出台更多增量政策，涉及资本市场，周末要闻汇总显示政策预期升温。",
-      "impact": "利好券商及金融板块，提升市场风险偏好",
+      "summary": "证监会、央行等部门将谋划出台更多增量政策，聚焦资本市场稳定与改革，周末要闻显示政策预期升温。",
+      "impact": "利好券商及大金融板块，提振市场情绪",
       "time": "2026-12-27 16:47",
       "source": "新浪财经",
       "dept": "国务院/政治局",
@@ -28,8 +28,8 @@
     {
       "id": 1,
       "title": "财政部：将持续深化财税体制改革 研究完善新产业、新业态相关税收政策 - 财联社",
-      "summary": "财政部表示将持续深化财税体制改革，研究完善新产业、新业态相关税收政策，释放结构性减税信号。",
-      "impact": "利好新产业新业态相关板块",
+      "summary": "财政部表示将持续深化财税体制改革，并研究完善新产业、新业态相关税收政策，释放结构性减税信号。",
+      "impact": "利好新产业、新业态相关成长板块",
       "time": "2026-12-27 00:29",
       "source": "财联社",
       "dept": "国务院/政治局",
@@ -37,40 +37,7 @@
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9fRVpSanRuLXZaaVd4aG4zWXBhYno4em81cDlMd3h5ZUZZVFh2TlFMU0JVaVBfY0lJWWUwQ1pKR05VMGlmNks0VA?oc=5"
     },
     {
-      "id": 2,
-      "title": "周末要闻汇总：事关资本市场，证监会、央行等部门将谋划出台更多增量政策 - 财联社电报",
-      "summary": "财联社汇总周末要闻，证监会、央行等部门将谋划出台更多增量政策，资本市场政策预期强化。",
-      "impact": "券商、金融科技等题材或受催化",
-      "time": "2026-12-27 00:01",
-      "source": "财联社电报",
-      "dept": "证监会/资本市场",
-      "category": "中国政府政策",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE0zY09NdmZ4bEZqeUp1bU9ZeXJrbTJfcWNxMlNXazAyX2F5T2pKWWxzV2J3YmVoRXBPZkJHTEd1cmxyX3RHemc?oc=5"
-    },
-    {
-      "id": 3,
-      "title": "永泰能源：拟以5000万元至1亿元回购股份用于注销",
-      "summary": "永泰能源拟以5000万元至1亿元回购股份用于注销以减少注册资本，回购价不超1.9元/股，议案待股东会审议。",
-      "impact": "回购注销题材活跃，提振能源股信心",
-      "time": "2026-12-27 16:28",
-      "source": "同花顺新闻",
-      "dept": "",
-      "category": "其他媒体",
-      "url": "https://news.10jqka.com.cn/20261227/c683306765.shtml"
-    },
-    {
-      "id": 5,
-      "title": "Wall Street’s value stocks beat growth by widest margin in decades",
-      "summary": "华尔街价值股跑赢成长股幅度创数十年来最大，AI行情退潮推动资金转向防御性价值股。",
-      "impact": "A股价值风格或阶段性占优",
-      "time": "2026-12-27 13:00",
-      "source": "Financial Times",
-      "dept": "",
-      "category": "美国/国际主流媒体",
-      "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
-    },
-    {
-      "id": 7,
+      "id": 8,
       "title": "商务部：对美两起贸易壁垒调查已如期完成",
       "summary": "商务部就对美两起贸易壁垒调查答记者问，两案调查已如期完成并得出最终结论，将适时公布。",
       "impact": "中美贸易摩擦相关板块影响待观察",
@@ -81,10 +48,10 @@
       "url": "https://news.10jqka.com.cn/20261227/c683306865.shtml"
     },
     {
-      "id": 8,
+      "id": 9,
       "title": "Trump agrees to sign strict bill against AI chip smuggling to China despite Beijing’s threats - UkrMedia News",
-      "summary": "特朗普同意签署严格法案打击AI芯片走私至中国，尽管北京发出威胁，中美科技博弈升级。",
-      "impact": "催化AI芯片国产替代主线",
+      "summary": "特朗普同意签署严格法案打击AI芯片走私至中国，尽管北京方面发出威胁，美方对华芯片管制进一步收紧。",
+      "impact": "强化国产算力、半导体自主可控主线",
       "time": "2026-12-27 16:54",
       "source": "UkrMedia News",
       "dept": "美国科技",
@@ -92,21 +59,10 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNemVnQkRaS1pXUFZJSDF6ZVM0V2NpLTU1WjQxMGZXU0syMjEtUm5Dd2JHa2k3N0YzWHNpVFUtZU9uMi1BTnFLbzFOYlUzWjB6V1RVcUZqSHhONmV4ZDYxZ194M3duTkp2S19yZk9UcjFXdjZ3M3hpYVRYLXJMRllkTnBB?oc=5"
     },
     {
-      "id": 9,
-      "title": "生益科技：2026年前三季度每10股派现金红利6元，合计拟派14.55亿元",
-      "summary": "生益科技2026年前三季度每10股派现6元，合计拟派14.55亿元，实施差异化分红。",
-      "impact": "高分红题材受关注，利好电子板块",
-      "time": "2026-12-27 15:35",
-      "source": "同花顺新闻",
-      "dept": "",
-      "category": "其他媒体",
-      "url": "https://news.10jqka.com.cn/20261227/c683306560.shtml"
-    },
-    {
-      "id": 10,
+      "id": 11,
       "title": "Trump’s latest crackdown is a body blow to China’s AI campaign - AFR",
-      "summary": "AFR报道称特朗普最新打压措施对中国AI发展构成重大打击，中美AI竞争加剧。",
-      "impact": "AI自主可控题材或受资金关注",
+      "summary": "美媒称特朗普最新打压措施对中国AI发展构成重大打击，涉及芯片等关键环节限制升级。",
+      "impact": "国产AI芯片替代题材或受资金关注",
       "time": "2026-12-27 13:00",
       "source": "AFR",
       "dept": "美国科技",
@@ -114,15 +70,59 @@
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR1h2cFhyaHE1TTh3T2FFYmc3eEkyQV9BRHdOeFZFNVRfVEdnVHg3OGc2QzhOa1NOcWlTTWtySkI3dE5sYkt1V2VHRWRyR3g3c1pEei1MbWlybzVRUm54ZFpRVnBpTDNVMnB5UzlJWFF0R1pYZnRNeS11YlhXOS1oRjZyZXhPaTJvT21vVWVkbGhUOHdCQ1BCZmJuQVVkTTh1STJ5Ung4U250ampqOEE?oc=5"
     },
     {
+      "id": 5,
+      "title": "Wall Street’s value stocks beat growth by widest margin in decades",
+      "summary": "华尔街价值股跑赢成长股幅度创数十年之最，AI行情出现松动，防御性资产受追捧。",
+      "impact": "A股高股息、低估值防御风格或占优",
+      "time": "2026-12-27 13:00",
+      "source": "Financial Times",
+      "dept": "",
+      "category": "美国/国际主流媒体",
+      "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
+    },
+    {
       "id": 19,
       "title": "US Companies' 'Price-Hike Habit' Risks Entrenching 3% Inflation…Fed's Dilemma - BigGo Finance",
-      "summary": "美企涨价习惯可能固化3%通胀，美联储面临政策困境，降息预期或受制约。",
-      "impact": "影响全球流动性预期，待观察",
+      "summary": "美国企业涨价习惯或使通胀黏性维持在3%附近，美联储在降息与控通胀之间面临两难。",
+      "impact": "影响全球流动性预期，影响待观察",
       "time": "2026-12-27 03:55",
       "source": "BigGo Finance",
       "dept": "美国产业与市场",
       "category": "美国/国际主流媒体",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB2ZExZVVBTX1I4VU15S2NBbGlDUUlWRVpfX2E3UlNYbS16WkMxYkQ1a1hQU25CbFc1MGNiUmxyVWF1NDVtRjBPWFQ3QnR2cDQ4RnFOYzJIcDBrbmhpc0lKUkFWZnNkLUdTZVk1ZWdaYXVRMWF5Z3c?oc=5"
+    },
+    {
+      "id": 3,
+      "title": "永泰能源：拟以5000万元至1亿元回购股份用于注销",
+      "summary": "永泰能源拟以5000万元至1亿元回购股份用于注销减少注册资本，回购价不超1.9元/股，待股东会审议。",
+      "impact": "回购注销提振股价，利好能源板块情绪",
+      "time": "2026-12-27 16:28",
+      "source": "同花顺新闻",
+      "dept": "",
+      "category": "其他媒体",
+      "url": "https://news.10jqka.com.cn/20261227/c683306765.shtml"
+    },
+    {
+      "id": 7,
+      "title": "重庆钢铁：拟以5亿元-10亿元回购公司A股股份",
+      "summary": "重庆钢铁拟以5亿元至10亿元回购A股，部分注销、部分减少注册资本，回购价上限1.55元/股。",
+      "impact": "钢铁板块回购注销题材获关注",
+      "time": "2026-12-27 17:23",
+      "source": "同花顺新闻",
+      "dept": "",
+      "category": "其他媒体",
+      "url": "https://news.10jqka.com.cn/20261227/c683306940.shtml"
+    },
+    {
+      "id": 10,
+      "title": "生益科技：2026年前三季度每10股派现金红利6元，合计拟派14.55亿元",
+      "summary": "生益科技2026年前三季度每10股派现6元，合计拟派14.55亿元，实施差异化分红。",
+      "impact": "高分红电子材料股受资金青睐",
+      "time": "2026-12-27 15:35",
+      "source": "同花顺新闻",
+      "dept": "",
+      "category": "其他媒体",
+      "url": "https://news.10jqka.com.cn/20261227/c683306560.shtml"
     }
   ]
 }
