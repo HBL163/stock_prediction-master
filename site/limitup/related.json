@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-25",
-    "generated_at": "2026-12-27T14:38:30+08:00",
+    "generated_at": "2026-12-27T14:44:01+08:00",
     "source": "同花顺涨停池 + 同花顺板块目录/成分股/估值快照/板块详情页",
     "live_status": "live",
     "live_note": "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）",
@@ -1775,8 +1775,9 @@
             "down_days": 1,
             "max_daily_pct": 10.02,
             "min_daily_pct": -0.07,
-            "name": "东方嘉盛",
-            "code": "002889"
+            "code": "002889",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2464,8 +2465,9 @@
             "down_days": 2,
             "max_daily_pct": 9.95,
             "min_daily_pct": -2.9,
-            "name": "中化装备",
-            "code": "600579"
+            "code": "600579",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2552,8 +2554,9 @@
             "down_days": 2,
             "max_daily_pct": 15.02,
             "min_daily_pct": -2.17,
-            "name": "三川智慧",
-            "code": "300066"
+            "code": "300066",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2955,8 +2958,9 @@
             "down_days": 2,
             "max_daily_pct": 15.02,
             "min_daily_pct": -2.17,
-            "name": "三川智慧",
-            "code": "300066"
+            "code": "300066",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -3283,8 +3287,9 @@
             "down_days": 2,
             "max_daily_pct": 15.02,
             "min_daily_pct": -2.17,
-            "name": "三川智慧",
-            "code": "300066"
+            "code": "300066",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
