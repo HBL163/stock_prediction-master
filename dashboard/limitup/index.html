@@ -109,7 +109,7 @@ function renderLowValuation(){
   const m=lowVal.meta||{},top=lowVal.top;
   $('lowValMeta').textContent='序列日期 '+(m.latest_series_date||'—')+' · 估值数据 '+(m.valuation_data_date||'—')+' · 符合条件 '+(m.qualified_count??'—')+' 个，展示前 '+top.length+' 个';
   if(!top.length){body.innerHTML='<tr><td colspan="10" class="empty">暂无低于或非常接近最低估值线的板块</td></tr>';return;}
-  body.innerHTML=top.map(r=>'<tr><td class="num">'+safe(r.rank)+'</td><td><b>'+safe(r.name)+'</b></td><td><span class="pill">'+safe(r.category||'—')+'</span></td><td class="num">'+fmtNum(r.current_pe,2)+'</td><td class="num">'+fmtNum(r.low_line_pe,2)+'</td><td class="num">'+fmtNum(r.ratio,2)+'x</td><td class="num">'+fmtNum(r.deviation_pct,1)+'%</td><td class="num">'+fmtNum(r.percentile_rank_pct,2)+'%</td><td class="num">'+fmtNum(r.coverage_years,1)+'年</td><td>'+safe(r.status||'')+'</td></tr>').join('');
+  body.innerHTML=top.map(r=>'<tr><td class="num">'+safe(r.rank)+'</td><td><b>'+safe(r.name)+'</b></td><td><span class="pill">'+safe(r.category||'—')+'</span></td><td class="num">'+fmtNum(r.current_pe,2)+'</td><td class="num">'+fmtNum(r.low_line_pe,2)+'</td><td class="num">'+fmtNum(r.ratio,2)+'x</td><td class="num">'+fmtNum(r.above_low_line_pct,1)+'%</td><td class="num">'+fmtNum(r.percentile_rank_pct,2)+'%</td><td class="num">'+fmtNum(r.coverage_years,1)+'年</td><td>'+safe(r.status||'')+'</td></tr>').join('');
 }
 function renderPattern(){
   if(!pattern){$('patternCount').textContent='未生成';$('patternRows').innerHTML='<tr><td colspan="12" class="empty">未找到 pattern.json（低位首板放量筛选）</td></tr>';return;}
