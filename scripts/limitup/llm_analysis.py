@@ -39,7 +39,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 14
+PROMPT_VERSION = 15
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -237,7 +237,7 @@ def sanitize_analysis(
                     }
                     for nc in (item.get("news_chain") or [])
                     if isinstance(nc, dict)
-                ][:20],
+                ][:12],
                 "industry_chain": [
                     {
                         "segment": _as_text(seg.get("segment"), 30),
@@ -587,20 +587,43 @@ def build_messages(
         }
         for c in (related_report.get("candidates") or [])[:12]
     ]
-    # 必须覆盖的题材分组（同组同义词合并为一条主线，防止漏掉量子科技/抗量子密码等）
+    # 必须覆盖的题材分组：按强相关板块评分取前 8 个板块，合并同义词组后最多 6 组（控制输出长度避免截断）
+    timeline_groups = [
+        [str(x) for x in (tl.get("group") or []) if x]
+        for tl in (theme_timelines or [])
+    ]
     must_cover: list[list[str]] = []
     seen_groups: set[tuple[str, ...]] = set()
-    for tl in theme_timelines or []:
-        grp = [str(x) for x in (tl.get("group") or []) if x]
-        if not grp:
+
+    def _group_for_board(board_name: str, matched: list[str]) -> list[str]:
+        tokens = {board_name} | set(matched or [])
+        best = []
+        for grp in timeline_groups:
+            if any(tok in grp for tok in tokens):
+                if len(grp) > len(best):
+                    best = grp
+        return best or [board_name]
+
+    for b in (related_report.get("boards") or [])[:8]:
+        grp = _group_for_board(str(b.get("name") or ""), list(b.get("matched_keywords") or []))
+        if not grp or not grp[0]:
             continue
         key = tuple(sorted(grp))
         if key in seen_groups:
             continue
         seen_groups.add(key)
         must_cover.append(grp)
-        if len(must_cover) >= 8:
+        if len(must_cover) >= 6:
             break
+    for grp in timeline_groups:
+        if len(must_cover) >= 6:
+            break
+        if not grp:
+            continue
+        key = tuple(sorted(grp))
+        if key not in seen_groups:
+            seen_groups.add(key)
+            must_cover.append(grp)
     facts = {
         "trade_date": trade_date,
         "must_cover_theme_groups": must_cover,
@@ -677,12 +700,11 @@ def build_messages(
         "但必须标注为“研究资料/背景知识”，不得写成已中标、已获订单或已形成收入；"
         "并在每条主线的 revenue_order_check 中写明“真实订单/收入核实”情况：只能基于输入数据说明利润/营收同比或写“数据未提供，需核实订单与收入兑现”，重点回答相关公司是否真正把PQC技术变成订单与收入。\n"
         "4. 不要输出任何风险提示字段；不要分析板块基本面（PE/PB、净利同比、估值分位、估值+盈利背离一律不写）。\n"
-        "5. limit_up_logic 最多 8 条主线，且必须覆盖 must_cover_theme_groups 中的全部分组（同组同义词视为同一主线可合并写一条，例如 量子科技/抗量子密码/后量子密码 合并，网络安全/AI安全/数据安全 合并；不得遗漏任何分组）；"
-        "sector_analysis 最多 5 条，board 必须是 strong_related_boards 中的名称；"
-        "watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
-        "6. 输出详细但克制：market_overview 150-250字；每条主线 logic 200-350字、chain_analysis 150-300字、"
-        "sustainability 80-150字、sector_performance 80-150字，每只 related_stocks 的 five_day_analysis 30-80字；"
-        "sector_analysis 每条 analysis 150-300字；watchlist logic ≤80字、trigger ≤50字；macro_summary 200-300字；review 120-200字；lesson ≤80字。\n"
+        "5. limit_up_logic 必须覆盖 must_cover_theme_groups 中的全部分组（最多 6 组，同组同义词合并写一条，例如 量子科技/抗量子密码/后量子密码 合并，网络安全/AI安全/数据安全 合并；不得遗漏任何分组），不要输出多余的组；"
+        "sector_analysis 可省略（最多 2 条）；watchlist 最多 5 只，只能从 watchlist_candidates 中选代码，不写风险字段。\n"
+        "6. 输出精炼以防截断：market_overview 120-180字；每条主线 logic 150-220字、chain_analysis 100-180字、"
+        "sustainability 60-100字、sector_performance 50-100字、revenue_order_check 30-60字；news_chain 最多 12 条（每条 event ≤60字、chain_impact ≤40字）；"
+        "每只 related_stocks 的 five_day_analysis 20-50字（最多 5 只）；industry_chain 每环节 stocks 最多 5 只；watchlist logic ≤60字、trigger ≤40字；macro_summary 150-220字；review 80-150字；lesson ≤60字。\n"
         "7. 只输出一个 JSON 对象，不要输出 Markdown 或额外文字。\n"
         "JSON 结构：{\n"
         '  "market_overview": "当日涨停情绪与结构概述",\n'
@@ -735,14 +757,14 @@ def call_llm(messages: list[dict[str, str]], env: dict[str, str] | None = None) 
     except ValueError:
         timeout = 90.0
     try:
-        max_tokens = int(env.get("LLM_MAX_TOKENS") or "6000")
+        max_tokens = int(env.get("LLM_MAX_TOKENS") or "8000")
     except ValueError:
-        max_tokens = 6000
+        max_tokens = 8000
     payload = {
         "model": model,
         "messages": messages,
         "temperature": 0.25,
-        "max_tokens": max(600, min(max_tokens, 10000)),
+        "max_tokens": max(600, min(max_tokens, 8192)),
         "stream": False,
     }
     if str(env.get("LLM_JSON_MODE", "1")) != "0":
