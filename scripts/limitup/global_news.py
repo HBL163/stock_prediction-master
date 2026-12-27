@@ -114,6 +114,53 @@ def keyword_group(keyword: str) -> list[str]:
     if group:
         return group
     return [kw] if kw else []
+
+
+_VARIANT_SUFFIX_RE = re.compile(
+    r"(概念股|概念|板块|装备|材料|设备|技术|服务|系统|产品|产业|业务|项目|订单|合作|应用|芯片|器件|工程|方案|园区|基地|集团|壳体|模组|零部件|维修|制造|生产|研发)$"
+)
+
+
+def resolve_keyword_group(
+    keyword: str,
+    report: dict[str, Any] | None = None,
+    related_report: dict[str, Any] | None = None,
+) -> list[str]:
+    """通用关键词组解析（对所有板块生效）：内置同义组 + 词根去后缀 + 强相关板块名称/命中关键词 + 当日其他题材词根共现。"""
+    kw = str(keyword or "").strip()
+    if not kw:
+        return []
+    group = list(dict.fromkeys([kw] + list(KEYWORD_GROUPS.get(kw) or [])))
+    base = _strip_suffix(kw)
+    root = _VARIANT_SUFFIX_RE.sub("", base).strip() or base
+    pool = list(group)
+    # 从强相关板块名称与已命中关键词扩展（以板块名或精确命中判断，避免“机器人电池”误扩到电池）
+    for b in (related_report or {}).get("boards") or []:
+        bname = str(b.get("name") or "").strip()
+        matched = [str(k).strip() for k in (b.get("matched_keywords") or []) if str(k).strip()]
+        hit = bool(bname) and (
+            bname == base or (len(base) >= 2 and (base in bname or bname in base))
+            or (root and len(root) >= 2 and (root in bname))
+            or kw in matched or base in matched
+        )
+        if hit:
+            pool.append(bname)
+            for k in matched:
+                if k == base or (root and len(root) >= 2 and root in k) or (len(k) >= 2 and (k in base or base in k)):
+                    pool.append(k)
+    # 从当日题材关键词共现（共享词根）
+    for th in (report or {}).get("themes") or []:
+        k = str(th.get("keyword") or "").strip()
+        if not k:
+            continue
+        if (root and len(root) >= 2 and (root in k or k in root)) or (base and len(base) >= 2 and (base in k or k in base)):
+            pool.append(k)
+    out: list[str] = []
+    for k in pool:
+        k = str(k).strip()
+        if k and k not in out and (len(k) >= 2 or k == kw):
+            out.append(k)
+    return out[:6]
 GOV_SOURCE_KEYS = ("gov.cn", "中国政府网", "新华社", "新华网", "人民网", "央视", "经济日报", "证券时报", "上海证券报", "中国证券报")
 GOV_POLICY_WORDS = ("国务院", "政治局", "中央经济工作会议", "证监会", "央行", "人民银行", "发改委", "工信部", "财政部",
                     "商务部", "国资委", "金融监管", "部委", "政策", "通知", "意见", "办法", "规划", "试点", "监管", "会议")
@@ -879,10 +926,11 @@ def _split_reason(text: Any) -> list[str]:
     return [p.strip() for p in str(text or "").split("+") if p.strip()]
 
 
-def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_date: str, max_days: int = 20) -> dict[str, Any]:
+def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_date: str, max_days: int = 20,
+                     group: list[str] | None = None) -> dict[str, Any]:
     """从回填的历史涨停池里统计该题材关键词的涨停活跃日期（用于发酵阶段判断，另给出近30天窗口）。"""
     days = (full_history or {}).get("days") if isinstance(full_history, dict) else {}
-    group = keyword_group(keyword)
+    group = list(group) if group else keyword_group(keyword)
     group_set = set(group)
     try:
         td_date = datetime.strptime(trade_date, "%Y-%m-%d").date()
@@ -1105,22 +1153,17 @@ def collect_global_news(
         channels = {i.get("channel") for i in deduped}
         hist_start = window_start - timedelta(days=29)
         timeline = []
-        if not google_failed and theme_idx < 6:
-            base = _strip_suffix(kw)
-            group = keyword_group(kw) or [base]
+        base = _strip_suffix(kw)
+        group = resolve_keyword_group(kw, report, related_report) or [base]
+        if not google_failed:
             or_terms = " OR ".join(group[:4])
             queries = [
-                f"({or_terms}) 最新消息 政策",
-                f"({or_terms}) 涨停 原因 催化",
-                f"({or_terms}) 产业链 事件 发酵",
+                f"({or_terms}) 最新消息 政策 涨停 原因",
+                f"({or_terms}) 产业链 事件 发酵 催化",
             ]
             en_alias = THEME_EN_ALIASES.get(kw) or THEME_EN_ALIASES.get(base)
             if en_alias:
                 queries.append(f"{en_alias} news")
-                if any(k in group for k in ("抗量子密码", "后量子密码", "量子科技")):
-                    queries.append("Anthropic post-quantum cryptography AI news")
-                if any(k in group for k in ("网络安全", "数据安全", "AI安全")):
-                    queries.append("cybersecurity stocks AI cyberattack news")
             for q in queries:
                 if google_failed:
                     break
@@ -1129,7 +1172,7 @@ def collect_global_news(
             timeline = _dedupe_items(sorted(timeline, key=lambda x: str(x.get("time") or "")), limit=36)
             for it in timeline:
                 it.setdefault("category", classify_item(it))
-        activity = limitup_activity(kw, limitup_full_history, trade_date)
+        activity = limitup_activity(kw, limitup_full_history, trade_date, group=group)
         first_mention = None
         all_dates = [str(i.get("time") or "")[:10] for i in timeline if i.get("time")]
         activity_dates = [h["date"] for h in (activity.get("recent") or [])]
