@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-28",
-    "generated_at": "2026-12-28T17:03:22+08:00",
+    "generated_at": "2026-12-28T20:45:56+08:00",
     "source": "同花顺涨停池 + 同花顺板块目录/成分股/估值快照/板块详情页",
     "live_status": "live",
     "live_note": "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）",
@@ -2254,8 +2254,9 @@
             "down_days": 3,
             "max_daily_pct": 5.7,
             "min_daily_pct": -7.38,
-            "name": "远东股份",
-            "code": "600869"
+            "code": "600869",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3608,8 +3609,9 @@
             "down_days": 4,
             "max_daily_pct": 10.06,
             "min_daily_pct": -2.65,
-            "name": "时代万恒",
-            "code": "600241"
+            "code": "600241",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3696,8 +3698,9 @@
             "down_days": 3,
             "max_daily_pct": 10.03,
             "min_daily_pct": -9.99,
-            "name": "国光电器",
-            "code": "002045"
+            "code": "002045",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
