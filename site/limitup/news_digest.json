@@ -1,10 +1,10 @@
 {
   "meta": {
     "trade_date": "2026-12-28",
-    "generated_at": "2026-12-28T11:46:45+08:00",
+    "generated_at": "2026-12-28T17:05:40+08:00",
     "prompt_version": 8,
-    "cache_key": "89efd9055a4ab209c599d764091492f3fd653d06",
-    "item_count": 17,
+    "cache_key": "3c765a424a4c8abd219001abbb48c281a1e57843",
+    "item_count": 19,
     "feedback_count": 3,
     "feedback_lessons": 3,
     "status": "ok",
@@ -12,242 +12,196 @@
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "本期政策面聚焦消费与监管：商务部披露消费品以旧换新政策年内带动销售超2.4万亿元、惠及超3亿人次，并明确将优化政策、用好财政撬动效应，利好家电、汽车等耐用消费板块；证监会同日对三家上市公司立案，延续严监管基调，短期压制相关个股及壳资源情绪。海外方面，美联储转向加息预期升温，叠加AI交易退潮、价值股跑赢成长股，全球科技股估值承压；美国对华AI芯片出口限制法案自动生效，进一步强化半导体自主可控逻辑。整体看，A股主线或从AI成长向消费与自主可控切换，需跟踪以旧换新细则及芯片政策落地节奏。",
+  "overall_summary": "本期政策与产业信息以关税调整和财税规则为主。国务院关税税则委员会发布2027年关税调整方案，对936项商品实施低于最惠国税率的进口暂定税率，明确支持新质生产力和先进制造业，利好高端装备、半导体设备及关键零部件进口链。财政部明确契税计税依据不含依法减免的城市基础设施配套费，降低相关土地开发税费成本。美国方面，特朗普拒绝签署AI芯片出口限制法案但允许其生效，对华芯片管制框架延续，叠加新加坡对英伟达芯片转运提起刑事指控，AI算力供应链合规压力上升。整体看，国内政策延续产业升级与减负导向，海外科技管制仍是外部变量。",
   "sections": [
     {
       "title": "中国重大政策",
-      "summary": "商务部披露以旧换新政策成效并部署优化方向，证监会立案三家上市公司强化监管。",
+      "summary": "国务院关税税则委员会发布2027年关税调整方案，以进口暂定税率支持现代化产业体系建设；财政部明确契税计税依据规则，降低土地开发环节税费成本。",
       "items": [
         {
           "id": 1,
-          "headline": "商务部：以旧换新带动销售超2.4万亿元，将优化政策用好财政撬动效应",
-          "document": "商务部例行新闻发布会",
-          "department": "商务部",
-          "stage": "会议部署",
+          "headline": "2027年关税调整方案发布：936项商品实施进口暂定税率，支持新质生产力",
+          "document": "2027年关税调整方案",
+          "department": "国务院关税税则委员会",
+          "stage": "正式通知",
           "date": "2026年12月28日",
-          "content": "商务部新闻发言人黄玲在例行新闻发布会上介绍，今年消费品以旧换新政策带动相关商品销售超2.4万亿元、惠及超3亿人次，有效推动消费提质升级；下一步将优化消费品以旧换新政策，用好财政撬动效应。公开摘要未披露2027年补贴规模、品类范围及实施期限等具体细则，待核实。",
+          "content": "国务院关税税则委员会发布2027年关税调整方案，自2027年1月1日起对部分商品进口关税税率和税目进行调整；对936项商品实施低于最惠国税率的进口暂定税率；方案明确服务于加快发展新质生产力、构建以先进制造业为骨干的现代化产业体系，并兼顾保障和改善民生、扩大优质商品供给、推进高水平对外开放；具体商品清单及税率明细公开摘要未披露，待核实。",
           "beneficiary_sectors": [
-            "家电",
-            "汽车整车",
-            "汽车零部件",
-            "消费电子"
+            "半导体",
+            "高端装备",
+            "工业母机",
+            "医疗器械"
           ],
           "negative_sectors": [],
-          "impact_reason": "以旧换新政策延续并优化，财政资金撬动耐用消费品需求，直接利好家电、汽车及消费电子等补贴受益板块的销量与业绩预期。",
-          "watch": "2027年以旧换新补贴规模、品类扩围及财政资金安排细则",
-          "title": "优化消费品以旧换新政策 用好财政撬动效应",
-          "time": "2026-12-28 06:53",
-          "source": "证券日报",
+          "impact_reason": "936项商品进口暂定税率低于最惠国税率，降低先进制造关键设备、零部件和优质商品进口成本，直接利好依赖进口设备与核心部件的半导体、高端装备等板块。",
+          "watch": "关注暂定税率商品清单中半导体设备、关键零部件及民生商品的具体范围与降幅。",
+          "title": "国务院关税税则委员会发布2027年关税调整方案",
+          "time": "2026-12-28 16:33",
+          "source": "同花顺新闻",
           "dept": "",
           "category": "中国政府政策",
-          "url": "https://finance.sina.com.cn/jjxw/2026-12-28/doc-inkfrrkp4764391.shtml"
+          "url": "https://news.10jqka.com.cn/20261228/c683336259.shtml"
         },
         {
-          "id": 2,
-          "headline": "证监会立案凯大催化、丰原药业、精艺股份，监管高压延续",
-          "document": "",
-          "department": "中国证监会",
-          "stage": "其他",
+          "id": 3,
+          "headline": "财政部明确契税计税依据：土地使用权出让不含依法减免的城市基础设施配套费",
+          "document": "关于明确契税有关事项的公告",
+          "department": "财政部",
+          "stage": "正式通知",
           "date": "2026年12月28日",
-          "content": "2026年12月25日晚间，凯大催化、丰原药业、精艺股份三家上市公司均公告遭证监会立案；其中丰原药业除上市公司外，控股股东也一同被立案。公开摘要未披露具体立案事由及调查进展，待核实。",
-          "beneficiary_sectors": [],
-          "negative_sectors": [
-            "壳资源",
-            "ST板块"
+          "content": "财政部依据《中华人民共和国契税法》发布公告：土地使用权出让的，契税计税依据不包括依法依规减免的城市基础设施配套费；因不再符合减免条件需补缴已减免城市基础设施配套费的，纳税人应就其补缴部分缴纳契税；纳税人缴纳城市基础设施配套费后按规定不再需要办理土地权属登记的，应自征收部门缴费通知发出之日起90日内申报缴纳契税。",
+          "beneficiary_sectors": [
+            "房地产开发",
+            "园区开发",
+            "建筑装饰"
           ],
-          "impact_reason": "证监会集中立案强化信息披露与合规监管，短期压制问题公司及壳资源、ST板块的风险偏好，资金或规避治理瑕疵标的。",
-          "watch": "立案事由披露及后续处罚结果，是否波及同类公司",
-          "title": "凯大催化、丰原药业、精艺股份遭证监会立案 投资者或可索赔",
-          "time": "2026-12-28 09:57",
-          "source": "市场资讯",
+          "negative_sectors": [],
+          "impact_reason": "契税计税依据剔除依法减免的配套费，降低土地出让环节税费成本，改善房地产开发与园区开发企业的拿地成本及现金流，利好相关板块。",
+          "watch": "关注地方执行口径及对土地出让环节税负的实际影响。",
+          "title": "财政部：土地使用权出让的，契税计税依据不包括依法依规减免的城市基础设施配套费",
+          "time": "2026-12-28 16:02",
+          "source": "同花顺新闻",
           "dept": "",
           "category": "中国政府政策",
-          "url": "https://finance.sina.com.cn/stock/gmwq/rightscase/2026-12-28/doc-inkfrzyq6062703.shtml"
+          "url": "https://news.10jqka.com.cn/20261228/c683330593.shtml"
+        }
+      ]
+    },
+    {
+      "title": "其他中国政策与数据进展",
+      "summary": "市场监管总局发布机动车号牌自动识别系统国家标准，扩大识别范围并提升图像与车速指标；印度对华印制电路板工具征收反倾销税。",
+      "items": [
+        {
+          "id": 5,
+          "headline": "机动车号牌自动识别系统国家标准发布，2027年6月1日起实施",
+          "document": "《机动车号牌自动识别系统》国家标准",
+          "department": "国家市场监督管理总局（国家标准委）",
+          "stage": "正式通知",
+          "date": "2026年12月28日",
+          "content": "市场监管总局（国家标准委）批准发布《机动车号牌自动识别系统》国家标准，自2027年6月1日起实施；标准将新能源汽车专用号牌、应急救援专用号牌、香港和澳门地区机动车号牌纳入识别范围；抓拍图像原始分辨率由720×288像素提升至1920×1080像素；识别车速上限由140公里/小时提高至180公里/小时；标准广泛应用于高速通行、道路交通管理等领域。",
+          "beneficiary_sectors": [
+            "智能交通",
+            "安防设备",
+            "机器视觉"
+          ],
+          "negative_sectors": [],
+          "impact_reason": "标准强制提升分辨率与识别车速并扩大号牌范围，将带动高速公路与交通管理端识别设备升级替换需求，利好智能交通、安防及机器视觉板块。",
+          "watch": "关注2027年6月实施前各地交通管理设备招标与改造节奏。",
+          "title": "车牌自动识别我国有新标准",
+          "time": "2026-12-28 15:53",
+          "source": "同花顺新闻",
+          "dept": "",
+          "category": "中国政府政策",
+          "url": "https://news.10jqka.com.cn/20261228/c683329972.shtml"
+        },
+        {
+          "id": 6,
+          "headline": "印度对华印制电路板工具征收反倾销税，为期5年",
+          "document": "第45/2026-Customs(ADD)号通报",
+          "department": "印度财政部税收局",
+          "stage": "正式通知",
+          "date": "2026年12月23日",
+          "content": "印度财政部税收局接受印度商工部2026年9月25日对原产于或进口自中国的印制电路板工具作出的反倾销肯定性终裁建议，决定以到岸价（CIF）征收为期5年的反倾销税；生产商/出口商肯茂精密工具（上海）有限公司税率为0，中国其他生产商/出口商为17%；涉案产品限于柄径3.175毫米标准尺寸的印刷电路板钻头和印刷电路板铣刀。",
+          "beneficiary_sectors": [],
+          "negative_sectors": [
+            "PCB",
+            "刀具"
+          ],
+          "impact_reason": "印度对华PCB钻头、铣刀征收17%反倾销税，直接抬高相关出口企业成本、压缩对印出口利润，利空PCB工具及刀具出口板块。",
+          "watch": "关注其他出口市场是否跟进贸易救济措施及企业转口应对。",
+          "title": "印度对华印制电路板工具征收反倾销税",
+          "time": "2026-12-28 16:46",
+          "source": "同花顺新闻",
+          "dept": "",
+          "category": "中国政府政策",
+          "url": "https://news.10jqka.com.cn/20261228/c683338215.shtml"
         }
       ]
     },
     {
       "title": "美国及全球政策",
-      "summary": "美联储转向加息预期升温，美国对华AI芯片出口限制法案自动生效，日本央行担忧日元贬值推升通胀。",
+      "summary": "特朗普拒绝签署AI芯片出口限制法案但允许其生效，对华芯片管制框架延续；新加坡就英伟达芯片转运对云服务商提起刑事指控。",
       "items": [
         {
-          "id": 5,
-          "headline": "美联储两年来首次转向加息，2027年宽松取决于油价与楼市放缓",
-          "document": "",
-          "department": "美联储",
-          "stage": "其他",
-          "date": "2026年12月28日",
-          "content": "报道称美联储两年来首次转向加息立场；2027年政策能否转向宽松，关键取决于油价下跌与住房市场放缓。公开摘要未披露加息幅度、时点及点阵图细节，待核实。",
-          "beneficiary_sectors": [],
-          "negative_sectors": [
-            "AI算力",
-            "半导体",
-            "创业板指"
-          ],
-          "impact_reason": "美联储转向加息抬升全球无风险利率与贴现率，压制高估值成长股，AI算力、半导体等估值敏感板块承压。",
-          "watch": "美联储会议纪要中的加息路径与2027年降息条件",
-          "title": "US Fed Shifts to Rate Hikes for First Time in Two Years; Falling Oil Prices and Housing Slowdown Key to Easing in 2027 - BigGo Finance",
-          "time": "2026-12-28 05:55",
-          "source": "BigGo Finance",
-          "dept": "美国经济",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4xenJWRmgtTnZTNmlWMWdLY1Z4ZEtRTWN5X3E4eFZZUFhEdDZrMjliQnlfZ2dTM1Fyakt1Mk9JMnJTY1FOeHFHWlJDZmhtd1dSbTNOZXRycGNiY0htQWllcU9QX29Rd1UybEV3NXlnempwX0JSNmc?oc=5"
-        },
-        {
-          "id": 15,
-          "headline": "特朗普不签署出口管制法案但允许其自动成法",
-          "document": "出口管制法案",
+          "id": 8,
+          "headline": "特朗普拒签AI芯片出口限制法案但允许其生效，对华管制框架延续",
+          "document": "AI芯片出口限制法案",
           "department": "美国白宫",
-          "stage": "其他",
+          "stage": "总统表态",
           "date": "2026年12月28日",
-          "content": "特朗普改变立场，表示不会签署出口管制法案，但将允许其未经签署自动成为法律。公开摘要未披露法案具体条款、生效时间及管制清单，待核实。",
+          "content": "美国总统特朗普表示不会签署对AI芯片出口施加严格限制的法案，称该法案将损害美国与中国的关系，但仍允许法案在不经其签署的情况下继续推进并生效；公开摘要未披露法案具体条款、生效时间及管制清单细节，待核实。",
           "beneficiary_sectors": [
-            "国产芯片",
-            "半导体设备",
-            "信创"
-          ],
-          "negative_sectors": [
-            "AI算力"
-          ],
-          "impact_reason": "出口管制法案自动成法强化外部技术封锁预期，倒逼国产替代加速，利好国产芯片、半导体设备与信创；依赖海外算力供给的AI算力板块承压。",
-          "watch": "法案生效时间、管制清单范围及对华芯片出口细则",
-          "title": "In a reversal, Trump says he will not sign export control bill but will allow it to become law - NBC News",
-          "time": "2026-12-28 06:03",
-          "source": "NBC News",
-          "dept": "美国政治",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQN2JSOS1sOFlmMDJwaG80cmtZWWJueHZZc3BDX3Z0VS1VQjQ4WTQ2Wm1Pdjd1ZGJodGQ2QXl4aUpEcWpJZkNTYmZ4STJPQVpYd1d6S3RrTzRXdlRxRFkzQktncjdRemxfWkdESXBJQ0xEWHEta2p0Y1IzYWtnYjJLYlViWVlmVExMUEtJTlpaUElpYjQ2ZDVvVm11RmM1Skl5SVZuVWMtb2FmZDdqQlRfZXlnMU1Wdw?oc=5"
-        },
-        {
-          "id": 16,
-          "headline": "特朗普允许对华AI芯片限制法案自动生效",
-          "document": "对华AI芯片限制法案",
-          "department": "美国白宫",
-          "stage": "其他",
-          "date": "2026年12月28日",
-          "content": "特朗普允许对华AI芯片限制法案未经签署自动成为法律。公开摘要未披露限制的具体芯片型号、算力阈值及实施时间表，待核实。",
-          "beneficiary_sectors": [
-            "国产芯片",
+            "国产算力",
             "半导体设备"
           ],
           "negative_sectors": [
-            "AI算力"
+            "AI算力租赁"
           ],
-          "impact_reason": "对华AI芯片限制成法加大高端算力获取难度，国产芯片与设备替代需求上升；依赖进口高端AI芯片的算力板块供给受限。",
-          "watch": "限制芯片型号与算力阈值、执行时间及豁免安排",
-          "title": "Trump Lets China AI Chip Restrictions Become Law Without His Signature - BusinessToday Malaysia",
-          "time": "2026-12-28 08:31",
-          "source": "BusinessToday Malaysia",
-          "dept": "美国科技",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMizgJBVV95cUxOSjZkVnVNaGNkU2Q3bHZGNVpUVmZKa1NYVjRGcW11VDhsZ0ZTYUxqTUZwQm9ZeUYyNzlESzY3MTR3NU5pUGNKSWt0S0ZmWlB2MW9KVjRuZDhWay10ZW9Fd2ZkUDNKeVowQ0pqR2dQV0d4bjdJTTRGOGFUV09mSjdOLWdWNy1paU5nOFZoY3N0czhmVWhZWjFJMjRCc2ZxNDJqbElNX01hMXc5RE9xTXlHUXNxYUQycDFhUi1BSnQ2N1Fqd2pzdHhUSkZJTXV1czU0bzVvdjVLaGE5bUxndkkwMlF0LWkxRkhHMGFTVDlTdnJrVUN6UUhZcWFHY2pQckRNM3g1czlkSm9HUGF"
-        },
-        {
-          "id": 4,
-          "headline": "日本央行会议意见摘要：委员担忧汇率推升物价",
-          "document": "日本央行12月货币政策会议意见摘要",
-          "department": "日本央行",
-          "stage": "其他",
-          "date": "2026年12月28日",
-          "content": "日本央行12月货币政策会议意见摘要显示，一位政策委员称由于外汇影响不断增加，担心价格会进一步上涨；多名委员认为日元疲弱是推升物价的风险因素，为升息考量之一。公开摘要未披露具体加息时点与幅度，待核实。",
-          "beneficiary_sectors": [],
-          "negative_sectors": [
-            "出口链"
-          ],
-          "impact_reason": "日本央行升息预期强化或推动日元走强，削弱日本出口竞争力，同时全球流动性边际收紧，对出口链及风险资产形成压制。",
-          "watch": "日本央行下次会议加息时点与日元汇率走势",
-          "title": "日本央行发布政策会议意见摘要 一位委员担忧汇率因素导致物价上涨",
-          "time": "2026-12-28 08:52",
-          "source": "环球市场播报",
-          "dept": "",
-          "category": "中国政府政策",
-          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfrvss6127538.shtml"
-        }
-      ]
-    },
-    {
-      "title": "全球科技与产业进展",
-      "summary": "AI交易退潮、价值股跑赢成长股，新加坡就英伟达芯片走私案起诉Megaspeed。",
-      "items": [
-        {
-          "id": 7,
-          "headline": "华尔街价值股跑赢成长股幅度创数十年之最，AI行情退潮",
-          "document": "",
-          "department": "Financial Times",
-          "stage": "其他",
-          "date": "2026年12月27日",
-          "content": "报道称，被视为防御下行风险的华尔街价值股大幅上涨，跑赢成长股的幅度创数十年之最，背景是AI行情退潮。公开摘要未披露具体指数涨幅与统计区间，待核实。",
-          "beneficiary_sectors": [
-            "银行",
-            "高股息"
-          ],
-          "negative_sectors": [
-            "AI算力",
-            "半导体"
-          ],
-          "impact_reason": "全球资金从AI成长股向价值防御股切换，映射至A股，银行、高股息等低估值板块获资金青睐，AI算力与半导体等高估值成长板块承压。",
-          "watch": "AI资本开支预期变化与价值/成长风格切换持续性",
-          "title": "Wall Street’s value stocks beat growth by widest margin in decades",
-          "time": "2026-12-27 13:00",
-          "source": "Financial Times",
-          "dept": "",
-          "category": "美国/国际主流媒体",
-          "url": "https://www.ft.com/content/688da54d-66e7-4abe-8309-915ecbc58cbc?syn-25a6b1a6=1"
-        },
-        {
-          "id": 8,
-          "headline": "新加坡就英伟达芯片走私案起诉Megaspeed，成首个起诉国家",
-          "document": "",
-          "department": "新加坡当局",
-          "stage": "其他",
-          "date": "2026年12月28日",
-          "content": "新加坡成为首个就英伟达芯片丑闻起诉Megaspeed的国家；该公司因涉嫌芯片走私及一名前高管与黄仁勋的私人关系而受到审查。公开摘要未披露指控罪名、涉案芯片数量及审理时间表，待核实。",
-          "beneficiary_sectors": [],
-          "negative_sectors": [
-            "AI算力"
-          ],
-          "impact_reason": "芯片走私案进入司法程序，强化高端AI芯片流通监管，灰色渠道供给受限，依赖非正规渠道算力的AI算力板块承压。",
-          "watch": "案件审理进展及对英伟达芯片流向的监管收紧",
-          "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-          "time": "2026-12-28 11:37",
+          "impact_reason": "对华AI芯片出口限制框架延续，海外高端算力获取受限，强化国产算力替代与自主可控预期，利好国产算力及半导体设备；依赖进口高端芯片的算力租赁板块承压。",
+          "watch": "关注法案最终生效条款、管制芯片范围及执行细则。",
+          "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+          "time": "2026-12-28 16:29",
           "source": "BBC Business",
           "dept": "",
           "category": "美国/国际主流媒体",
-          "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss"
+          "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "id": 10,
+          "headline": "新加坡就英伟达芯片转运对Megaspeed提起刑事指控",
+          "document": "",
+          "department": "新加坡检方",
+          "stage": "其他",
+          "date": "2026年12月28日",
+          "content": "新加坡对云计算集团Megaspeed提起刑事指控，该公司涉嫌协助将英伟达芯片走私转运至中国；这是针对涉嫌协助芯片走私的云计算集团的首起刑事行动；公开摘要未披露涉案芯片数量、金额及具体指控罪名，待核实。",
+          "beneficiary_sectors": [
+            "国产算力"
+          ],
+          "negative_sectors": [
+            "AI算力租赁"
+          ],
+          "impact_reason": "芯片转运刑事追责提高第三方渠道获取英伟达芯片的合规风险与成本，海外算力供给受限，强化国产算力替代逻辑；依赖灰色渠道的算力租赁业务承压。",
+          "watch": "关注案件进展及是否引发对第三方云服务商芯片流向的更广泛审查。",
+          "title": "Singapore charges Megaspeed over Nvidia chip transfers",
+          "time": "2026-12-28 13:54",
+          "source": "Financial Times",
+          "dept": "",
+          "category": "美国/国际主流媒体",
+          "url": "https://www.ft.com/content/505f737a-3daa-4140-83c4-b9749207d811?syn-25a6b1a6=1"
         }
       ]
     }
   ],
   "watchlist": [
     {
-      "event": "消费品以旧换新政策优化",
-      "stage": "会议部署",
-      "variable": "2027年补贴规模、品类扩围及财政资金安排"
+      "event": "2027年关税调整方案实施",
+      "stage": "正式通知",
+      "variable": "936项暂定税率商品清单中半导体设备、关键零部件及民生商品的具体范围与降幅"
     },
     {
-      "event": "证监会立案三家上市公司",
-      "stage": "其他",
-      "variable": "立案事由披露及后续处罚结果"
+      "event": "契税计税依据公告执行",
+      "stage": "正式通知",
+      "variable": "地方执行口径及对土地出让环节税负的实际影响"
     },
     {
-      "event": "美联储转向加息",
-      "stage": "其他",
-      "variable": "会议纪要中的加息路径与2027年降息条件"
+      "event": "机动车号牌自动识别系统国家标准实施",
+      "stage": "正式通知",
+      "variable": "2027年6月实施前交通管理设备招标与改造节奏"
     },
     {
-      "event": "美国对华AI芯片出口限制法案自动生效",
-      "stage": "其他",
-      "variable": "限制芯片型号、算力阈值及执行时间"
+      "event": "印度对华PCB工具反倾销税",
+      "stage": "正式通知",
+      "variable": "其他出口市场是否跟进贸易救济措施"
     },
     {
-      "event": "日本央行升息考量",
-      "stage": "其他",
-      "variable": "下次会议加息时点与日元汇率走势"
+      "event": "美国AI芯片出口限制法案生效",
+      "stage": "总统表态",
+      "variable": "法案最终生效条款、管制芯片范围及执行细则"
     },
     {
-      "event": "AI交易退潮与价值股跑赢",
+      "event": "新加坡Megaspeed芯片转运刑事案",
       "stage": "其他",
-      "variable": "AI资本开支预期与风格切换持续性"
+      "variable": "案件进展及对第三方云服务商芯片流向审查范围"
     }
   ]
 }

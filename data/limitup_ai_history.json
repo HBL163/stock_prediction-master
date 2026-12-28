@@ -66,20 +66,16 @@
             "today_count": 1
           }
         ],
-        "evaluated_at": "2026-12-28T11:46:05+08:00"
+        "evaluated_at": "2026-12-28T17:04:57+08:00"
       }
     },
     "2026-12-28": {
       "trade_date": "2026-12-28",
       "model": "deepseek-chat",
-      "generated_at": "2026-12-28T11:46:45+08:00",
+      "generated_at": "2026-12-28T17:05:40+08:00",
       "top_themes": [
         {
           "keyword": "机器人",
-          "count": 5
-        },
-        {
-          "keyword": "人形机器人",
           "count": 4
         },
         {
@@ -91,7 +87,15 @@
           "count": 3
         },
         {
+          "keyword": "股份回购",
+          "count": 3
+        },
+        {
           "keyword": "网络安全",
+          "count": 2
+        },
+        {
+          "keyword": "量子科技",
           "count": 2
         },
         {
@@ -99,11 +103,7 @@
           "count": 2
         },
         {
-          "keyword": "股份回购",
-          "count": 2
-        },
-        {
-          "keyword": "固态电池",
+          "keyword": "政府补助",
           "count": 2
         }
       ],
