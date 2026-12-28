@@ -1,7 +1,7 @@
 {
   "meta": {
-    "trade_date": "2026-12-25",
-    "generated_at": "2026-12-28T01:56:03+08:00",
+    "trade_date": "2026-12-28",
+    "generated_at": "2026-12-28T11:47:01+08:00",
     "note": "轻量垂直模型在每个交易日收盘后用新增样本重新训练（纯 Python 逻辑回归，CPU 秒级完成），不是 LLM 权重训练；模型概率仅供研究参考，不构成投资建议。"
   },
   "promotion_model": {
@@ -20,108 +20,118 @@
       "primary_board_score",
       "news_hits"
     ],
-    "trained_at": "2026-12-28T01:56:03+08:00",
+    "trained_at": "2026-12-28T11:47:01+08:00",
     "metrics": {
-      "labeled_samples": 62,
-      "positives": 7,
-      "base_rate_pct": 11.29,
+      "labeled_samples": 86,
+      "positives": 11,
+      "base_rate_pct": 12.79,
       "min_samples": 20,
-      "train_accuracy_pct": 88.71
+      "train_accuracy_pct": 88.37,
+      "validation": {
+        "train_dates": [
+          "2026-12-24"
+        ],
+        "validation_date": "2026-12-25",
+        "validation_samples": 24,
+        "validation_positives": 4,
+        "validation_accuracy_pct": 83.33,
+        "validation_base_rate_pct": 16.67
+      }
     },
     "status": "ok",
     "scaler": {
       "impute": {
-        "boards": 0.0,
-        "seal_to_cap_pct": 0.0,
-        "seal_amount_yi": 0.0,
-        "first_limit_minutes": 0.0,
-        "open_times": 0.0,
-        "turnover_rate": 0.0,
+        "boards": 1.0,
+        "seal_to_cap_pct": 1.09,
+        "seal_amount_yi": 0.61,
+        "first_limit_minutes": 16.200000000000045,
+        "open_times": 1.0,
+        "turnover_rate": 9.484,
         "is_yizi": 0.0,
         "is_t": 0.0,
         "reason_count": 3.0,
         "theme_heat": 2.0,
-        "primary_board_score": 0.0,
-        "news_hits": 0.0
+        "primary_board_score": 11.0,
+        "news_hits": 8.0
       },
       "mean": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        3.161290322580645,
-        6.935483870967742,
-        0.0,
-        0.0
+        1.197674418604651,
+        1.2772093023255833,
+        0.683795348837209,
+        25.064147286821733,
+        1.0232558139534884,
+        10.059679069767443,
+        0.011627906976744186,
+        0.03488372093023256,
+        3.2093023255813953,
+        5.4186046511627906,
+        10.813953488372093,
+        7.325581395348837
       ],
       "std": [
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        0.36779852422552833,
-        8.053993134528376,
-        1.0,
-        1.0
+        0.6789144454416275,
+        1.4403969504262317,
+        0.4488609902664942,
+        44.60260646355376,
+        0.5901663972302101,
+        3.8798543547381423,
+        0.10720400531735916,
+        0.18348527718673832,
+        0.4068105973147882,
+        7.269664776313857,
+        1.8771058122532167,
+        3.149166964286935
       ]
     },
     "weights": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      -0.186463,
-      -0.95427,
-      0.0,
-      0.0
+      -0.093109,
+      -0.45485,
+      0.178571,
+      -0.066838,
+      -0.656009,
+      -0.434223,
+      -0.36323,
+      0.276514,
+      -0.573836,
+      -0.976508,
+      0.026542,
+      0.268547
     ],
-    "intercept": -2.332051,
+    "intercept": -2.407688,
     "note": "纯 Python 逻辑回归，每个交易日收盘后使用全部已标注样本重新训练；概率仅供研究参考。"
   },
   "promotion_feature_weights": [
     {
       "feature": "theme_heat",
-      "weight": -0.95427
-    },
-    {
-      "feature": "reason_count",
-      "weight": -0.186463
-    },
-    {
-      "feature": "boards",
-      "weight": 0.0
-    },
-    {
-      "feature": "seal_to_cap_pct",
-      "weight": 0.0
-    },
-    {
-      "feature": "seal_amount_yi",
-      "weight": 0.0
-    },
-    {
-      "feature": "first_limit_minutes",
-      "weight": 0.0
+      "weight": -0.976508
     },
     {
       "feature": "open_times",
-      "weight": 0.0
+      "weight": -0.656009
+    },
+    {
+      "feature": "reason_count",
+      "weight": -0.573836
+    },
+    {
+      "feature": "seal_to_cap_pct",
+      "weight": -0.45485
     },
     {
       "feature": "turnover_rate",
-      "weight": 0.0
+      "weight": -0.434223
+    },
+    {
+      "feature": "is_yizi",
+      "weight": -0.36323
+    },
+    {
+      "feature": "is_t",
+      "weight": 0.276514
+    },
+    {
+      "feature": "news_hits",
+      "weight": 0.268547
     }
   ],
   "watchlist_model": {
@@ -138,15 +148,15 @@
       "primary_member_limitup_count",
       "n_boards"
     ],
-    "trained_at": "2026-12-28T01:56:03+08:00",
+    "trained_at": "2026-12-28T11:47:01+08:00",
     "metrics": {
-      "labeled_samples": 0,
+      "labeled_samples": 20,
       "positives": 0,
-      "base_rate_pct": null,
+      "base_rate_pct": 0.0,
       "min_samples": 20
     },
     "status": "insufficient_samples",
-    "note": "已标注样本 0 条、正样本 0 条，需要至少 20 条且正负样本都存在后才输出概率",
+    "note": "已标注样本 20 条、正样本 0 条，需要至少 20 条且正负样本都存在后才输出概率",
     "scaler": null,
     "weights": null,
     "intercept": null
@@ -159,10 +169,28 @@
       "rate_pct": 0.0
     },
     {
+      "keyword": "AI安全",
+      "total": 4,
+      "promoted": 2,
+      "rate_pct": 50.0
+    },
+    {
+      "keyword": "央企",
+      "total": 4,
+      "promoted": 1,
+      "rate_pct": 25.0
+    },
+    {
       "keyword": "机器人零部件",
       "total": 4,
       "promoted": 0,
       "rate_pct": 0.0
+    },
+    {
+      "keyword": "eSIM",
+      "total": 3,
+      "promoted": 1,
+      "rate_pct": 33.3
     },
     {
       "keyword": "后量子密码",
@@ -171,135 +199,134 @@
       "rate_pct": 33.3
     },
     {
-      "keyword": "eSIM",
-      "total": 2,
-      "promoted": 1,
-      "rate_pct": 50.0
-    },
-    {
-      "keyword": "央企",
-      "total": 2,
-      "promoted": 1,
-      "rate_pct": 50.0
-    },
-    {
       "keyword": "机器人概念",
-      "total": 2,
+      "total": 3,
       "promoted": 1,
-      "rate_pct": 50.0
+      "rate_pct": 33.3
     },
     {
-      "keyword": "“羊”字辈",
-      "total": 2,
-      "promoted": 0,
-      "rate_pct": 0.0
-    },
-    {
-      "keyword": "关节模组",
-      "total": 2,
-      "promoted": 0,
-      "rate_pct": 0.0
-    },
-    {
-      "keyword": "冶金装备",
-      "total": 2,
-      "promoted": 0,
-      "rate_pct": 0.0
-    },
-    {
-      "keyword": "汽车零部件",
-      "total": 2,
-      "promoted": 0,
-      "rate_pct": 0.0
-    },
-    {
-      "keyword": "消费电子",
-      "total": 2,
-      "promoted": 0,
-      "rate_pct": 0.0
-    },
-    {
-      "keyword": "精密减速器",
-      "total": 2,
-      "promoted": 0,
-      "rate_pct": 0.0
-    },
-    {
-      "keyword": "AI安全",
-      "total": 1,
+      "keyword": "网络安全",
+      "total": 3,
       "promoted": 1,
+      "rate_pct": 33.3
+    },
+    {
+      "keyword": "智算云",
+      "total": 2,
+      "promoted": 2,
       "rate_pct": 100.0
     },
     {
       "keyword": "PVC地板",
-      "total": 1,
+      "total": 2,
       "promoted": 1,
-      "rate_pct": 100.0
+      "rate_pct": 50.0
     },
     {
       "keyword": "低空经济",
-      "total": 1,
+      "total": 2,
       "promoted": 1,
-      "rate_pct": 100.0
+      "rate_pct": 50.0
     },
     {
       "keyword": "创新基金",
-      "total": 1,
+      "total": 2,
       "promoted": 1,
-      "rate_pct": 100.0
+      "rate_pct": 50.0
     },
     {
       "keyword": "央企背景",
-      "total": 1,
+      "total": 2,
       "promoted": 1,
-      "rate_pct": 100.0
+      "rate_pct": 50.0
     },
     {
       "keyword": "存储测试",
-      "total": 1,
+      "total": 2,
       "promoted": 1,
-      "rate_pct": 100.0
+      "rate_pct": 50.0
     },
     {
       "keyword": "并购重组",
-      "total": 1,
+      "total": 2,
       "promoted": 1,
-      "rate_pct": 100.0
+      "rate_pct": 50.0
     },
     {
       "keyword": "拟收购欧康诺",
-      "total": 1,
+      "total": 2,
       "promoted": 1,
-      "rate_pct": 100.0
+      "rate_pct": 50.0
+    },
+    {
+      "keyword": "机器人关节模组壳体",
+      "total": 2,
+      "promoted": 1,
+      "rate_pct": 50.0
+    },
+    {
+      "keyword": "浮法玻璃",
+      "total": 2,
+      "promoted": 1,
+      "rate_pct": 50.0
+    },
+    {
+      "keyword": "熔盐储能",
+      "total": 2,
+      "promoted": 1,
+      "rate_pct": 50.0
+    },
+    {
+      "keyword": "石油树脂",
+      "total": 2,
+      "promoted": 1,
+      "rate_pct": 50.0
     }
   ],
   "scores": {
-    "trade_date": "2026-12-25",
+    "trade_date": "2026-12-28",
     "limitup": {
-      "002212": 0.1438,
-      "002101": 0.1755,
-      "002104": 0.1022,
-      "603221": 0.1755,
-      "000985": 0.1755,
-      "600579": 0.1022,
-      "600293": 0.1136,
-      "002889": 0.1755,
-      "600392": 0.1755,
-      "603232": 0.1438,
-      "002235": 0.1136,
-      "603138": 0.159,
-      "002645": 0.159,
-      "603906": 0.1755,
-      "002439": 0.1438,
-      "600120": 0.1755,
-      "002474": 0.1136,
-      "600868": 0.1755,
-      "002702": 0.1755,
-      "002012": 0.1136,
-      "600152": 0.1136,
-      "600058": 0.159,
-      "300340": 0.159,
-      "002882": 0.1136
+      "002212": 0.0541,
+      "600120": 0.6966,
+      "002645": 0.617,
+      "000837": 0.0,
+      "600868": 0.2571,
+      "603270": 0.0784,
+      "002491": 0.8142,
+      "600105": 0.664,
+      "002579": 0.3632,
+      "603256": 0.7272,
+      "603169": 0.2539,
+      "688635": 0.0197,
+      "605006": 0.604,
+      "002255": 0.4315,
+      "002045": 0.0001,
+      "688257": 0.2207,
+      "002520": 0.4886,
+      "600371": 0.1559,
+      "003036": 0.2608,
+      "603826": 0.4683,
+      "603690": 0.0936,
+      "002730": 0.4055,
+      "603595": 0.2523,
+      "600135": 0.0105,
+      "002522": 0.1402,
+      "000890": 0.0422,
+      "605011": 0.5979,
+      "000908": 0.0142,
+      "002403": 0.1823,
+      "603026": 0.1067,
+      "600234": 0.4029,
+      "000695": 0.3601,
+      "001332": 0.1128,
+      "301560": 0.0705,
+      "600241": 0.0152,
+      "605566": 0.2497,
+      "603115": 0.2558,
+      "002633": 0.5083,
+      "301053": 0.5016,
+      "603261": 0.2141,
+      "600665": 0.2859
     },
     "candidates": {}
   }
