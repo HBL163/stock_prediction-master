@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-28",
-    "generated_at": "2026-12-28T20:45:56+08:00",
+    "generated_at": "2026-12-29T06:09:55+08:00",
     "source": "同花顺涨停池 + 同花顺板块目录/成分股/估值快照/板块详情页",
     "live_status": "live",
     "live_note": "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）",
@@ -230,8 +230,9 @@
             "down_days": 2,
             "max_daily_pct": 10.02,
             "min_daily_pct": -3.15,
-            "name": "乐凯胶片",
-            "code": "600135"
+            "code": "600135",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -274,8 +275,9 @@
             "down_days": 4,
             "max_daily_pct": 10.05,
             "min_daily_pct": -3.66,
-            "name": "山东玻纤",
-            "code": "605006"
+            "code": "605006",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -318,8 +320,9 @@
             "down_days": 3,
             "max_daily_pct": 9.99,
             "min_daily_pct": -6.64,
-            "name": "杭州热电",
-            "code": "605011"
+            "code": "605011",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -362,8 +365,9 @@
             "down_days": 3,
             "max_daily_pct": 20.03,
             "min_daily_pct": -2.54,
-            "name": "科恒股份",
-            "code": "300340"
+            "code": "300340",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -406,8 +410,9 @@
             "down_days": 3,
             "max_daily_pct": 7.28,
             "min_daily_pct": -6.18,
-            "name": "久量股份",
-            "code": "300808"
+            "code": "300808",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -621,8 +626,9 @@
             "down_days": 1,
             "max_daily_pct": 9.99,
             "min_daily_pct": -1.79,
-            "name": "华宏科技",
-            "code": "002645"
+            "code": "002645",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -665,8 +671,9 @@
             "down_days": 1,
             "max_daily_pct": 10.01,
             "min_daily_pct": -2.16,
-            "name": "秦川机床",
-            "code": "000837"
+            "code": "000837",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -709,8 +716,9 @@
             "down_days": 2,
             "max_daily_pct": 9.98,
             "min_daily_pct": -8.49,
-            "name": "兰石重装",
-            "code": "603169"
+            "code": "603169",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -753,8 +761,9 @@
             "down_days": 3,
             "max_daily_pct": 19.98,
             "min_daily_pct": -11.67,
-            "name": "众捷股份",
-            "code": "301560"
+            "code": "301560",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -797,8 +806,9 @@
             "down_days": 2,
             "max_daily_pct": 13.64,
             "min_daily_pct": -5.61,
-            "name": "麒麟信安",
-            "code": "688152"
+            "code": "688152",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -992,8 +1002,9 @@
             "down_days": 1,
             "max_daily_pct": 9.99,
             "min_daily_pct": -1.79,
-            "name": "华宏科技",
-            "code": "002645"
+            "code": "002645",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1036,8 +1047,9 @@
             "down_days": 1,
             "max_daily_pct": 10.01,
             "min_daily_pct": -2.16,
-            "name": "秦川机床",
-            "code": "000837"
+            "code": "000837",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1080,8 +1092,9 @@
             "down_days": 2,
             "max_daily_pct": 9.98,
             "min_daily_pct": -8.49,
-            "name": "兰石重装",
-            "code": "603169"
+            "code": "603169",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1124,8 +1137,9 @@
             "down_days": 2,
             "max_daily_pct": 15.58,
             "min_daily_pct": -5.1,
-            "name": "新锐股份",
-            "code": "688257"
+            "code": "688257",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1168,8 +1182,9 @@
             "down_days": 2,
             "max_daily_pct": 13.64,
             "min_daily_pct": -5.61,
-            "name": "麒麟信安",
-            "code": "688152"
+            "code": "688152",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -1371,8 +1386,9 @@
             "down_days": 4,
             "max_daily_pct": 10.02,
             "min_daily_pct": -4.02,
-            "name": "大金重工",
-            "code": "002487"
+            "code": "002487",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1415,8 +1431,9 @@
             "down_days": 4,
             "max_daily_pct": 10.05,
             "min_daily_pct": -3.66,
-            "name": "山东玻纤",
-            "code": "605006"
+            "code": "605006",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1459,8 +1476,9 @@
             "down_days": 1,
             "max_daily_pct": 10.01,
             "min_daily_pct": -2.16,
-            "name": "秦川机床",
-            "code": "000837"
+            "code": "000837",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1503,8 +1521,9 @@
             "down_days": 1,
             "max_daily_pct": 19.15,
             "min_daily_pct": -2.97,
-            "name": "恒锋工具",
-            "code": "300488"
+            "code": "300488",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1547,8 +1566,9 @@
             "down_days": 2,
             "max_daily_pct": 7.85,
             "min_daily_pct": -6.24,
-            "name": "欧科亿",
-            "code": "688308"
+            "code": "688308",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -1755,8 +1775,9 @@
             "down_days": 2,
             "max_daily_pct": 9.98,
             "min_daily_pct": -8.49,
-            "name": "兰石重装",
-            "code": "603169"
+            "code": "603169",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1799,8 +1820,9 @@
             "down_days": 1,
             "max_daily_pct": 10.04,
             "min_daily_pct": -7.42,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1843,8 +1865,9 @@
             "down_days": 2,
             "max_daily_pct": 10.04,
             "min_daily_pct": -4.78,
-            "name": "梅雁吉祥",
-            "code": "600868"
+            "code": "600868",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1887,8 +1910,9 @@
             "down_days": 3,
             "max_daily_pct": 19.98,
             "min_daily_pct": -11.67,
-            "name": "众捷股份",
-            "code": "301560"
+            "code": "301560",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1931,8 +1955,9 @@
             "down_days": 2,
             "max_daily_pct": 11.56,
             "min_daily_pct": -1.71,
-            "name": "通业科技",
-            "code": "300960"
+            "code": "300960",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -2122,8 +2147,9 @@
             "down_days": 3,
             "max_daily_pct": 10.0,
             "min_daily_pct": -4.76,
-            "name": "海陆重工",
-            "code": "002255"
+            "code": "002255",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2166,8 +2192,9 @@
             "down_days": 4,
             "max_daily_pct": 10.0,
             "min_daily_pct": -3.44,
-            "name": "锡装股份",
-            "code": "001332"
+            "code": "001332",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2210,8 +2237,9 @@
             "down_days": 4,
             "max_daily_pct": 10.0,
             "min_daily_pct": -10.0,
-            "name": "立航科技",
-            "code": "603261"
+            "code": "603261",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2299,8 +2327,9 @@
             "down_days": 3,
             "max_daily_pct": 4.93,
             "min_daily_pct": -3.8,
-            "name": "应流股份",
-            "code": "603308"
+            "code": "603308",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -2497,8 +2526,9 @@
             "down_days": 3,
             "max_daily_pct": 10.0,
             "min_daily_pct": -4.76,
-            "name": "海陆重工",
-            "code": "002255"
+            "code": "002255",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2541,8 +2571,9 @@
             "down_days": 4,
             "max_daily_pct": 10.0,
             "min_daily_pct": -3.44,
-            "name": "锡装股份",
-            "code": "001332"
+            "code": "001332",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2585,8 +2616,9 @@
             "down_days": 4,
             "max_daily_pct": 10.03,
             "min_daily_pct": -4.35,
-            "name": "申科股份",
-            "code": "002633"
+            "code": "002633",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2629,8 +2661,9 @@
             "down_days": 1,
             "max_daily_pct": 16.38,
             "min_daily_pct": -0.18,
-            "name": "嘉戎技术",
-            "code": "301148"
+            "code": "301148",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2673,8 +2706,9 @@
             "down_days": 1,
             "max_daily_pct": 8.37,
             "min_daily_pct": -7.34,
-            "name": "欣兴工具",
-            "code": "301677"
+            "code": "301677",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -2865,8 +2899,9 @@
             "down_days": 3,
             "max_daily_pct": 9.99,
             "min_daily_pct": -7.13,
-            "name": "泰坦股份",
-            "code": "003036"
+            "code": "003036",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2909,8 +2944,9 @@
             "down_days": 2,
             "max_daily_pct": 10.02,
             "min_daily_pct": -7.18,
-            "name": "滨海能源",
-            "code": "000695"
+            "code": "000695",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2953,8 +2989,9 @@
             "down_days": 4,
             "max_daily_pct": 10.0,
             "min_daily_pct": -3.44,
-            "name": "锡装股份",
-            "code": "001332"
+            "code": "001332",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3042,8 +3079,9 @@
             "down_days": 2,
             "max_daily_pct": 8.55,
             "min_daily_pct": -3.32,
-            "name": "曼恩斯特",
-            "code": "301325"
+            "code": "301325",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -3235,8 +3273,9 @@
             "down_days": 1,
             "max_daily_pct": 10.04,
             "min_daily_pct": -7.42,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3279,8 +3318,9 @@
             "down_days": 3,
             "max_daily_pct": 10.01,
             "min_daily_pct": -8.9,
-            "name": "通鼎互联",
-            "code": "002491"
+            "code": "002491",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3323,8 +3363,9 @@
             "down_days": 1,
             "max_daily_pct": 10.06,
             "min_daily_pct": -4.77,
-            "name": "安妮股份",
-            "code": "002235"
+            "code": "002235",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3367,8 +3408,9 @@
             "down_days": 2,
             "max_daily_pct": 13.64,
             "min_daily_pct": -5.61,
-            "name": "麒麟信安",
-            "code": "688152"
+            "code": "688152",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3411,8 +3453,9 @@
             "down_days": 2,
             "max_daily_pct": 11.12,
             "min_daily_pct": -6.8,
-            "name": "永信至诚",
-            "code": "688244"
+            "code": "688244",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -3654,8 +3697,9 @@
             "down_days": 2,
             "max_daily_pct": 10.02,
             "min_daily_pct": -7.18,
-            "name": "滨海能源",
-            "code": "000695"
+            "code": "000695",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3788,8 +3832,9 @@
             "down_days": 2,
             "max_daily_pct": 8.55,
             "min_daily_pct": -3.32,
-            "name": "曼恩斯特",
-            "code": "301325"
+            "code": "301325",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]

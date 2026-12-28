@@ -1,10 +1,10 @@
 {
   "meta": {
     "trade_date": "2026-12-28",
-    "generated_at": "2026-12-28T20:48:29+08:00",
+    "generated_at": "2026-12-29T06:12:06+08:00",
     "prompt_version": 8,
-    "cache_key": "5848f85d80db3daf164ecf6ff1cfdd04d2bb4584",
-    "item_count": 19,
+    "cache_key": "b7c460070a32e6b91add577d22f3327cb1128776",
+    "item_count": 18,
     "feedback_count": 3,
     "feedback_lessons": 3,
     "status": "ok",
@@ -12,29 +12,29 @@
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "本期政策面聚焦汽车产业中长期标准体系与关税调整。工信部发布汽车行业“十五五”技术标准体系建设方案，系统部署智能网联、新能源等标准任务，利好汽车电子、智能驾驶及新能源车产业链。中国宣布对936项商品下调进口关税，覆盖燃料电池、医疗产品及关键矿产，直接降低相关产业进口成本，利好燃料电池、医疗器械及依赖进口原料的高端制造。美国方面，特朗普拒绝签署限制AI芯片出口法案，但允许其自动生效，对华芯片出口管制框架仍存不确定性；新加坡对涉嫌违规转运英伟达芯片的云服务商提起刑事指控，显示芯片出口管制执法趋严。美联储12月加息25个基点至4.00%-4.25%，特朗普施压降息，外部流动性预期扰动。整体看，产业政策与关税调整对A股结构性主线形成支撑，芯片管制与美联储路径仍是外部主要变量。",
+  "overall_summary": "本期政策面以产业标准与对外开放为主：工信部发布汽车行业“十五五”技术标准体系建设方案，系统部署智能网联、新能源等标准任务，利好汽车电子、智能驾驶及检测认证板块；港澳人才签注扩至全国，利好大湾区人才流动与相关服务消费。海外方面，美国芯片出口管制立法博弈加剧，特朗普表示不会签署严格限制AI芯片出口的法案，同时五角大楼将长鑫存储移出涉军企业清单，短期缓解存储芯片供应链压力，但政策不确定性仍高；美加汽车关税或翻倍至50%的威胁压制汽车零部件出口链。美国国债拍卖利率高企，全球利率环境偏紧，对高估值成长板块形成估值约束。整体看，A股主线仍围绕产业标准升级与国产替代，需关注财税具体措施及芯片管制落地节奏。",
   "sections": [
     {
       "title": "中国重大政策",
-      "summary": "工信部发布汽车行业“十五五”技术标准体系建设方案，系统部署未来五年汽车标准化重点任务；中国下调936项商品进口关税，覆盖燃料电池、医疗产品及关键矿产。",
+      "summary": "工信部部署汽车行业“十五五”技术标准体系，明确标准化重点任务；港澳人才签注政策实施范围扩大至全国，促进人才流动。",
       "items": [
         {
-          "id": 1,
-          "headline": "工信部印发《汽车行业“十五五”技术标准体系建设方案》，系统部署汽车标准化重点任务",
+          "id": 8,
+          "headline": "工信部印发《汽车行业“十五五”技术标准体系建设方案》，系统部署标准化重点任务",
           "document": "《汽车行业“十五五”技术标准体系建设方案》",
-          "department": "工业和信息化部（全国汽车标准化技术委员会编制）",
+          "department": "工业和信息化部",
           "stage": "正式通知",
           "date": "2026年12月28日",
-          "content": "工信部组织全国汽车标准化技术委员会编制印发《汽车行业“十五五”技术标准体系建设方案》，系统部署“十五五”时期汽车标准化重点任务；方案聚焦汽车产业技术标准体系建设，覆盖未来五年标准化工作方向；公开摘要未披露具体标准数量、细分领域清单及实施时间表，待核实。",
+          "content": "工信部组织全国汽车标准化技术委员会编制印发《汽车行业“十五五”技术标准体系建设方案》，系统部署“十五五”时期汽车标准化重点任务；方案聚焦汽车产业技术标准体系顶层设计，覆盖智能网联、新能源汽车等方向的标准制定与修订；公开摘要未披露具体标准数量、实施时间表及资金安排，待核实。",
           "beneficiary_sectors": [
             "汽车电子",
             "智能驾驶",
             "新能源汽车",
-            "汽车零部件"
+            "检测认证"
           ],
           "negative_sectors": [],
-          "impact_reason": "标准体系先行部署将引导智能网联、新能源等方向的技术规范与产品准入，带动相关零部件与电子系统需求，利好汽车电子、智能驾驶及新能源车产业链。",
-          "watch": "后续细则是否明确智能网联、电池安全等具体标准数量与实施节点",
+          "impact_reason": "标准体系顶层设计将推动智能网联、新能源车相关技术规范落地，带动汽车电子、智能驾驶零部件及检测认证需求，利好相关板块。",
+          "watch": "后续具体标准清单、发布节奏及配套政策",
           "title": "工信部发布《汽车行业“十五五”技术标准体系建设方案》",
           "time": "2026-12-28 20:00",
           "source": "工信部网站",
@@ -43,100 +43,102 @@
           "url": "https://finance.sina.com.cn/china/2026-12-28/doc-inkfsxec0204898.shtml"
         },
         {
-          "id": 17,
-          "headline": "中国下调936项商品进口关税，覆盖燃料电池、医疗产品及关键矿产",
-          "document": "",
-          "department": "中国关税主管部门（公开报道未披露具体发布机构）",
-          "stage": "其他",
+          "id": 14,
+          "headline": "往来港澳人才签注政策实施范围扩大至全国",
+          "document": "国家出入境管理局公告",
+          "department": "国家出入境管理局",
+          "stage": "正式通知",
           "date": "2026年12月28日",
-          "content": "中国宣布对936项商品下调进口关税，受益品类包括燃料电池、医疗产品及关键矿产；公开摘要未披露具体税率调整幅度、生效日期及完整商品清单，待核实。",
+          "content": "国家出入境管理局12月28日公告，自当日起将往来港澳人才签注政策实施范围扩大至全国；截至2026年12月中，已有超过118000人次持人才签注以访客身份进入香港；澳门特区行政长官表示此举支持特区“人才建澳”“人才兴澳”策略，彰显国家对澳门经济适度多元发展的重视。",
           "beneficiary_sectors": [
-            "燃料电池",
-            "医疗器械",
-            "稀土永磁",
-            "有色金属"
+            "粤港澳大湾区",
+            "旅游酒店",
+            "跨境服务"
           ],
           "negative_sectors": [],
-          "impact_reason": "进口关税下调直接降低燃料电池部件、医疗产品及关键矿产的进口成本，利好下游燃料电池、医疗器械制造及依赖进口原料的高端制造板块。",
-          "watch": "关税调整生效日期、具体税率幅度及完整商品清单",
-          "title": "China to Cut Import Tariffs on 936 Goods, Benefiting Fuel Cells, Medical Products and Critical Minerals - BigGo Finance",
-          "time": "2026-12-28 17:06",
-          "source": "BigGo Finance",
-          "dept": "美国产业与市场",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ldFdJT05Kb1lEcl9DSENPdDh0dFoxU0JJZDhYdFN6U2FESVBCMzNWNm92X2xSMmdjZ2Q0dUVaby1qdThyeXJPOXpSZkdqTFRYVnNFRGhSOXBONWdsQjJBODNHY2VyYmY5YTQ4MkphWnVfcWhSb1E?oc=5"
+          "impact_reason": "人才签注全国化便利高端人才往来港澳，促进大湾区人才流动与商务活动，带动跨境服务、旅游酒店等消费需求。",
+          "watch": "签注申请量及大湾区人才流动数据",
+          "title": "香港澳门特区政府欢迎往来港澳人才签注政策实施范围扩大至全国",
+          "time": "2026-12-28 22:52",
+          "source": "同花顺新闻",
+          "dept": "",
+          "category": "中国政府政策",
+          "url": "https://news.10jqka.com.cn/20261228/c683352393.shtml"
         }
       ]
     },
     {
       "title": "美国及全球政策",
-      "summary": "特朗普拒绝签署限制AI芯片出口法案但允许其自动生效，对华芯片管制框架仍存变数；新加坡对涉嫌违规转运英伟达芯片的云服务商提起刑事指控；美联储12月加息25个基点。",
+      "summary": "美国芯片出口管制立法博弈持续，特朗普表示不会签署严格限制AI芯片出口的法案；五角大楼将长鑫存储移出涉军企业清单；美加汽车关税或翻倍至50%的威胁压制出口链。",
       "items": [
         {
-          "id": 10,
-          "headline": "特朗普拒绝签署限制AI芯片出口法案，但允许其未经签署自动生效",
-          "document": "限制AI芯片出口法案（公开报道未披露法案正式名称）",
-          "department": "美国白宫/国会",
-          "stage": "其他",
+          "id": 16,
+          "headline": "特朗普表示不会签署严格限制AI芯片出口的法案",
+          "document": "",
+          "department": "美国总统",
+          "stage": "总统表态",
           "date": "2026年12月28日",
-          "content": "特朗普表示不会签署对AI芯片出口施加严格限制的法案，称该法案将损害美国与中国的关系；但他同时表示仍允许该法案在未经其签署的情况下继续推进；公开摘要未披露法案具体条款、限制范围及生效时间，待核实。",
+          "content": "特朗普表示不会签署对AI芯片出口施加严格限制的法案；此前美国国会推动新的芯片出口管制立法，分析人士认为该法案将考验中美关系；公开摘要未披露法案具体条款、限制范围及生效时间，待核实。",
           "beneficiary_sectors": [
             "半导体",
-            "AI算力"
+            "AI算力",
+            "消费电子"
           ],
           "negative_sectors": [],
-          "impact_reason": "总统拒签但允许法案自动生效，对华AI芯片出口限制框架仍可能落地，短期管制预期未消除；若执行力度弱于预期，国产算力与半导体替代逻辑边际缓和。",
-          "watch": "法案是否最终生效、具体限制条款及对华出口许可执行力度",
-          "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+          "impact_reason": "总统表态降低严格出口管制立即落地的概率，短期缓解AI芯片供应链压力，利好半导体及算力相关板块估值修复。",
+          "watch": "法案文本、国会表决及最终签署情况",
+          "title": "Trump says he will not sign bill that puts tight limits on AI chip exports - BBC",
           "time": "2026-12-28 16:29",
-          "source": "BBC Business",
-          "dept": "",
+          "source": "BBC",
+          "dept": "美国科技",
           "category": "美国/国际主流媒体",
-          "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss"
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWUzdCd2ZGSlhhOUhpOFB2ZGNTWnlEWmwtalZUcEdVU0xlb0xoT2NFcVR1Uy1wUEZuUHBVX1lldDFvdUFtbl9LX01SRUtHWnItVXhmNEV3Qnhjd2s?oc=5"
         },
         {
-          "id": 12,
-          "headline": "新加坡就英伟达芯片转运对云服务商Megaspeed提起刑事指控",
-          "document": "新加坡刑事起诉书（公开报道未披露具体案号）",
-          "department": "新加坡检方",
-          "stage": "其他",
-          "date": "2026年12月28日",
-          "content": "新加坡对云计算集团Megaspeed提起刑事指控，指其涉嫌协助将英伟达芯片走私转运至中国；这是针对涉嫌协助芯片走私的云服务集团的首起刑事行动；公开摘要未披露涉案芯片数量、金额及庭审时间表，待核实。",
-          "beneficiary_sectors": [],
-          "negative_sectors": [
-            "AI算力",
-            "半导体"
+          "id": 11,
+          "headline": "美国五角大楼将长鑫存储移出涉军企业清单",
+          "document": "五角大楼涉军企业清单",
+          "department": "美国国防部",
+          "stage": "正式通知",
+          "date": "2026年12月29日",
+          "content": "美国将中国存储芯片制造商长鑫存储从五角大楼指控其协助中国军队的企业清单中移除；此举发生在华盛顿试图收紧对华芯片限制之际；公开摘要未披露移除原因及后续是否恢复，待核实。",
+          "beneficiary_sectors": [
+            "存储芯片",
+            "半导体设备",
+            "半导体材料"
           ],
-          "impact_reason": "刑事执法显示芯片出口管制趋严，第三方转运渠道受限，可能压制依赖海外高端芯片的AI算力租赁与服务器相关业务预期。",
-          "watch": "案件进展、是否牵出更多转运渠道及对英伟达对华出货的影响",
-          "title": "Singapore charges Megaspeed over Nvidia chip transfers",
-          "time": "2026-12-28 13:54",
-          "source": "Financial Times",
+          "negative_sectors": [],
+          "impact_reason": "移出涉军清单降低长鑫存储面临的美国制裁与供应链限制风险，利好存储芯片及上游设备材料板块情绪与订单预期。",
+          "watch": "美国后续对华存储芯片管制措施及清单调整",
+          "title": "US removes CXMT from Pentagon’s list of Chinese military companies, notice shows",
+          "time": "2026-12-29 05:09",
+          "source": "South China Morning Post",
           "dept": "",
           "category": "美国/国际主流媒体",
-          "url": "https://www.ft.com/content/505f737a-3daa-4140-83c4-b9749207d811?syn-25a6b1a6=1"
+          "url": "https://www.scmp.com/news/world/united-states-canada/article/3379605/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows"
         },
         {
-          "id": 9,
-          "headline": "特朗普称美联储是美国“最危险的敌人”，再次呼吁降息",
+          "id": 6,
+          "headline": "美加汽车关税或于元旦翻倍至50%，北美供应链承压",
           "document": "",
-          "department": "美国白宫/美联储",
+          "department": "美国产业与市场",
           "stage": "其他",
-          "date": "2026年12月28日",
-          "content": "特朗普指责美联储正在摧毁美国财富，称其为美国“最危险的敌人”，并再次呼吁降息；美联储在2026年12月9日最后一次会议上加息25个基点，将联邦基金利率上调至4.00%—4.25%；公开摘要未披露后续议息时间表及政策路径指引，待核实。",
+          "date": "2026年12月29日",
+          "content": "报道称美加汽车关税可能于新年元旦翻倍至50%，北美供应链进入倒计时；公开摘要未披露关税具体适用范围、生效条件及豁免安排，待核实。",
           "beneficiary_sectors": [],
           "negative_sectors": [
-            "黄金",
-            "有色金属"
+            "汽车零部件",
+            "汽车整车",
+            "出口链"
           ],
-          "impact_reason": "美联储加息至4.00%-4.25%抬升美元与实际利率，压制无息资产估值；总统施压降息增加政策不确定性，短期对黄金等利率敏感板块形成扰动。",
-          "watch": "美联储后续议息决议、点阵图指引及白宫与美联储博弈进展",
-          "title": "特朗普称美联储是美国“最危险的敌人”，再次呼吁降息",
-          "time": "2026-12-28 17:06",
-          "source": "环球市场播报",
-          "dept": "",
-          "category": "中国政府政策",
-          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-28/doc-inkfsswc5135502.shtml"
+          "impact_reason": "美加汽车关税若翻倍将抬高北美汽车供应链成本，压制对美加出口的汽车零部件及整车企业盈利预期。",
+          "watch": "关税是否如期生效及适用范围",
+          "title": "US-Canada Auto Tariffs Could Double to 50% on New Year's Day as North American Supply Chain Counts Down - BigGo Finance",
+          "time": "2026-12-29 02:15",
+          "source": "BigGo Finance",
+          "dept": "美国产业与市场",
+          "category": "美国/国际主流媒体",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9xaGdiY1ZNSmlaR01mMFJBb2d5eDVkUFU5TUlvQnhNLUE3M092R2JvemFyNGdCUGRjTnFndUZqQ1F5UTRRMDR2dVc5U0h6VW9KSENpbk1hSkhiLWlKX0tJX3B1MGtIam16NmZHR1RadzJVX0tnSFE?oc=5"
         }
       ]
     }
@@ -145,27 +147,22 @@
     {
       "event": "汽车行业“十五五”技术标准体系建设方案落地",
       "stage": "正式通知",
-      "variable": "智能网联、电池安全等细分标准数量与实施节点"
+      "variable": "具体标准清单与发布节奏"
     },
     {
-      "event": "936项商品进口关税下调",
-      "stage": "其他",
-      "variable": "生效日期、税率幅度及完整商品清单"
+      "event": "美国AI芯片出口管制法案博弈",
+      "stage": "总统表态",
+      "variable": "法案文本与国会表决结果"
     },
     {
-      "event": "美国限制AI芯片出口法案",
-      "stage": "其他",
-      "variable": "是否最终生效及对华出口许可执行力度"
+      "event": "长鑫存储移出五角大楼涉军清单",
+      "stage": "正式通知",
+      "variable": "美国后续对华存储芯片管制措施"
     },
     {
-      "event": "新加坡Megaspeed芯片转运刑事案",
+      "event": "美加汽车关税或翻倍至50%",
       "stage": "其他",
-      "variable": "案件进展及是否牵出更多转运渠道"
-    },
-    {
-      "event": "美联储利率路径",
-      "stage": "其他",
-      "variable": "后续议息决议与白宫施压降息的博弈结果"
+      "variable": "关税是否如期生效及适用范围"
     }
   ]
 }

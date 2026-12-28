@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-28",
-    "generated_at": "2026-12-28T20:47:42+08:00",
+    "generated_at": "2026-12-29T06:11:20+08:00",
     "criteria": {
       "lookback_trading_days": 60,
       "volume_ratio_min": 2.0,
@@ -864,6 +864,49 @@
       "latest_date": "2026-12-28",
       "primary_board": "固态电池",
       "reason": "负极材料+固态电池+源网荷储"
+    },
+    {
+      "code": "603026",
+      "name": "石大胜华",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": true,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 112254.0,
+        "avg_volume_prev20": 57556.0,
+        "volume_ratio": 1.95,
+        "month_avg_price_max": 61.9,
+        "month_avg_price_min": 37.477,
+        "month_avg_price_fluctuation_pct": 65.17,
+        "month_avg_price": 45.573,
+        "latest_avg_price": 43.483,
+        "five_year_high": 202.18,
+        "five_year_low": 25.85,
+        "five_year_high_multiple": 4.44,
+        "five_year_position_pct": 10.85,
+        "daily_return_std_pct": 3.12,
+        "five_year_start": "2021-12-28"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-28",
+      "primary_board": "国企改革",
+      "reason": "电解液+碳酸酯溶剂+锂电供需修复"
     },
     {
       "code": "002645",
@@ -2078,29 +2121,6 @@
       "latest_date": "2026-12-28",
       "primary_board": "锂电池概念",
       "reason": "锂电池+镍氢电池+辽宁国资"
-    },
-    {
-      "code": "603026",
-      "name": "石大胜华",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-25 与交易日 2026-12-28 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-25",
-      "primary_board": "国企改革",
-      "reason": "电解液+碳酸酯溶剂+锂电供需修复"
     }
   ]
 }
