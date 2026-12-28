@@ -998,6 +998,39 @@ def _split_reason(text: Any) -> list[str]:
     return [p.strip() for p in str(text or "").split("+") if p.strip()]
 
 
+def _activity_stock_detail(stock: dict[str, Any]) -> dict[str, Any]:
+    """题材活跃度里的单只涨停股明细（code/name/boards/high_days/reason）。"""
+    code = re.sub(r"\D", "", str(stock.get("code") or ""))
+    return {
+        "code": code.zfill(6) if code else "",
+        "name": str(stock.get("name") or ""),
+        "boards": int(stock.get("boards") or 0),
+        "high_days": str(stock.get("high_days") or ""),
+        "reason": str(stock.get("reason") or ""),
+        "seal_amount": stock.get("seal_amount") or 0,
+    }
+
+
+def _activity_detail_sort_key(item: dict[str, Any]) -> tuple[int, float, str]:
+    return (-int(item.get("boards") or 0), -float(item.get("seal_amount") or 0), str(item.get("code") or ""))
+
+
+def activity_day_hit(date: str, matched: list[dict[str, Any]], max_details: int = 6) -> dict[str, Any]:
+    """构造单日题材活跃记录：count 为全部命中数，stocks/stock_details 取连板高度与封单靠前的 max_details 只。"""
+    ordered = sorted(matched, key=_activity_detail_sort_key)
+    details = [
+        {k: m[k] for k in ("code", "name", "boards", "high_days", "reason")}
+        for m in ordered[:max_details]
+    ]
+    return {
+        "date": date,
+        "count": len(matched),
+        "stocks": [m["name"] for m in ordered[: max_details]],
+        "stock_details": details,
+        "max_board": max((int(m.get("boards") or 0) for m in matched), default=0),
+    }
+
+
 def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_date: str, max_days: int = 20,
                      group: list[str] | None = None) -> dict[str, Any]:
     """从回填的历史涨停池里统计该题材关键词的涨停活跃日期（用于发酵阶段判断，另给出近30天窗口）。"""
@@ -1017,16 +1050,9 @@ def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_da
         for s in days[d].get("stocks") or []:
             reasons = s.get("reasons") or _split_reason(s.get("reason"))
             if group_set & set(reasons) or any(k in str(s.get("reason") or "") for k in group):
-                matched.append({"name": s.get("name"), "high_days": s.get("high_days") or ""})
+                matched.append(_activity_stock_detail(s))
         if matched:
-            hits.append(
-                {
-                    "date": d,
-                    "count": len(matched),
-                    "stocks": [m["name"] for m in matched[:6]],
-                    "max_board": max([int(s.get("boards") or 0) for s in days[d].get("stocks") or [] if group_set & set(s.get("reasons") or _split_reason(s.get("reason")))] or [0]),
-                }
-            )
+            hits.append(activity_day_hit(d, matched))
     month_hits = [h for h in hits if h["date"] >= month_start]
     return {
         "group": group,
@@ -1038,6 +1064,66 @@ def limitup_activity(keyword: str, full_history: dict[str, Any] | None, trade_da
         "month_hits": month_hits,
         "recent": hits[-max_days:],
     }
+
+
+def theme_activity_index(global_news: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """从 global_news 提取「题材 → 每日实际涨停股明细」，供 LLM 输出后的逐日校验/回填。"""
+    out = []
+    for t in (global_news or {}).get("themes") or []:
+        if not isinstance(t, dict):
+            continue
+        act = t.get("limitup_activity") or {}
+        keyword = str(t.get("keyword") or "").strip()
+        group = [str(x) for x in (act.get("group") or []) if x] or ([keyword] if keyword else [])
+        hits = []
+        for h in act.get("month_hits") or []:
+            if not isinstance(h, dict) or not h.get("date"):
+                continue
+            details = [d for d in (h.get("stock_details") or []) if isinstance(d, dict) and d.get("name")]
+            if not details:
+                details = [{"name": n} for n in (h.get("stocks") or []) if n]
+            hits.append(
+                {
+                    "date": str(h.get("date"))[:10],
+                    "count": h.get("count"),
+                    "max_board": h.get("max_board"),
+                    "stocks": details,
+                }
+            )
+        out.append({"keyword": keyword, "group": group, "month_hits": hits})
+    return out
+
+
+def enrich_theme_activity_with_report(
+    theme_activity: list[dict[str, Any]] | None,
+    report: dict[str, Any] | None,
+    trade_date: str,
+) -> list[dict[str, Any]]:
+    """用当日涨停池补齐/校正各题材在 trade_date 的实际涨停股（涨停原因命中题材关键词）。"""
+    out = [dict(x) for x in (theme_activity or [])]
+    stocks = (report or {}).get("stocks") or []
+    day = str(trade_date or "")[:10]
+    if not day:
+        return out
+    for act in out:
+        group = [str(g) for g in ([act.get("keyword")] + list(act.get("group") or [])) if g]
+        group_set = set(group)
+        matched = []
+        for s in stocks:
+            if not isinstance(s, dict):
+                continue
+            reasons = s.get("reasons") or _split_reason(s.get("reason"))
+            if group_set & set(reasons) or any(k in str(s.get("reason") or "") for k in group):
+                matched.append(_activity_stock_detail(s))
+        if not matched:
+            continue
+        hit = activity_day_hit(day, matched)
+        hit["stocks"] = hit["stock_details"]  # 与 theme_activity_index 的 month_hits[].stocks 结构保持一致
+        hits = [h for h in (act.get("month_hits") or []) if isinstance(h, dict) and str(h.get("date"))[:10] != day]
+        hits.append(hit)
+        hits.sort(key=lambda h: str(h.get("date") or ""))
+        act["month_hits"] = hits
+    return out
 
 
 def compute_latest_round(activity: dict[str, Any] | None, timeline: list[dict[str, Any]] | None, trade_date: str, gap_days: int = 7) -> dict[str, Any]:
@@ -1099,12 +1185,13 @@ def compute_strongest_point(month_hits: list[dict[str, Any]], timeline: list[dic
         d = str(h.get("date") or "")[:10]
         if not d:
             continue
-        rec = by_date.setdefault(d, {"date": d, "limitup_count": 0, "stocks": [], "max_board": 0, "news_count": 0})
+        rec = by_date.setdefault(d, {"date": d, "limitup_count": 0, "stocks": [], "stock_details": [], "max_board": 0, "news_count": 0})
         rec["limitup_count"] = int(h.get("count") or 0)
         rec["stocks"] = h.get("stocks") or []
+        rec["stock_details"] = h.get("stock_details") or []
         rec["max_board"] = int(h.get("max_board") or 0)
     for d, items in news_by_date.items():
-        rec = by_date.setdefault(d, {"date": d, "limitup_count": 0, "stocks": [], "max_board": 0, "news_count": 0})
+        rec = by_date.setdefault(d, {"date": d, "limitup_count": 0, "stocks": [], "stock_details": [], "max_board": 0, "news_count": 0})
         rec["news_count"] = len(items)
     if not by_date:
         return None
@@ -1136,18 +1223,30 @@ def theme_timeline_summary(global_news: dict[str, Any] | None, max_events: int =
     out = []
     for t in global_news.get("themes") or []:
         timeline = t.get("timeline") or []
+        activity = t.get("limitup_activity") or {}
+        summarized_activity = {k: v for k, v in activity.items() if k != "recent"}
+        if isinstance(summarized_activity.get("month_hits"), list):
+            # stock_details 留在 global_news.json 供输出后校验；提示词里仍用 compact 的 stocks 名称列表
+            summarized_activity["month_hits"] = [
+                {k: v for k, v in h.items() if k != "stock_details"}
+                for h in summarized_activity["month_hits"]
+                if isinstance(h, dict)
+            ]
+        strongest = t.get("strongest_point")
+        if isinstance(strongest, dict):
+            strongest = {k: v for k, v in strongest.items() if k != "stock_details"}
         out.append(
             {
                 "theme": t.get("keyword"),
-                "group": (t.get("limitup_activity") or {}).get("group") or [t.get("keyword")],
+                "group": activity.get("group") or [t.get("keyword")],
                 "first_mention": t.get("first_mention") or (timeline[0].get("time", "")[:10] if timeline else None),
                 "timeline": [
                     {"date": str(it.get("time") or "")[:16], "title": it.get("title"), "source": it.get("source"),
                      "category": it.get("category") or classify_item(it)}
                     for it in timeline[:max_events]
                 ],
-                "limitup_activity": {k: v for k, v in (t.get("limitup_activity") or {}).items() if k != "recent"},
-                "strongest_point": t.get("strongest_point"),
+                "limitup_activity": summarized_activity,
+                "strongest_point": strongest,
                 "latest_round": t.get("latest_round"),
                 "fermentation_active": t.get("fermentation_active"),
                 "activity_level": t.get("activity_level"),

@@ -27,8 +27,10 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from global_news import (  # noqa: E402
+    enrich_theme_activity_with_report,
     flatten_macro_for_prompt,
     flatten_news_for_prompt,
+    theme_activity_index,
     theme_timeline_summary,
     verification_summary,
 )
@@ -39,7 +41,7 @@ CN_TZ = timezone(timedelta(hours=8))
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
 DEFAULT_MODEL = "deepseek-chat"
 HISTORY_KEEP_DAYS = 60
-PROMPT_VERSION = 25
+PROMPT_VERSION = 26
 THS_NEWS_URL = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 NEWS_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -180,13 +182,70 @@ def _val(v: Any) -> Any:
     return _as_text(v, 40)
 
 
+_ACTIVITY_UNLIMITED_RE = re.compile(r"未涨停|涨幅居前")
+
+
+def match_theme_activity(theme: str, theme_activity: list[dict[str, Any]] | None) -> dict[str, Any] | None:
+    """把 LLM 输出的题材名匹配到主题材活跃记录（按最长命中词匹配，忽略“储能（压缩空气储能）”这类括注）。"""
+    text = str(theme or "").strip()
+    if not text or not theme_activity:
+        return None
+    best = None
+    best_score = 0
+    for act in theme_activity:
+        if not isinstance(act, dict):
+            continue
+        tokens = [str(t) for t in ([act.get("keyword")] + list(act.get("group") or [])) if isinstance(t, str)]
+        score = 0
+        for tok in tokens:
+            if len(tok) < 2:
+                continue
+            if tok in text or (len(text) >= 2 and text in tok):
+                score = max(score, len(tok))
+        if score > best_score:
+            best_score = score
+            best = act
+    return best if best_score >= 2 else None
+
+
+def _activity_hit_for_date(date_text: Any, hits_by_date: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    """按日期（兼容 YYYY-MM-DD 与 MM-DD）查找该题材当日的实际涨停记录。"""
+    raw = str(date_text or "").strip()
+    day = raw[:10]
+    if day in hits_by_date:
+        return hits_by_date[day]
+    m = re.search(r"(\d{1,2})[-/.](\d{1,2})$", raw)
+    if m:
+        suffix = f"-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+        for key, hit in hits_by_date.items():
+            if key.endswith(suffix):
+                return hit
+    return None
+
+
+def _same_day(date_text: Any, day: str) -> bool:
+    text = str(date_text or "").strip()
+    if not day or not text:
+        return False
+    if text[:10] == day:
+        return True
+    m = re.search(r"(\d{1,2})[-/.](\d{1,2})$", text)
+    return bool(m and day.endswith(f"-{int(m.group(1)):02d}-{int(m.group(2)):02d}"))
+
+
 def sanitize_analysis(
     data: dict[str, Any] | None,
     candidates: list[dict[str, Any]],
     related_boards: list[dict[str, Any]],
     extra_stocks: list[dict[str, Any]] | None = None,
+    theme_activity: list[dict[str, Any]] | None = None,
+    trade_date: str | None = None,
 ) -> dict[str, Any]:
-    """校验并裁剪 LLM 输出：观察池只能来自规则候选池，板块只能来自强相关板块，产业链个股只能来自给定标的。"""
+    """校验并裁剪 LLM 输出：观察池只能来自规则候选池，板块只能来自强相关板块，产业链个股只能来自给定标的。
+
+    theme_activity 提供了每个题材每日的实际涨停股明细时，news_chain 各日期与题材 stocks
+    会按该日期真实涨停股强制回填，避免把当日/其他日期的涨停股套到历史日期上。
+    """
     data = data if isinstance(data, dict) else {}
     candidate_by_code = {str(c.get("code")): c for c in candidates or []}
     board_names = {str(b.get("name")) for b in related_boards or []}
@@ -220,25 +279,85 @@ def sanitize_analysis(
             "note": _as_text(x.get("note"), 300),
         }
 
+    latest_date = str(trade_date or "")[:10]
     logic_items = []
     for item in data.get("limit_up_logic") or []:
         if not isinstance(item, dict):
             continue
         theme = _as_text(item.get("theme"), 80)
-        news_chain = [
-            {
-                "date": _as_text(nc.get("date"), 30),
-                "event": _as_text(nc.get("event") or nc.get("title"), 300),
-                "source": _as_text(nc.get("source"), 50),
-                "role": _as_text(nc.get("role"), 30),
-                "market_reaction": _as_text(nc.get("market_reaction"), 300),
-                "is_peak": bool(nc.get("is_peak")) or "最强" in str(nc.get("role") or ""),
-                "chain_impact": _as_text(nc.get("chain_impact"), 300),
-                "stocks": [s for s in (_fmt_stock(x) for x in (nc.get("stocks") or [])) if s][:6],
-            }
-            for nc in (item.get("news_chain") or [])
-            if isinstance(nc, dict)
-        ][:12]
+        activity = match_theme_activity(theme, theme_activity)
+        hits_by_date: dict[str, dict[str, Any]] = {}
+        if activity:
+            for h in activity.get("month_hits") or []:
+                if isinstance(h, dict) and h.get("date"):
+                    hits_by_date[str(h.get("date"))[:10]] = h
+        raw_news_chain = [nc for nc in (item.get("news_chain") or []) if isinstance(nc, dict)]
+        if not latest_date:
+            full_dates = [
+                str(nc.get("date") or "")[:10]
+                for nc in raw_news_chain
+                if re.match(r"^\d{4}-\d{2}-\d{2}", str(nc.get("date") or ""))
+            ]
+            if full_dates:
+                latest_date = max(full_dates)
+            elif hits_by_date:
+                latest_date = max(hits_by_date)
+        news_chain = []
+        for nc in raw_news_chain:
+            date_text = _as_text(nc.get("date"), 30)
+            llm_stocks = [s for s in (_fmt_stock(x) for x in (nc.get("stocks") or [])) if s]
+            stocks = llm_stocks
+            if activity is not None:
+                hit = _activity_hit_for_date(date_text, hits_by_date)
+                details = []
+                if hit:
+                    raw_details = hit.get("stock_details") or hit.get("stocks") or []
+                    for d in raw_details:
+                        if isinstance(d, dict) and d.get("name"):
+                            details.append(d)
+                        elif isinstance(d, str) and d:
+                            details.append({"name": d, "code": allowed_name_to_code.get(d, "")})
+                is_latest = _same_day(date_text, latest_date)
+                if details:
+                    llm_by_code = {s["code"]: s for s in llm_stocks}
+                    llm_by_name = {s["name"]: s for s in llm_stocks if s.get("name")}
+                    enforced = []
+                    for idx, d in enumerate(details[:6]):
+                        code = re.sub(r"\D", "", str(d.get("code") or ""))
+                        code = code.zfill(6) if code else ""
+                        name = _as_text(d.get("name"), 40)
+                        prev = llm_by_code.get(code) or llm_by_name.get(name)
+                        role = ""
+                        note = ""
+                        if prev:
+                            if prev.get("role") and not _ACTIVITY_UNLIMITED_RE.search(prev["role"]):
+                                role = prev["role"]
+                            note = prev.get("note") or ""
+                        if not role:
+                            role = "涨停龙头" if idx == 0 else "涨停跟风"
+                        enforced.append({"code": code, "name": name, "role": role, "note": note})
+                    if is_latest:
+                        enforced_codes = {s["code"] for s in enforced}
+                        for s in llm_stocks:
+                            if _ACTIVITY_UNLIMITED_RE.search(s.get("role") or "") and s["code"] not in enforced_codes:
+                                enforced.append(s)
+                    stocks = enforced
+                elif not is_latest:
+                    # 该题材当天没有实际涨停记录：不要把其他日期的涨停股套到这一条
+                    stocks = []
+            news_chain.append(
+                {
+                    "date": date_text,
+                    "event": _as_text(nc.get("event") or nc.get("title"), 300),
+                    "source": _as_text(nc.get("source"), 50),
+                    "role": _as_text(nc.get("role"), 30),
+                    "market_reaction": _as_text(nc.get("market_reaction"), 300),
+                    "is_peak": bool(nc.get("is_peak")) or "最强" in str(nc.get("role") or ""),
+                    "chain_impact": _as_text(nc.get("chain_impact"), 300),
+                    "stocks": stocks[:8],
+                }
+            )
+        news_chain = news_chain[:12]
         industry_chain = [
             {
                 "segment": _as_text(seg.get("segment"), 30),
@@ -251,10 +370,24 @@ def sanitize_analysis(
         ][:5]
         if not theme and not news_chain and not industry_chain:
             continue
+        raw_stocks = _as_str_list(item.get("stocks"), max_items=12, max_len=40)
+        theme_stocks = raw_stocks
+        if activity is not None:
+            today_hit = hits_by_date.get(latest_date) if latest_date else None
+            today_names = [
+                str(d.get("name"))
+                for d in ((today_hit or {}).get("stocks") or [])
+                if isinstance(d, dict) and d.get("name")
+            ]
+            kept = [n for n in raw_stocks if n in allowed_name_to_code and n not in today_names]
+            if today_names:
+                theme_stocks = (today_names + kept)[:12]
+            else:
+                theme_stocks = kept or raw_stocks
         logic_items.append(
             {
                 "theme": theme,
-                "stocks": _as_str_list(item.get("stocks"), max_items=12, max_len=40),
+                "stocks": theme_stocks,
                 "fermentation_start": _as_text(item.get("fermentation_start"), 400),
                 "activity_level": _as_text(item.get("activity_level"), 30),
                 "fermentation_active": bool(item.get("fermentation_active")) if item.get("fermentation_active") is not None else None,
@@ -677,8 +810,14 @@ def build_messages(
         "来源只能是 theme_timelines.timeline 或 theme_knowledge.key_catalysts，不得编造日期或新闻；"
         "② industry_chain：列出【上游、中游、下游】3 个环节，每环节 {segment, description, catalyst_dates: 该环节对应的关键催化日期/事件（引用 news_chain）, stocks: [{code,name,role}]}，"
         "让产业链也沿着发酵时间链路展示：每个环节标注它在时间轴的哪些日期被催化、对应哪些最强相关标的；"
-        "stocks 只能使用输入中出现的涨停股、strong_related_boards.related_stocks/top_gainers 或 watchlist_candidates 里的代码/名称，不得虚构代码；若近期无明显发酵（activity_level=近期无明显发酵）则 news_chain 写空数组、industry_chain 仍按可获得数据整理并注明待核实。"
+        "stocks 只能使用输入中出现的涨停股、strong_related_boards.related_stocks/top_gainers 或 watchlist_candidates 里的代码/名称，不得虚构代码；"
+        "**每条 news_chain 的 stocks 必须与该日期实际涨停股一致**：历史日期只能写 theme_timelines.limitup_activity.month_hits 中同日期记录的股票（即该日期该题材真实涨停的股票），"
+        "严禁把当日 trade_date 的涨停股、strong_related_boards.related_stocks 或当日连板龙头套用到历史日期（例如 11-30 条目只能写 month_hits 里 11-30 记录的股票）；"
+        "某日期在 month_hits 中没有涨停记录时 stocks 写空数组；最新一条（trade_date）的股票同样以 month_hits 中 trade_date 当日记录为准，可额外加入 strong_related_boards.related_stocks 中 role=涨幅居前未涨停 的股票；"
+        "limit_up_logic[].stocks 必须是当日（trade_date）该题材实际涨停股：优先使用该题材 month_hits 中 trade_date 当日记录的股票（不得漏掉涨停原因命中该题材关键词的涨停股），当日无记录时再从 must_cover_sectors / strong_related_boards 中该题材的 member_limitup_stocks 选取；"
+        "若近期无明显发酵（activity_level=近期无明显发酵）则 news_chain 写空数组、industry_chain 仍按可获得数据整理并注明待核实。"
         "3.5 每个题材**只需梳理最近一轮发酵**（theme_timelines.timeline 与 limitup_activity.month_hits 已按最近一轮过滤，latest_round.start_date/end_date 为这一轮的起止日期，最多允许间隔7天的断点合并）："
+        "month_hits 每条的 stocks 就是该日期该题材实际涨停股名单，写 news_chain 时按日期照抄对应 stocks，不得替换成其他日期的涨停股；"
         "fermentation_start、news_chain 都必须落在这一轮内，不要混入更早的旧轮次；"
         "theme_timelines.latest_round 给出这一轮的起止、活跃日期与涨停数。"
         "fermentation_start 必须写近一个月发酵起点（使用 timeline 最早日期或 limitup_activity.month_first_date，并注明触发事件；若有更早历史可补充“历史更早 X 已出现”，其中 X 只能用 limitup_activity.first_date），禁止编造日期；"
@@ -846,6 +985,7 @@ def run_ai_analysis(
     verification: list[dict[str, Any]] = []
     macro_headlines: list[dict[str, Any]] = []
     theme_timelines: list[dict[str, Any]] = []
+    theme_activity: list[dict[str, Any]] = []
     knowledge_keywords = [s.get("reason") for s in report.get("stocks") or []] + [
         t.get("keyword") for t in report.get("themes") or []
     ] + [x for b in related_report.get("boards") or [] for x in ([b.get("name")] + list(b.get("matched_keywords") or []))]
@@ -855,6 +995,7 @@ def run_ai_analysis(
         verification = verification_summary(global_news)
         macro_headlines = flatten_macro_for_prompt(global_news, per_category=2)
         theme_timelines = theme_timeline_summary(global_news, max_events=18)
+        theme_activity = enrich_theme_activity_with_report(theme_activity_index(global_news), report, trade_date)
     elif fetch_news and str(env.get("LLM_FETCH_NEWS", "1")) != "0":
         top_keywords = [t["keyword"] for t in (report.get("themes") or [])[:10]]
         names = [s["name"] for s in (report.get("stocks") or [])[:12]]
@@ -915,6 +1056,8 @@ def run_ai_analysis(
                 related_report.get("candidates") or [],
                 related_report.get("boards") or [],
                 extra_stocks=report.get("stocks") or [],
+                theme_activity=theme_activity,
+                trade_date=trade_date,
             )
     elif llm.get("skipped"):
         status = "skipped"

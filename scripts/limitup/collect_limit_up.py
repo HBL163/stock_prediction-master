@@ -29,6 +29,7 @@ from limit_up import (  # noqa: E402
     parse_pool_rows,
     previous_day_summary,
     update_history,
+    upsert_full_history,
     write_csv,
     write_json,
 )
@@ -302,7 +303,15 @@ def main() -> None:
 
     # ---------------- 全球多源新闻线索与原因核实 ----------------
     env = dict(os.environ)
-    limitup_full_history = load_json_file(ROOT / "data" / "limitup_history_full.json", {})
+    full_history_path = ROOT / "data" / "limitup_history_full.json"
+    limitup_full_history = load_json_file(full_history_path, {})
+    # 先并入当日涨停池：题材活跃度（month_hits / 最强发酵点）才能包含当日涨停股
+    limitup_full_history = upsert_full_history(limitup_full_history, report)
+    try:
+        full_history_path.parent.mkdir(parents=True, exist_ok=True)
+        full_history_path.write_text(json.dumps(limitup_full_history, ensure_ascii=False) + "\n", encoding="utf-8")
+    except OSError as exc:  # 写盘失败不阻断主流程，内存中的数据仍用于本次统计
+        print(f"[历史全量快照] 写入失败（不影响本次运行）: {type(exc).__name__}: {exc}")
     global_news_report = collect_global_news(
         trade_date, report, related_report, env=env, limitup_full_history=limitup_full_history
     )

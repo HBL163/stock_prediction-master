@@ -2,6 +2,16 @@
 
 遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本（SemVer）。
 
+## [Unreleased] - 2026-12-28
+### Fixed
+- 修复涨停复盘「发酵时间轴/新闻链」各日期错误列出其他日期涨停股的问题：`sanitize_analysis` 现在按 `theme_activity`（题材→每日实际涨停股明细）强制校验并回填 `news_chain[].stocks`，历史日期只列该日期该题材的真实涨停股（如 11-30 储能条目列出大元泵业、正泰电源、芯能科技、三晖电气、中成股份），该日期无涨停记录时留空，不再把当日连板股（如梅雁吉祥、天融信）套用到历史日期；`limit_up_logic[].stocks` 优先使用当日实际涨停股。
+- 修复题材活跃度统计遗漏当日涨停股的问题：`collect_limit_up.py` 每日把当日涨停池并入 `data/limitup_history_full.json` 后再计算 `limitup_activity.month_hits` / `strongest_point`（此前全量历史只靠手动回填，数据停在 2026-12-25，导致当日以「压缩空气储能」涨停的兰石重装未被题材抓到）；`limitup_activity` 的 `max_board` 改为按全部命中股计算（不再漏掉「储能液冷」「压缩空气储能」等包含匹配），并附带 `stock_details` 明细；`theme_activity_index` / `enrich_theme_activity_with_report` 供 LLM 输出后校验使用。
+- 修复强相关板块「最相关标的」漏掉涨停原因命中板块关键词的个股：`select_board_related_stocks` 优先选入 `reason_matched_stocks`（如储能板块的兰石重装），再按连板高度/封单占比补足涨停龙头与跟风股。
+- LLM 提示词（`PROMPT_VERSION` 25 → 26）明确要求 `news_chain[].stocks` 按 `month_hits` 同日期涨停股照抄、`limit_up_logic[].stocks` 用当日该题材实际涨停股。
+
+### Added
+- 新增单元测试：`upsert_full_history` 合并当日历史、`limitup_activity` 明细与最高板、`select_board_related_stocks` 原因命中优先、`sanitize_analysis` 逐日涨停股回填以及 `run_ai_analysis` 使用 `global_news` 校验的端到端用例。
+
 ## [Unreleased] - 2026-12-26
 ### Added
 - 新增「上一交易日涨停复盘」：`scripts/limitup/` 采集同花顺涨停池（`limit_up.py` 解析/汇总，`collect_limit_up.py` 命令行），输出 `site/limitup/limitup.json`、`site/limitup/limitup.csv` 与 `data/limitup_history.json`（保留最近 60 个交易日）。

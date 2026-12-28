@@ -405,6 +405,53 @@ def update_history(history: dict[str, Any], report: dict[str, Any]) -> dict[str,
     return history
 
 
+FULL_HISTORY_KEEP_DAYS = 130
+FULL_HISTORY_STOCK_FIELDS = (
+    "code", "name", "high_days", "boards", "limit_up_type", "first_limit_up_time",
+    "last_limit_up_time", "open_times", "change_pct", "turnover_rate",
+    "float_market_cap", "seal_amount", "seal_to_cap_pct", "reason", "reasons",
+)
+
+
+def upsert_full_history(
+    history: dict[str, Any] | None,
+    report: dict[str, Any],
+    keep_days: int = FULL_HISTORY_KEEP_DAYS,
+) -> dict[str, Any]:
+    """把当日涨停池合并进历史全量快照（data/limitup_history_full.json），供题材活跃度统计使用。
+
+    历史全量快照此前只靠手动回填，导致最新交易日的涨停股（如当日命中题材关键词的涨停股）
+    不会进入 limitup_activity.month_hits；每日运行时在这里补齐，并裁剪为最近 keep_days 个交易日。
+    """
+    payload = dict(history) if isinstance(history, dict) else {}
+    days = dict(payload.get("days") or {}) if isinstance(payload.get("days"), dict) else {}
+    trade_date = str((report.get("meta") or {}).get("trade_date") or "")
+    if not trade_date:
+        return payload
+    day_stocks = []
+    for s in report.get("stocks") or []:
+        if not isinstance(s, dict) or not s.get("code"):
+            continue
+        rec = {k: s.get(k) for k in FULL_HISTORY_STOCK_FIELDS}
+        if not rec.get("reasons"):
+            rec["reasons"] = split_reasons(s.get("reason"))
+        day_stocks.append(rec)
+    days[trade_date] = {
+        "trade_date": trade_date,
+        "stocks": day_stocks,
+        "stats": report.get("stats") or {},
+    }
+    ordered = sorted(days)
+    if keep_days and len(ordered) > keep_days:
+        ordered = ordered[-keep_days:]
+    payload["days"] = {d: days[d] for d in ordered}
+    meta = dict(payload.get("meta") or {})
+    meta["end_date"] = trade_date.replace("-", "")
+    meta["collected_days"] = len(ordered)
+    payload["meta"] = meta
+    return payload
+
+
 def write_csv(
     stocks: list[dict[str, Any]],
     path: Path,

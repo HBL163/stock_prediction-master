@@ -177,3 +177,24 @@ def test_empty_pool_analysis_is_safe():
     assert report["stocks"] == []
     assert report["ladder"] == []
     assert "无涨停个股" in report["summary"][0]
+
+
+def test_upsert_full_history_merges_today_and_trims():
+    report = limit_up.analyze_limit_up(limit_up.parse_pool_rows(RAW_POOL)[1], "2026-12-28")
+    history = {
+        "meta": {"source": "回填", "end_date": "20261225"},
+        "days": {
+            "2026-12-24": {"trade_date": "2026-12-24", "stocks": []},
+            "2026-12-25": {"trade_date": "2026-12-25", "stocks": []},
+        },
+    }
+    merged = limit_up.upsert_full_history(history, report, keep_days=2)
+    assert sorted(merged["days"]) == ["2026-12-25", "2026-12-28"]
+    day = merged["days"]["2026-12-28"]
+    assert {s["name"] for s in day["stocks"]} == {"天融信", "广东鸿图", "格尔软件", "启明星辰", "中化装备"}
+    zhong = next(s for s in day["stocks"] if s["name"] == "中化装备")
+    assert zhong["boards"] == 2 and "熔盐储能" in zhong["reasons"]
+    assert merged["meta"]["end_date"] == "20261228"
+    assert merged["meta"]["collected_days"] == 2
+    # 原历史对象不被就地改写
+    assert "2026-12-28" not in history["days"]

@@ -514,13 +514,36 @@ def _boards_from_high_days(text: str) -> int:
 
 
 def select_board_related_stocks(board: dict[str, Any], limit: int = 5, max_limitup: int = 3) -> list[dict[str, Any]]:
-    """给每个强相关板块选出最相关标的：最多 max_limitup 只涨停龙头/跟风 + 其余取涨幅居前未涨停股。"""
+    """给每个强相关板块选出最相关标的：涨停原因命中板块关键词的涨停股优先，其余取涨停龙头/跟风 + 涨幅居前未涨停股。"""
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
-    leaders = sorted(
-        board.get("member_limitup_stocks") or [],
+    member_by_code = {
+        str(x.get("code") or "").zfill(6): x
+        for x in board.get("member_limitup_stocks") or []
+        if isinstance(x, dict) and x.get("code")
+    }
+    leaders: list[dict[str, Any]] = []
+    leader_codes: set[str] = set()
+    for item in board.get("reason_matched_stocks") or []:
+        code = str(item.get("code") or "").zfill(6) if item.get("code") else ""
+        if not code or code in leader_codes:
+            continue
+        leader_codes.add(code)
+        member = member_by_code.get(code) or {}
+        leaders.append(
+            {
+                "code": code,
+                "name": item.get("name") or member.get("name") or "",
+                "high_days": member.get("high_days") or "",
+                "seal_to_cap_pct": member.get("seal_to_cap_pct"),
+            }
+        )
+    rest = sorted(
+        (x for x in board.get("member_limitup_stocks") or []
+         if isinstance(x, dict) and str(x.get("code") or "").zfill(6) not in leader_codes),
         key=lambda x: (-_boards_from_high_days(x.get("high_days")), -(x.get("seal_to_cap_pct") or 0), x.get("code") or ""),
     )
+    leaders.extend(rest)
     for item in leaders[:max_limitup]:
         code = str(item.get("code") or "").zfill(6)
         if not code or code in seen:

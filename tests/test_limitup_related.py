@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +21,8 @@ def _load(name: str, path: Path):
 related_mod = _load("limitup_related_under_test", LIMITUP_DIR / "related.py")
 llm_mod = _load("limitup_llm_under_test", LIMITUP_DIR / "llm_analysis.py")
 notify_mod = _load("limitup_notify_under_test", LIMITUP_DIR / "notify_wechat.py")
+sys.path.insert(0, str(LIMITUP_DIR))
+import global_news as gn_mod  # noqa: E402
 
 CATALOG = [
     {"category": "行业板块", "name": "电池", "code": "881281"},
@@ -321,3 +324,181 @@ def test_wechat_message_and_payloads():
     assert sc["title"] == "标题" and sc["desp"] == msg
     status, ok, detail = notify_mod.notify(msg, env={})
     assert status == "skipped" and ok is False and "跳过" in detail
+
+
+def test_limitup_activity_returns_stock_details_and_real_max_board():
+    full_history = {
+        "days": {
+            "2026-11-27": {"stocks": [
+                {"code": "603757", "name": "大元泵业", "boards": 1, "high_days": "首板",
+                 "reason": "液冷泵+储能液冷", "seal_amount": 5e6},
+            ]},
+            "2026-11-30": {"stocks": [
+                {"code": "603757", "name": "大元泵业", "boards": 2, "high_days": "2天2板",
+                 "reason": "液冷泵+算力服务+储能液冷", "seal_amount": 5e6},
+                {"code": "002150", "name": "正泰电源", "boards": 1, "high_days": "首板",
+                 "reason": "UPS电源+光伏逆变器+储能+员工持股", "seal_amount": 34e6},
+                {"code": "002212", "name": "天融信", "boards": 5, "high_days": "9天5板",
+                 "reason": "后量子密码+网络安全+AI安全", "seal_amount": 9e8},
+            ]},
+        }
+    }
+    activity = gn_mod.limitup_activity("储能", full_history, "2026-11-30", group=["储能", "压缩空气储能"])
+    hit = next(h for h in activity["month_hits"] if h["date"] == "2026-11-30")
+    assert hit["count"] == 2
+    assert [d["name"] for d in hit["stock_details"]] == ["大元泵业", "正泰电源"]
+    assert hit["stock_details"][0]["code"] == "603757"
+    assert hit["max_board"] == 2
+    assert "天融信" not in hit["stocks"]
+    strongest = gn_mod.compute_strongest_point(activity["month_hits"], [])
+    assert strongest["date"] == "2026-11-30" and strongest["max_board"] == 2
+    assert [d["name"] for d in strongest["stock_details"]] == ["大元泵业", "正泰电源"]
+    # 给 LLM 的摘要不携带 stock_details，保持提示词精简
+    summary = gn_mod.theme_timeline_summary({"themes": [{
+        "keyword": "储能", "timeline": [], "limitup_activity": activity,
+        "strongest_point": strongest, "latest_round": {}, "fermentation_active": True, "activity_level": "活跃发酵",
+    }]})
+    assert "stock_details" not in summary[0]["limitup_activity"]["month_hits"][-1]
+    assert "stock_details" not in summary[0]["strongest_point"]
+
+
+def test_select_board_related_stocks_prioritizes_reason_matched():
+    board = {
+        "reason_matched_stocks": [{"code": "603169", "name": "兰石重装"}],
+        "member_limitup_stocks": [
+            {"code": "002212", "name": "天融信", "high_days": "9天5板"},
+            {"code": "600868", "name": "梅雁吉祥", "high_days": "2天2板"},
+            {"code": "603169", "name": "兰石重装", "high_days": "首板"},
+        ],
+        "top_gainers": [{"code": "300960", "name": "通业科技", "change_pct": 12.91}],
+    }
+    picks = related_mod.select_board_related_stocks(board, limit=3)
+    assert [p["name"] for p in picks] == ["兰石重装", "天融信", "梅雁吉祥"]
+    assert picks[0]["role"] == "涨停龙头" and picks[1]["role"] == "涨停跟风"
+    assert picks[0]["high_days"] == "首板"
+
+
+def test_sanitize_analysis_locks_daily_limitup_stocks_and_theme_stocks():
+    report = {"stocks": [
+        {"code": "603169", "name": "兰石重装", "boards": 1, "high_days": "首板", "seal_amount": 2.79e8,
+         "reason": "核氢储+压缩空气储能+机器人+甘肃国资",
+         "reasons": ["核氢储", "压缩空气储能", "机器人", "甘肃国资"]},
+        {"code": "600868", "name": "梅雁吉祥", "boards": 2, "high_days": "2天2板", "seal_amount": 1e8,
+         "reason": "锑银矿开采过审+水电+BPO", "reasons": ["锑银矿开采过审", "水电", "BPO"]},
+    ]}
+    themes = [{"keyword": "储能", "limitup_activity": {"group": ["储能", "压缩空气储能"], "month_hits": [
+        {"date": "2026-11-30", "count": 5, "stocks": ["大元泵业", "正泰电源"], "stock_details": [
+            {"code": "603757", "name": "大元泵业", "boards": 2, "high_days": "2天2板"},
+            {"code": "002150", "name": "正泰电源", "boards": 1, "high_days": "首板"},
+        ], "max_board": 2},
+        {"date": "2026-12-25", "count": 1, "stocks": ["中化装备"],
+         "stock_details": [{"code": "600579", "name": "中化装备", "boards": 2, "high_days": "2天2板"}],
+         "max_board": 2},
+    ]}}]
+    activity = gn_mod.enrich_theme_activity_with_report(gn_mod.theme_activity_index({"themes": themes}), report, "2026-12-28")
+    raw = {"limit_up_logic": [{
+        "theme": "储能（压缩空气储能）",
+        "stocks": ["梅雁吉祥", "通鼎互联"],
+        "news_chain": [
+            {"date": "2026-11-30", "role": "★最强发酵点", "is_peak": True, "stocks": [
+                {"code": "600868", "name": "梅雁吉祥", "role": "涨停跟风", "note": ""},
+                {"code": "002212", "name": "天融信", "role": "涨停龙头", "note": ""},
+            ]},
+            {"date": "2026-12-02", "role": "发酵", "stocks": [
+                {"code": "600868", "name": "梅雁吉祥", "role": "涨停跟风"},
+            ]},
+            {"date": "2026-12-28", "role": "最新", "stocks": [
+                {"code": "600868", "name": "梅雁吉祥", "role": "涨停跟风", "note": "5日+11%"},
+                {"code": "300960", "name": "通业科技", "role": "涨幅居前未涨停", "note": "5日+21%"},
+            ]},
+        ],
+    }]}
+    boards = [{
+        "name": "储能",
+        "member_limitup_stocks": [
+            {"code": "600868", "name": "梅雁吉祥", "high_days": "2天2板"},
+            {"code": "603169", "name": "兰石重装", "high_days": "首板"},
+        ],
+        "top_gainers": [{"code": "300960", "name": "通业科技", "change_pct": 12.91}],
+        "related_stocks": [],
+    }]
+    cleaned = llm_mod.sanitize_analysis(
+        raw, [], boards, extra_stocks=report["stocks"], theme_activity=activity, trade_date="2026-12-28"
+    )
+    item = cleaned["limit_up_logic"][0]
+    # 题材标签：当日实际涨停股（兰石重装）排在最前，不再漏掉
+    assert item["stocks"][0] == "兰石重装" and "梅雁吉祥" in item["stocks"]
+    chain = {c["date"]: c for c in item["news_chain"]}
+    # 历史日期只能列当日实际涨停股，不能用当日的梅雁吉祥/天融信顶替
+    assert [(s["name"], s["code"], s["role"]) for s in chain["2026-11-30"]["stocks"]] == [
+        ("大元泵业", "603757", "涨停龙头"),
+        ("正泰电源", "002150", "涨停跟风"),
+    ]
+    # 该日期没有涨停记录时清空，避免张冠李戴
+    assert chain["2026-12-02"]["stocks"] == []
+    # 最新一条：当日实际涨停股 + 允许保留“涨幅居前未涨停”及 5 日 note
+    assert [s["name"] for s in chain["2026-12-28"]["stocks"]] == ["兰石重装", "通业科技"]
+    assert chain["2026-12-28"]["stocks"][1]["role"] == "涨幅居前未涨停"
+    assert chain["2026-12-28"]["stocks"][1]["note"] == "5日+21%"
+
+
+def test_run_ai_analysis_enforces_daily_stocks_from_global_news(tmp_path, monkeypatch):
+    report = {
+        "meta": {"trade_date": "2026-12-28"},
+        "stats": {"total": 2},
+        "stocks": [
+            {"code": "603169", "name": "兰石重装", "boards": 1, "high_days": "首板", "reason": "压缩空气储能+机器人",
+             "reasons": ["压缩空气储能", "机器人"], "seal_amount": 2.79e8},
+            {"code": "600868", "name": "梅雁吉祥", "boards": 2, "high_days": "2天2板", "reason": "水电+BPO",
+             "reasons": ["水电", "BPO"], "seal_amount": 1e8},
+        ],
+        "themes": [{"keyword": "压缩空气储能", "count": 1}],
+    }
+    related_report = {
+        "boards": [{"name": "储能", "score": 12, "member_limitup_stocks": [
+            {"code": "600868", "name": "梅雁吉祥", "high_days": "2天2板"},
+            {"code": "603169", "name": "兰石重装", "high_days": "首板"},
+        ], "top_gainers": [], "related_stocks": []}],
+        "stock_primary_boards": {"603169": {"board": "机器人概念"}, "600868": {"board": "储能"}},
+        "candidates": [],
+    }
+    global_news = {"themes": [{
+        "keyword": "储能",
+        "timeline": [],
+        "limitup_activity": {"group": ["储能", "压缩空气储能"], "month_hits": [
+            {"date": "2026-11-30", "count": 5, "stocks": ["大元泵业", "正泰电源"], "stock_details": [
+                {"code": "603757", "name": "大元泵业", "boards": 2, "high_days": "2天2板"},
+                {"code": "002150", "name": "正泰电源", "boards": 1, "high_days": "首板"},
+            ], "max_board": 2},
+        ]},
+        "strongest_point": None, "latest_round": {}, "fermentation_active": True, "activity_level": "活跃发酵",
+    }]}
+    raw = {"limit_up_logic": [{
+        "theme": "储能（压缩空气储能）",
+        "stocks": ["梅雁吉祥"],
+        "news_chain": [
+            {"date": "2026-11-30", "role": "★最强发酵点", "is_peak": True, "stocks": [
+                {"code": "600868", "name": "梅雁吉祥", "role": "涨停跟风"},
+            ]},
+            {"date": "2026-12-28", "role": "最新", "stocks": [
+                {"code": "600868", "name": "梅雁吉祥", "role": "涨停跟风", "note": "5日+11%"},
+            ]},
+        ],
+    }]}
+    monkeypatch.setattr(
+        llm_mod, "call_llm",
+        lambda messages, env=None: {"ok": True, "skipped": False, "error": None, "model": "mock",
+                                    "endpoint": "mock", "content": json.dumps(raw, ensure_ascii=False)},
+    )
+    out = tmp_path / "ai_analysis.json"
+    res = llm_mod.run_ai_analysis(
+        "2026-12-28", report, related_report,
+        history_path=tmp_path / "ai_history.json", limitup_history_path=tmp_path / "lu_history.json",
+        output_path=out, env={}, fetch_news=False, global_news=global_news,
+    )
+    assert res["meta"]["status"] == "ok"
+    item = res["analysis"]["limit_up_logic"][0]
+    assert item["stocks"][0] == "兰石重装"
+    chain = {c["date"]: c for c in item["news_chain"]}
+    assert [s["name"] for s in chain["2026-11-30"]["stocks"]] == ["大元泵业", "正泰电源"]
+    assert [s["name"] for s in chain["2026-12-28"]["stocks"]] == ["兰石重装"]
