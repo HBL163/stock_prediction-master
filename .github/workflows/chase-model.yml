@@ -107,7 +107,11 @@ jobs:
             echo "无变更（周末/节假日或数据未更新），跳过提交"
           else
             git commit -m "data: chase模型每日训练与预测更新 $(date -u +%F)"
-            git push
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin master && git push && break
+              echo "push 冲突（可能与其它工作流并发提交），第 $i 次重试"
+              sleep 15
+            done
           fi
 
       - name: 配置 GitHub Pages
