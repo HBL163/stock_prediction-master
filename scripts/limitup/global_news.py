@@ -318,6 +318,15 @@ def has_china_dept_industry(item: dict[str, Any] | None) -> bool:
     title = str(item.get("title") or "")
     if is_foreign_routine_news(item):
         return False
+    # 与中国产业无关的外媒新闻丢弃：古巴/加拿大关税等无中国关联且非核心产业链
+    if re.search(r"Cuba|古巴", title, re.IGNORECASE) and not re.search(r"中国|China|Chinese", title, re.IGNORECASE):
+        return False
+    if re.search(r"[A-Za-z]{4,}", title) and not re.search(r"中国|China|Chinese|Beijing|Taiwan|对华", title, re.IGNORECASE):
+        core = {"半导体", "稀土/有色", "网络安全"}
+        if not (set(ex.get("sectors") or []) & core):
+            return False
+    if re.search(r"stocks to watch|top ETF|in focus", title, re.IGNORECASE):
+        return False
     return any(w in title for w in CHINA_DEPT_WORDS) and any(w in title for w in INDUSTRY_WORDS)
 
 
@@ -796,6 +805,7 @@ def flatten_macro_for_prompt(global_news: dict[str, Any] | None, per_category: i
                     "time": item.get("time"),
                     "relevance_score": item.get("relevance_score"),
                     "matched_keywords": item.get("matched_keywords"),
+                    "extracted": item.get("extracted"),
                 }
             )
         return out
@@ -953,7 +963,8 @@ def cluster_items(items: list[dict[str, Any]], threshold: float = 0.45, limit: i
 GOV_DEPT_SOURCES: list[dict[str, str]] = [
     {"dept": "证监会/资本市场", "name": "证监会官网", "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml"},
     {"dept": "央行/货币政策", "name": "中国人民银行官网", "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html"},
-    {"dept": "发改委/工信部/商务部", "name": "工信部官网", "url": "https://www.miit.gov.cn/xwdt/gxdt/index.html"},
+    # 工信部 xwdt/gxdt 为JS空壳页，xwfb 为服务端渲染列表
+    {"dept": "发改委/工信部/商务部", "name": "工信部官网", "url": "https://www.miit.gov.cn/xwfb/index.html"},
     {"dept": "发改委/工信部/商务部", "name": "国家发展改革委官网", "url": "https://www.ndrc.gov.cn/xwdt/xwfb/"},
     {"dept": "财政部/财政政策", "name": "财政部官网", "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/"},
     {"dept": "发改委/工信部/商务部", "name": "商务部官网", "url": "https://www.mofcom.gov.cn/xwfb/index.html"},
@@ -1072,6 +1083,171 @@ def coverage_warnings(macro: dict[str, Any] | None, min_items: dict[str, int] | 
     return warnings_out
 
 
+
+# ================= 信息提取层（规则版，不依赖外部LLM） =================
+# 硬过滤原则（用户要求）：只保留对A股有重大影响的新闻——有实际政策动作
+# （文件/公告/关税/制裁/补贴/监管决定）、重大技术突破、重大订单/业绩事件，
+# 且能映射到A股板块；评论、回顾特稿、党建稿、表态喊话、无实质动作的会议
+# 新闻、与中国产业无关的外媒新闻一律丢弃。宁缺毋滥，不凑数。
+
+SECTOR_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "网络安全": ("网络安全", "信息安全", "数据安全", "AI安全", "后量子密码", "抗量子", "密码", "cybersecurity", "post-quantum", "encryption"),
+    "半导体": ("半导体", "芯片", "集成电路", "光刻", "晶圆", "semiconductor", "chip", "lithography", "AI芯片"),
+    "算力/AI": ("人工智能", "算力", "大模型", "数据中心", "GPU", "artificial intelligence", "data center"),
+    "机器人": ("机器人", "人形机器人", "减速器", "robot"),
+    "新能源车": ("汽车", "新能源汽车", "电动汽车", "智能驾驶", "锂电池", "固态电池", "动力电池", "electric vehicle", "battery"),
+    "光伏": ("光伏", "太阳能", "多晶硅", "solar", "photovoltaic"),
+    "储能/电力": ("储能", "电力", "电网", "特高压", "核电", "风电", "energy storage", "power grid", "nuclear"),
+    "稀土/有色": ("稀土", "钨", "钼", "铜价", "铝价", "黄金", "rare earth", "gold price"),
+    "医药": ("创新药", "医药", "医保", "集采", "疫苗", "drug", "pharma", "FDA"),
+    "军工": ("军工", "国防", "导弹", "战斗机", "军贸", "defense", "military"),
+    "房地产": ("房地产", "楼市", "房贷", "保交房", "property", "housing"),
+    "券商/资本市场": ("资本市场", "A股", "IPO", "注册制", "平准基金", "中央汇金", "券商", "再融资", "并购重组", "市值管理"),
+    "银行/保险": ("银行", "保险", "存款准备金", "降准", "降息", "LPR", "信贷", "bank", "insurance"),
+    "消费": ("消费", "以旧换新", "零售", "免税", "consumer", "retail"),
+    "出口链": ("关税", "出口管制", "制裁", "实体清单", "贸易战", "tariff", "export control", "sanctions"),
+    "低空经济": ("低空经济", "无人机", "eVTOL", "drone"),
+    "化工/材料": ("化工", "电子布", "玻纤", "涨价", "chemical"),
+    "煤炭/油气": ("煤炭", "原油", "天然气", "油价", "coal", "oil price", "natural gas"),
+}
+
+ACTION_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("关税制裁", r"关税|加征|制裁|出口管制|实体清单|禁令|封锁|tariff|sanction|export control|ban on"),
+    ("政策出台", r"印发|发布.{0,24}(通知|意见|办法|方案|规划|公告|决定)|出台|施行|实施|生效|批准|核准|调整方案|试点|补贴|减税|退税|降准|降息|审议|立法|设立|组建|优化.{0,12}功能|reviewing.{0,40}law|legislature.{0,40}law|下调|上调.{0,6}(利率|税率|关税)"),
+    ("监管", r"监管|处罚|立案|调查|问询|整改|叫停|暂停.{0,6}(IPO|发行)|退市|investigat|penalt|regulat"),
+    ("技术突破", r"突破|首发|首次实现|量产|下线|发布.{0,10}(模型|芯片|产品)|breakthrough|launches|unveils"),
+    ("订单", r"中标|订单|合同|签约|采购|供货|\border\b|\bcontract\b|\bwins\b"),
+    ("业绩", r"业绩预告|净利润.{0,10}(增长|下降|扭亏)|营收.{0,10}(增长|下降)|earnings|revenue (rose|fell)"),
+)
+
+ISSUER_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("国务院", r"国务院|政治局|中央经济工作会议"),
+    ("央行", r"央行|人民银行|PBOC"),
+    ("证监会", r"证监会|CSRC"),
+    ("财政部", r"财政部|关税税则委员会"),
+    ("工信部", r"工信部|工业和信息化部"),
+    ("发改委", r"发改委|发展改革委"),
+    ("商务部", r"商务部|MOFCOM"),
+    ("美国政府", r"白宫|特朗普|Trump|White House|美国商务部|U\.S\. (Commerce|Treasury)|Congress|国会"),
+    ("美联储", r"美联储|Federal Reserve|Fed\b"),
+    ("公司公告", r"公告|中标|业绩预告"),
+)
+
+BULLISH_WORDS = ("利好", "支持", "补贴", "减税", "降准", "降息", "放宽", "扩产", "订单", "中标", "突破", "涨价", "回购", "增持", "扭亏", "增长", "批准", "核准", "试点", "stimulus", "rate cut", "breakthrough")
+BEARISH_WORDS = ("利空", "关税", "制裁", "禁令", "处罚", "立案", "调查", "减持", "亏损", "下降", "叫停", "限制", "管制", "tariff", "sanction", "ban", "probe")
+# 垃圾新闻：党建稿/评论/回顾特稿/表态喊话/无实质动作会议
+JUNK_NEWS_RE = re.compile(
+    r"党建|党组|党委|支部|学习贯彻|理论学习|主题教育|署名文章|学习与研究|监管局.{0,6}(推动|坚持|落地)|"
+    r"传达学习|警示教育|座谈会|调研|考察|慰问|表彰|先进集体|"
+    r"回顾|盘点|展望|milestones|look back|year in review|年度特稿|"
+    r"表示将|强调要|指出要|希望|呼吁|警告称|warns|opinion|commentary",
+    re.IGNORECASE,
+)
+STRONG_ACTION_RE = re.compile(r"印发|出台|生效|实施|批准|核准|加征|制裁|禁令|补贴|降准|降息|中标|量产|突破|处罚|立案")
+
+
+def extract_news_info(item: dict[str, Any] | None) -> dict[str, Any]:
+    """规则提取结构化信息：主体/动作/板块/方向/强度/新旧/要点。不依赖外部LLM。"""
+    item = item if isinstance(item, dict) else {}
+    title = str(item.get("title") or "")
+    text = f"{title} {item.get('summary') or ''}"
+    low = text.lower()
+    issuer = "媒体报道"
+    for name, pat in ISSUER_PATTERNS:
+        if re.search(pat, text, re.IGNORECASE):
+            issuer = name
+            break
+    if issuer == "媒体报道" and item.get("source"):
+        issuer = str(item.get("source"))
+    action_type = "其他"
+    for name, pat in ACTION_PATTERNS:
+        if re.search(pat, text, re.IGNORECASE):
+            action_type = name
+            break
+    sectors = [sec for sec, kws in SECTOR_KEYWORDS.items()
+               if any((kw in text) or (kw.lower() in low) for kw in kws)]
+    if re.search(r"\bAI\b|A\.I\.", text) and "算力/AI" not in sectors:
+        sectors.append("算力/AI")
+    bull = sum(1 for w in BULLISH_WORDS if w in text or w.lower() in low)
+    bear = sum(1 for w in BEARISH_WORDS if w in text or w.lower() in low)
+    direction = "利好" if bull > bear else ("利空" if bear > bull else "中性")
+    strength = 0
+    if action_type != "其他":
+        strength += 1
+    if STRONG_ACTION_RE.search(text):
+        strength += 1
+    if issuer in ("国务院", "央行", "证监会", "财政部", "工信部", "发改委", "商务部", "美国政府", "美联储"):
+        strength += 1
+    if sectors and action_type != "其他":
+        strength = max(strength, 2)
+    strength = min(strength, 3)
+    is_new = not bool(re.search(r"回顾|盘点|重申|再次|旧闻|look back|review", text, re.IGNORECASE))
+    if int(item.get("cluster_size") or 1) > 1:
+        is_new = False  # 多源重复报道同一事件，视为非首次
+    summary = title.strip()[:80]
+    return {"issuer": issuer, "action_type": action_type, "sectors": sectors,
+            "direction": direction, "strength": strength, "is_new": is_new, "summary": summary}
+
+
+def is_major_news(item: dict[str, Any] | None, extracted: dict[str, Any] | None = None) -> bool:
+    """硬过滤：有实际动作+能映射板块+强度达标，且不是党建/评论/回顾/喊话类垃圾新闻。"""
+    if not isinstance(item, dict) or not item.get("title"):
+        return False
+    title = str(item.get("title") or "")
+    ex = extracted if isinstance(extracted, dict) else extract_news_info(item)
+    if JUNK_NEWS_RE.search(title) and not STRONG_ACTION_RE.search(title):
+        return False
+    if is_foreign_routine_news(item):
+        return False
+    # 与中国产业无关的外媒新闻丢弃：古巴/加拿大关税等无中国关联且非核心产业链
+    if re.search(r"Cuba|古巴", title, re.IGNORECASE) and not re.search(r"中国|China|Chinese", title, re.IGNORECASE):
+        return False
+    if re.search(r"[A-Za-z]{4,}", title) and not re.search(r"中国|China|Chinese|Beijing|Taiwan|对华", title, re.IGNORECASE):
+        core = {"半导体", "稀土/有色", "网络安全"}
+        if not (set(ex.get("sectors") or []) & core):
+            return False
+    if re.search(r"stocks to watch|top ETF|in focus", title, re.IGNORECASE):
+        return False
+    if ex.get("action_type") == "其他":
+        return False
+    if not ex.get("sectors"):
+        return False
+    return int(ex.get("strength") or 0) >= 2
+
+
+def build_sector_digest(items: list[dict[str, Any]]) -> dict[str, Any]:
+    """按板块汇总保留下来的重大新闻：利好/利空条数与最强事件。"""
+    digest: dict[str, Any] = {}
+    for it in items or []:
+        ex = it.get("extracted") if isinstance(it.get("extracted"), dict) else extract_news_info(it)
+        for sec in ex.get("sectors") or []:
+            rec = digest.setdefault(sec, {"bullish": 0, "bearish": 0, "neutral": 0, "top": "", "top_strength": -1})
+            key = {"利好": "bullish", "利空": "bearish"}.get(str(ex.get("direction")), "neutral")
+            rec[key] += 1
+            if int(ex.get("strength") or 0) > rec["top_strength"]:
+                rec["top_strength"] = int(ex.get("strength") or 0)
+                rec["top"] = str(it.get("title") or "")[:100]
+    for rec in digest.values():
+        rec.pop("top_strength", None)
+    return dict(sorted(digest.items(), key=lambda kv: -(kv[1]["bullish"] + kv[1]["bearish"] + kv[1]["neutral"])))
+
+
+def apply_extraction_filter(items: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    """给每条新闻加 extracted 并硬过滤，返回 (保留条目, 丢弃数)。"""
+    kept, dropped = [], 0
+    for it in items or []:
+        if not isinstance(it, dict):
+            dropped += 1
+            continue
+        entry = dict(it)
+        entry["extracted"] = extract_news_info(entry)
+        if is_major_news(entry, entry["extracted"]):
+            kept.append(entry)
+        else:
+            dropped += 1
+    return kept, dropped
+
+
 def collect_macro_24h(
     *,
     trade_date: str,
@@ -1165,6 +1341,7 @@ def collect_macro_24h(
             r["dept"] = label
             us[label].append(r)
 
+    dropped_count = 0
     for bucket in (china, us):
         for key in list(bucket):
             items = _dedupe_items(bucket[key], limit=40)
@@ -1175,9 +1352,14 @@ def collect_macro_24h(
                 it["source_weight"] = source_weight(it)
             # 同事件多源报道聚类为一条（保留最高权重来源，其余记 related_sources）
             items = cluster_items(items)
+            # 硬过滤：只留有实际动作且能映射A股板块的重大新闻，宁缺毋滥不凑数
+            items, dropped = apply_extraction_filter(items)
+            dropped_count += dropped
             bucket[key] = sorted(
                 items,
-                key=lambda x: (-int(x.get("relevance_score") or 0), -float(x.get("source_weight") or 1.0), _neg_time(x.get("time"))),
+                key=lambda x: (-int((x.get("extracted") or {}).get("strength") or 0),
+                               -int(x.get("relevance_score") or 0),
+                               -float(x.get("source_weight") or 1.0), _neg_time(x.get("time"))),
             )[:10]
 
     all_items = []
@@ -1200,8 +1382,13 @@ def collect_macro_24h(
         it["source_weight"] = source_weight(it)
         top_scored.append(it)
     top_scored = cluster_items(top_scored)
-    top_scored.sort(key=lambda x: (-int(x.get("relevance_score") or 0), -float(x.get("source_weight") or 1.0), _neg_time(x.get("time"))))
+    top_scored, top_dropped = apply_extraction_filter(top_scored)
+    dropped_count += top_dropped
+    top_scored.sort(key=lambda x: (-int((x.get("extracted") or {}).get("strength") or 0),
+                                   -int(x.get("relevance_score") or 0),
+                                   -float(x.get("source_weight") or 1.0), _neg_time(x.get("time"))))
     top_relevant = top_scored[:15]
+    digest = build_sector_digest(top_relevant)
 
     return {
         "window": [start_dt.isoformat(timespec="seconds"), end_dt.isoformat(timespec="seconds")],
@@ -1209,6 +1396,9 @@ def collect_macro_24h(
         "china": china,
         "us": us,
         "top_stock_relevant": top_relevant,
+        "digest": digest,
+        "dropped_count": dropped_count,
+        "filter_note": "硬过滤：仅保留有实际政策动作/重大技术突破/重大订单业绩且能映射A股板块的新闻；某类为空表示当天无重大新闻，不凑数。",
         "source_errors": errors[:10],
         "note": "最近24小时中国国务院/央行/财政部/证监会/发改委/工信部/商务部/经济数据与美股政治/经济/科技/产业新闻；按关键词与来源规则打分选出与股市最相关新闻，仅作信息汇总，不构成投资建议。",
     }
@@ -1816,6 +2006,8 @@ def collect_global_news(
             ],
             "source_errors": errors[:10],
             "coverage_warnings": macro_coverage_warnings,
+            "news_dropped_count": macro_24h.get("dropped_count", 0),
+            "news_filter": "硬过滤：仅重大新闻（实际政策动作/重大突破/重大订单业绩+板块映射），宁缺毋滥",
             "recent_window": [str(window_start), str(window_end)],
             "timeline_window": [str(window_start - timedelta(days=29)), str(window_end)],
             "note": (
@@ -1826,6 +2018,7 @@ def collect_global_news(
         },
         "macro": macro,
         "macro_24h": macro_24h,
+        "digest": macro_24h.get("digest") or {},
         "themes": theme_results,
         "stocks": stock_results,
         "global_headlines": global_items[:15],
