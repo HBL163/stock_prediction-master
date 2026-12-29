@@ -47,10 +47,106 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from model import _fit_logistic, _fit_scaler, _num, _sigmoid, _vector, auc_score  # noqa: E402
 from llm_catalyst import NEUTRAL as LLM_NEUTRAL, analyze_stocks as llm_analyze_stocks, to_features as llm_to_features  # noqa: E402
 
 CN_TZ = timezone(timedelta(hours=8))
+
+
+# ---- 基础数值工具（原 model.py 轻量模型已删除，chase 自带实现） ----
+
+def _num(value: Any) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        x = float(value)
+    except (TypeError, ValueError):
+        return None
+    return x if x == x else None
+
+
+def _sigmoid(z: float) -> float:
+    if z >= 0:
+        return 1.0 / (1.0 + math.exp(-z))
+    e = math.exp(z)
+    return e / (1.0 + e)
+
+
+def _fit_logistic(
+    X: list[list[float]],
+    y: list[int],
+    *,
+    l2: float = 1.0,
+    lr: float = 0.2,
+    epochs: int = 600,
+) -> tuple[list[float], float]:
+    n = len(X)
+    d = len(X[0]) if X else 0
+    if n == 0 or d == 0:
+        return [], 0.0
+    w = [0.0] * d
+    pos_rate = min(max(sum(y) / n, 1e-3), 1 - 1e-3)
+    b = math.log(pos_rate / (1 - pos_rate))
+    for _ in range(epochs):
+        gw = [0.0] * d
+        gb = 0.0
+        for xi, yi in zip(X, y):
+            z = b + sum(wj * xij for wj, xij in zip(w, xi))
+            err = _sigmoid(z) - yi
+            for j in range(d):
+                gw[j] += err * xi[j]
+            gb += err
+        for j in range(d):
+            w[j] -= lr * (gw[j] / n + l2 * w[j] / n)
+        b -= lr * gb / n
+    return w, b
+
+
+def _fit_scaler(rows: list[dict[str, Any]], features: list[str]) -> dict[str, Any]:
+    impute: dict[str, float] = {}
+    for f in features:
+        vals = sorted(v for v in (_num(r.get("features", {}).get(f)) for r in rows) if v is not None)
+        if vals:
+            mid = vals[len(vals) // 2]
+            impute[f] = mid
+        else:
+            impute[f] = 0.0
+    means, stds = [], []
+    for f in features:
+        vals = [(_num(r.get("features", {}).get(f)) if _num(r.get("features", {}).get(f)) is not None else impute[f]) for r in rows]
+        mean = sum(vals) / len(vals) if vals else 0.0
+        var = sum((v - mean) ** 2 for v in vals) / len(vals) if vals else 0.0
+        means.append(mean)
+        stds.append(math.sqrt(var) if var > 1e-12 else 1.0)
+    return {"impute": impute, "mean": means, "std": stds}
+
+
+def _vector(row: dict[str, Any], features: list[str], scaler: dict[str, Any]) -> list[float]:
+    out = []
+    for i, f in enumerate(features):
+        v = _num(row.get("features", {}).get(f))
+        if v is None:
+            v = scaler["impute"][f]
+        out.append((v - scaler["mean"][i]) / scaler["std"][i])
+    return out
+
+
+def auc_score(scores: list[float], labels: list[int]) -> float | None:
+    """Mann-Whitney U 形式的 AUC（处理并列分数），纯 Python 实现。
+
+    正负样本任一为空时返回 None。AUC=0.5 等于随机排序。
+    """
+    pos = [s for s, y in zip(scores, labels) if y]
+    neg = [s for s, y in zip(scores, labels) if not y]
+    if not pos or not neg:
+        return None
+    wins = 0.0
+    for p in pos:
+        for n in neg:
+            if p > n:
+                wins += 1.0
+            elif p == n:
+                wins += 0.5
+    return round(wins / (len(pos) * len(neg)), 4)
 ROOT = Path(__file__).resolve().parents[2]
 
 # 交易成本假设

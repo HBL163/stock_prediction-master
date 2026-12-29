@@ -79,9 +79,6 @@ jobs:
               raise SystemExit("强相关板块 related.json 结构异常")
           if not isinstance(related.get("stock_primary_boards"), dict):
               raise SystemExit("强相关板块缺少 stock_primary_boards")
-          model = json.loads((root / "model.json").read_text(encoding="utf-8"))
-          if not isinstance(model.get("promotion_model"), dict) or not isinstance(model.get("scores"), dict):
-              raise SystemExit("model.json 结构异常")
           pattern = json.loads((root / "pattern.json").read_text(encoding="utf-8"))
           if not isinstance(pattern.get("meta"), dict) or not isinstance(pattern.get("matched"), list):
               raise SystemExit("pattern.json 结构异常")

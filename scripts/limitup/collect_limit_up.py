@@ -36,7 +36,6 @@ from limit_up import (  # noqa: E402
 from global_news import collect_global_news  # noqa: E402
 from news_digest import run_news_digest  # noqa: E402
 from news_feedback import fetch_github_feedback, load_feedback_store, merge_feedback_store  # noqa: E402
-from model import train_models, update_samples  # noqa: E402
 from stock_history import fetch_many_histories, fetch_many_long_histories  # noqa: E402
 from pattern_screen import screen_stocks, write_pattern_csv  # noqa: E402
 from low_valuation import build_low_valuation_report  # noqa: E402
@@ -335,15 +334,6 @@ def main() -> None:
         sft_path=ROOT / "data" / "news_sft.jsonl",
     )
 
-    # ---------------- 每个交易日收盘后更新的轻量垂直模型 ----------------
-    samples_path = ROOT / "data" / "limitup_model_samples.json"
-    samples = load_json_file(samples_path, {"meta": {}, "days": {}})
-    samples = update_samples(
-        samples, trade_date, report, related_report, history, news_report=global_news_report
-    )
-    samples_path.write_text(json.dumps(samples, ensure_ascii=False) + "\n", encoding="utf-8")
-    model_report = train_models(samples, trade_date)
-    write_json(model_report, output_dir / "model.json")
 
 
     print(build_markdown(report))
@@ -356,10 +346,6 @@ def main() -> None:
     nd_meta = news_digest.get("meta") or {}
     nd_items = sum(len(sec.get("items") or []) for sec in (news_digest.get("sections") or []))
     print(f"- 每日重大新闻简报：{nd_meta.get('status')}（分节 {len(news_digest.get('sections') or [])} 个 / 重点 {nd_items} 条 / 用户点评 {nd_meta.get('feedback_count', 0)} 条）" + (f"，{nd_meta.get('error')}" if nd_meta.get("error") else ""))
-    pm = model_report.get("promotion_model") or {}
-    wm = model_report.get("watchlist_model") or {}
-    print(f"- 连板晋级模型：{pm.get('status')}（已标注 {pm.get('metrics', {}).get('labeled_samples')} 条，正样本 {pm.get('metrics', {}).get('positives')} 条）")
-    print(f"- 观察池模型：{wm.get('status')}（已标注 {wm.get('metrics', {}).get('labeled_samples')} 条，正样本 {wm.get('metrics', {}).get('positives')} 条）")
     lv_meta = low_val_report.get("meta") or {}
     lv_top = "、".join(
         f"{r.get('name')}（当前PE {r.get('current_pe')} / 最低线 {r.get('low_line_pe')}）"
