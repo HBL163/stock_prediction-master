@@ -1389,24 +1389,31 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
     dates = sorted(pool_days or {})
     if not dates:
         return {"status": "no_data", "predictions": []}
-    latest = dates[-1]
     feature_names = [f for f in FULL_FEATURES if f != "t1_open_premium_pct"]
-    train = [x for x in samples if x.get("status") == "ok" and x["date"] < latest and x.get("return_open_t2_pct") is not None]
-    # 最新日样本因无未来价格被标 missing_price：注入平价未来日仅为构造特征
-    synthetic = {code: dict(series) for code, series in (prices or {}).items()}
-    for stock in pool_days[latest].get("stocks") or []:
-        code = str(stock.get("code"))
-        series = _series(prices, code)
-        last = _day_at(series, latest)
-        if not last:
-            continue
-        base = _num(last.get("close")) or 0
-        synthetic.setdefault(code, {})
-        for offset in (1, 2):
-            fake_date = (datetime.strptime(latest, "%Y-%m-%d") + timedelta(days=offset)).strftime("%Y-%m-%d")
-            synthetic[code].setdefault(fake_date, {"open": base, "close": base, "high": base, "low": base, "volume": 0})
-    latest_rows = [x for x in build_samples(pool_days, synthetic)
-                   if x["date"] == latest and x.get("features")]
+    # 最新交易日可能尚无收盘价（盘中运行/价格源未更新）：向前回退到最近一个能构造特征的交易日，
+    # 避免用空预测覆盖上一期好数据。
+    latest = dates[-1]
+    train: list[dict[str, Any]] = []
+    latest_rows: list[dict[str, Any]] = []
+    for candidate in reversed(dates[-5:]):
+        latest = candidate
+        train = [x for x in samples if x.get("status") == "ok" and x["date"] < latest and x.get("return_open_t2_pct") is not None]
+        synthetic = {code: dict(series) for code, series in (prices or {}).items()}
+        for stock in pool_days[latest].get("stocks") or []:
+            code = str(stock.get("code"))
+            series = _series(prices, code)
+            last = _day_at(series, latest)
+            if not last:
+                continue
+            base = _num(last.get("close")) or 0
+            synthetic.setdefault(code, {})
+            for offset in (1, 2):
+                fake_date = (datetime.strptime(latest, "%Y-%m-%d") + timedelta(days=offset)).strftime("%Y-%m-%d")
+                synthetic[code].setdefault(fake_date, {"open": base, "close": base, "high": base, "low": base, "volume": 0})
+        latest_rows = [x for x in build_samples(pool_days, synthetic)
+                       if x["date"] == latest and x.get("features")]
+        if train and latest_rows:
+            break
     if not train or not latest_rows:
         return {"status": "insufficient_data", "trade_date": latest, "predictions": []}
     y = [1 if x["return_open_t2_pct"] > 0 else 0 for x in train]
@@ -1505,6 +1512,14 @@ def main() -> None:
         for old_file in sorted(versions_dir.glob("model_*.json"))[:-10]:
             old_file.unlink()
         Path(args.prediction).parent.mkdir(parents=True, exist_ok=True)
+        if not prediction.get("predictions") and Path(args.prediction).exists():
+            try:
+                old = json.loads(Path(args.prediction).read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                old = {}
+            if old.get("predictions"):
+                print("本次预测为空，保留上一期预测数据不覆盖")
+                prediction = old
         Path(args.prediction).write_text(
             json.dumps(prediction, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"预测排序已写入 {args.prediction}（{prediction.get('status')}）")
