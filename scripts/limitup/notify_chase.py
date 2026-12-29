@@ -52,7 +52,17 @@ def main() -> None:
         return
     message = build_message(data)
     print(message)
-    channel, ok, detail = notify(message)
+    top = "、".join(
+        f"{p.get('name')}{p.get('score')}分" for p in (data.get("predictions") or [])[:5]
+    )
+    mp_fields = {
+        "url": PAGE_URL,
+        "date": str(data.get("trade_date") or ""),
+        "title": "涨停追入模型预测",
+        "content": f"Top5：{top}",
+        "remark": "完整榜单见页面，仅供研究，不构成投资建议。",
+    }
+    channel, ok, detail = notify(message, mp_fields=mp_fields)
     print(f"推送通道={channel} 成功={ok} {detail}")
 
 
