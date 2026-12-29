@@ -122,7 +122,7 @@ jobs:
           git add data/limitup_history_full.json data/chase_backtest.json \
             data/chase/backfill_state.json data/chase/predictions_ledger.json data/chase/llm_catalyst_history.json \
             data/chase/model_versions docs/chase_backtest_report.md \
-            site/chase/predictions.json site/index.html || true
+            site/chase/predictions.json site/limitup/index.html dashboard/limitup/index.html || true
           if git diff --cached --quiet; then
             echo "无变更（周末/节假日或数据未更新），跳过提交"
           else

@@ -25,27 +25,6 @@
     </a>
   </div>
 
-  <section id="chase" style="margin-top:34px;background:linear-gradient(145deg,rgba(22,36,58,.96),rgba(14,24,40,.96));border:1px solid var(--line);border-radius:15px;padding:20px">
-    <h2 style="font-size:18px;margin:0 0 4px;color:var(--cyan)">涨停追入模型预测</h2>
-    <div id="chase-meta" style="color:var(--muted);font-size:13px;margin-bottom:12px">加载中…</div>
-    <div id="chase-body" style="overflow-x:auto"></div>
-    <div style="color:var(--muted);font-size:12px;margin-top:12px">分数为模型预测的追入胜率（0-100），T日涨停、T+1追入、T+2出场。仅供研究，不构成投资建议。</div>
-  </section>
-<script>
-fetch('./chase/predictions.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-  const meta=document.getElementById('chase-meta'),body=document.getElementById('chase-body');
-  if(!d||!d.predictions||!d.predictions.length){meta.textContent='暂无预测数据';return}
-  const bf=d.backfill?` · 历史回补 ${d.backfill.done_days}/${d.backfill.target_days} 天（${d.backfill.percent}%）`:'';
-  meta.textContent=`数据日期 ${d.trade_date||'-'} · 模型 ${d.model_version||'-'} · 训练样本 ${d.train_samples||'-'}${bf}`;
-  const rows=d.predictions.map((p,i)=>{
-    const color=p.score>=65?'#3ddc84':(p.score>=50?'#ffd166':'#ff7b7b');
-    return `<tr><td>${i+1}</td><td>${p.name||''} <span style="color:var(--muted)">${p.code||''}</span></td>`+
-    `<td><div style="display:flex;align-items:center;gap:8px"><div style="width:90px;height:8px;background:#1c2c44;border-radius:4px;overflow:hidden"><div style="width:${Math.min(100,p.score)}%;height:100%;background:${color}"></div></div><b style="color:${color}">${p.score}</b></div></td>`+
-    `<td>${p.theme||'-'}</td><td>${p.role||'-'}</td><td>${p.catalyst_type||'-'}</td>`+
-    `<td style="color:var(--muted);font-size:12px">${p.brief||''}${p.llm_catalyst?`<br><span style="color:var(--cyan)">大模型:真实性${p.llm_catalyst.authenticity_score} 相关度${p.llm_catalyst.business_relevance}${p.llm_catalyst.is_rumor?' 传闻':''} ${p.llm_catalyst.reason||''}</span>`:''}</td></tr>`}).join('');
-  body.innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:var(--muted);text-align:left"><th>#</th><th>股票</th><th>分数</th><th>题材</th><th>梯队</th><th>催化</th><th>关键特征</th></tr></thead><tbody>${rows}</tbody></table>`;
-}).catch(()=>{document.getElementById('chase-meta').textContent='暂无预测数据';});
-</script>
 </main>
 </body>
 </html>

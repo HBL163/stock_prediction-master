@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from notify_wechat import notify  # noqa: E402
 
-PAGE_URL = "https://hbl163.github.io/stock_prediction-master/"
+PAGE_URL = "https://hbl163.github.io/stock_prediction-master/limitup/"
 TOP_N = 10
 
 
