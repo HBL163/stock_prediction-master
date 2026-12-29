@@ -92,6 +92,14 @@ jobs:
           PY
 
       - name: 运行 chase 模型流水线（抓价/回测/重训/预测排序）
+        env:
+          # 大模型催化分析（OpenAI 兼容，完全可配置，不写死厂商；未配置时自动降级规则特征）
+          # 换模型只改仓库 Variables：如通义千问 LLM_API_BASE=https://dashscope.aliyuncs.com/compatible-mode/v1 LLM_MODEL=qwen-plus
+          # Kimi: https://api.moonshot.cn/v1 + moonshot-v1-8k；智谱: https://open.bigmodel.cn/api/paas/v4 + glm-4-flash
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_BASE: ${{ vars.LLM_API_BASE }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_TIMEOUT: "60"
         run: |
           python scripts/limitup/chase_model.py --fetch-prices --predict --workers 8
 
@@ -112,7 +120,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/limitup_history_full.json data/chase_backtest.json \
-            data/chase/backfill_state.json data/chase/predictions_ledger.json \
+            data/chase/backfill_state.json data/chase/predictions_ledger.json data/chase/llm_catalyst_history.json \
             data/chase/model_versions docs/chase_backtest_report.md \
             site/chase/predictions.json site/index.html || true
           if git diff --cached --quiet; then

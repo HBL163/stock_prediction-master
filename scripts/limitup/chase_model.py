@@ -48,6 +48,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from model import _fit_logistic, _fit_scaler, _num, _sigmoid, _vector, auc_score  # noqa: E402
+from llm_catalyst import NEUTRAL as LLM_NEUTRAL, analyze_stocks as llm_analyze_stocks, to_features as llm_to_features  # noqa: E402
 
 CN_TZ = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parents[2]
@@ -112,10 +113,16 @@ RESERVED_FEATURES = [
     "lhb_net_buy_ratio", "lhb_institution_net_ratio", "auction_volume_ratio",
     "pe_percentile", "pb_percentile", "news_relevance_score", "market_limit_down_total",
 ]
+# 大模型催化真实性特征（llm_catalyst.py；无历史积累时中性填充，llm_available 标注）
+LLM_FEATURES = [
+    "llm_evidence_level", "llm_business_relevance", "llm_is_rumor",
+    "llm_expectation_gap", "llm_persistence_score", "llm_authenticity_score",
+    "llm_available",
+]
 FULL_FEATURES = (
     BASIC_FEATURES + CHARACTER_FEATURES + MICRO_FEATURES + THEME_FEATURES
     + SENTIMENT_FEATURES + CATALYST_FEATURES + POSITION_FEATURES + TREND_FEATURES
-    + FERMENT_FEATURES + LADDER_FEATURES + RESERVED_FEATURES
+    + FERMENT_FEATURES + LADDER_FEATURES + RESERVED_FEATURES + LLM_FEATURES
 )
 FEATURE_LAYERS = {
     "基础": BASIC_FEATURES,
@@ -129,6 +136,7 @@ FEATURE_LAYERS = {
     "发酵阶段强度": FERMENT_FEATURES,
     "梯队位置": LADDER_FEATURES,
     "预留(无数据)": RESERVED_FEATURES,
+    "大模型催化": LLM_FEATURES,
 }
 # 交互特征（逻辑回归抓不住的非线性组合，手工构造）
 INTERACTIONS = [
@@ -418,6 +426,7 @@ def build_samples(
     news_scores: dict[str, Any] | None = None,
     valuation_pct: dict[str, Any] | None = None,
     limit_down_counts: dict[str, int] | None = None,
+    llm_features: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """从涨停池历史 + 日线构建追涨停样本（每只 T 日涨停股一条）。
 
@@ -834,6 +843,8 @@ def build_samples(
                 "market_limit_down_total": (
                     float(limit_down_counts[d]) if limit_down_counts and d in limit_down_counts else None
                 ),
+                # 大模型催化特征：有历史积累用真实值，无则中性填充（llm_available=0）
+                **llm_to_features(((llm_features or {}).get(d) or {}).get(code)),
             }
             samples.append(
                 {
@@ -1382,10 +1393,11 @@ def backfill_state(pool_days: dict[str, Any], target_days: int = BACKFILL_TARGET
     }
 
 
-def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int = 30) -> dict[str, Any]:
+def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int = 30,
+                   llm_history: dict[str, Any] | None = None) -> dict[str, Any]:
     """当日预测排序：用全部已标注样本训练（不含 T+1 竞价涨幅，因收盘时未知），
     给最新交易日涨停池打分排序。T+1 竞价后可用含竞价特征的模型复核。"""
-    samples = build_samples(pool_days, prices)
+    samples = build_samples(pool_days, prices, llm_features=llm_history)
     dates = sorted(pool_days or {})
     if not dates:
         return {"status": "no_data", "predictions": []}
@@ -1410,12 +1422,19 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             for offset in (1, 2):
                 fake_date = (datetime.strptime(latest, "%Y-%m-%d") + timedelta(days=offset)).strftime("%Y-%m-%d")
                 synthetic[code].setdefault(fake_date, {"open": base, "close": base, "high": base, "low": base, "volume": 0})
-        latest_rows = [x for x in build_samples(pool_days, synthetic)
+        latest_rows = [x for x in build_samples(pool_days, synthetic, llm_features=llm_history)
                        if x["date"] == latest and x.get("features")]
         if train and latest_rows:
             break
     if not train or not latest_rows:
         return {"status": "insufficient_data", "trade_date": latest, "predictions": []}
+    # 大模型催化分析（只用 T 日及以前新闻；未配置/失败时返回空，降级规则特征）
+    llm_results = llm_analyze_stocks(pool_days[latest].get("stocks") or [], latest)
+    for row in latest_rows:
+        item = llm_results.get(row["code"])
+        if item:
+            row["features"].update(llm_to_features(item))
+            row["llm_catalyst"] = item
     y = [1 if x["return_open_t2_pct"] > 0 else 0 for x in train]
     scaler = _fit_scaler([{"features": x["features"]} for x in train], feature_names)
     X = [_design_row(x, feature_names, scaler) for x in train]
@@ -1426,11 +1445,27 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         score = _sigmoid(b + sum(wj * xj for wj, xj in zip(w, x)))
         feat = row["features"]
         role_label = {2.0: "龙头", 1.0: "前排", 0.0: "跟风"}.get(feat.get("role_code"), "-")
+        llm_item = row.get("llm_catalyst")
+        # LLM 真实性修正：综合分偏离中性 0.5 的幅度映射到 ±5 分，传闻/蹭热点扣分
+        llm_bonus = round((llm_item["authenticity_score"] - 0.5) * 10, 1) if llm_item else 0.0
+        final_score = max(0.0, min(100.0, round(score * 100 + llm_bonus, 1)))
         predictions.append({
             "code": row["code"], "name": row.get("name"), "theme": row.get("theme"),
-            "catalyst_type": row.get("catalyst_type"), "role": role_label,
-            "score": round(score * 100, 1),
+            "catalyst_type": (llm_item or {}).get("catalyst_type") or row.get("catalyst_type"),
+            "role": role_label,
+            "score": final_score,
+            "model_score": round(score * 100, 1),
+            "llm_bonus": llm_bonus,
             "win_probability_pct": round(score * 100, 1),
+            "llm_catalyst": (
+                {"catalyst_type": llm_item["catalyst_type"],
+                 "evidence_level": llm_item["evidence_level"],
+                 "business_relevance": llm_item["business_relevance"],
+                 "is_rumor": llm_item["is_rumor"],
+                 "authenticity_score": llm_item["authenticity_score"],
+                 "reason": llm_item["reason"]}
+                if llm_item else None
+            ),
             "brief": (
                 f"股性:历史晋级率{feat.get('hist_promotion_rate')} "
                 f"梯队:{role_label}(题材{feat.get('theme_count')}家) "
@@ -1445,7 +1480,9 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "trade_date": latest,
         "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
         "train_samples": len(train),
-        "note": "T日收盘后预测排序（未含T+1竞价涨幅）；T+1竞价后应结合竞价涨幅复核。仅供研究，不构成投资建议。",
+        "note": "T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)。仅供研究，不构成投资建议。",
+        "llm_analyzed": len(llm_results),
+        "llm_history_update": {latest: llm_results} if llm_results else {},
         "predictions": predictions[:top_n],
     }
 
@@ -1487,7 +1524,21 @@ def main() -> None:
     state_path.write_text(json.dumps(backfill_state(pool_days), ensure_ascii=False, indent=2),
                           encoding="utf-8")
     if args.predict:
-        prediction = predict_latest(pool_days, prices)
+        llm_hist_path = ROOT / "data" / "chase" / "llm_catalyst_history.json"
+        llm_history: dict[str, Any] = {}
+        if llm_hist_path.exists():
+            try:
+                llm_history = json.loads(llm_hist_path.read_text(encoding="utf-8"))
+            except ValueError:
+                llm_history = {}
+        prediction = predict_latest(pool_days, prices, llm_history=llm_history)
+        update = prediction.pop("llm_history_update", {})
+        if update:
+            llm_history.update(update)
+            llm_hist_path.parent.mkdir(parents=True, exist_ok=True)
+            llm_hist_path.write_text(json.dumps(llm_history, ensure_ascii=False, indent=2),
+                                     encoding="utf-8")
+            print(f"大模型催化特征已落盘积累：{llm_hist_path}（共{len(llm_history)}个交易日）")
         # 递归闭环：账本回填实际结果 → 漂移监控 → 当日预测入账 → 模型版本留档
         ledger_path = ROOT / "data" / "chase" / "predictions_ledger.json"
         ledger_path.parent.mkdir(parents=True, exist_ok=True)
