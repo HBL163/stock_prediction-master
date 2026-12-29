@@ -95,6 +95,18 @@ jobs:
         run: |
           python scripts/limitup/chase_model.py --fetch-prices --predict --workers 8
 
+      - name: 推送预测Top榜到微信公众号（未配置通道时自动跳过）
+        continue-on-error: true
+        env:
+          WECHAT_MP_APPID: ${{ secrets.WECHAT_MP_APPID }}
+          WECHAT_MP_SECRET: ${{ secrets.WECHAT_MP_SECRET }}
+          WECHAT_MP_OPENID: ${{ secrets.WECHAT_MP_OPENID }}
+          WECHAT_MP_TEMPLATE_ID: ${{ secrets.WECHAT_MP_TEMPLATE_ID }}
+          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+        run: python -u scripts/limitup/notify_chase.py site/chase/predictions.json
+
       - name: 提交结果回仓库
         run: |
           git config user.name "github-actions[bot]"
