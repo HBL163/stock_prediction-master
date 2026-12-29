@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-29",
-    "generated_at": "2026-12-29T12:14:18+08:00",
+    "generated_at": "2026-12-29T13:06:57+08:00",
     "source": "同花顺涨停池 + 同花顺板块目录/成分股/估值快照/板块详情页",
     "live_status": "live",
     "live_note": "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）",
@@ -16,7 +16,7 @@
       "code": "300756",
       "name": "网络安全",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "reason_score": 15,
       "matched_keywords": [
         "网络安全",
@@ -56,12 +56,12 @@
           "name": "航天信息"
         },
         {
-          "code": "000032",
-          "name": "深桑达A"
-        },
-        {
           "code": "002657",
           "name": "中科金财"
+        },
+        {
+          "code": "000032",
+          "name": "深桑达A"
         },
         {
           "code": "300996",
@@ -84,7 +84,7 @@
           "name": "声迅股份"
         }
       ],
-      "member_limitup_count": 18,
+      "member_limitup_count": 19,
       "member_limitup_stocks": [
         {
           "code": "003004",
@@ -152,6 +152,11 @@
           "high_days": "首板"
         },
         {
+          "code": "301191",
+          "name": "菲菱科思",
+          "high_days": "首板"
+        },
+        {
           "code": "600198",
           "name": "大唐电信",
           "high_days": "首板"
@@ -178,7 +183,7 @@
         }
       ],
       "constituents_count": 195,
-      "limitup_ratio_pct": 9.23,
+      "limitup_ratio_pct": 9.74,
       "valuation": {
         "pe_dynamic_median": 70.53,
         "pb_median": 3.31,
@@ -226,46 +231,46 @@
         {
           "code": "920171",
           "name": "志晟信息",
-          "price": 15.23,
-          "change_pct": 26.5,
-          "turnover_pct": 17.48,
-          "float_market_cap_100m": 10.3,
+          "price": 15.14,
+          "change_pct": 25.75,
+          "turnover_pct": 17.69,
+          "float_market_cap_100m": 10.24,
           "pe": null
         },
         {
           "code": "300369",
           "name": "绿盟科技",
-          "price": 18.0,
-          "change_pct": 15.31,
-          "turnover_pct": 15.14,
-          "float_market_cap_100m": 147.44,
-          "pe": null
-        },
-        {
-          "code": "688262",
-          "name": "国芯科技",
-          "price": 34.1,
-          "change_pct": 12.54,
-          "turnover_pct": 9.53,
-          "float_market_cap_100m": 114.58,
+          "price": 18.21,
+          "change_pct": 16.66,
+          "turnover_pct": 15.43,
+          "float_market_cap_100m": 149.16,
           "pe": null
         },
         {
           "code": "301165",
           "name": "锐捷网络",
-          "price": 75.23,
-          "change_pct": 12.48,
-          "turnover_pct": 1.16,
-          "float_market_cap_100m": 837.79,
-          "pe": 58.12
+          "price": 76.33,
+          "change_pct": 14.13,
+          "turnover_pct": 1.25,
+          "float_market_cap_100m": 850.04,
+          "pe": 58.97
         },
         {
-          "code": "300579",
-          "name": "数字认证",
-          "price": 31.26,
-          "change_pct": 12.24,
-          "turnover_pct": 10.03,
-          "float_market_cap_100m": 82.15,
+          "code": "688651",
+          "name": "盛邦安全",
+          "price": 34.96,
+          "change_pct": 13.88,
+          "turnover_pct": 27.32,
+          "float_market_cap_100m": 16.44,
+          "pe": null
+        },
+        {
+          "code": "300546",
+          "name": "雄帝科技",
+          "price": 19.59,
+          "change_pct": 12.39,
+          "turnover_pct": 17.48,
+          "float_market_cap_100m": 27.03,
           "pe": null
         }
       ],
@@ -452,7 +457,7 @@
           "name": "绿盟科技",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 15.31,
+          "today_change": 18.32,
           "five_day": {
             "days": 5,
             "daily": [
@@ -478,14 +483,14 @@
               },
               {
                 "date": "2026-12-29",
-                "close": 18.0,
-                "change_pct": 15.31
+                "close": 18.47,
+                "change_pct": 18.32
               }
             ],
-            "total_pct": 15.74,
+            "total_pct": 18.76,
             "up_days": 3,
             "down_days": 2,
-            "max_daily_pct": 15.31,
+            "max_daily_pct": 18.32,
             "min_daily_pct": -6.5,
             "name": "绿盟科技",
             "code": "300369"
@@ -498,7 +503,7 @@
       "code": "300816",
       "name": "机器人概念",
       "category": "概念板块",
-      "score": 26,
+      "score": 28,
       "reason_score": 4,
       "matched_keywords": [
         "机器人"
@@ -521,7 +526,7 @@
           "name": "日上集团"
         }
       ],
-      "member_limitup_count": 18,
+      "member_limitup_count": 20,
       "member_limitup_stocks": [
         {
           "code": "002583",
@@ -584,6 +589,11 @@
           "high_days": "2天2板"
         },
         {
+          "code": "605398",
+          "name": "新炬网络",
+          "high_days": "首板"
+        },
+        {
           "code": "603112",
           "name": "华翔股份",
           "high_days": "4天2板"
@@ -604,6 +614,11 @@
           "high_days": "11天5板"
         },
         {
+          "code": "603166",
+          "name": "福达股份",
+          "high_days": "首板"
+        },
+        {
           "code": "603370",
           "name": "华新精科",
           "high_days": "首板"
@@ -615,7 +630,7 @@
         }
       ],
       "constituents_count": 1248,
-      "limitup_ratio_pct": 1.44,
+      "limitup_ratio_pct": 1.6,
       "valuation": {
         "pe_dynamic_median": 37.3,
         "pb_median": 2.59,
@@ -661,48 +676,48 @@
       },
       "top_gainers": [
         {
+          "code": "301560",
+          "name": "众捷股份",
+          "price": 36.36,
+          "change_pct": 18.05,
+          "turnover_pct": 22.09,
+          "float_market_cap_100m": 21.25,
+          "pe": 174.5
+        },
+        {
           "code": "300258",
           "name": "精锻科技",
-          "price": 14.01,
-          "change_pct": 14.37,
-          "turnover_pct": 12.73,
-          "float_market_cap_100m": 79.84,
+          "price": 13.9,
+          "change_pct": 13.47,
+          "turnover_pct": 13.06,
+          "float_market_cap_100m": 79.22,
           "pe": null
         },
         {
           "code": "688272",
           "name": "富吉瑞",
-          "price": 21.08,
-          "change_pct": 12.97,
-          "turnover_pct": 2.46,
-          "float_market_cap_100m": 16.02,
+          "price": 21.1,
+          "change_pct": 13.08,
+          "turnover_pct": 2.72,
+          "float_market_cap_100m": 16.04,
           "pe": null
         },
         {
-          "code": "301560",
-          "name": "众捷股份",
-          "price": 34.3,
-          "change_pct": 11.36,
-          "turnover_pct": 20.06,
-          "float_market_cap_100m": 20.04,
-          "pe": 164.61
+          "code": "300546",
+          "name": "雄帝科技",
+          "price": 19.57,
+          "change_pct": 12.28,
+          "turnover_pct": 17.59,
+          "float_market_cap_100m": 27.0,
+          "pe": null
         },
         {
           "code": "688695",
           "name": "中创股份",
-          "price": 18.56,
-          "change_pct": 10.87,
-          "turnover_pct": 4.34,
-          "float_market_cap_100m": 9.91,
-          "pe": null
-        },
-        {
-          "code": "301398",
-          "name": "星源卓镁",
-          "price": 52.19,
-          "change_pct": 10.81,
-          "turnover_pct": 6.44,
-          "float_market_cap_100m": 56.98,
+          "price": 18.53,
+          "change_pct": 10.69,
+          "turnover_pct": 4.46,
+          "float_market_cap_100m": 9.89,
           "pe": null
         }
       ],
@@ -840,11 +855,55 @@
           }
         },
         {
+          "code": "301560",
+          "name": "众捷股份",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 17.24,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-23",
+                "close": 28.22,
+                "change_pct": -4.6
+              },
+              {
+                "date": "2026-12-24",
+                "close": 29.06,
+                "change_pct": 2.98
+              },
+              {
+                "date": "2026-12-25",
+                "close": 25.67,
+                "change_pct": -11.67
+              },
+              {
+                "date": "2026-12-28",
+                "close": 30.8,
+                "change_pct": 19.98
+              },
+              {
+                "date": "2026-12-29",
+                "close": 36.11,
+                "change_pct": 17.24
+              }
+            ],
+            "total_pct": 22.07,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 19.98,
+            "min_daily_pct": -11.67,
+            "name": "众捷股份",
+            "code": "301560"
+          }
+        },
+        {
           "code": "300258",
           "name": "精锻科技",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 14.37,
+          "today_change": 12.9,
           "five_day": {
             "days": 5,
             "daily": [
@@ -870,61 +929,17 @@
               },
               {
                 "date": "2026-12-29",
-                "close": 14.01,
-                "change_pct": 14.37
+                "close": 13.83,
+                "change_pct": 12.9
               }
             ],
-            "total_pct": 20.15,
+            "total_pct": 18.61,
             "up_days": 3,
             "down_days": 2,
-            "max_daily_pct": 14.37,
+            "max_daily_pct": 12.9,
             "min_daily_pct": -3.85,
             "name": "精锻科技",
             "code": "300258"
-          }
-        },
-        {
-          "code": "688272",
-          "name": "富吉瑞",
-          "role": "涨幅居前未涨停",
-          "high_days": "",
-          "today_change": 12.97,
-          "five_day": {
-            "days": 5,
-            "daily": [
-              {
-                "date": "2026-12-23",
-                "close": 20.21,
-                "change_pct": -4.58
-              },
-              {
-                "date": "2026-12-24",
-                "close": 20.0,
-                "change_pct": -1.04
-              },
-              {
-                "date": "2026-12-25",
-                "close": 19.14,
-                "change_pct": -4.3
-              },
-              {
-                "date": "2026-12-28",
-                "close": 18.66,
-                "change_pct": -2.51
-              },
-              {
-                "date": "2026-12-29",
-                "close": 21.08,
-                "change_pct": 12.97
-              }
-            ],
-            "total_pct": -0.47,
-            "up_days": 1,
-            "down_days": 4,
-            "max_daily_pct": 12.97,
-            "min_daily_pct": -4.58,
-            "name": "富吉瑞",
-            "code": "688272"
           }
         }
       ]
@@ -1081,49 +1096,49 @@
       },
       "top_gainers": [
         {
-          "code": "688058",
-          "name": "宝兰德",
-          "price": 22.4,
-          "change_pct": 15.4,
-          "turnover_pct": 3.56,
-          "float_market_cap_100m": 16.99,
-          "pe": null
-        },
-        {
           "code": "300369",
           "name": "绿盟科技",
-          "price": 18.0,
-          "change_pct": 15.31,
-          "turnover_pct": 15.14,
-          "float_market_cap_100m": 147.44,
+          "price": 18.21,
+          "change_pct": 16.66,
+          "turnover_pct": 15.43,
+          "float_market_cap_100m": 149.16,
           "pe": null
         },
         {
-          "code": "688262",
-          "name": "国芯科技",
-          "price": 34.1,
-          "change_pct": 12.54,
-          "turnover_pct": 9.53,
-          "float_market_cap_100m": 114.58,
+          "code": "688651",
+          "name": "盛邦安全",
+          "price": 34.96,
+          "change_pct": 13.88,
+          "turnover_pct": 27.32,
+          "float_market_cap_100m": 16.44,
           "pe": null
         },
         {
-          "code": "300579",
-          "name": "数字认证",
-          "price": 31.26,
-          "change_pct": 12.24,
-          "turnover_pct": 10.03,
-          "float_market_cap_100m": 82.15,
+          "code": "688058",
+          "name": "宝兰德",
+          "price": 22.03,
+          "change_pct": 13.5,
+          "turnover_pct": 3.62,
+          "float_market_cap_100m": 16.71,
+          "pe": null
+        },
+        {
+          "code": "300546",
+          "name": "雄帝科技",
+          "price": 19.59,
+          "change_pct": 12.39,
+          "turnover_pct": 17.48,
+          "float_market_cap_100m": 27.03,
           "pe": null
         },
         {
           "code": "688489",
           "name": "三未信安",
-          "price": 60.83,
-          "change_pct": 12.23,
-          "turnover_pct": 11.19,
-          "float_market_cap_100m": 102.36,
-          "pe": 1403.47
+          "price": 60.68,
+          "change_pct": 11.96,
+          "turnover_pct": 11.34,
+          "float_market_cap_100m": 102.11,
+          "pe": 1400.01
         }
       ],
       "related_stocks": [
@@ -1260,55 +1275,11 @@
           }
         },
         {
-          "code": "688058",
-          "name": "宝兰德",
-          "role": "涨幅居前未涨停",
-          "high_days": "",
-          "today_change": 15.4,
-          "five_day": {
-            "days": 5,
-            "daily": [
-              {
-                "date": "2026-12-23",
-                "close": 20.34,
-                "change_pct": -5.7
-              },
-              {
-                "date": "2026-12-24",
-                "close": 20.54,
-                "change_pct": 0.98
-              },
-              {
-                "date": "2026-12-25",
-                "close": 19.94,
-                "change_pct": -2.92
-              },
-              {
-                "date": "2026-12-28",
-                "close": 19.41,
-                "change_pct": -2.66
-              },
-              {
-                "date": "2026-12-29",
-                "close": 22.4,
-                "change_pct": 15.4
-              }
-            ],
-            "total_pct": 3.84,
-            "up_days": 2,
-            "down_days": 3,
-            "max_daily_pct": 15.4,
-            "min_daily_pct": -5.7,
-            "name": "宝兰德",
-            "code": "688058"
-          }
-        },
-        {
           "code": "300369",
           "name": "绿盟科技",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 15.31,
+          "today_change": 18.32,
           "five_day": {
             "days": 5,
             "daily": [
@@ -1334,17 +1305,61 @@
               },
               {
                 "date": "2026-12-29",
-                "close": 18.0,
-                "change_pct": 15.31
+                "close": 18.47,
+                "change_pct": 18.32
               }
             ],
-            "total_pct": 15.74,
+            "total_pct": 18.76,
             "up_days": 3,
             "down_days": 2,
-            "max_daily_pct": 15.31,
+            "max_daily_pct": 18.32,
             "min_daily_pct": -6.5,
             "name": "绿盟科技",
             "code": "300369"
+          }
+        },
+        {
+          "code": "688651",
+          "name": "盛邦安全",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 16.61,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-23",
+                "close": 29.66,
+                "change_pct": -5.99
+              },
+              {
+                "date": "2026-12-24",
+                "close": 31.05,
+                "change_pct": 4.69
+              },
+              {
+                "date": "2026-12-25",
+                "close": 33.18,
+                "change_pct": 6.86
+              },
+              {
+                "date": "2026-12-28",
+                "close": 30.7,
+                "change_pct": -7.47
+              },
+              {
+                "date": "2026-12-29",
+                "close": 35.8,
+                "change_pct": 16.61
+              }
+            ],
+            "total_pct": 13.48,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 16.61,
+            "min_daily_pct": -7.47,
+            "name": "盛邦安全",
+            "code": "688651"
           }
         }
       ]
@@ -1354,7 +1369,7 @@
       "code": "309119",
       "name": "人形机器人",
       "category": "概念板块",
-      "score": 23,
+      "score": 24,
       "reason_score": 8,
       "matched_keywords": [
         "人形机器人",
@@ -1394,7 +1409,7 @@
           "name": "星网宇达"
         }
       ],
-      "member_limitup_count": 7,
+      "member_limitup_count": 8,
       "member_limitup_stocks": [
         {
           "code": "603809",
@@ -1422,6 +1437,11 @@
           "high_days": "首板"
         },
         {
+          "code": "603166",
+          "name": "福达股份",
+          "high_days": "首板"
+        },
+        {
           "code": "603370",
           "name": "华新精科",
           "high_days": "首板"
@@ -1433,7 +1453,7 @@
         }
       ],
       "constituents_count": 508,
-      "limitup_ratio_pct": 1.38,
+      "limitup_ratio_pct": 1.57,
       "valuation": {
         "pe_dynamic_median": 39.76,
         "pb_median": 2.83,
@@ -1481,47 +1501,47 @@
         {
           "code": "300258",
           "name": "精锻科技",
-          "price": 14.01,
-          "change_pct": 14.37,
-          "turnover_pct": 12.73,
-          "float_market_cap_100m": 79.84,
+          "price": 13.91,
+          "change_pct": 13.55,
+          "turnover_pct": 13.01,
+          "float_market_cap_100m": 79.27,
           "pe": null
         },
         {
           "code": "688489",
           "name": "三未信安",
-          "price": 60.83,
-          "change_pct": 12.23,
-          "turnover_pct": 11.19,
-          "float_market_cap_100m": 102.36,
-          "pe": 1403.47
+          "price": 60.68,
+          "change_pct": 11.96,
+          "turnover_pct": 11.34,
+          "float_market_cap_100m": 102.11,
+          "pe": 1400.01
         },
         {
           "code": "688795",
           "name": "摩尔线程",
-          "price": 352.77,
-          "change_pct": 10.2,
-          "turnover_pct": 3.5,
-          "float_market_cap_100m": 853.37,
-          "pe": 3298.88
+          "price": 358.3,
+          "change_pct": 11.93,
+          "turnover_pct": 3.87,
+          "float_market_cap_100m": 866.75,
+          "pe": 3350.59
+        },
+        {
+          "code": "002850",
+          "name": "科达利",
+          "price": 169.29,
+          "change_pct": 9.79,
+          "turnover_pct": 3.95,
+          "float_market_cap_100m": 355.04,
+          "pe": 23.82
         },
         {
           "code": "300077",
           "name": "国民技术",
-          "price": 18.48,
-          "change_pct": 9.8,
-          "turnover_pct": 12.64,
-          "float_market_cap_100m": 105.42,
-          "pe": 1045.42
-        },
-        {
-          "code": "688152",
-          "name": "麒麟信安",
-          "price": 40.87,
-          "change_pct": 9.04,
-          "turnover_pct": 10.95,
-          "float_market_cap_100m": 41.65,
-          "pe": null
+          "price": 18.34,
+          "change_pct": 8.97,
+          "turnover_pct": 12.86,
+          "float_market_cap_100m": 104.62,
+          "pe": 1037.5
         }
       ],
       "related_stocks": [
@@ -1662,7 +1682,7 @@
           "name": "精锻科技",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 14.37,
+          "today_change": 12.9,
           "five_day": {
             "days": 5,
             "daily": [
@@ -1688,14 +1708,14 @@
               },
               {
                 "date": "2026-12-29",
-                "close": 14.01,
-                "change_pct": 14.37
+                "close": 13.83,
+                "change_pct": 12.9
               }
             ],
-            "total_pct": 20.15,
+            "total_pct": 18.61,
             "up_days": 3,
             "down_days": 2,
-            "max_daily_pct": 14.37,
+            "max_daily_pct": 12.9,
             "min_daily_pct": -3.85,
             "name": "精锻科技",
             "code": "300258"
@@ -1706,7 +1726,7 @@
           "name": "三未信安",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 12.23,
+          "today_change": 13.15,
           "five_day": {
             "days": 5,
             "daily": [
@@ -1732,14 +1752,14 @@
               },
               {
                 "date": "2026-12-29",
-                "close": 60.83,
-                "change_pct": 12.23
+                "close": 61.33,
+                "change_pct": 13.15
               }
             ],
-            "total_pct": 10.84,
+            "total_pct": 11.74,
             "up_days": 3,
             "down_days": 2,
-            "max_daily_pct": 12.23,
+            "max_daily_pct": 13.15,
             "min_daily_pct": -3.99,
             "name": "三未信安",
             "code": "688489"
@@ -1752,7 +1772,7 @@
       "code": "309264",
       "name": "AI应用",
       "category": "概念板块",
-      "score": 22,
+      "score": 23,
       "reason_score": 4,
       "matched_keywords": [
         "AI应用"
@@ -1775,13 +1795,8 @@
           "name": "恒为科技"
         }
       ],
-      "member_limitup_count": 14,
+      "member_limitup_count": 15,
       "member_limitup_stocks": [
-        {
-          "code": "000710",
-          "name": "贝瑞基因",
-          "high_days": "首板"
-        },
         {
           "code": "000032",
           "name": "深桑达A",
@@ -1828,6 +1843,11 @@
           "high_days": "首板"
         },
         {
+          "code": "605398",
+          "name": "新炬网络",
+          "high_days": "首板"
+        },
+        {
           "code": "002912",
           "name": "中新赛克",
           "high_days": "首板"
@@ -1846,10 +1866,15 @@
           "code": "688244",
           "name": "永信至诚",
           "high_days": "首板"
+        },
+        {
+          "code": "603166",
+          "name": "福达股份",
+          "high_days": "首板"
         }
       ],
       "constituents_count": 555,
-      "limitup_ratio_pct": 2.52,
+      "limitup_ratio_pct": 2.7,
       "valuation": {
         "pe_dynamic_median": 49.72,
         "pb_median": 2.6,
@@ -1897,47 +1922,47 @@
         {
           "code": "920171",
           "name": "志晟信息",
-          "price": 15.23,
-          "change_pct": 26.5,
-          "turnover_pct": 17.48,
-          "float_market_cap_100m": 10.3,
-          "pe": null
-        },
-        {
-          "code": "688058",
-          "name": "宝兰德",
-          "price": 22.4,
-          "change_pct": 15.4,
-          "turnover_pct": 3.56,
-          "float_market_cap_100m": 16.99,
+          "price": 15.14,
+          "change_pct": 25.75,
+          "turnover_pct": 17.71,
+          "float_market_cap_100m": 10.24,
           "pe": null
         },
         {
           "code": "300369",
           "name": "绿盟科技",
-          "price": 18.0,
-          "change_pct": 15.31,
-          "turnover_pct": 15.14,
-          "float_market_cap_100m": 147.44,
+          "price": 18.51,
+          "change_pct": 18.58,
+          "turnover_pct": 15.56,
+          "float_market_cap_100m": 151.62,
+          "pe": null
+        },
+        {
+          "code": "688058",
+          "name": "宝兰德",
+          "price": 22.14,
+          "change_pct": 14.06,
+          "turnover_pct": 3.64,
+          "float_market_cap_100m": 16.79,
           "pe": null
         },
         {
           "code": "301165",
           "name": "锐捷网络",
-          "price": 75.23,
-          "change_pct": 12.48,
-          "turnover_pct": 1.16,
-          "float_market_cap_100m": 837.79,
-          "pe": 58.12
+          "price": 75.96,
+          "change_pct": 13.58,
+          "turnover_pct": 1.26,
+          "float_market_cap_100m": 845.92,
+          "pe": 58.69
         },
         {
-          "code": "300250",
-          "name": "初灵信息",
-          "price": 14.72,
-          "change_pct": 12.11,
-          "turnover_pct": 11.33,
-          "float_market_cap_100m": 23.2,
-          "pe": 223.35
+          "code": "688023",
+          "name": "安恒信息",
+          "price": 65.8,
+          "change_pct": 12.57,
+          "turnover_pct": 11.8,
+          "float_market_cap_100m": 67.09,
+          "pe": null
         }
       ],
       "related_stocks": [
@@ -2119,47 +2144,47 @@
           }
         },
         {
-          "code": "688058",
-          "name": "宝兰德",
+          "code": "300369",
+          "name": "绿盟科技",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 15.4,
+          "today_change": 18.32,
           "five_day": {
             "days": 5,
             "daily": [
               {
                 "date": "2026-12-23",
-                "close": 20.34,
-                "change_pct": -5.7
+                "close": 14.54,
+                "change_pct": -6.5
               },
               {
                 "date": "2026-12-24",
-                "close": 20.54,
-                "change_pct": 0.98
+                "close": 15.09,
+                "change_pct": 3.78
               },
               {
                 "date": "2026-12-25",
-                "close": 19.94,
-                "change_pct": -2.92
+                "close": 15.78,
+                "change_pct": 4.57
               },
               {
                 "date": "2026-12-28",
-                "close": 19.41,
-                "change_pct": -2.66
+                "close": 15.61,
+                "change_pct": -1.08
               },
               {
                 "date": "2026-12-29",
-                "close": 22.4,
-                "change_pct": 15.4
+                "close": 18.47,
+                "change_pct": 18.32
               }
             ],
-            "total_pct": 3.84,
-            "up_days": 2,
-            "down_days": 3,
-            "max_daily_pct": 15.4,
-            "min_daily_pct": -5.7,
-            "name": "宝兰德",
-            "code": "688058"
+            "total_pct": 18.76,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 18.32,
+            "min_daily_pct": -6.5,
+            "name": "绿盟科技",
+            "code": "300369"
           }
         }
       ]
@@ -2169,7 +2194,7 @@
       "code": "309020",
       "name": "信创",
       "category": "概念板块",
-      "score": 21,
+      "score": 23,
       "reason_score": 1,
       "matched_keywords": [
         "信创"
@@ -2180,7 +2205,7 @@
           "name": "云涌科技"
         }
       ],
-      "member_limitup_count": 19,
+      "member_limitup_count": 21,
       "member_limitup_stocks": [
         {
           "code": "002583",
@@ -2258,6 +2283,16 @@
           "high_days": "首板"
         },
         {
+          "code": "605398",
+          "name": "新炬网络",
+          "high_days": "首板"
+        },
+        {
+          "code": "301191",
+          "name": "菲菱科思",
+          "high_days": "首板"
+        },
+        {
           "code": "002912",
           "name": "中新赛克",
           "high_days": "首板"
@@ -2279,7 +2314,7 @@
         }
       ],
       "constituents_count": 303,
-      "limitup_ratio_pct": 6.27,
+      "limitup_ratio_pct": 6.93,
       "valuation": {
         "pe_dynamic_median": 77.56,
         "pb_median": 3.18,
@@ -2327,47 +2362,47 @@
         {
           "code": "920171",
           "name": "志晟信息",
-          "price": 15.23,
-          "change_pct": 26.5,
-          "turnover_pct": 17.48,
-          "float_market_cap_100m": 10.3,
-          "pe": null
-        },
-        {
-          "code": "688058",
-          "name": "宝兰德",
-          "price": 22.4,
-          "change_pct": 15.4,
-          "turnover_pct": 3.56,
-          "float_market_cap_100m": 16.99,
+          "price": 15.14,
+          "change_pct": 25.75,
+          "turnover_pct": 17.69,
+          "float_market_cap_100m": 10.24,
           "pe": null
         },
         {
           "code": "300369",
           "name": "绿盟科技",
-          "price": 18.0,
-          "change_pct": 15.31,
-          "turnover_pct": 15.14,
-          "float_market_cap_100m": 147.44,
-          "pe": null
-        },
-        {
-          "code": "688262",
-          "name": "国芯科技",
-          "price": 34.1,
-          "change_pct": 12.54,
-          "turnover_pct": 9.53,
-          "float_market_cap_100m": 114.58,
+          "price": 18.21,
+          "change_pct": 16.66,
+          "turnover_pct": 15.43,
+          "float_market_cap_100m": 149.16,
           "pe": null
         },
         {
           "code": "301165",
           "name": "锐捷网络",
-          "price": 75.23,
-          "change_pct": 12.48,
-          "turnover_pct": 1.16,
-          "float_market_cap_100m": 837.79,
-          "pe": 58.12
+          "price": 76.33,
+          "change_pct": 14.13,
+          "turnover_pct": 1.25,
+          "float_market_cap_100m": 850.04,
+          "pe": 58.97
+        },
+        {
+          "code": "688651",
+          "name": "盛邦安全",
+          "price": 34.96,
+          "change_pct": 13.88,
+          "turnover_pct": 27.32,
+          "float_market_cap_100m": 16.44,
+          "pe": null
+        },
+        {
+          "code": "688489",
+          "name": "三未信安",
+          "price": 61.33,
+          "change_pct": 13.15,
+          "turnover_pct": 11.41,
+          "float_market_cap_100m": 103.2,
+          "pe": 1415.01
         }
       ],
       "related_stocks": [
@@ -2549,47 +2584,47 @@
           }
         },
         {
-          "code": "688058",
-          "name": "宝兰德",
+          "code": "300369",
+          "name": "绿盟科技",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 15.4,
+          "today_change": 18.32,
           "five_day": {
             "days": 5,
             "daily": [
               {
                 "date": "2026-12-23",
-                "close": 20.34,
-                "change_pct": -5.7
+                "close": 14.54,
+                "change_pct": -6.5
               },
               {
                 "date": "2026-12-24",
-                "close": 20.54,
-                "change_pct": 0.98
+                "close": 15.09,
+                "change_pct": 3.78
               },
               {
                 "date": "2026-12-25",
-                "close": 19.94,
-                "change_pct": -2.92
+                "close": 15.78,
+                "change_pct": 4.57
               },
               {
                 "date": "2026-12-28",
-                "close": 19.41,
-                "change_pct": -2.66
+                "close": 15.61,
+                "change_pct": -1.08
               },
               {
                 "date": "2026-12-29",
-                "close": 22.4,
-                "change_pct": 15.4
+                "close": 18.47,
+                "change_pct": 18.32
               }
             ],
-            "total_pct": 3.84,
-            "up_days": 2,
-            "down_days": 3,
-            "max_daily_pct": 15.4,
-            "min_daily_pct": -5.7,
-            "name": "宝兰德",
-            "code": "688058"
+            "total_pct": 18.76,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 18.32,
+            "min_daily_pct": -6.5,
+            "name": "绿盟科技",
+            "code": "300369"
           }
         }
       ]
@@ -2608,11 +2643,6 @@
         {
           "code": "002583",
           "name": "海能达",
-          "high_days": "首板"
-        },
-        {
-          "code": "000710",
-          "name": "贝瑞基因",
           "high_days": "首板"
         },
         {
@@ -2686,6 +2716,11 @@
           "high_days": "首板"
         },
         {
+          "code": "605398",
+          "name": "新炬网络",
+          "high_days": "首板"
+        },
+        {
           "code": "002912",
           "name": "中新赛克",
           "high_days": "首板"
@@ -2753,48 +2788,48 @@
       },
       "top_gainers": [
         {
-          "code": "688058",
-          "name": "宝兰德",
-          "price": 22.4,
-          "change_pct": 15.4,
-          "turnover_pct": 3.56,
-          "float_market_cap_100m": 16.99,
+          "code": "300369",
+          "name": "绿盟科技",
+          "price": 18.51,
+          "change_pct": 18.58,
+          "turnover_pct": 15.56,
+          "float_market_cap_100m": 151.62,
           "pe": null
         },
         {
-          "code": "300369",
-          "name": "绿盟科技",
-          "price": 18.0,
-          "change_pct": 15.31,
-          "turnover_pct": 15.14,
-          "float_market_cap_100m": 147.44,
+          "code": "688651",
+          "name": "盛邦安全",
+          "price": 35.99,
+          "change_pct": 17.23,
+          "turnover_pct": 28.26,
+          "float_market_cap_100m": 16.92,
+          "pe": null
+        },
+        {
+          "code": "688058",
+          "name": "宝兰德",
+          "price": 22.14,
+          "change_pct": 14.06,
+          "turnover_pct": 3.64,
+          "float_market_cap_100m": 16.79,
           "pe": null
         },
         {
           "code": "301165",
           "name": "锐捷网络",
-          "price": 75.23,
-          "change_pct": 12.48,
-          "turnover_pct": 1.16,
-          "float_market_cap_100m": 837.79,
-          "pe": 58.12
+          "price": 75.96,
+          "change_pct": 13.58,
+          "turnover_pct": 1.26,
+          "float_market_cap_100m": 845.92,
+          "pe": 58.69
         },
         {
-          "code": "300250",
-          "name": "初灵信息",
-          "price": 14.72,
-          "change_pct": 12.11,
-          "turnover_pct": 11.33,
-          "float_market_cap_100m": 23.2,
-          "pe": 223.35
-        },
-        {
-          "code": "688168",
-          "name": "安博通",
-          "price": 28.92,
-          "change_pct": 11.57,
-          "turnover_pct": 10.12,
-          "float_market_cap_100m": 31.25,
+          "code": "688023",
+          "name": "安恒信息",
+          "price": 65.8,
+          "change_pct": 12.57,
+          "turnover_pct": 11.8,
+          "float_market_cap_100m": 67.09,
           "pe": null
         }
       ],
@@ -2932,55 +2967,11 @@
           }
         },
         {
-          "code": "688058",
-          "name": "宝兰德",
-          "role": "涨幅居前未涨停",
-          "high_days": "",
-          "today_change": 15.4,
-          "five_day": {
-            "days": 5,
-            "daily": [
-              {
-                "date": "2026-12-23",
-                "close": 20.34,
-                "change_pct": -5.7
-              },
-              {
-                "date": "2026-12-24",
-                "close": 20.54,
-                "change_pct": 0.98
-              },
-              {
-                "date": "2026-12-25",
-                "close": 19.94,
-                "change_pct": -2.92
-              },
-              {
-                "date": "2026-12-28",
-                "close": 19.41,
-                "change_pct": -2.66
-              },
-              {
-                "date": "2026-12-29",
-                "close": 22.4,
-                "change_pct": 15.4
-              }
-            ],
-            "total_pct": 3.84,
-            "up_days": 2,
-            "down_days": 3,
-            "max_daily_pct": 15.4,
-            "min_daily_pct": -5.7,
-            "name": "宝兰德",
-            "code": "688058"
-          }
-        },
-        {
           "code": "300369",
           "name": "绿盟科技",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 15.31,
+          "today_change": 18.32,
           "five_day": {
             "days": 5,
             "daily": [
@@ -3006,17 +2997,61 @@
               },
               {
                 "date": "2026-12-29",
-                "close": 18.0,
-                "change_pct": 15.31
+                "close": 18.47,
+                "change_pct": 18.32
               }
             ],
-            "total_pct": 15.74,
+            "total_pct": 18.76,
             "up_days": 3,
             "down_days": 2,
-            "max_daily_pct": 15.31,
+            "max_daily_pct": 18.32,
             "min_daily_pct": -6.5,
             "name": "绿盟科技",
             "code": "300369"
+          }
+        },
+        {
+          "code": "688651",
+          "name": "盛邦安全",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 16.61,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-23",
+                "close": 29.66,
+                "change_pct": -5.99
+              },
+              {
+                "date": "2026-12-24",
+                "close": 31.05,
+                "change_pct": 4.69
+              },
+              {
+                "date": "2026-12-25",
+                "close": 33.18,
+                "change_pct": 6.86
+              },
+              {
+                "date": "2026-12-28",
+                "close": 30.7,
+                "change_pct": -7.47
+              },
+              {
+                "date": "2026-12-29",
+                "close": 35.8,
+                "change_pct": 16.61
+              }
+            ],
+            "total_pct": 13.48,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 16.61,
+            "min_daily_pct": -7.47,
+            "name": "盛邦安全",
+            "code": "688651"
           }
         }
       ]
@@ -3155,48 +3190,48 @@
       },
       "top_gainers": [
         {
-          "code": "688272",
-          "name": "富吉瑞",
-          "price": 21.08,
-          "change_pct": 12.97,
-          "turnover_pct": 2.46,
-          "float_market_cap_100m": 16.02,
-          "pe": null
-        },
-        {
-          "code": "688262",
-          "name": "国芯科技",
-          "price": 34.1,
-          "change_pct": 12.54,
-          "turnover_pct": 9.53,
-          "float_market_cap_100m": 114.58,
-          "pe": null
-        },
-        {
-          "code": "300579",
-          "name": "数字认证",
-          "price": 31.26,
-          "change_pct": 12.24,
-          "turnover_pct": 10.03,
-          "float_market_cap_100m": 82.15,
+          "code": "688651",
+          "name": "盛邦安全",
+          "price": 35.99,
+          "change_pct": 17.23,
+          "turnover_pct": 28.26,
+          "float_market_cap_100m": 16.92,
           "pe": null
         },
         {
           "code": "688489",
           "name": "三未信安",
-          "price": 60.83,
-          "change_pct": 12.23,
-          "turnover_pct": 11.19,
-          "float_market_cap_100m": 102.36,
-          "pe": 1403.47
+          "price": 61.33,
+          "change_pct": 13.15,
+          "turnover_pct": 11.41,
+          "float_market_cap_100m": 103.2,
+          "pe": 1415.01
         },
         {
-          "code": "688695",
-          "name": "中创股份",
-          "price": 18.56,
-          "change_pct": 10.87,
-          "turnover_pct": 4.34,
-          "float_market_cap_100m": 9.91,
+          "code": "688272",
+          "name": "富吉瑞",
+          "price": 21.1,
+          "change_pct": 13.08,
+          "turnover_pct": 2.72,
+          "float_market_cap_100m": 16.04,
+          "pe": null
+        },
+        {
+          "code": "688023",
+          "name": "安恒信息",
+          "price": 65.8,
+          "change_pct": 12.57,
+          "turnover_pct": 11.8,
+          "float_market_cap_100m": 67.09,
+          "pe": null
+        },
+        {
+          "code": "300546",
+          "name": "雄帝科技",
+          "price": 19.57,
+          "change_pct": 12.28,
+          "turnover_pct": 17.59,
+          "float_market_cap_100m": 27.0,
           "pe": null
         }
       ],
@@ -3334,115 +3369,122 @@
           }
         },
         {
-          "code": "688272",
-          "name": "富吉瑞",
+          "code": "688651",
+          "name": "盛邦安全",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 12.97,
+          "today_change": 16.61,
           "five_day": {
             "days": 5,
             "daily": [
               {
                 "date": "2026-12-23",
-                "close": 20.21,
-                "change_pct": -4.58
+                "close": 29.66,
+                "change_pct": -5.99
               },
               {
                 "date": "2026-12-24",
-                "close": 20.0,
-                "change_pct": -1.04
+                "close": 31.05,
+                "change_pct": 4.69
               },
               {
                 "date": "2026-12-25",
-                "close": 19.14,
-                "change_pct": -4.3
+                "close": 33.18,
+                "change_pct": 6.86
               },
               {
                 "date": "2026-12-28",
-                "close": 18.66,
-                "change_pct": -2.51
+                "close": 30.7,
+                "change_pct": -7.47
               },
               {
                 "date": "2026-12-29",
-                "close": 21.08,
-                "change_pct": 12.97
+                "close": 35.8,
+                "change_pct": 16.61
               }
             ],
-            "total_pct": -0.47,
-            "up_days": 1,
-            "down_days": 4,
-            "max_daily_pct": 12.97,
-            "min_daily_pct": -4.58,
-            "name": "富吉瑞",
-            "code": "688272"
+            "total_pct": 13.48,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 16.61,
+            "min_daily_pct": -7.47,
+            "name": "盛邦安全",
+            "code": "688651"
           }
         },
         {
-          "code": "688262",
-          "name": "国芯科技",
+          "code": "688489",
+          "name": "三未信安",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 12.54,
+          "today_change": 13.15,
           "five_day": {
             "days": 5,
             "daily": [
               {
                 "date": "2026-12-23",
-                "close": 31.31,
-                "change_pct": -7.31
+                "close": 56.29,
+                "change_pct": 2.57
               },
               {
                 "date": "2026-12-24",
-                "close": 32.84,
-                "change_pct": 4.89
+                "close": 56.82,
+                "change_pct": 0.94
               },
               {
                 "date": "2026-12-25",
-                "close": 32.5,
-                "change_pct": -1.04
+                "close": 56.45,
+                "change_pct": -0.65
               },
               {
                 "date": "2026-12-28",
-                "close": 30.3,
-                "change_pct": -6.77
+                "close": 54.2,
+                "change_pct": -3.99
               },
               {
                 "date": "2026-12-29",
-                "close": 34.1,
-                "change_pct": 12.54
+                "close": 61.33,
+                "change_pct": 13.15
               }
             ],
-            "total_pct": 0.95,
-            "up_days": 2,
-            "down_days": 3,
-            "max_daily_pct": 12.54,
-            "min_daily_pct": -7.31,
-            "name": "国芯科技",
-            "code": "688262"
+            "total_pct": 11.74,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 13.15,
+            "min_daily_pct": -3.99,
+            "name": "三未信安",
+            "code": "688489"
           }
         }
       ]
     },
     {
-      "key": "概念板块:DeepSeek概念",
-      "code": "309184",
-      "name": "DeepSeek概念",
+      "key": "概念板块:国企改革",
+      "code": "309034",
+      "name": "国企改革",
       "category": "概念板块",
       "score": 18,
-      "reason_score": 0,
-      "matched_keywords": [],
-      "reason_matched_stocks": [],
-      "member_limitup_count": 18,
+      "reason_score": 1,
+      "matched_keywords": [
+        "国企改革"
+      ],
+      "reason_matched_stocks": [
+        {
+          "code": "000721",
+          "name": "西安饮食"
+        }
+      ],
+      "member_limitup_count": 16,
       "member_limitup_stocks": [
         {
-          "code": "002583",
-          "name": "海能达",
+          "code": "000721",
+          "name": "西安饮食",
           "high_days": "首板"
         },
         {
-          "code": "000710",
-          "name": "贝瑞基因",
-          "high_days": "首板"
+          "code": "603169",
+          "name": "兰石重装",
+          "high_days": "2天2板"
         },
         {
           "code": "000032",
@@ -3460,9 +3502,416 @@
           "high_days": "首板"
         },
         {
+          "code": "000837",
+          "name": "秦川机床",
+          "high_days": "4天3板"
+        },
+        {
+          "code": "600706",
+          "name": "曲江文旅",
+          "high_days": "首板"
+        },
+        {
+          "code": "002935",
+          "name": "天奥电子",
+          "high_days": "首板"
+        },
+        {
           "code": "601858",
           "name": "中国科传",
           "high_days": "首板"
+        },
+        {
+          "code": "600665",
+          "name": "天地源",
+          "high_days": "2天2板"
+        },
+        {
+          "code": "600271",
+          "name": "航天信息",
+          "high_days": "首板"
+        },
+        {
+          "code": "002439",
+          "name": "启明星辰",
+          "high_days": "3天2板"
+        },
+        {
+          "code": "002989",
+          "name": "中天精装",
+          "high_days": "首板"
+        },
+        {
+          "code": "000066",
+          "name": "中国长城",
+          "high_days": "首板"
+        },
+        {
+          "code": "600198",
+          "name": "大唐电信",
+          "high_days": "首板"
+        },
+        {
+          "code": "002708",
+          "name": "光洋股份",
+          "high_days": "4天2板"
+        }
+      ],
+      "constituents_count": 1470,
+      "limitup_ratio_pct": 1.09,
+      "valuation": {
+        "pe_dynamic_median": 25.91,
+        "pb_median": 1.7,
+        "pe_percentile_3y": 68.46,
+        "pe_percentile_5y": 76.8,
+        "pe_percentile_10y": 76.8,
+        "pb_percentile_3y": 57.37,
+        "pb_percentile_5y": 67.83,
+        "pb_percentile_10y": 67.83,
+        "profit_yoy_median_pct": 0.16,
+        "revenue_yoy_median_pct": 1.45,
+        "percentile_source": "同花顺问财历史每日估值序列（按官方严格小于口径计算）",
+        "divergence": "估值与盈利信号暂未触发",
+        "date": "2026-12-24"
+      },
+      "leaders": [
+        {
+          "code": "601857",
+          "name": "中国石油"
+        },
+        {
+          "code": "600028",
+          "name": "中国石化"
+        },
+        {
+          "code": "601668",
+          "name": "中国建筑"
+        },
+        {
+          "code": "600941",
+          "name": "中国移动"
+        },
+        {
+          "code": "601390",
+          "name": "中国中铁"
+        }
+      ],
+      "index": {
+        "latest_date": "2026-12-23",
+        "latest_close": 1229.377,
+        "prev_date": "2026-12-22",
+        "change_pct": -1.76
+      },
+      "top_gainers": [
+        {
+          "code": "301165",
+          "name": "锐捷网络",
+          "price": 75.96,
+          "change_pct": 13.58,
+          "turnover_pct": 1.26,
+          "float_market_cap_100m": 845.92,
+          "pe": 58.69
+        },
+        {
+          "code": "300579",
+          "name": "数字认证",
+          "price": 31.0,
+          "change_pct": 11.31,
+          "turnover_pct": 10.27,
+          "float_market_cap_100m": 81.47,
+          "pe": null
+        },
+        {
+          "code": "300321",
+          "name": "同大股份",
+          "price": 26.2,
+          "change_pct": 8.85,
+          "turnover_pct": 3.94,
+          "float_market_cap_100m": 23.25,
+          "pe": 732.99
+        },
+        {
+          "code": "300895",
+          "name": "铜牛信息",
+          "price": 44.0,
+          "change_pct": 8.72,
+          "turnover_pct": 6.6,
+          "float_market_cap_100m": 30.02,
+          "pe": null
+        },
+        {
+          "code": "688562",
+          "name": "航天软件",
+          "price": 15.05,
+          "change_pct": 7.96,
+          "turnover_pct": 1.58,
+          "float_market_cap_100m": 60.2,
+          "pe": null
+        }
+      ],
+      "related_stocks": [
+        {
+          "code": "000721",
+          "name": "西安饮食",
+          "role": "涨停龙头",
+          "high_days": "首板",
+          "today_change": 10.03,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-23",
+                "close": 10.16,
+                "change_pct": 4.21
+              },
+              {
+                "date": "2026-12-24",
+                "close": 9.53,
+                "change_pct": -6.2
+              },
+              {
+                "date": "2026-12-25",
+                "close": 8.66,
+                "change_pct": -9.13
+              },
+              {
+                "date": "2026-12-28",
+                "close": 7.88,
+                "change_pct": -9.01
+              },
+              {
+                "date": "2026-12-29",
+                "close": 8.67,
+                "change_pct": 10.03
+              }
+            ],
+            "total_pct": -11.07,
+            "up_days": 2,
+            "down_days": 3,
+            "max_daily_pct": 10.03,
+            "min_daily_pct": -9.13,
+            "name": "西安饮食",
+            "code": "000721"
+          }
+        },
+        {
+          "code": "000837",
+          "name": "秦川机床",
+          "role": "涨停跟风",
+          "high_days": "4天3板",
+          "today_change": 9.99,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-23",
+                "close": 11.3,
+                "change_pct": -2.16
+              },
+              {
+                "date": "2026-12-24",
+                "close": 12.43,
+                "change_pct": 10.0
+              },
+              {
+                "date": "2026-12-25",
+                "close": 13.29,
+                "change_pct": 6.92
+              },
+              {
+                "date": "2026-12-28",
+                "close": 14.62,
+                "change_pct": 10.01
+              },
+              {
+                "date": "2026-12-29",
+                "close": 16.08,
+                "change_pct": 9.99
+              }
+            ],
+            "total_pct": 39.24,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.01,
+            "min_daily_pct": -2.16,
+            "name": "秦川机床",
+            "code": "000837"
+          }
+        },
+        {
+          "code": "002439",
+          "name": "启明星辰",
+          "role": "涨停跟风",
+          "high_days": "3天2板",
+          "today_change": 10.0,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-23",
+                "close": 15.08,
+                "change_pct": -3.52
+              },
+              {
+                "date": "2026-12-24",
+                "close": 15.83,
+                "change_pct": 4.97
+              },
+              {
+                "date": "2026-12-25",
+                "close": 17.41,
+                "change_pct": 9.98
+              },
+              {
+                "date": "2026-12-28",
+                "close": 17.6,
+                "change_pct": 1.09
+              },
+              {
+                "date": "2026-12-29",
+                "close": 19.36,
+                "change_pct": 10.0
+              }
+            ],
+            "total_pct": 23.86,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 10.0,
+            "min_daily_pct": -3.52,
+            "name": "启明星辰",
+            "code": "002439"
+          }
+        },
+        {
+          "code": "301165",
+          "name": "锐捷网络",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 14.97,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-23",
+                "close": 68.2,
+                "change_pct": -5.45
+              },
+              {
+                "date": "2026-12-24",
+                "close": 70.56,
+                "change_pct": 3.46
+              },
+              {
+                "date": "2026-12-25",
+                "close": 66.49,
+                "change_pct": -5.77
+              },
+              {
+                "date": "2026-12-28",
+                "close": 66.88,
+                "change_pct": 0.59
+              },
+              {
+                "date": "2026-12-29",
+                "close": 76.89,
+                "change_pct": 14.97
+              }
+            ],
+            "total_pct": 6.6,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 14.97,
+            "min_daily_pct": -5.77,
+            "name": "锐捷网络",
+            "code": "301165"
+          }
+        },
+        {
+          "code": "300579",
+          "name": "数字认证",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 12.03,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-23",
+                "close": 27.18,
+                "change_pct": -2.41
+              },
+              {
+                "date": "2026-12-24",
+                "close": 28.2,
+                "change_pct": 3.75
+              },
+              {
+                "date": "2026-12-25",
+                "close": 28.82,
+                "change_pct": 2.2
+              },
+              {
+                "date": "2026-12-28",
+                "close": 27.85,
+                "change_pct": -3.37
+              },
+              {
+                "date": "2026-12-29",
+                "close": 31.2,
+                "change_pct": 12.03
+              }
+            ],
+            "total_pct": 12.02,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 12.03,
+            "min_daily_pct": -3.37,
+            "name": "数字认证",
+            "code": "300579"
+          }
+        }
+      ]
+    },
+    {
+      "key": "概念板块:数字经济",
+      "code": "308870",
+      "name": "数字经济",
+      "category": "概念板块",
+      "score": 18,
+      "reason_score": 0,
+      "matched_keywords": [],
+      "reason_matched_stocks": [],
+      "member_limitup_count": 18,
+      "member_limitup_stocks": [
+        {
+          "code": "603169",
+          "name": "兰石重装",
+          "high_days": "2天2板"
+        },
+        {
+          "code": "003004",
+          "name": "声迅股份",
+          "high_days": "首板"
+        },
+        {
+          "code": "000032",
+          "name": "深桑达A",
+          "high_days": "首板"
+        },
+        {
+          "code": "600706",
+          "name": "曲江文旅",
+          "high_days": "首板"
+        },
+        {
+          "code": "601858",
+          "name": "中国科传",
+          "high_days": "首板"
+        },
+        {
+          "code": "003016",
+          "name": "欣贺股份",
+          "high_days": "2天2板"
         },
         {
           "code": "002197",
@@ -3485,9 +3934,14 @@
           "high_days": "首板"
         },
         {
-          "code": "603496",
-          "name": "恒为科技",
+          "code": "300996",
+          "name": "普联软件",
           "high_days": "首板"
+        },
+        {
+          "code": "002520",
+          "name": "日发精机",
+          "high_days": "2天2板"
         },
         {
           "code": "003029",
@@ -3500,14 +3954,14 @@
           "high_days": "首板"
         },
         {
-          "code": "002912",
-          "name": "中新赛克",
+          "code": "605398",
+          "name": "新炬网络",
           "high_days": "首板"
         },
         {
-          "code": "603112",
-          "name": "华翔股份",
-          "high_days": "4天2板"
+          "code": "002912",
+          "name": "中新赛克",
+          "high_days": "首板"
         },
         {
           "code": "688561",
@@ -3518,26 +3972,21 @@
           "code": "002212",
           "name": "天融信",
           "high_days": "10天6板"
-        },
-        {
-          "code": "688244",
-          "name": "永信至诚",
-          "high_days": "首板"
         }
       ],
-      "constituents_count": 771,
-      "limitup_ratio_pct": 2.33,
+      "constituents_count": 515,
+      "limitup_ratio_pct": 3.5,
       "valuation": {
-        "pe_dynamic_median": 38.98,
-        "pb_median": 2.46,
-        "pe_percentile_3y": 18.04,
-        "pe_percentile_5y": 18.04,
-        "pe_percentile_10y": 18.04,
-        "pb_percentile_3y": null,
-        "pb_percentile_5y": null,
-        "pb_percentile_10y": null,
-        "profit_yoy_median_pct": -6.75,
-        "revenue_yoy_median_pct": 1.96,
+        "pe_dynamic_median": 43.6,
+        "pb_median": 2.38,
+        "pe_percentile_3y": 6.61,
+        "pe_percentile_5y": 6.38,
+        "pe_percentile_10y": 6.38,
+        "pb_percentile_3y": 17.16,
+        "pb_percentile_5y": 10.85,
+        "pb_percentile_10y": 10.85,
+        "profit_yoy_median_pct": -8.03,
+        "revenue_yoy_median_pct": 1.34,
         "percentile_source": "同花顺问财历史每日估值序列（按官方严格小于口径计算）",
         "divergence": "低估值但盈利同比为负：警惕价值陷阱",
         "date": "2026-12-24"
@@ -3548,72 +3997,72 @@
           "name": "中国移动"
         },
         {
-          "code": "002594",
-          "name": "比亚迪"
-        },
-        {
-          "code": "600153",
-          "name": "建发股份"
-        },
-        {
-          "code": "600104",
-          "name": "上汽集团"
-        },
-        {
           "code": "600704",
           "name": "物产中大"
+        },
+        {
+          "code": "002493",
+          "name": "荣盛石化"
+        },
+        {
+          "code": "601609",
+          "name": "金田股份"
+        },
+        {
+          "code": "000063",
+          "name": "中兴通讯"
         }
       ],
       "index": {
         "latest_date": "2026-12-23",
-        "latest_close": 1404.377,
+        "latest_close": 1340.322,
         "prev_date": "2026-12-22",
-        "change_pct": -2.42
+        "change_pct": -2.41
       },
       "top_gainers": [
         {
-          "code": "920171",
-          "name": "志晟信息",
-          "price": 15.23,
-          "change_pct": 26.5,
+          "code": "301165",
+          "name": "锐捷网络",
+          "price": 76.33,
+          "change_pct": 14.13,
+          "turnover_pct": 1.25,
+          "float_market_cap_100m": 850.04,
+          "pe": 58.97
+        },
+        {
+          "code": "300546",
+          "name": "雄帝科技",
+          "price": 19.59,
+          "change_pct": 12.39,
           "turnover_pct": 17.48,
-          "float_market_cap_100m": 10.3,
-          "pe": null
-        },
-        {
-          "code": "688058",
-          "name": "宝兰德",
-          "price": 22.4,
-          "change_pct": 15.4,
-          "turnover_pct": 3.56,
-          "float_market_cap_100m": 16.99,
-          "pe": null
-        },
-        {
-          "code": "300369",
-          "name": "绿盟科技",
-          "price": 18.0,
-          "change_pct": 15.31,
-          "turnover_pct": 15.14,
-          "float_market_cap_100m": 147.44,
+          "float_market_cap_100m": 27.03,
           "pe": null
         },
         {
           "code": "688489",
           "name": "三未信安",
-          "price": 60.83,
-          "change_pct": 12.23,
-          "turnover_pct": 11.19,
-          "float_market_cap_100m": 102.36,
-          "pe": 1403.47
+          "price": 60.68,
+          "change_pct": 11.96,
+          "turnover_pct": 11.34,
+          "float_market_cap_100m": 102.11,
+          "pe": 1400.01
         },
         {
-          "code": "688168",
-          "name": "安博通",
-          "price": 28.92,
-          "change_pct": 11.57,
-          "turnover_pct": 10.12,
-          "float_market_cap_100m": 31.25,
+          "code": "300250",
+          "name": "初灵信息",
+          "price": 14.61,
+          "change_pct": 11.27,
+          "turnover_pct": 11.54,
+          "float_market_cap_100m": 23.02,
+          "pe": 221.68
+        },
+        {
+          "code": "300579",
+          "name": "数字认证",
+          "price": 30.66,
+          "change_pct": 10.09,
+          "turnover_pct": 10.21,
+          "float_market_cap_100m": 80.57,
           "pe": null
         }
       ],
@@ -3707,539 +4156,135 @@
           }
         },
         {
-          "code": "603112",
-          "name": "华翔股份",
+          "code": "002520",
+          "name": "日发精机",
           "role": "涨停跟风",
-          "high_days": "4天2板",
-          "today_change": 10.02,
+          "high_days": "2天2板",
+          "today_change": 9.96,
           "five_day": {
             "days": 5,
             "daily": [
               {
                 "date": "2026-12-23",
-                "close": 23.43,
-                "change_pct": -2.62
+                "close": 7.33,
+                "change_pct": -3.55
               },
               {
                 "date": "2026-12-24",
-                "close": 25.77,
+                "close": 7.64,
+                "change_pct": 4.23
+              },
+              {
+                "date": "2026-12-25",
+                "close": 7.21,
+                "change_pct": -5.63
+              },
+              {
+                "date": "2026-12-28",
+                "close": 7.93,
                 "change_pct": 9.99
               },
               {
+                "date": "2026-12-29",
+                "close": 8.72,
+                "change_pct": 9.96
+              }
+            ],
+            "total_pct": 14.74,
+            "up_days": 3,
+            "down_days": 2,
+            "max_daily_pct": 9.99,
+            "min_daily_pct": -5.63,
+            "name": "日发精机",
+            "code": "002520"
+          }
+        },
+        {
+          "code": "301165",
+          "name": "锐捷网络",
+          "role": "涨幅居前未涨停",
+          "high_days": "",
+          "today_change": 14.97,
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-23",
+                "close": 68.2,
+                "change_pct": -5.45
+              },
+              {
+                "date": "2026-12-24",
+                "close": 70.56,
+                "change_pct": 3.46
+              },
+              {
                 "date": "2026-12-25",
-                "close": 25.35,
-                "change_pct": -1.63
+                "close": 66.49,
+                "change_pct": -5.77
               },
               {
                 "date": "2026-12-28",
-                "close": 25.85,
-                "change_pct": 1.97
+                "close": 66.88,
+                "change_pct": 0.59
               },
               {
                 "date": "2026-12-29",
-                "close": 28.44,
-                "change_pct": 10.02
+                "close": 76.89,
+                "change_pct": 14.97
               }
             ],
-            "total_pct": 18.2,
+            "total_pct": 6.6,
             "up_days": 3,
             "down_days": 2,
-            "max_daily_pct": 10.02,
-            "min_daily_pct": -2.62,
-            "name": "华翔股份",
-            "code": "603112"
+            "max_daily_pct": 14.97,
+            "min_daily_pct": -5.77,
+            "name": "锐捷网络",
+            "code": "301165"
           }
         },
         {
-          "code": "920171",
-          "name": "志晟信息",
+          "code": "300546",
+          "name": "雄帝科技",
           "role": "涨幅居前未涨停",
           "high_days": "",
-          "today_change": 2.03,
+          "today_change": 12.22,
           "five_day": {
             "days": 5,
             "daily": [
               {
-                "date": "2026-12-22",
-                "close": 12.64,
-                "change_pct": -3.29
-              },
-              {
                 "date": "2026-12-23",
-                "close": 12.24,
-                "change_pct": -3.16
+                "close": 16.88,
+                "change_pct": 3.81
               },
               {
                 "date": "2026-12-24",
-                "close": 12.33,
-                "change_pct": 0.74
+                "close": 17.74,
+                "change_pct": 5.09
               },
               {
                 "date": "2026-12-25",
-                "close": 11.8,
-                "change_pct": -4.3
+                "close": 17.26,
+                "change_pct": -2.71
               },
               {
                 "date": "2026-12-28",
-                "close": 12.04,
-                "change_pct": 2.03
-              }
-            ],
-            "total_pct": -7.88,
-            "up_days": 2,
-            "down_days": 3,
-            "max_daily_pct": 2.03,
-            "min_daily_pct": -4.3,
-            "code": "920171",
-            "source": "sina",
-            "name": ""
-          }
-        },
-        {
-          "code": "688058",
-          "name": "宝兰德",
-          "role": "涨幅居前未涨停",
-          "high_days": "",
-          "today_change": 15.4,
-          "five_day": {
-            "days": 5,
-            "daily": [
-              {
-                "date": "2026-12-23",
-                "close": 20.34,
-                "change_pct": -5.7
-              },
-              {
-                "date": "2026-12-24",
-                "close": 20.54,
+                "close": 17.43,
                 "change_pct": 0.98
               },
               {
-                "date": "2026-12-25",
-                "close": 19.94,
-                "change_pct": -2.92
-              },
-              {
-                "date": "2026-12-28",
-                "close": 19.41,
-                "change_pct": -2.66
-              },
-              {
                 "date": "2026-12-29",
-                "close": 22.4,
-                "change_pct": 15.4
+                "close": 19.56,
+                "change_pct": 12.22
               }
             ],
-            "total_pct": 3.84,
-            "up_days": 2,
-            "down_days": 3,
-            "max_daily_pct": 15.4,
-            "min_daily_pct": -5.7,
-            "name": "宝兰德",
-            "code": "688058"
-          }
-        }
-      ]
-    },
-    {
-      "key": "概念板块:商业航天",
-      "code": "309130",
-      "name": "商业航天",
-      "category": "概念板块",
-      "score": 17,
-      "reason_score": 2,
-      "matched_keywords": [
-        "商业航天"
-      ],
-      "reason_matched_stocks": [
-        {
-          "code": "603809",
-          "name": "豪能股份"
-        },
-        {
-          "code": "002935",
-          "name": "天奥电子"
-        }
-      ],
-      "member_limitup_count": 13,
-      "member_limitup_stocks": [
-        {
-          "code": "002583",
-          "name": "海能达",
-          "high_days": "首板"
-        },
-        {
-          "code": "603169",
-          "name": "兰石重装",
-          "high_days": "2天2板"
-        },
-        {
-          "code": "603809",
-          "name": "豪能股份",
-          "high_days": "首板"
-        },
-        {
-          "code": "000032",
-          "name": "深桑达A",
-          "high_days": "首板"
-        },
-        {
-          "code": "002819",
-          "name": "东方中科",
-          "high_days": "首板"
-        },
-        {
-          "code": "002072",
-          "name": "凯瑞德",
-          "high_days": "首板"
-        },
-        {
-          "code": "002829",
-          "name": "星网宇达",
-          "high_days": "首板"
-        },
-        {
-          "code": "002935",
-          "name": "天奥电子",
-          "high_days": "首板"
-        },
-        {
-          "code": "002439",
-          "name": "启明星辰",
-          "high_days": "3天2板"
-        },
-        {
-          "code": "003029",
-          "name": "吉大正元",
-          "high_days": "首板"
-        },
-        {
-          "code": "000066",
-          "name": "中国长城",
-          "high_days": "首板"
-        },
-        {
-          "code": "002212",
-          "name": "天融信",
-          "high_days": "10天6板"
-        },
-        {
-          "code": "688244",
-          "name": "永信至诚",
-          "high_days": "首板"
-        }
-      ],
-      "constituents_count": 507,
-      "limitup_ratio_pct": 2.56,
-      "valuation": {
-        "pe_dynamic_median": 50.05,
-        "pb_median": 2.74,
-        "pe_percentile_3y": 0.96,
-        "pe_percentile_5y": 0.96,
-        "pe_percentile_10y": 0.96,
-        "pb_percentile_3y": 7.28,
-        "pb_percentile_5y": 7.28,
-        "pb_percentile_10y": 7.28,
-        "profit_yoy_median_pct": -6.18,
-        "revenue_yoy_median_pct": 5.35,
-        "percentile_source": "同花顺问财历史每日估值序列（按官方严格小于口径计算）",
-        "divergence": "低估值但盈利同比为负：警惕价值陷阱",
-        "date": "2026-12-24"
-      },
-      "leaders": [
-        {
-          "code": "601186",
-          "name": "中国铁建"
-        },
-        {
-          "code": "601800",
-          "name": "中国交建"
-        },
-        {
-          "code": "601669",
-          "name": "中国电建"
-        },
-        {
-          "code": "601728",
-          "name": "中国电信"
-        },
-        {
-          "code": "600057",
-          "name": "厦门象屿"
-        }
-      ],
-      "index": {
-        "latest_date": "2026-12-23",
-        "latest_close": 1722.615,
-        "prev_date": "2026-12-22",
-        "change_pct": -3.15
-      },
-      "top_gainers": [
-        {
-          "code": "688262",
-          "name": "国芯科技",
-          "price": 34.1,
-          "change_pct": 12.54,
-          "turnover_pct": 9.53,
-          "float_market_cap_100m": 114.58,
-          "pe": null
-        },
-        {
-          "code": "688489",
-          "name": "三未信安",
-          "price": 60.83,
-          "change_pct": 12.23,
-          "turnover_pct": 11.19,
-          "float_market_cap_100m": 102.36,
-          "pe": 1403.47
-        },
-        {
-          "code": "688292",
-          "name": "浩瀚深度",
-          "price": 18.81,
-          "change_pct": 11.5,
-          "turnover_pct": 6.03,
-          "float_market_cap_100m": 29.79,
-          "pe": null
-        },
-        {
-          "code": "300213",
-          "name": "佳讯飞鸿",
-          "price": 6.41,
-          "change_pct": 10.14,
-          "turnover_pct": 3.77,
-          "float_market_cap_100m": 35.42,
-          "pe": 182.71
-        },
-        {
-          "code": "688175",
-          "name": "高凌信息",
-          "price": 23.64,
-          "change_pct": 9.8,
-          "turnover_pct": 1.63,
-          "float_market_cap_100m": 39.74,
-          "pe": 400.59
-        }
-      ],
-      "related_stocks": [
-        {
-          "code": "603809",
-          "name": "豪能股份",
-          "role": "涨停龙头",
-          "high_days": "首板",
-          "today_change": 10.05,
-          "five_day": {
-            "days": 5,
-            "daily": [
-              {
-                "date": "2026-12-23",
-                "close": 10.44,
-                "change_pct": 2.55
-              },
-              {
-                "date": "2026-12-24",
-                "close": 10.93,
-                "change_pct": 4.69
-              },
-              {
-                "date": "2026-12-25",
-                "close": 10.45,
-                "change_pct": -4.39
-              },
-              {
-                "date": "2026-12-28",
-                "close": 10.25,
-                "change_pct": -1.91
-              },
-              {
-                "date": "2026-12-29",
-                "close": 11.28,
-                "change_pct": 10.05
-              }
-            ],
-            "total_pct": 10.8,
-            "up_days": 3,
-            "down_days": 2,
-            "max_daily_pct": 10.05,
-            "min_daily_pct": -4.39,
-            "name": "豪能股份",
-            "code": "603809"
-          }
-        },
-        {
-          "code": "002935",
-          "name": "天奥电子",
-          "role": "涨停跟风",
-          "high_days": "首板",
-          "today_change": 10.02,
-          "five_day": {
-            "days": 5,
-            "daily": [
-              {
-                "date": "2026-12-23",
-                "close": 14.23,
-                "change_pct": -2.87
-              },
-              {
-                "date": "2026-12-24",
-                "close": 14.97,
-                "change_pct": 5.2
-              },
-              {
-                "date": "2026-12-25",
-                "close": 14.47,
-                "change_pct": -3.34
-              },
-              {
-                "date": "2026-12-28",
-                "close": 14.17,
-                "change_pct": -2.07
-              },
-              {
-                "date": "2026-12-29",
-                "close": 15.59,
-                "change_pct": 10.02
-              }
-            ],
-            "total_pct": 6.42,
-            "up_days": 2,
-            "down_days": 3,
-            "max_daily_pct": 10.02,
-            "min_daily_pct": -3.34,
-            "name": "天奥电子",
-            "code": "002935"
-          }
-        },
-        {
-          "code": "002212",
-          "name": "天融信",
-          "role": "涨停跟风",
-          "high_days": "10天6板",
-          "today_change": 9.98,
-          "five_day": {
-            "days": 5,
-            "daily": [
-              {
-                "date": "2026-12-23",
-                "close": 7.0,
-                "change_pct": 0.14
-              },
-              {
-                "date": "2026-12-24",
-                "close": 7.7,
-                "change_pct": 10.0
-              },
-              {
-                "date": "2026-12-25",
-                "close": 8.47,
-                "change_pct": 10.0
-              },
-              {
-                "date": "2026-12-28",
-                "close": 9.32,
-                "change_pct": 10.04
-              },
-              {
-                "date": "2026-12-29",
-                "close": 10.25,
-                "change_pct": 9.98
-              }
-            ],
-            "total_pct": 46.64,
-            "up_days": 5,
-            "down_days": 0,
-            "max_daily_pct": 10.04,
-            "min_daily_pct": 0.14,
-            "name": "天融信",
-            "code": "002212"
-          }
-        },
-        {
-          "code": "688262",
-          "name": "国芯科技",
-          "role": "涨幅居前未涨停",
-          "high_days": "",
-          "today_change": 12.54,
-          "five_day": {
-            "days": 5,
-            "daily": [
-              {
-                "date": "2026-12-23",
-                "close": 31.31,
-                "change_pct": -7.31
-              },
-              {
-                "date": "2026-12-24",
-                "close": 32.84,
-                "change_pct": 4.89
-              },
-              {
-                "date": "2026-12-25",
-                "close": 32.5,
-                "change_pct": -1.04
-              },
-              {
-                "date": "2026-12-28",
-                "close": 30.3,
-                "change_pct": -6.77
-              },
-              {
-                "date": "2026-12-29",
-                "close": 34.1,
-                "change_pct": 12.54
-              }
-            ],
-            "total_pct": 0.95,
-            "up_days": 2,
-            "down_days": 3,
-            "max_daily_pct": 12.54,
-            "min_daily_pct": -7.31,
-            "name": "国芯科技",
-            "code": "688262"
-          }
-        },
-        {
-          "code": "688489",
-          "name": "三未信安",
-          "role": "涨幅居前未涨停",
-          "high_days": "",
-          "today_change": 12.23,
-          "five_day": {
-            "days": 5,
-            "daily": [
-              {
-                "date": "2026-12-23",
-                "close": 56.29,
-                "change_pct": 2.57
-              },
-              {
-                "date": "2026-12-24",
-                "close": 56.82,
-                "change_pct": 0.94
-              },
-              {
-                "date": "2026-12-25",
-                "close": 56.45,
-                "change_pct": -0.65
-              },
-              {
-                "date": "2026-12-28",
-                "close": 54.2,
-                "change_pct": -3.99
-              },
-              {
-                "date": "2026-12-29",
-                "close": 60.83,
-                "change_pct": 12.23
-              }
-            ],
-            "total_pct": 10.84,
-            "up_days": 3,
-            "down_days": 2,
-            "max_daily_pct": 12.23,
-            "min_daily_pct": -3.99,
-            "name": "三未信安",
-            "code": "688489"
+            "total_pct": 20.27,
+            "up_days": 4,
+            "down_days": 1,
+            "max_daily_pct": 12.22,
+            "min_daily_pct": -2.71,
+            "name": "雄帝科技",
+            "code": "300546"
           }
         }
       ]
@@ -4250,7 +4295,7 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全",
@@ -4261,7 +4306,7 @@
       "board": "机器人概念",
       "code": "300816",
       "category": "概念板块",
-      "score": 26,
+      "score": 28,
       "via": "板块成分",
       "matched_keywords": []
     },
@@ -4269,7 +4314,7 @@
       "board": "机器人概念",
       "code": "300816",
       "category": "概念板块",
-      "score": 26,
+      "score": 28,
       "via": "板块成分",
       "matched_keywords": []
     },
@@ -4277,7 +4322,7 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "AI安全"
@@ -4287,27 +4332,37 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
       ]
     },
     "003016": {
-      "board": "服装家纺",
-      "code": "881136",
-      "category": "行业板块",
-      "score": 0,
-      "via": "所属行业",
+      "board": "数字经济",
+      "code": "308870",
+      "category": "概念板块",
+      "score": 18,
+      "via": "板块成分",
       "matched_keywords": []
     },
     "002708": {
       "board": "机器人概念",
       "code": "300816",
       "category": "概念板块",
-      "score": 26,
+      "score": 28,
       "via": "板块成分",
       "matched_keywords": []
+    },
+    "002520": {
+      "board": "人形机器人",
+      "code": "309119",
+      "category": "概念板块",
+      "score": 24,
+      "via": "涨停原因",
+      "matched_keywords": [
+        "人形机器人"
+      ]
     },
     "605288": {
       "board": "自动化设备",
@@ -4317,21 +4372,11 @@
       "via": "所属行业",
       "matched_keywords": []
     },
-    "002520": {
-      "board": "人形机器人",
-      "code": "309119",
-      "category": "概念板块",
-      "score": 23,
-      "via": "涨停原因",
-      "matched_keywords": [
-        "人形机器人"
-      ]
-    },
     "603112": {
       "board": "人形机器人",
       "code": "309119",
       "category": "概念板块",
-      "score": 23,
+      "score": 24,
       "via": "涨停原因",
       "matched_keywords": [
         "人形机器人"
@@ -4341,25 +4386,25 @@
       "board": "机器人概念",
       "code": "300816",
       "category": "概念板块",
-      "score": 26,
+      "score": 28,
       "via": "涨停原因",
       "matched_keywords": [
         "机器人"
       ]
     },
     "600665": {
-      "board": "房地产",
-      "code": "881153",
-      "category": "行业板块",
-      "score": 0,
-      "via": "所属行业",
+      "board": "国企改革",
+      "code": "309034",
+      "category": "概念板块",
+      "score": 18,
+      "via": "板块成分",
       "matched_keywords": []
     },
     "000066": {
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "板块成分",
       "matched_keywords": []
     },
@@ -4367,7 +4412,7 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
@@ -4377,7 +4422,7 @@
       "board": "机器人概念",
       "code": "300816",
       "category": "概念板块",
-      "score": 26,
+      "score": 28,
       "via": "涨停原因",
       "matched_keywords": [
         "机器人"
@@ -4387,7 +4432,7 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "AI安全",
@@ -4398,7 +4443,7 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "AI安全",
@@ -4409,7 +4454,7 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "板块成分",
       "matched_keywords": []
     },
@@ -4417,7 +4462,7 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
@@ -4427,7 +4472,7 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
@@ -4441,42 +4486,58 @@
       "via": "所属行业",
       "matched_keywords": []
     },
-    "000032": {
+    "002657": {
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
       ]
     },
-    "002657": {
+    "000032": {
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
       ]
+    },
+    "603166": {
+      "board": "机器人概念",
+      "code": "300816",
+      "category": "概念板块",
+      "score": 28,
+      "via": "板块成分",
+      "matched_keywords": []
     },
     "002048": {
       "board": "人形机器人",
       "code": "309119",
       "category": "概念板块",
-      "score": 23,
+      "score": 24,
       "via": "涨停原因",
       "matched_keywords": [
         "人形机器人"
       ]
     },
-    "002072": {
-      "board": "商业航天",
-      "code": "309130",
+    "301191": {
+      "board": "网络安全",
+      "code": "300756",
       "category": "概念板块",
-      "score": 17,
+      "score": 49,
       "via": "板块成分",
+      "matched_keywords": []
+    },
+    "002072": {
+      "board": "贸易",
+      "code": "881159",
+      "category": "行业板块",
+      "score": 0,
+      "via": "所属行业",
       "matched_keywords": []
     },
     "003029": {
@@ -4493,27 +4554,17 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
-      ]
-    },
-    "603809": {
-      "board": "商业航天",
-      "code": "309130",
-      "category": "概念板块",
-      "score": 17,
-      "via": "涨停原因",
-      "matched_keywords": [
-        "商业航天"
       ]
     },
     "002819": {
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "板块成分",
       "matched_keywords": []
     },
@@ -4521,17 +4572,25 @@
       "board": "AI应用",
       "code": "309264",
       "category": "概念板块",
-      "score": 22,
+      "score": 23,
       "via": "涨停原因",
       "matched_keywords": [
         "AI应用"
       ]
     },
+    "603809": {
+      "board": "机器人概念",
+      "code": "300816",
+      "category": "概念板块",
+      "score": 28,
+      "via": "板块成分",
+      "matched_keywords": []
+    },
     "603496": {
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
@@ -4541,12 +4600,20 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "AI安全",
         "网络安全"
       ]
+    },
+    "002735": {
+      "board": "信创",
+      "code": "309020",
+      "category": "概念板块",
+      "score": 23,
+      "via": "板块成分",
+      "matched_keywords": []
     },
     "002935": {
       "board": "量子科技",
@@ -4559,38 +4626,32 @@
       ]
     },
     "000721": {
-      "board": "旅游及酒店",
-      "code": "881160",
-      "category": "行业板块",
-      "score": 0,
-      "via": "所属行业",
+      "board": "国企改革",
+      "code": "309034",
+      "category": "概念板块",
+      "score": 18,
+      "via": "涨停原因",
+      "matched_keywords": [
+        "国企改革"
+      ]
+    },
+    "002197": {
+      "board": "网络安全",
+      "code": "300756",
+      "category": "概念板块",
+      "score": 49,
+      "via": "板块成分",
       "matched_keywords": []
     },
     "002553": {
       "board": "机器人概念",
       "code": "300816",
       "category": "概念板块",
-      "score": 26,
+      "score": 28,
       "via": "涨停原因",
       "matched_keywords": [
         "机器人"
       ]
-    },
-    "002735": {
-      "board": "信创",
-      "code": "309020",
-      "category": "概念板块",
-      "score": 21,
-      "via": "板块成分",
-      "matched_keywords": []
-    },
-    "002197": {
-      "board": "网络安全",
-      "code": "300756",
-      "category": "概念板块",
-      "score": 48,
-      "via": "板块成分",
-      "matched_keywords": []
     },
     "603052": {
       "board": "消费电子",
@@ -4604,7 +4665,7 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
@@ -4618,21 +4679,11 @@
       "via": "所属行业",
       "matched_keywords": []
     },
-    "002593": {
-      "board": "机器人概念",
-      "code": "300816",
-      "category": "概念板块",
-      "score": 26,
-      "via": "涨停原因",
-      "matched_keywords": [
-        "机器人"
-      ]
-    },
     "603370": {
       "board": "机器人概念",
       "code": "300816",
       "category": "概念板块",
-      "score": 26,
+      "score": 28,
       "via": "板块成分",
       "matched_keywords": []
     },
@@ -4640,11 +4691,39 @@
       "board": "网络安全",
       "code": "300756",
       "category": "概念板块",
-      "score": 48,
+      "score": 49,
       "via": "涨停原因",
       "matched_keywords": [
         "网络安全"
       ]
+    },
+    "002593": {
+      "board": "机器人概念",
+      "code": "300816",
+      "category": "概念板块",
+      "score": 28,
+      "via": "涨停原因",
+      "matched_keywords": [
+        "机器人"
+      ]
+    },
+    "002829": {
+      "board": "人形机器人",
+      "code": "309119",
+      "category": "概念板块",
+      "score": 24,
+      "via": "涨停原因",
+      "matched_keywords": [
+        "人形机器人"
+      ]
+    },
+    "605398": {
+      "board": "机器人概念",
+      "code": "300816",
+      "category": "概念板块",
+      "score": 28,
+      "via": "板块成分",
+      "matched_keywords": []
     },
     "002989": {
       "board": "人工智能",
@@ -4654,34 +4733,92 @@
       "via": "板块成分",
       "matched_keywords": []
     },
-    "002829": {
-      "board": "人形机器人",
-      "code": "309119",
+    "600706": {
+      "board": "国企改革",
+      "code": "309034",
       "category": "概念板块",
-      "score": 23,
-      "via": "涨停原因",
-      "matched_keywords": [
-        "人形机器人"
-      ]
-    },
-    "000710": {
-      "board": "AI应用",
-      "code": "309264",
-      "category": "概念板块",
-      "score": 22,
+      "score": 18,
       "via": "板块成分",
       "matched_keywords": []
     }
   },
   "candidates": [
     {
+      "code": "688023",
+      "name": "安恒信息",
+      "price": 65.33,
+      "change_pct": 11.77,
+      "turnover_pct": 11.61,
+      "float_market_cap_100m": 66.61,
+      "pe": null,
+      "pb": 2.538,
+      "net_profit_yoy_pct": -2.664305,
+      "revenue_yoy_pct": -2.626171,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:网络安全",
+          "name": "网络安全",
+          "category": "概念板块",
+          "score": 49,
+          "member_limitup_count": 19,
+          "reason_score": 15
+        },
+        {
+          "key": "概念板块:数据安全",
+          "name": "数据安全",
+          "category": "概念板块",
+          "score": 25,
+          "member_limitup_count": 13,
+          "reason_score": 6
+        },
+        {
+          "key": "概念板块:AI应用",
+          "name": "AI应用",
+          "category": "概念板块",
+          "score": 23,
+          "member_limitup_count": 15,
+          "reason_score": 4
+        },
+        {
+          "key": "概念板块:信创",
+          "name": "信创",
+          "category": "概念板块",
+          "score": 23,
+          "member_limitup_count": 21,
+          "reason_score": 1
+        },
+        {
+          "key": "概念板块:人工智能",
+          "name": "人工智能",
+          "category": "概念板块",
+          "score": 20,
+          "member_limitup_count": 20,
+          "reason_score": 0
+        },
+        {
+          "key": "概念板块:量子科技",
+          "name": "量子科技",
+          "category": "概念板块",
+          "score": 19,
+          "member_limitup_count": 11,
+          "reason_score": 4
+        }
+      ],
+      "board_score_sum": 159,
+      "primary_board": "网络安全",
+      "board_limitup_count": 19,
+      "note": "隶属强相关板块：网络安全、数据安全、AI应用（主线板块涨停 19 只），当日上涨但未涨停、涨幅居前",
+      "rank": 1
+    },
+    {
       "code": "688489",
       "name": "三未信安",
-      "price": 60.83,
-      "change_pct": 12.23,
-      "turnover_pct": 11.19,
-      "float_market_cap_100m": 102.36,
-      "pe": 1403.47,
+      "price": 60.68,
+      "change_pct": 11.96,
+      "turnover_pct": 11.34,
+      "float_market_cap_100m": 102.11,
+      "pe": 1400.01,
       "pb": 5.288,
       "net_profit_yoy_pct": 92.094224,
       "revenue_yoy_pct": 17.614335,
@@ -4691,8 +4828,8 @@
           "key": "概念板块:网络安全",
           "name": "网络安全",
           "category": "概念板块",
-          "score": 48,
-          "member_limitup_count": 18,
+          "score": 49,
+          "member_limitup_count": 19,
           "reason_score": 15
         },
         {
@@ -4707,16 +4844,16 @@
           "key": "概念板块:人形机器人",
           "name": "人形机器人",
           "category": "概念板块",
-          "score": 23,
-          "member_limitup_count": 7,
+          "score": 24,
+          "member_limitup_count": 8,
           "reason_score": 8
         },
         {
           "key": "概念板块:信创",
           "name": "信创",
           "category": "概念板块",
-          "score": 21,
-          "member_limitup_count": 19,
+          "score": 23,
+          "member_limitup_count": 21,
           "reason_score": 1
         },
         {
@@ -4728,359 +4865,27 @@
           "reason_score": 4
         },
         {
-          "key": "概念板块:DeepSeek概念",
-          "name": "DeepSeek概念",
-          "category": "概念板块",
-          "score": 18,
-          "member_limitup_count": 18,
-          "reason_score": 0
-        },
-        {
-          "key": "概念板块:商业航天",
-          "name": "商业航天",
-          "category": "概念板块",
-          "score": 17,
-          "member_limitup_count": 13,
-          "reason_score": 2
-        }
-      ],
-      "board_score_sum": 171,
-      "primary_board": "网络安全",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：网络安全、数据安全、人形机器人（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 1
-    },
-    {
-      "code": "300369",
-      "name": "绿盟科技",
-      "price": 18.0,
-      "change_pct": 15.31,
-      "turnover_pct": 15.14,
-      "float_market_cap_100m": 147.44,
-      "pe": null,
-      "pb": 4.62,
-      "net_profit_yoy_pct": -7.9487879999999995,
-      "revenue_yoy_pct": 1.412186,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:网络安全",
-          "name": "网络安全",
-          "category": "概念板块",
-          "score": 48,
-          "member_limitup_count": 18,
-          "reason_score": 15
-        },
-        {
-          "key": "概念板块:数据安全",
-          "name": "数据安全",
-          "category": "概念板块",
-          "score": 25,
-          "member_limitup_count": 13,
-          "reason_score": 6
-        },
-        {
-          "key": "概念板块:AI应用",
-          "name": "AI应用",
-          "category": "概念板块",
-          "score": 22,
-          "member_limitup_count": 14,
-          "reason_score": 4
-        },
-        {
-          "key": "概念板块:信创",
-          "name": "信创",
-          "category": "概念板块",
-          "score": 21,
-          "member_limitup_count": 19,
-          "reason_score": 1
-        },
-        {
-          "key": "概念板块:人工智能",
-          "name": "人工智能",
-          "category": "概念板块",
-          "score": 20,
-          "member_limitup_count": 20,
-          "reason_score": 0
-        },
-        {
-          "key": "概念板块:DeepSeek概念",
-          "name": "DeepSeek概念",
+          "key": "概念板块:数字经济",
+          "name": "数字经济",
           "category": "概念板块",
           "score": 18,
           "member_limitup_count": 18,
           "reason_score": 0
         }
       ],
-      "board_score_sum": 154,
+      "board_score_sum": 158,
       "primary_board": "网络安全",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：网络安全、数据安全、AI应用（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
+      "board_limitup_count": 19,
+      "note": "隶属强相关板块：网络安全、数据安全、人形机器人（主线板块涨停 19 只），当日上涨但未涨停、涨幅居前",
       "rank": 2
-    },
-    {
-      "code": "300768",
-      "name": "迪普科技",
-      "price": 21.15,
-      "change_pct": 10.44,
-      "turnover_pct": 8.56,
-      "float_market_cap_100m": 88.97,
-      "pe": 83.19,
-      "pb": 3.022,
-      "net_profit_yoy_pct": 33.831078999999995,
-      "revenue_yoy_pct": -6.000728,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:网络安全",
-          "name": "网络安全",
-          "category": "概念板块",
-          "score": 48,
-          "member_limitup_count": 18,
-          "reason_score": 15
-        },
-        {
-          "key": "概念板块:数据安全",
-          "name": "数据安全",
-          "category": "概念板块",
-          "score": 25,
-          "member_limitup_count": 13,
-          "reason_score": 6
-        },
-        {
-          "key": "概念板块:AI应用",
-          "name": "AI应用",
-          "category": "概念板块",
-          "score": 22,
-          "member_limitup_count": 14,
-          "reason_score": 4
-        },
-        {
-          "key": "概念板块:信创",
-          "name": "信创",
-          "category": "概念板块",
-          "score": 21,
-          "member_limitup_count": 19,
-          "reason_score": 1
-        },
-        {
-          "key": "概念板块:人工智能",
-          "name": "人工智能",
-          "category": "概念板块",
-          "score": 20,
-          "member_limitup_count": 20,
-          "reason_score": 0
-        },
-        {
-          "key": "概念板块:DeepSeek概念",
-          "name": "DeepSeek概念",
-          "category": "概念板块",
-          "score": 18,
-          "member_limitup_count": 18,
-          "reason_score": 0
-        }
-      ],
-      "board_score_sum": 154,
-      "primary_board": "网络安全",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：网络安全、数据安全、AI应用（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 3
-    },
-    {
-      "code": "688168",
-      "name": "安博通",
-      "price": 28.92,
-      "change_pct": 11.57,
-      "turnover_pct": 10.12,
-      "float_market_cap_100m": 31.25,
-      "pe": null,
-      "pb": 3.031,
-      "net_profit_yoy_pct": 62.468842,
-      "revenue_yoy_pct": -65.250034,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:网络安全",
-          "name": "网络安全",
-          "category": "概念板块",
-          "score": 48,
-          "member_limitup_count": 18,
-          "reason_score": 15
-        },
-        {
-          "key": "概念板块:数据安全",
-          "name": "数据安全",
-          "category": "概念板块",
-          "score": 25,
-          "member_limitup_count": 13,
-          "reason_score": 6
-        },
-        {
-          "key": "概念板块:信创",
-          "name": "信创",
-          "category": "概念板块",
-          "score": 21,
-          "member_limitup_count": 19,
-          "reason_score": 1
-        },
-        {
-          "key": "概念板块:人工智能",
-          "name": "人工智能",
-          "category": "概念板块",
-          "score": 20,
-          "member_limitup_count": 20,
-          "reason_score": 0
-        },
-        {
-          "key": "概念板块:DeepSeek概念",
-          "name": "DeepSeek概念",
-          "category": "概念板块",
-          "score": 18,
-          "member_limitup_count": 18,
-          "reason_score": 0
-        }
-      ],
-      "board_score_sum": 132,
-      "primary_board": "网络安全",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：网络安全、数据安全、信创（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 4
-    },
-    {
-      "code": "688262",
-      "name": "国芯科技",
-      "price": 34.1,
-      "change_pct": 12.54,
-      "turnover_pct": 9.53,
-      "float_market_cap_100m": 114.58,
-      "pe": null,
-      "pb": 5.463,
-      "net_profit_yoy_pct": 1.125359,
-      "revenue_yoy_pct": 81.194841,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:网络安全",
-          "name": "网络安全",
-          "category": "概念板块",
-          "score": 48,
-          "member_limitup_count": 18,
-          "reason_score": 15
-        },
-        {
-          "key": "概念板块:数据安全",
-          "name": "数据安全",
-          "category": "概念板块",
-          "score": 25,
-          "member_limitup_count": 13,
-          "reason_score": 6
-        },
-        {
-          "key": "概念板块:信创",
-          "name": "信创",
-          "category": "概念板块",
-          "score": 21,
-          "member_limitup_count": 19,
-          "reason_score": 1
-        },
-        {
-          "key": "概念板块:量子科技",
-          "name": "量子科技",
-          "category": "概念板块",
-          "score": 19,
-          "member_limitup_count": 11,
-          "reason_score": 4
-        },
-        {
-          "key": "概念板块:商业航天",
-          "name": "商业航天",
-          "category": "概念板块",
-          "score": 17,
-          "member_limitup_count": 13,
-          "reason_score": 2
-        }
-      ],
-      "board_score_sum": 130,
-      "primary_board": "网络安全",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：网络安全、数据安全、信创（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 5
-    },
-    {
-      "code": "300213",
-      "name": "佳讯飞鸿",
-      "price": 6.41,
-      "change_pct": 10.14,
-      "turnover_pct": 3.77,
-      "float_market_cap_100m": 35.42,
-      "pe": 182.71,
-      "pb": 1.727,
-      "net_profit_yoy_pct": 196.871047,
-      "revenue_yoy_pct": 4.621522,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:机器人概念",
-          "name": "机器人概念",
-          "category": "概念板块",
-          "score": 26,
-          "member_limitup_count": 18,
-          "reason_score": 4
-        },
-        {
-          "key": "概念板块:数据安全",
-          "name": "数据安全",
-          "category": "概念板块",
-          "score": 25,
-          "member_limitup_count": 13,
-          "reason_score": 6
-        },
-        {
-          "key": "概念板块:AI应用",
-          "name": "AI应用",
-          "category": "概念板块",
-          "score": 22,
-          "member_limitup_count": 14,
-          "reason_score": 4
-        },
-        {
-          "key": "概念板块:人工智能",
-          "name": "人工智能",
-          "category": "概念板块",
-          "score": 20,
-          "member_limitup_count": 20,
-          "reason_score": 0
-        },
-        {
-          "key": "概念板块:DeepSeek概念",
-          "name": "DeepSeek概念",
-          "category": "概念板块",
-          "score": 18,
-          "member_limitup_count": 18,
-          "reason_score": 0
-        },
-        {
-          "key": "概念板块:商业航天",
-          "name": "商业航天",
-          "category": "概念板块",
-          "score": 17,
-          "member_limitup_count": 13,
-          "reason_score": 2
-        }
-      ],
-      "board_score_sum": 128,
-      "primary_board": "机器人概念",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：机器人概念、数据安全、AI应用（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 6
     },
     {
       "code": "300579",
       "name": "数字认证",
-      "price": 31.26,
-      "change_pct": 12.24,
-      "turnover_pct": 10.03,
-      "float_market_cap_100m": 82.15,
+      "price": 30.66,
+      "change_pct": 10.09,
+      "turnover_pct": 10.21,
+      "float_market_cap_100m": 80.57,
       "pe": null,
       "pb": 9.955,
       "net_profit_yoy_pct": 43.89555,
@@ -5091,8 +4896,8 @@
           "key": "概念板块:网络安全",
           "name": "网络安全",
           "category": "概念板块",
-          "score": 48,
-          "member_limitup_count": 18,
+          "score": 49,
+          "member_limitup_count": 19,
           "reason_score": 15
         },
         {
@@ -5107,8 +4912,8 @@
           "key": "概念板块:信创",
           "name": "信创",
           "category": "概念板块",
-          "score": 21,
-          "member_limitup_count": 19,
+          "score": 23,
+          "member_limitup_count": 21,
           "reason_score": 1
         },
         {
@@ -5118,22 +4923,38 @@
           "score": 19,
           "member_limitup_count": 11,
           "reason_score": 4
+        },
+        {
+          "key": "概念板块:国企改革",
+          "name": "国企改革",
+          "category": "概念板块",
+          "score": 18,
+          "member_limitup_count": 16,
+          "reason_score": 1
+        },
+        {
+          "key": "概念板块:数字经济",
+          "name": "数字经济",
+          "category": "概念板块",
+          "score": 18,
+          "member_limitup_count": 18,
+          "reason_score": 0
         }
       ],
-      "board_score_sum": 113,
+      "board_score_sum": 152,
       "primary_board": "网络安全",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：网络安全、数据安全、信创（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 7
+      "board_limitup_count": 19,
+      "note": "隶属强相关板块：网络安全、数据安全、信创（主线板块涨停 19 只），当日上涨但未涨停、涨幅居前",
+      "rank": 3
     },
     {
       "code": "301165",
       "name": "锐捷网络",
-      "price": 75.23,
-      "change_pct": 12.48,
-      "turnover_pct": 1.16,
-      "float_market_cap_100m": 837.79,
-      "pe": 58.12,
+      "price": 76.33,
+      "change_pct": 14.13,
+      "turnover_pct": 1.25,
+      "float_market_cap_100m": 850.04,
+      "pe": 58.97,
       "pb": 13.147,
       "net_profit_yoy_pct": 61.694468,
       "revenue_yoy_pct": 36.660682,
@@ -5143,24 +4964,100 @@
           "key": "概念板块:网络安全",
           "name": "网络安全",
           "category": "概念板块",
-          "score": 48,
-          "member_limitup_count": 18,
+          "score": 49,
+          "member_limitup_count": 19,
           "reason_score": 15
         },
         {
           "key": "概念板块:AI应用",
           "name": "AI应用",
           "category": "概念板块",
-          "score": 22,
-          "member_limitup_count": 14,
+          "score": 23,
+          "member_limitup_count": 15,
           "reason_score": 4
         },
         {
           "key": "概念板块:信创",
           "name": "信创",
           "category": "概念板块",
-          "score": 21,
+          "score": 23,
+          "member_limitup_count": 21,
+          "reason_score": 1
+        },
+        {
+          "key": "概念板块:人工智能",
+          "name": "人工智能",
+          "category": "概念板块",
+          "score": 20,
+          "member_limitup_count": 20,
+          "reason_score": 0
+        },
+        {
+          "key": "概念板块:国企改革",
+          "name": "国企改革",
+          "category": "概念板块",
+          "score": 18,
+          "member_limitup_count": 16,
+          "reason_score": 1
+        },
+        {
+          "key": "概念板块:数字经济",
+          "name": "数字经济",
+          "category": "概念板块",
+          "score": 18,
+          "member_limitup_count": 18,
+          "reason_score": 0
+        }
+      ],
+      "board_score_sum": 151,
+      "primary_board": "网络安全",
+      "board_limitup_count": 19,
+      "note": "隶属强相关板块：网络安全、AI应用、信创（主线板块涨停 19 只），当日上涨但未涨停、涨幅居前",
+      "rank": 4
+    },
+    {
+      "code": "300369",
+      "name": "绿盟科技",
+      "price": 18.21,
+      "change_pct": 16.66,
+      "turnover_pct": 15.43,
+      "float_market_cap_100m": 149.16,
+      "pe": null,
+      "pb": 4.62,
+      "net_profit_yoy_pct": -7.9487879999999995,
+      "revenue_yoy_pct": 1.412186,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:网络安全",
+          "name": "网络安全",
+          "category": "概念板块",
+          "score": 49,
           "member_limitup_count": 19,
+          "reason_score": 15
+        },
+        {
+          "key": "概念板块:数据安全",
+          "name": "数据安全",
+          "category": "概念板块",
+          "score": 25,
+          "member_limitup_count": 13,
+          "reason_score": 6
+        },
+        {
+          "key": "概念板块:AI应用",
+          "name": "AI应用",
+          "category": "概念板块",
+          "score": 23,
+          "member_limitup_count": 15,
+          "reason_score": 4
+        },
+        {
+          "key": "概念板块:信创",
+          "name": "信创",
+          "category": "概念板块",
+          "score": 23,
+          "member_limitup_count": 21,
           "reason_score": 1
         },
         {
@@ -5172,32 +5069,32 @@
           "reason_score": 0
         }
       ],
-      "board_score_sum": 111,
+      "board_score_sum": 140,
       "primary_board": "网络安全",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：网络安全、AI应用、信创（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 8
+      "board_limitup_count": 19,
+      "note": "隶属强相关板块：网络安全、数据安全、AI应用（主线板块涨停 19 只），当日上涨但未涨停、涨幅居前",
+      "rank": 5
     },
     {
-      "code": "300077",
-      "name": "国民技术",
-      "price": 18.48,
-      "change_pct": 9.8,
-      "turnover_pct": 12.64,
-      "float_market_cap_100m": 105.42,
-      "pe": 1045.42,
-      "pb": 6.765,
-      "net_profit_yoy_pct": 98.520963,
-      "revenue_yoy_pct": 58.498052,
+      "code": "688168",
+      "name": "安博通",
+      "price": 28.6,
+      "change_pct": 10.34,
+      "turnover_pct": 10.25,
+      "float_market_cap_100m": 30.9,
+      "pe": null,
+      "pb": 3.031,
+      "net_profit_yoy_pct": 62.468842,
+      "revenue_yoy_pct": -65.250034,
       "quote_source": "ths_board_detail_page",
       "boards": [
         {
-          "key": "概念板块:机器人概念",
-          "name": "机器人概念",
+          "key": "概念板块:网络安全",
+          "name": "网络安全",
           "category": "概念板块",
-          "score": 26,
-          "member_limitup_count": 18,
-          "reason_score": 4
+          "score": 49,
+          "member_limitup_count": 19,
+          "reason_score": 15
         },
         {
           "key": "概念板块:数据安全",
@@ -5208,12 +5105,64 @@
           "reason_score": 6
         },
         {
-          "key": "概念板块:人形机器人",
-          "name": "人形机器人",
+          "key": "概念板块:信创",
+          "name": "信创",
           "category": "概念板块",
           "score": 23,
-          "member_limitup_count": 7,
-          "reason_score": 8
+          "member_limitup_count": 21,
+          "reason_score": 1
+        },
+        {
+          "key": "概念板块:人工智能",
+          "name": "人工智能",
+          "category": "概念板块",
+          "score": 20,
+          "member_limitup_count": 20,
+          "reason_score": 0
+        }
+      ],
+      "board_score_sum": 117,
+      "primary_board": "网络安全",
+      "board_limitup_count": 19,
+      "note": "隶属强相关板块：网络安全、数据安全、信创（主线板块涨停 19 只），当日上涨但未涨停、涨幅居前",
+      "rank": 6
+    },
+    {
+      "code": "688262",
+      "name": "国芯科技",
+      "price": 33.56,
+      "change_pct": 10.76,
+      "turnover_pct": 9.65,
+      "float_market_cap_100m": 112.76,
+      "pe": null,
+      "pb": 5.463,
+      "net_profit_yoy_pct": 1.125359,
+      "revenue_yoy_pct": 81.194841,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:网络安全",
+          "name": "网络安全",
+          "category": "概念板块",
+          "score": 49,
+          "member_limitup_count": 19,
+          "reason_score": 15
+        },
+        {
+          "key": "概念板块:数据安全",
+          "name": "数据安全",
+          "category": "概念板块",
+          "score": 25,
+          "member_limitup_count": 13,
+          "reason_score": 6
+        },
+        {
+          "key": "概念板块:信创",
+          "name": "信创",
+          "category": "概念板块",
+          "score": 23,
+          "member_limitup_count": 21,
+          "reason_score": 1
         },
         {
           "key": "概念板块:量子科技",
@@ -5224,33 +5173,141 @@
           "reason_score": 4
         }
       ],
-      "board_score_sum": 93,
-      "primary_board": "机器人概念",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：机器人概念、数据安全、人形机器人（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 9
+      "board_score_sum": 116,
+      "primary_board": "网络安全",
+      "board_limitup_count": 19,
+      "note": "隶属强相关板块：网络安全、数据安全、信创（主线板块涨停 19 只），当日上涨但未涨停、涨幅居前",
+      "rank": 7
     },
     {
-      "code": "300454",
-      "name": "深信服",
-      "price": 183.23,
-      "change_pct": 9.72,
-      "turnover_pct": 6.16,
-      "float_market_cap_100m": 527.71,
-      "pe": 102.99,
-      "pb": 5.618,
-      "net_profit_yoy_pct": 368.877253,
-      "revenue_yoy_pct": 32.2694,
+      "code": "300895",
+      "name": "铜牛信息",
+      "price": 44.0,
+      "change_pct": 8.72,
+      "turnover_pct": 6.6,
+      "float_market_cap_100m": 30.02,
+      "pe": null,
+      "pb": 8.585,
+      "net_profit_yoy_pct": 15.683069999999999,
+      "revenue_yoy_pct": 2.327328,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:量子科技",
+          "name": "量子科技",
+          "category": "概念板块",
+          "score": 19,
+          "member_limitup_count": 11,
+          "reason_score": 4
+        },
+        {
+          "key": "概念板块:国企改革",
+          "name": "国企改革",
+          "category": "概念板块",
+          "score": 18,
+          "member_limitup_count": 16,
+          "reason_score": 1
+        },
+        {
+          "key": "概念板块:数字经济",
+          "name": "数字经济",
+          "category": "概念板块",
+          "score": 18,
+          "member_limitup_count": 18,
+          "reason_score": 0
+        }
+      ],
+      "board_score_sum": 55,
+      "primary_board": "量子科技",
+      "board_limitup_count": 11,
+      "note": "隶属强相关板块：量子科技、国企改革、数字经济（主线板块涨停 11 只），当日上涨但未涨停、涨幅居前",
+      "rank": 8
+    },
+    {
+      "code": "300258",
+      "name": "精锻科技",
+      "price": 13.9,
+      "change_pct": 13.47,
+      "turnover_pct": 13.06,
+      "float_market_cap_100m": 79.22,
+      "pe": null,
+      "pb": 1.505,
+      "net_profit_yoy_pct": -195.885199,
+      "revenue_yoy_pct": -10.308212,
       "quote_source": "ths_board_detail_page",
       "boards": [
         {
           "key": "概念板块:机器人概念",
           "name": "机器人概念",
           "category": "概念板块",
-          "score": 26,
-          "member_limitup_count": 18,
+          "score": 28,
+          "member_limitup_count": 20,
           "reason_score": 4
         },
+        {
+          "key": "概念板块:人形机器人",
+          "name": "人形机器人",
+          "category": "概念板块",
+          "score": 24,
+          "member_limitup_count": 8,
+          "reason_score": 8
+        }
+      ],
+      "board_score_sum": 52,
+      "primary_board": "机器人概念",
+      "board_limitup_count": 20,
+      "note": "隶属强相关板块：机器人概念、人形机器人（主线板块涨停 20 只），当日上涨但未涨停、涨幅居前",
+      "rank": 9
+    },
+    {
+      "code": "002850",
+      "name": "科达利",
+      "price": 169.29,
+      "change_pct": 9.79,
+      "turnover_pct": 3.95,
+      "float_market_cap_100m": 355.04,
+      "pe": 23.82,
+      "pb": 2.8,
+      "net_profit_yoy_pct": 32.630786,
+      "revenue_yoy_pct": 41.254651,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:机器人概念",
+          "name": "机器人概念",
+          "category": "概念板块",
+          "score": 28,
+          "member_limitup_count": 20,
+          "reason_score": 4
+        },
+        {
+          "key": "概念板块:人形机器人",
+          "name": "人形机器人",
+          "category": "概念板块",
+          "score": 24,
+          "member_limitup_count": 8,
+          "reason_score": 8
+        }
+      ],
+      "board_score_sum": 52,
+      "primary_board": "机器人概念",
+      "board_limitup_count": 20,
+      "note": "隶属强相关板块：机器人概念、人形机器人（主线板块涨停 20 只），当日上涨但未涨停、涨幅居前",
+      "rank": 10
+    },
+    {
+      "code": "300454",
+      "name": "深信服",
+      "price": 181.97,
+      "change_pct": 8.96,
+      "turnover_pct": 6.26,
+      "float_market_cap_100m": 524.08,
+      "pe": 102.28,
+      "pb": 5.618,
+      "net_profit_yoy_pct": 368.877253,
+      "revenue_yoy_pct": 32.2694,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
         {
           "key": "概念板块:数据安全",
           "name": "数据安全",
@@ -5263,97 +5320,225 @@
           "key": "概念板块:AI应用",
           "name": "AI应用",
           "category": "概念板块",
-          "score": 22,
-          "member_limitup_count": 14,
+          "score": 23,
+          "member_limitup_count": 15,
           "reason_score": 4
         }
       ],
-      "board_score_sum": 73,
-      "primary_board": "机器人概念",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：机器人概念、数据安全、AI应用（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 10
-    },
-    {
-      "code": "301191",
-      "name": "菲菱科思",
-      "price": 62.12,
-      "change_pct": 10.44,
-      "turnover_pct": 5.08,
-      "float_market_cap_100m": 45.38,
-      "pe": 88.28,
-      "pb": 3.295,
-      "net_profit_yoy_pct": 17.535765,
-      "revenue_yoy_pct": 30.854372,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:网络安全",
-          "name": "网络安全",
-          "category": "概念板块",
-          "score": 48,
-          "member_limitup_count": 18,
-          "reason_score": 15
-        },
-        {
-          "key": "概念板块:信创",
-          "name": "信创",
-          "category": "概念板块",
-          "score": 21,
-          "member_limitup_count": 19,
-          "reason_score": 1
-        }
-      ],
-      "board_score_sum": 69,
-      "primary_board": "网络安全",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：网络安全、信创（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
+      "board_score_sum": 48,
+      "primary_board": "数据安全",
+      "board_limitup_count": 13,
+      "note": "隶属强相关板块：数据安全、AI应用（主线板块涨停 13 只），当日上涨但未涨停、涨幅居前",
       "rank": 11
     },
     {
-      "code": "300258",
-      "name": "精锻科技",
-      "price": 14.01,
-      "change_pct": 14.37,
-      "turnover_pct": 12.73,
-      "float_market_cap_100m": 79.84,
+      "code": "688795",
+      "name": "摩尔线程",
+      "price": 358.3,
+      "change_pct": 11.93,
+      "turnover_pct": 3.87,
+      "float_market_cap_100m": 866.75,
+      "pe": 3350.59,
+      "pb": 13.803,
+      "net_profit_yoy_pct": 83.372912,
+      "revenue_yoy_pct": 319.14606,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:人形机器人",
+          "name": "人形机器人",
+          "category": "概念板块",
+          "score": 24,
+          "member_limitup_count": 8,
+          "reason_score": 8
+        },
+        {
+          "key": "概念板块:人工智能",
+          "name": "人工智能",
+          "category": "概念板块",
+          "score": 20,
+          "member_limitup_count": 20,
+          "reason_score": 0
+        }
+      ],
+      "board_score_sum": 44,
+      "primary_board": "人形机器人",
+      "board_limitup_count": 8,
+      "note": "隶属强相关板块：人形机器人、人工智能（主线板块涨停 8 只），当日上涨但未涨停、涨幅居前",
+      "rank": 12
+    },
+    {
+      "code": "300077",
+      "name": "国民技术",
+      "price": 18.34,
+      "change_pct": 8.97,
+      "turnover_pct": 12.86,
+      "float_market_cap_100m": 104.62,
+      "pe": 1037.5,
+      "pb": 6.765,
+      "net_profit_yoy_pct": 98.520963,
+      "revenue_yoy_pct": 58.498052,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:人形机器人",
+          "name": "人形机器人",
+          "category": "概念板块",
+          "score": 24,
+          "member_limitup_count": 8,
+          "reason_score": 8
+        },
+        {
+          "key": "概念板块:量子科技",
+          "name": "量子科技",
+          "category": "概念板块",
+          "score": 19,
+          "member_limitup_count": 11,
+          "reason_score": 4
+        }
+      ],
+      "board_score_sum": 43,
+      "primary_board": "人形机器人",
+      "board_limitup_count": 8,
+      "note": "隶属强相关板块：人形机器人、量子科技（主线板块涨停 8 只），当日上涨但未涨停、涨幅居前",
+      "rank": 13
+    },
+    {
+      "code": "688315",
+      "name": "诺禾致源",
+      "price": 21.0,
+      "change_pct": 9.26,
+      "turnover_pct": 3.2,
+      "float_market_cap_100m": 87.4,
+      "pe": 68.21,
+      "pb": 2.852,
+      "net_profit_yoy_pct": -4.986428,
+      "revenue_yoy_pct": 5.674163,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:AI应用",
+          "name": "AI应用",
+          "category": "概念板块",
+          "score": 23,
+          "member_limitup_count": 15,
+          "reason_score": 4
+        },
+        {
+          "key": "概念板块:量子科技",
+          "name": "量子科技",
+          "category": "概念板块",
+          "score": 19,
+          "member_limitup_count": 11,
+          "reason_score": 4
+        }
+      ],
+      "board_score_sum": 42,
+      "primary_board": "AI应用",
+      "board_limitup_count": 15,
+      "note": "隶属强相关板块：AI应用、量子科技（主线板块涨停 15 只），当日上涨但未涨停、涨幅居前",
+      "rank": 14
+    },
+    {
+      "code": "300188",
+      "name": "国投智能",
+      "price": 12.22,
+      "change_pct": 6.17,
+      "turnover_pct": 4.05,
+      "float_market_cap_100m": 104.54,
       "pe": null,
-      "pb": 1.505,
-      "net_profit_yoy_pct": -195.885199,
-      "revenue_yoy_pct": -10.308212,
+      "pb": 4.097,
+      "net_profit_yoy_pct": 8.604655999999999,
+      "revenue_yoy_pct": 0.830078,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:人形机器人",
+          "name": "人形机器人",
+          "category": "概念板块",
+          "score": 24,
+          "member_limitup_count": 8,
+          "reason_score": 8
+        },
+        {
+          "key": "概念板块:国企改革",
+          "name": "国企改革",
+          "category": "概念板块",
+          "score": 18,
+          "member_limitup_count": 16,
+          "reason_score": 1
+        }
+      ],
+      "board_score_sum": 42,
+      "primary_board": "人形机器人",
+      "board_limitup_count": 8,
+      "note": "隶属强相关板块：人形机器人、国企改革（主线板块涨停 8 只），当日上涨但未涨停、涨幅居前",
+      "rank": 15
+    },
+    {
+      "code": "301398",
+      "name": "星源卓镁",
+      "price": 51.97,
+      "change_pct": 10.34,
+      "turnover_pct": 6.54,
+      "float_market_cap_100m": 56.74,
+      "pe": null,
+      "pb": 5.229,
+      "net_profit_yoy_pct": -293.487889,
+      "revenue_yoy_pct": 54.298901,
       "quote_source": "ths_board_detail_page",
       "boards": [
         {
           "key": "概念板块:机器人概念",
           "name": "机器人概念",
           "category": "概念板块",
-          "score": 26,
-          "member_limitup_count": 18,
+          "score": 28,
+          "member_limitup_count": 20,
           "reason_score": 4
-        },
-        {
-          "key": "概念板块:人形机器人",
-          "name": "人形机器人",
-          "category": "概念板块",
-          "score": 23,
-          "member_limitup_count": 7,
-          "reason_score": 8
         }
       ],
-      "board_score_sum": 49,
+      "board_score_sum": 28,
       "primary_board": "机器人概念",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：机器人概念、人形机器人（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 12
+      "board_limitup_count": 20,
+      "note": "隶属强相关板块：机器人概念（主线板块涨停 20 只），当日上涨但未涨停、涨幅居前",
+      "rank": 16
+    },
+    {
+      "code": "000938",
+      "name": "紫光股份",
+      "price": 24.77,
+      "change_pct": 9.41,
+      "turnover_pct": 3.85,
+      "float_market_cap_100m": 708.44,
+      "pe": 19.16,
+      "pb": 3.592,
+      "net_profit_yoy_pct": 68.254789,
+      "revenue_yoy_pct": 32.117769,
+      "quote_source": "ths_board_detail_page",
+      "boards": [
+        {
+          "key": "概念板块:数据安全",
+          "name": "数据安全",
+          "category": "概念板块",
+          "score": 25,
+          "member_limitup_count": 13,
+          "reason_score": 6
+        }
+      ],
+      "board_score_sum": 25,
+      "primary_board": "数据安全",
+      "board_limitup_count": 13,
+      "note": "隶属强相关板块：数据安全（主线板块涨停 13 只），当日上涨但未涨停、涨幅居前",
+      "rank": 17
     },
     {
       "code": "300302",
       "name": "同有科技",
-      "price": 20.94,
-      "change_pct": 10.5,
-      "turnover_pct": 8.44,
-      "float_market_cap_100m": 77.81,
-      "pe": 19.94,
+      "price": 20.7,
+      "change_pct": 9.23,
+      "turnover_pct": 8.63,
+      "float_market_cap_100m": 76.92,
+      "pe": 19.71,
       "pb": 6.755,
       "net_profit_yoy_pct": 3612.9282439999997,
       "revenue_yoy_pct": 0.58493,
@@ -5366,101 +5551,21 @@
           "score": 25,
           "member_limitup_count": 13,
           "reason_score": 6
-        },
-        {
-          "key": "概念板块:信创",
-          "name": "信创",
-          "category": "概念板块",
-          "score": 21,
-          "member_limitup_count": 19,
-          "reason_score": 1
         }
       ],
-      "board_score_sum": 46,
+      "board_score_sum": 25,
       "primary_board": "数据安全",
       "board_limitup_count": 13,
-      "note": "隶属强相关板块：数据安全、信创（主线板块涨停 13 只），当日上涨但未涨停、涨幅居前",
-      "rank": 13
-    },
-    {
-      "code": "688795",
-      "name": "摩尔线程",
-      "price": 352.77,
-      "change_pct": 10.2,
-      "turnover_pct": 3.5,
-      "float_market_cap_100m": 853.37,
-      "pe": 3298.88,
-      "pb": 13.803,
-      "net_profit_yoy_pct": 83.372912,
-      "revenue_yoy_pct": 319.14606,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:人形机器人",
-          "name": "人形机器人",
-          "category": "概念板块",
-          "score": 23,
-          "member_limitup_count": 7,
-          "reason_score": 8
-        },
-        {
-          "key": "概念板块:人工智能",
-          "name": "人工智能",
-          "category": "概念板块",
-          "score": 20,
-          "member_limitup_count": 20,
-          "reason_score": 0
-        }
-      ],
-      "board_score_sum": 43,
-      "primary_board": "人形机器人",
-      "board_limitup_count": 7,
-      "note": "隶属强相关板块：人形机器人、人工智能（主线板块涨停 7 只），当日上涨但未涨停、涨幅居前",
-      "rank": 14
-    },
-    {
-      "code": "688315",
-      "name": "诺禾致源",
-      "price": 21.2,
-      "change_pct": 10.3,
-      "turnover_pct": 3.04,
-      "float_market_cap_100m": 88.23,
-      "pe": 68.86,
-      "pb": 2.852,
-      "net_profit_yoy_pct": -4.986428,
-      "revenue_yoy_pct": 5.674163,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:AI应用",
-          "name": "AI应用",
-          "category": "概念板块",
-          "score": 22,
-          "member_limitup_count": 14,
-          "reason_score": 4
-        },
-        {
-          "key": "概念板块:量子科技",
-          "name": "量子科技",
-          "category": "概念板块",
-          "score": 19,
-          "member_limitup_count": 11,
-          "reason_score": 4
-        }
-      ],
-      "board_score_sum": 41,
-      "primary_board": "AI应用",
-      "board_limitup_count": 14,
-      "note": "隶属强相关板块：AI应用、量子科技（主线板块涨停 14 只），当日上涨但未涨停、涨幅居前",
-      "rank": 15
+      "note": "隶属强相关板块：数据安全（主线板块涨停 13 只），当日上涨但未涨停、涨幅居前",
+      "rank": 18
     },
     {
       "code": "688152",
       "name": "麒麟信安",
-      "price": 40.87,
-      "change_pct": 9.04,
-      "turnover_pct": 10.95,
-      "float_market_cap_100m": 41.65,
+      "price": 40.35,
+      "change_pct": 7.66,
+      "turnover_pct": 11.1,
+      "float_market_cap_100m": 41.12,
       "pe": null,
       "pb": 2.62,
       "net_profit_yoy_pct": 4.362568,
@@ -5471,135 +5576,43 @@
           "key": "概念板块:人形机器人",
           "name": "人形机器人",
           "category": "概念板块",
-          "score": 23,
-          "member_limitup_count": 7,
-          "reason_score": 8
-        },
-        {
-          "key": "概念板块:商业航天",
-          "name": "商业航天",
-          "category": "概念板块",
-          "score": 17,
-          "member_limitup_count": 13,
-          "reason_score": 2
-        }
-      ],
-      "board_score_sum": 40,
-      "primary_board": "人形机器人",
-      "board_limitup_count": 7,
-      "note": "隶属强相关板块：人形机器人、商业航天（主线板块涨停 7 只），当日上涨但未涨停、涨幅居前",
-      "rank": 16
-    },
-    {
-      "code": "301398",
-      "name": "星源卓镁",
-      "price": 52.19,
-      "change_pct": 10.81,
-      "turnover_pct": 6.44,
-      "float_market_cap_100m": 56.98,
-      "pe": null,
-      "pb": 5.229,
-      "net_profit_yoy_pct": -293.487889,
-      "revenue_yoy_pct": 54.298901,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:机器人概念",
-          "name": "机器人概念",
-          "category": "概念板块",
-          "score": 26,
-          "member_limitup_count": 18,
-          "reason_score": 4
-        }
-      ],
-      "board_score_sum": 26,
-      "primary_board": "机器人概念",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：机器人概念（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 17
-    },
-    {
-      "code": "301391",
-      "name": "卡莱特",
-      "price": 58.71,
-      "change_pct": 9.17,
-      "turnover_pct": 10.63,
-      "float_market_cap_100m": 54.5,
-      "pe": 3398.4,
-      "pb": 2.692,
-      "net_profit_yoy_pct": 34.180121,
-      "revenue_yoy_pct": 5.226272,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:机器人概念",
-          "name": "机器人概念",
-          "category": "概念板块",
-          "score": 26,
-          "member_limitup_count": 18,
-          "reason_score": 4
-        }
-      ],
-      "board_score_sum": 26,
-      "primary_board": "机器人概念",
-      "board_limitup_count": 18,
-      "note": "隶属强相关板块：机器人概念（主线板块涨停 18 只），当日上涨但未涨停、涨幅居前",
-      "rank": 18
-    },
-    {
-      "code": "002850",
-      "name": "科达利",
-      "price": 167.89,
-      "change_pct": 8.88,
-      "turnover_pct": 3.38,
-      "float_market_cap_100m": 352.11,
-      "pe": 23.62,
-      "pb": 2.8,
-      "net_profit_yoy_pct": 32.630786,
-      "revenue_yoy_pct": 41.254651,
-      "quote_source": "ths_board_detail_page",
-      "boards": [
-        {
-          "key": "概念板块:人形机器人",
-          "name": "人形机器人",
-          "category": "概念板块",
-          "score": 23,
-          "member_limitup_count": 7,
+          "score": 24,
+          "member_limitup_count": 8,
           "reason_score": 8
         }
       ],
-      "board_score_sum": 23,
+      "board_score_sum": 24,
       "primary_board": "人形机器人",
-      "board_limitup_count": 7,
-      "note": "隶属强相关板块：人形机器人（主线板块涨停 7 只），当日上涨但未涨停、涨幅居前",
+      "board_limitup_count": 8,
+      "note": "隶属强相关板块：人形机器人（主线板块涨停 8 只），当日上涨但未涨停、涨幅居前",
       "rank": 19
     },
     {
-      "code": "688061",
-      "name": "灿瑞科技",
-      "price": 39.04,
-      "change_pct": 8.14,
-      "turnover_pct": 1.09,
-      "float_market_cap_100m": 44.85,
-      "pe": null,
-      "pb": 2.055,
-      "net_profit_yoy_pct": 42.529323000000005,
-      "revenue_yoy_pct": 5.090679,
+      "code": "605018",
+      "name": "长华集团",
+      "price": 11.47,
+      "change_pct": 7.6,
+      "turnover_pct": 1.84,
+      "float_market_cap_100m": 53.92,
+      "pe": 2174.05,
+      "pb": 1.87,
+      "net_profit_yoy_pct": -117.55812000000002,
+      "revenue_yoy_pct": -17.183569,
       "quote_source": "ths_board_detail_page",
       "boards": [
         {
           "key": "概念板块:人形机器人",
           "name": "人形机器人",
           "category": "概念板块",
-          "score": 23,
-          "member_limitup_count": 7,
+          "score": 24,
+          "member_limitup_count": 8,
           "reason_score": 8
         }
       ],
-      "board_score_sum": 23,
+      "board_score_sum": 24,
       "primary_board": "人形机器人",
-      "board_limitup_count": 7,
-      "note": "隶属强相关板块：人形机器人（主线板块涨停 7 只），当日上涨但未涨停、涨幅居前",
+      "board_limitup_count": 8,
+      "note": "隶属强相关板块：人形机器人（主线板块涨停 8 只），当日上涨但未涨停、涨幅居前",
       "rank": 20
     }
   ]
