@@ -40,14 +40,12 @@ from stock_history import fetch_many_histories, fetch_many_long_histories  # noq
 from pattern_screen import screen_stocks, write_pattern_csv  # noqa: E402
 from low_valuation import build_low_valuation_report  # noqa: E402
 from related import (  # noqa: E402
-    DEFAULT_CANDIDATE_TOP,
     DEFAULT_RELATED_TOP,
     LIVE_TOP_PAGES,
     attach_related_stock_history,
     build_related_report,
     enrich_related_boards,
     find_related_boards,
-    write_candidates_csv,
     write_related_boards_csv,
 )
 
@@ -164,7 +162,6 @@ def main() -> None:
         help="历史摘要文件（默认 data/limitup_history.json）",
     )
     parser.add_argument("--related-top", type=int, default=DEFAULT_RELATED_TOP, help="强相关板块数量")
-    parser.add_argument("--candidate-top", type=int, default=DEFAULT_CANDIDATE_TOP, help="观察池候选数量")
     parser.add_argument("--skip-live", action="store_true", help="跳过实时抓取板块详情页，直接用缓存行情")
     parser.add_argument("--no-llm", action="store_true", help="跳过 LLM 分析（保留复盘记忆更新）")
     parser.add_argument("--no-news", action="store_true", help="不抓取同花顺公开新闻标题")
@@ -198,7 +195,7 @@ def main() -> None:
     history_path.parent.mkdir(parents=True, exist_ok=True)
     history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # ---------------- 强相关板块与同板块未涨停观察池 ----------------
+    # ---------------- 强相关板块 ----------------
     board_catalog = (load_json_file(ROOT / "site" / "valuation" / "board_universe.json", {}) or {}).get("boards") or []
     constituents_by_key = (load_json_file(ROOT / "data" / "ths_board_constituents.json", {}) or {}).get("boards") or {}
     valuation_payload = load_json_file(ROOT / "site" / "valuation" / "valuation.json", {}) or {}
@@ -242,7 +239,7 @@ def main() -> None:
         live_note = "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）"
     elif live_boards == 0:
         live_status = "fallback"
-        live_note = "同花顺板块详情页不可用，观察池使用估值快照缓存行情（日期见 stocks_meta_generated_at）"
+        live_note = "同花顺板块详情页不可用，板块行情使用估值快照缓存行情（日期见 stocks_meta_generated_at）"
     else:
         live_status = "partial"
         live_note = "部分强相关板块行情来自同花顺板块详情页，其余使用估值快照缓存行情"
@@ -262,7 +259,6 @@ def main() -> None:
         live_status=live_status,
         live_note=live_note,
         top_n=args.related_top,
-        candidate_top_n=args.candidate_top,
     )
     primary_board_map = {
         code: (info or {}).get("board", "")
@@ -272,7 +268,6 @@ def main() -> None:
     attach_related_stock_history(related_report, lambda codes: fetch_many_histories(codes, days=5), days=5, limit=5)
     write_json(related_report, output_dir / "related.json")
     write_related_boards_csv(related_report["boards"], output_dir / "related_boards.csv")
-    write_candidates_csv(related_report["candidates"], output_dir / "related_candidates.csv")
 
     # ---------------- 涨停股低位首板放量规则筛选 ----------------
     pattern_histories = {}
@@ -340,7 +335,6 @@ def main() -> None:
     top_boards = "、".join(f"{b['name']}（评分{b['score']}）" for b in related_report["boards"][:5])
     print(f"\n## 强相关板块（Top {len(related_report['boards'])}）\n\n- {top_boards or '无'}")
     print(f"- 板块行情来源：{live_status}（实时 {live_boards} 个，缓存回退 {fallback_boards} 个）")
-    print(f"- 未涨停观察池候选：{len(related_report['candidates'])} 只")
     v_ok = sum(1 for t in global_news_report.get("themes") or [] if t.get("item_count"))
     print(f"- 全球信息核实：{v_ok}/{len(global_news_report.get('themes') or [])} 个题材检索到公开信息（来源：Google News 中英文 / 同花顺新闻 / 新浪财经）")
     nd_meta = news_digest.get("meta") or {}

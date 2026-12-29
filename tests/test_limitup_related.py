@@ -117,7 +117,7 @@ def test_assign_stock_primary_boards_returns_single_strongest():
     assert primary["603138"]["board"] == "数据安全"
 
 
-def test_enrich_related_boards_and_candidates():
+def test_enrich_related_boards():
     boards = related_mod.find_related_boards(STOCKS, CATALOG, CONSTITUENTS, top_n=10)
     valuation_rows = [
         {
@@ -163,22 +163,6 @@ def test_enrich_related_boards_and_candidates():
     solid = next(b for b in boards if b["name"] == "固态电池")
     assert [g["name"] for g in solid["top_gainers"]] == ["利元亨", "宁德时代"]
 
-    stocks_data = {
-        "688499": {"name": "利元亨", "pb": 2.53, "net_profit_yoy_pct": 54.0, "pe_dynamic": 90.0},
-        "300750": {"name": "宁德时代", "pb": 4.0, "net_profit_yoy_pct": 20.0},
-    }
-    cands = related_mod.build_candidates(
-        rows_by_board, boards, limitup_codes, stocks_data=stocks_data, top_n=10, min_float_market_cap=3e9
-    )
-    names = [c["name"] for c in cands]
-    assert names[0] == "利元亨"
-    assert "科恒股份" not in names and "*ST测试" not in names and "小盘股" not in names and "下跌股" not in names
-    assert set(names) == {"利元亨", "圣阳股份", "宁德时代"}
-    top = cands[0]
-    assert top["rank"] == 1
-    assert top["primary_board"] == "固态电池"
-    assert top["pb"] == 2.53
-    assert {b["name"] for b in top["boards"]} == {"电池", "固态电池"}
 
 
 def test_extract_json_and_sanitize_analysis_filters_hallucinations():
@@ -305,7 +289,6 @@ def test_wechat_message_and_payloads():
             "002212": {"board": "网络安全", "via": "涨停原因"},
             "002101": {"board": "机器人概念", "via": "涨停原因"},
         },
-        "candidates": [{"name": "宏工科技", "change_pct": 10.76, "primary_board": "固态电池"}],
     }
     ai = {"meta": {"status": "ok"}, "analysis": {"market_overview": "情绪回暖，主线集中在 AI 安全与固态电池。", "watchlist": []}}
     msg = notify_mod.build_message(report, related, ai)
@@ -313,7 +296,7 @@ def test_wechat_message_and_payloads():
     assert "涨停 24 只" in msg and "-38" in msg
     assert "强相关板块" in msg and "固态电池" in msg
     assert "天融信→网络安全" in msg
-    assert "未涨停观察池 Top5" in msg and "宏工科技(10.76%" in msg
+    assert "观察池" not in msg
     assert "AI 摘要" in msg
     assert "不构成投资建议" in msg
     assert len(msg.encode("utf-8")) <= notify_mod.MAX_MESSAGE_BYTES

@@ -97,18 +97,6 @@ def build_message(
     if featured:
         lines.append("- 最强相关板块（部分涨停股）：" + "；".join(featured))
 
-    candidates = (related.get("candidates") or [])[:5]
-    if candidates:
-        lines.append(
-            "- 未涨停观察池 Top5："
-            + "、".join(
-                f"{c['name']}({c.get('change_pct'):.2f}%，{c.get('primary_board')})"
-                if c.get("change_pct") is not None
-                else f"{c['name']}({c.get('primary_board')})"
-                for c in candidates
-            )
-        )
-
 
     lines.append(f"- 详情：{page_url}")
     lines.append("- 说明：规则汇总，非预测，不构成投资建议")
@@ -131,11 +119,6 @@ def build_mp_summary(report: dict[str, Any], related: dict[str, Any], ai: dict[s
     boards = (related.get("boards") or [])[:3]
     if boards:
         parts.append("强相关板块：" + "、".join(b["name"] for b in boards))
-    cands = (related.get("candidates") or [])[:3]
-    if cands:
-        parts.append("观察池：" + "、".join(
-            f"{c['name']}({c.get('change_pct'):.2f}%)" if c.get("change_pct") is not None else c["name"] for c in cands
-        ))
     text = "；".join(parts) or "涨停复盘已更新"
     return text[:170]
 

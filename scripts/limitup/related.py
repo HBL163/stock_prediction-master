@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""强相关板块与同板块未涨停观察池（规则筛选，纯函数便于测试）。
+"""强相关板块（规则筛选，纯函数便于测试）。
 
 数据来源：
 - 涨停股及其原因标签：同花顺涨停池（由 limit_up.py 解析）；
@@ -43,19 +43,13 @@ KEYWORD_BOARD_ALIASES = {
     "数字人民币": ["数字货币"],
 }
 
-MIN_FLOAT_MARKET_CAP = 3_000_000_000.0  # 观察池最小流通市值：30 亿元
 DEFAULT_RELATED_TOP = 10
-DEFAULT_CANDIDATE_TOP = 20
 LIVE_TOP_PAGES = 3  # 每个强相关板块抓取板块详情页前 3 页（30 只，按涨跌幅排序）
 
 BOARD_CSV_COLUMNS = [
     "板块", "分类", "代码", "关联评分", "原因命中涨停数", "原因关键词", "板块内涨停数",
     "成分股数", "涨停占比(%)", "PE中位数", "PE 5年分位", "PB中位数", "PB 5年分位",
     "净利同比中位数(%)", "估值日期", "指数最新日期", "指数涨跌幅(%)", "涨停股", "领涨未涨停",
-]
-CANDIDATE_CSV_COLUMNS = [
-    "排名", "代码", "名称", "当日涨幅(%)", "换手率(%)", "流通市值(亿)", "PE", "PB",
-    "净利同比(%)", "最强相关板块", "板块内涨停数", "行情来源",
 ]
 
 
@@ -305,84 +299,6 @@ def build_board_gainers(
     return related
 
 
-def build_candidates(
-    rows_by_board: dict[str, list[dict[str, Any]]],
-    related: list[dict[str, Any]],
-    limitup_codes: set[str],
-    stocks_meta: dict[str, Any] | None = None,
-    stocks_data: dict[str, dict[str, Any]] | None = None,
-    top_n: int = DEFAULT_CANDIDATE_TOP,
-    min_float_market_cap: float = MIN_FLOAT_MARKET_CAP,
-) -> list[dict[str, Any]]:
-    """从强相关板块的涨幅居前个股中筛选未涨停观察池（规则排序，非预测）。"""
-    stocks_data = stocks_data or {}
-    candidates: dict[str, dict[str, Any]] = {}
-    for board in related:
-        rows = rows_by_board.get(board["key"]) or []
-        for row in rows:
-            code = str(row.get("code") or "").zfill(6)
-            name = str(row.get("name") or "").strip()
-            if not code or code in limitup_codes:
-                continue
-            if "ST" in name.upper() or "退" in name:
-                continue
-            chg = row.get("change_pct")
-            if chg is None or chg <= 0:
-                continue
-            meta = stocks_data.get(code) or {}
-            if not name:
-                name = str(meta.get("name") or "").strip()
-            cap = row.get("float_market_cap")
-            if cap is None and meta.get("float_market_cap_100m") is not None:
-                cap = float(meta["float_market_cap_100m"]) * 1e8
-            if cap is not None and cap < min_float_market_cap:
-                continue
-            if code not in candidates:
-                candidates[code] = {
-                    "code": code,
-                    "name": name,
-                    "price": row.get("price") if row.get("price") is not None else meta.get("price"),
-                    "change_pct": chg,
-                    "turnover_pct": row.get("turnover_pct"),
-                    "float_market_cap_100m": (
-                        round(cap / 1e8, 2) if cap is not None else meta.get("float_market_cap_100m")
-                    ),
-                    "pe": row.get("pe") if row.get("pe") is not None else meta.get("pe_dynamic"),
-                    "pb": meta.get("pb"),
-                    "net_profit_yoy_pct": meta.get("net_profit_yoy_pct"),
-                    "revenue_yoy_pct": meta.get("revenue_yoy_pct"),
-                    "quote_source": row.get("_source") or "ths_board_detail_page",
-                    "boards": [],
-                }
-            cand = candidates[code]
-            if not any(b["key"] == board["key"] for b in cand["boards"]):
-                cand["boards"].append(
-                    {
-                        "key": board["key"],
-                        "name": board["name"],
-                        "category": board["category"],
-                        "score": board["score"],
-                        "member_limitup_count": board["member_limitup_count"],
-                        "reason_score": board["reason_score"],
-                    }
-                )
-
-    pool: list[dict[str, Any]] = []
-    for cand in candidates.values():
-        cand["boards"].sort(key=lambda b: (-b["score"], b["name"]))
-        cand["board_score_sum"] = sum(b["score"] for b in cand["boards"])
-        primary = cand["boards"][0]
-        cand["primary_board"] = primary["name"]
-        cand["board_limitup_count"] = primary["member_limitup_count"]
-        cand["note"] = (
-            f"隶属强相关板块：{'、'.join(b['name'] for b in cand['boards'][:3])}"
-            f"（主线板块涨停 {primary['member_limitup_count']} 只），当日上涨但未涨停、涨幅居前"
-        )
-        pool.append(cand)
-    pool.sort(key=lambda c: (-c["board_score_sum"], -c["change_pct"], c["code"]))
-    for i, cand in enumerate(pool[:top_n], start=1):
-        cand["rank"] = i
-    return pool[:top_n]
 
 
 def build_industry_map(constituents_by_key: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -465,22 +381,13 @@ def build_related_report(
     live_status: str = "live",
     live_note: str = "",
     top_n: int = DEFAULT_RELATED_TOP,
-    candidate_top_n: int = DEFAULT_CANDIDATE_TOP,
 ) -> dict[str, Any]:
-    """组装 related.json 内容：强相关板块 + 板块涨幅居前 + 未涨停观察池。"""
+    """组装 related.json 内容：强相关板块 + 板块涨幅居前。"""
     cn_tz = timezone(timedelta(hours=8))
     limitup_codes = {s["code"] for s in stocks}
     related = find_related_boards(stocks, board_catalog, constituents_by_key, top_n=top_n)
     enrich_related_boards(related, valuation_rows, index_loader)
     build_board_gainers(rows_by_board, related, limitup_codes, top_n=5)
-    candidates = build_candidates(
-        rows_by_board,
-        related,
-        limitup_codes,
-        stocks_meta=stocks_meta,
-        stocks_data=stocks_data,
-        top_n=candidate_top_n,
-    )
     stock_primary_boards = assign_stock_primary_boards(
         stocks, related, build_industry_map(constituents_by_key)
     )
@@ -494,14 +401,12 @@ def build_related_report(
             "stocks_meta_generated_at": (stocks_meta or {}).get("generated_at"),
             "valuation_data_date": (stocks_meta or {}).get("valuation_data_date"),
             "note": (
-                "强相关板块由涨停原因关键词匹配同花顺板块名 + 板块内涨停股数量综合打分；"
-                "观察池为强相关板块中当日上涨且未涨停、涨幅居前的个股（剔除 ST、流通市值 < 30 亿）。"
+                "强相关板块由涨停原因关键词匹配同花顺板块名 + 板块内涨停股数量综合打分。"
                 "全部为规则筛选的信息汇总，不是预测，不构成投资建议。"
             ),
         },
         "boards": related,
         "stock_primary_boards": stock_primary_boards,
-        "candidates": candidates,
     }
 
 
@@ -641,25 +546,3 @@ def write_related_boards_csv(boards: list[dict[str, Any]], path: Path) -> None:
             )
 
 
-def write_candidates_csv(candidates: list[dict[str, Any]], path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8-sig", newline="") as fh:
-        writer = csv.writer(fh)
-        writer.writerow(CANDIDATE_CSV_COLUMNS)
-        for c in candidates:
-            writer.writerow(
-                [
-                    c["rank"],
-                    c["code"],
-                    c["name"],
-                    "" if c.get("change_pct") is None else f"{c['change_pct']:.2f}",
-                    "" if c.get("turnover_pct") is None else f"{c['turnover_pct']:.2f}",
-                    "" if c.get("float_market_cap_100m") is None else f"{c['float_market_cap_100m']:.2f}",
-                    "" if c.get("pe") is None else f"{c['pe']:.2f}",
-                    "" if c.get("pb") is None else f"{c['pb']:.2f}",
-                    "" if c.get("net_profit_yoy_pct") is None else f"{c['net_profit_yoy_pct']:.2f}",
-                    c.get("primary_board") or "",
-                    c.get("board_limitup_count", ""),
-                    c.get("quote_source") or "",
-                ]
-            )
