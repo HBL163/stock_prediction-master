@@ -39,7 +39,27 @@ LIMITUP_FEATURES = [
     "theme_heat",
     "primary_board_score",
     "news_hits",
+    "float_market_cap_100m",
+    "board_member_limitup_count",
+    "market_limitup_total",
+    "market_max_board",
+    "market_first_board_ratio",
 ]
+
+# 多周期标签（有后续价格数据时填充，没有则留空）：
+# 次日开盘溢价 / 次日收盘收益 / 3日收益 / 5日收益 / 次日是否大面（收盘跌幅<=阈值）
+LABEL_KEYS = [
+    "next_open_premium_pct",
+    "next_close_return_pct",
+    "return_3d_pct",
+    "return_5d_pct",
+    "next_big_drop",
+]
+BIG_DROP_THRESHOLD_PCT = -5.0
+
+
+def _empty_labels() -> dict[str, Any]:
+    return {k: None for k in LABEL_KEYS}
 
 WATCHLIST_FEATURES = [
     "change_pct",
@@ -110,6 +130,16 @@ def _features_limitup(
     primary = ((related_report.get("stock_primary_boards") or {}).get(stock.get("code")) or {})
     limit_type = str(stock.get("limit_up_type") or "")
     seal = _num(stock.get("seal_amount"))
+    # 大盘情绪与板块强度：从当日涨停池 report / 强相关板块直接可得
+    pool = report.get("stocks") or []
+    boards_list = [int(_num(x.get("boards")) or 0) for x in pool if isinstance(x, dict)]
+    board_member_count = _num(primary.get("member_limitup_count"))
+    if board_member_count is None:
+        for b in related_report.get("boards") or []:
+            if b.get("name") == primary.get("board"):
+                board_member_count = _num(b.get("member_limitup_count"))
+                break
+    float_cap = _num(stock.get("float_market_cap"))
     return {
         "boards": _num(stock.get("boards")),
         "seal_to_cap_pct": _num(stock.get("seal_to_cap_pct")),
@@ -123,6 +153,13 @@ def _features_limitup(
         "theme_heat": float(theme_heat),
         "primary_board_score": float(primary.get("score") or 0.0),
         "news_hits": float(news_hits),
+        "float_market_cap_100m": round(float_cap / 1e8, 4) if float_cap is not None else None,
+        "board_member_limitup_count": board_member_count,
+        "market_limitup_total": float(len(pool)) if pool else None,
+        "market_max_board": float(max(boards_list)) if boards_list else None,
+        "market_first_board_ratio": (
+            round(sum(1 for b in boards_list if b <= 1) / len(boards_list), 4) if boards_list else None
+        ),
     }
 
 
@@ -176,6 +213,12 @@ def _bootstrap_from_history(
             features["boards"] = _num(s.get("boards"))
             features["reason_count"] = float(len(reasons))
             features["theme_heat"] = float(heat)
+            hist_boards = [int(_num(x.get("boards")) or 0) for x, _ in parsed]
+            features["market_limitup_total"] = float(len(parsed))
+            features["market_max_board"] = float(max(hist_boards)) if hist_boards else None
+            features["market_first_board_ratio"] = (
+                round(sum(1 for b in hist_boards if b <= 1) / len(hist_boards), 4) if hist_boards else None
+            )
             rows.append(
                 {
                     "code": str(s.get("code")).zfill(6),
@@ -183,6 +226,7 @@ def _bootstrap_from_history(
                     "reasons": reasons,
                     "features": features,
                     "promoted_next": None,
+                    "labels": _empty_labels(),
                 }
             )
         if rows:
@@ -196,6 +240,7 @@ def update_samples(
     related_report: dict[str, Any],
     limitup_history: dict[str, Any] | None = None,
     news_report: dict[str, Any] | None = None,
+    price_history: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """累加当日样本，并用下一个交易日的涨停名单给前一日样本打标签。"""
     samples = samples if isinstance(samples, dict) else {}
@@ -214,6 +259,8 @@ def update_samples(
                 "reasons": list(s.get("reasons") or _split_reason(s.get("reason"))),
                 "features": _features_limitup(s, report, related_report, news_report),
                 "promoted_next": None,
+                "close_price": _num(s.get("price")),
+                "labels": _empty_labels(),
             }
         )
     candidate_rows = []
@@ -240,9 +287,71 @@ def update_samples(
             r["next_limitup"] = r.get("code") in next_codes
         days[d]["evaluated_on"] = nxt
 
+    _fill_price_labels(samples, price_history)
+
     for d in sorted(days)[:-KEEP_DAYS]:
         days.pop(d, None)
     return samples
+
+
+def _price_series(price_history: dict[str, Any] | None, code: str) -> list[tuple[str, dict[str, Any]]]:
+    """把 price_history 中某只股票的价格整理成按日期排序的 [(date, {open, close}), ...]。
+
+    支持两种结构：{code: {date: {open, close}}} 或 {code: [{date, open, close}, ...]}。
+    """
+    raw = (price_history or {}).get(code) if isinstance(price_history, dict) else None
+    out: list[tuple[str, dict[str, Any]]] = []
+    if isinstance(raw, dict):
+        for d, v in raw.items():
+            if isinstance(v, dict):
+                out.append((str(d)[:10], v))
+    elif isinstance(raw, list):
+        for v in raw:
+            if isinstance(v, dict) and v.get("date"):
+                out.append((str(v["date"])[:10], v))
+    return sorted(out)
+
+
+def _fill_price_labels(samples: dict[str, Any], price_history: dict[str, Any] | None) -> None:
+    """用后续价格数据填充多周期标签；数据缺失的标签保持 None，不报错。
+
+    基准价为样本当日收盘价（行内 close_price，缺失时从 price_history 当日 close 取）。
+    次日/3日/5日按 price_history 中该股后续交易日顺序取（第1/3/5个后续交易日）。
+    """
+    days = samples.get("days") or {}
+    for d in sorted(days):
+        for row in days[d].get("limitup") or []:
+            labels = row.setdefault("labels", _empty_labels())
+            for k in LABEL_KEYS:
+                labels.setdefault(k, None)
+            code = str(row.get("code") or "")
+            series = _price_series(price_history, code)
+            if not series:
+                continue
+            base = _num(row.get("close_price"))
+            if base is None:
+                for sd, sv in series:
+                    if sd == d:
+                        base = _num(sv.get("close"))
+                        break
+            if not base or base <= 0:
+                continue
+            future = [(sd, sv) for sd, sv in series if sd > d]
+            if not future:
+                continue
+            nxt = future[0][1]
+            next_open, next_close = _num(nxt.get("open")), _num(nxt.get("close"))
+            if next_open is not None:
+                labels["next_open_premium_pct"] = round((next_open / base - 1) * 100, 4)
+            if next_close is not None:
+                ret = round((next_close / base - 1) * 100, 4)
+                labels["next_close_return_pct"] = ret
+                labels["next_big_drop"] = bool(ret <= BIG_DROP_THRESHOLD_PCT)
+            for horizon, key in ((3, "return_3d_pct"), (5, "return_5d_pct")):
+                if len(future) >= horizon:
+                    close_h = _num(future[horizon - 1][1].get("close"))
+                    if close_h is not None:
+                        labels[key] = round((close_h / base - 1) * 100, 4)
 
 
 def _sigmoid(z: float) -> float:
@@ -321,6 +430,115 @@ def _accuracy(X: list[list[float]], y: list[int], w: list[float], b: float) -> f
     return round(correct / len(y), 4)
 
 
+def auc_score(scores: list[float], labels: list[int]) -> float | None:
+    """Mann-Whitney U 形式的 AUC（处理并列分数），纯 Python 实现。
+
+    正负样本任一为空时返回 None。AUC=0.5 等于随机排序。
+    """
+    pos = [s for s, y in zip(scores, labels) if y]
+    neg = [s for s, y in zip(scores, labels) if not y]
+    if not pos or not neg:
+        return None
+    wins = 0.0
+    for p in pos:
+        for n in neg:
+            if p > n:
+                wins += 1.0
+            elif p == n:
+                wins += 0.5
+    return round(wins / (len(pos) * len(neg)), 4)
+
+
+def walk_forward_validation(
+    labeled: list[tuple[str, dict[str, Any]]],
+    features: list[str],
+    label_key: str,
+    *,
+    min_train_samples: int = MIN_TRAIN_SAMPLES,
+    max_folds: int = 20,
+) -> dict[str, Any] | None:
+    """按时间滚动的 walk-forward 验证：用历史日期训练、预测后续日期，绝不随机切分。
+
+    扩展窗口：依次把每个后续日期作为验证日（训练集为该日之前全部样本），
+    最多评估最近 max_folds 个验证日以控制计算量。汇总 AUC、准确率、
+    “全猜不晋级”基准准确率，以及打分前20%/后20%分组的实际晋级率与
+    次日收盘收益（标签里有 next_close_return_pct 时）。
+    """
+    dates = sorted({d for d, _ in labeled})
+    if len(dates) < 2:
+        return None
+    by_date: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for d, r in labeled:
+        by_date[d].append(r)
+    val_dates = []
+    train_count = 0
+    for d in dates:
+        if train_count >= min_train_samples:
+            val_dates.append(d)
+        train_count += len(by_date[d])
+    if not val_dates:
+        return None
+    val_dates = val_dates[-max_folds:]
+
+    all_scores: list[float] = []
+    all_labels: list[int] = []
+    all_returns: list[float | None] = []
+    folds = []
+    for val_date in val_dates:
+        train = [(d, r) for d, r in labeled if d < val_date]
+        y_train = [1 if r.get(label_key) else 0 for _, r in train]
+        if not train or sum(y_train) == 0 or sum(y_train) == len(y_train):
+            continue
+        scaler = _fit_scaler([r for _, r in train], features)
+        X_train = [_vector(r, features, scaler) for _, r in train]
+        w, b = _fit_logistic(X_train, y_train)
+        val_rows = by_date[val_date]
+        fold_scores = []
+        for r in val_rows:
+            x = _vector(r, features, scaler)
+            p = _sigmoid(b + sum(wj * xij for wj, xij in zip(w, x)))
+            fold_scores.append(p)
+            all_scores.append(p)
+            all_labels.append(1 if r.get(label_key) else 0)
+            all_returns.append(_num((r.get("labels") or {}).get("next_close_return_pct")))
+        folds.append(
+            {
+                "validation_date": val_date,
+                "train_samples": len(train),
+                "validation_samples": len(val_rows),
+                "validation_positives": sum(1 for r in val_rows if r.get(label_key)),
+            }
+        )
+    if not all_labels or not folds:
+        return None
+
+    n = len(all_labels)
+    positives = sum(all_labels)
+    accuracy = sum(1 for p, y in zip(all_scores, all_labels) if (p >= 0.5) == bool(y)) / n
+    baseline_accuracy = max(positives, n - positives) / n  # 全猜多数类（通常是全猜不晋级）
+    order = sorted(range(n), key=lambda i: -all_scores[i])
+    group = max(1, int(n * 0.2))
+    def _group_stats(idxs: list[int]) -> dict[str, Any]:
+        rets = [all_returns[i] for i in idxs if all_returns[i] is not None]
+        return {
+            "samples": len(idxs),
+            "promotion_rate_pct": round(sum(all_labels[i] for i in idxs) / len(idxs) * 100, 2) if idxs else None,
+            "avg_next_close_return_pct": round(sum(rets) / len(rets), 4) if rets else None,
+        }
+    return {
+        "method": "walk_forward_expanding",
+        "folds": folds,
+        "validation_samples": n,
+        "validation_positives": positives,
+        "base_rate_pct": round(positives / n * 100, 2),
+        "auc": auc_score(all_scores, all_labels),
+        "accuracy_pct": round(accuracy * 100, 2),
+        "baseline_accuracy_pct": round(baseline_accuracy * 100, 2),
+        "top20": _group_stats(order[:group]),
+        "bottom20": _group_stats(order[-group:]),
+    }
+
+
 def _train_model(
     labeled: list[tuple[str, dict[str, Any]]],
     features: list[str],
@@ -383,8 +601,14 @@ def _train_model(
     base["weights"] = [round(x, 6) for x in w]
     base["intercept"] = round(b, 6)
     base["metrics"]["train_accuracy_pct"] = round(_accuracy(X_all, y_all, w, b) * 100, 2)
+    base["metrics"]["baseline_accuracy_pct"] = round(
+        max(positives, len(labeled) - positives) / len(labeled) * 100, 2
+    ) if labeled else None
     if validation:
         base["metrics"]["validation"] = validation
+    wf = walk_forward_validation(labeled, features, label_key)
+    if wf:
+        base["metrics"]["walk_forward"] = wf
     base["note"] = "纯 Python 逻辑回归，每个交易日收盘后使用全部已标注样本重新训练；概率仅供研究参考。"
     return base
 

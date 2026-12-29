@@ -1,0 +1,148 @@
+"""追涨停模型（chase_model）纯逻辑单元测试（不依赖外网）。"""
+from __future__ import annotations
+
+import importlib.util
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LIMITUP_DIR = ROOT / "scripts" / "limitup"
+sys.path.insert(0, str(LIMITUP_DIR))
+
+
+def _load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(module)
+    return module
+
+
+chase = _load("chase_model_under_test", LIMITUP_DIR / "chase_model.py")
+
+
+def test_net_return_includes_costs():
+    # 无涨跌时净收益为负（佣金+印花税+滑点）
+    flat = chase.net_return_pct(10.0, 10.0)
+    assert flat < 0
+    # 涨10%时净收益略低于10%，成本约0.5个百分点
+    up = chase.net_return_pct(10.0, 11.0)
+    assert 9.3 < up < 9.7
+    assert chase.net_return_pct(0, 10.0) == 0.0
+
+
+def test_one_word_limit_detection():
+    assert chase.is_one_word_limit_up({"open": 11.0, "low": 11.0}, 10.0)
+    assert not chase.is_one_word_limit_up({"open": 11.0, "low": 10.5}, 10.0)  # 开板过，能买
+    assert not chase.is_one_word_limit_up({"open": 10.5, "low": 10.5}, 10.0)
+    assert chase.is_one_word_limit_down({"open": 9.0, "high": 9.0}, 10.0)
+    assert not chase.is_one_word_limit_down({"open": 9.0, "high": 9.5}, 10.0)
+    assert chase.limit_pct_for_code("688981") == 19.8
+    assert chase.limit_pct_for_code("002212") == 9.8
+
+
+def _pool_and_prices():
+    stock = {
+        "code": "002212", "name": "天融信", "boards": 2, "limit_up_type": "换手板",
+        "first_limit_up_time": "09:35:00", "last_limit_up_time": "10:00:00",
+        "open_times": 1, "turnover_rate": 10.0, "float_market_cap": 1.0e10,
+        "seal_amount": 2.0e8, "seal_to_cap_pct": 2.0,
+        "reasons": ["网络安全"], "reason": "网络安全",
+    }
+    pool = {
+        "2026-12-24": {"stocks": [dict(stock, boards=1)]},
+        "2026-12-25": {"stocks": [stock]},
+        "2026-12-28": {"stocks": []},
+    }
+    prices = {"002212": {
+        "2026-12-23": {"open": 9.0, "close": 9.09, "high": 9.2, "low": 8.9, "volume": 1000},
+        "2026-12-24": {"open": 9.5, "close": 10.0, "high": 10.0, "low": 9.4, "volume": 2000},
+        "2026-12-25": {"open": 10.2, "close": 11.0, "high": 11.0, "low": 10.1, "volume": 3000},
+        "2026-12-28": {"open": 11.5, "close": 11.8, "high": 12.0, "low": 11.2, "volume": 2500},
+        "2026-12-29": {"open": 12.1, "close": 12.0, "high": 12.3, "low": 11.9, "volume": 2000},
+    }}
+    return pool, prices
+
+
+def test_build_samples_features_and_returns():
+    pool, prices = _pool_and_prices()
+    samples = chase.build_samples(pool, prices)
+    ok = [s for s in samples if s["status"] == "ok"]
+    assert len(ok) == 2
+    s = next(x for x in ok if x["date"] == "2026-12-25")
+    # T+1 开盘 11.5 买、T+2 开盘 12.1 卖，净收益为正但低于毛收益
+    gross = (12.1 / 11.5 - 1) * 100
+    assert 0 < s["return_open_t2_pct"] < gross
+    feat = s["features"]
+    assert feat["boards"] == 2
+    assert feat["t1_open_premium_pct"] == round((11.5 / 11.0 - 1) * 100, 4)
+    # 股性：12-24 涨停过一次且次日晋级（12-25 仍在池中）
+    assert feat["hist_limitup_count_20d"] == 1.0
+    assert feat["hist_promotion_rate"] == 1.0
+    # 微观：封单/成交额近似 = 2e8 / (1e10*10%) = 20%
+    assert feat["seal_to_amount_pct"] == 20.0
+    assert feat["reseal_minutes"] == 25.0
+    # 预留特征无数据时为 None
+    assert feat["lhb_net_buy_ratio"] is None
+    assert feat["auction_volume_ratio"] is None
+
+
+def test_unbuyable_one_word_excluded():
+    pool, prices = _pool_and_prices()
+    # T+1（12-28）一字涨停：开盘=最低=涨停价
+    prices["002212"]["2026-12-28"] = {"open": 12.1, "close": 12.1, "high": 12.1, "low": 12.1, "volume": 100}
+    samples = chase.build_samples(pool, prices)
+    s = next(x for x in samples if x["date"] == "2026-12-25")
+    assert s["status"] == "unbuyable_one_word"
+    assert s["return_open_t2_pct"] is None
+    variants = chase.run_variants(samples)
+    assert variants["A_开盘全追_T2开盘卖"]["trades"] == 1  # 只剩 12-24 那条
+
+
+def test_backtest_metrics():
+    trades = [
+        {"date": "2026-12-25", "sell_date": "2026-12-29", "return_pct": 10.0},
+        {"date": "2026-12-25", "sell_date": "2026-12-29", "return_pct": -5.0},
+        {"date": "2026-12-28", "sell_date": "2026-12-30", "return_pct": -2.0},
+    ]
+    m = chase.backtest_metrics(trades)
+    assert m["trades"] == 3
+    assert m["win_rate_pct"] == 33.33
+    assert m["avg_net_return_pct"] == 1.0
+    assert m["profit_loss_ratio"] == round(10.0 / 3.5, 4)
+    assert m["max_drawdown_pct"] < 0
+
+
+def test_catalyst_and_emotion_stage():
+    assert chase.catalyst_type(["业绩预增"]) == "业绩"
+    assert chase.catalyst_type(["中标订单"]) == "订单"
+    assert chase.catalyst_type(["国企改革"]) == "政策"
+    assert chase.catalyst_type(["网络安全"]) == "题材"
+    assert chase.emotion_stage(100, 0.3, 6)[0] == "高潮"
+    assert chase.emotion_stage(20, 0.1, 2)[0] == "冰点"
+
+
+
+def test_ledger_backfill_and_drift():
+    ledger = []
+    prediction = {"trade_date": "2026-12-25", "model_version": "chase-v1",
+                  "predictions": [{"code": "002212", "name": "天融信", "theme": "网络安全", "score": 70.0}]}
+    chase.append_predictions_to_ledger(ledger, prediction)
+    chase.append_predictions_to_ledger(ledger, prediction)  # 幂等
+    assert len(ledger) == 1 and ledger[0]["actual_win"] is None
+    samples = [{"date": "2026-12-25", "code": "002212", "status": "ok", "return_open_t2_pct": 5.0}]
+    assert chase.backfill_ledger(ledger, samples) == 1
+    assert ledger[0]["actual_win"] is True
+    assert chase.drift_monitor(ledger)["status"] == "insufficient_data"
+
+
+def test_recursive_features_no_future_leak():
+    ledger = [
+        {"date": "2026-12-24", "code": "002212", "theme": "网络安全", "score": 70, "actual_win": True},
+        {"date": "2026-12-29", "code": "002212", "theme": "网络安全", "score": 70, "actual_win": False},
+    ]
+    samples = [{"date": "2026-12-25", "code": "002212", "theme": "网络安全", "features": {}}]
+    chase.add_recursive_features(samples, ledger)
+    # 只能看到 12-24 的已实现结果（胜），看不到 12-29 的未来结果
+    assert samples[0]["features"]["stock_model_win_rate"] == 1.0
+    assert samples[0]["features"]["model_recent_win_rate"] == 1.0

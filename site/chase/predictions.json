@@ -1,0 +1,326 @@
+{
+  "status": "ok",
+  "model_version": "chase-v1",
+  "backfill": {
+    "done_days": 130,
+    "target_days": 750,
+    "percent": 17.3,
+    "range": [
+      "2026-06-22",
+      "2026-12-28"
+    ],
+    "complete": false,
+    "updated_at": "2026-12-29T12:10:48+08:00"
+  },
+  "trade_date": "2026-12-28",
+  "generated_at": "2026-12-29T12:10:48+08:00",
+  "train_samples": 7911,
+  "note": "T日收盘后预测排序（未含T+1竞价涨幅）；T+1竞价后应结合竞价涨幅复核。仅供研究，不构成投资建议。",
+  "predictions": [
+    {
+      "code": "301053",
+      "name": "远信工业",
+      "theme": "机器人",
+      "catalyst_type": "业绩",
+      "role": "龙头",
+      "score": 44.7,
+      "win_probability_pct": 44.7,
+      "brief": "股性:历史晋级率None 梯队:龙头(题材1.0家) 催化:业绩(证据等级3.0)"
+    },
+    {
+      "code": "603256",
+      "name": "宏和科技",
+      "theme": "电子布",
+      "catalyst_type": "业绩",
+      "role": "龙头",
+      "score": 44.3,
+      "win_probability_pct": 44.3,
+      "brief": "股性:历史晋级率0.1667 梯队:龙头(题材1.0家) 催化:业绩(证据等级3.0)"
+    },
+    {
+      "code": "688635",
+      "name": "长进光子",
+      "theme": "特种光纤",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 43.8,
+      "win_probability_pct": 43.8,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "theme": "后量子密码",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 41.4,
+      "win_probability_pct": 41.4,
+      "brief": "股性:历史晋级率0.2727 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "002487",
+      "name": "大金重工",
+      "theme": "海上风电",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 40.7,
+      "win_probability_pct": 40.7,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "theme": "量子科技",
+      "catalyst_type": "题材",
+      "role": "前排",
+      "score": 40.0,
+      "win_probability_pct": 40.0,
+      "brief": "股性:历史晋级率0.2857 梯队:前排(题材2.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "000890",
+      "name": "法尔胜",
+      "theme": "超跌反弹",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 39.3,
+      "win_probability_pct": 39.3,
+      "brief": "股性:历史晋级率0.1667 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "600105",
+      "name": "永鼎股份",
+      "theme": "光芯片",
+      "catalyst_type": "股权",
+      "role": "龙头",
+      "score": 38.3,
+      "win_probability_pct": 38.3,
+      "brief": "股性:历史晋级率0.1667 梯队:龙头(题材1.0家) 催化:股权(证据等级3.0)"
+    },
+    {
+      "code": "603115",
+      "name": "海星股份",
+      "theme": "电极箔",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 38.3,
+      "win_probability_pct": 38.3,
+      "brief": "股性:历史晋级率0.1429 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "002579",
+      "name": "中京电子",
+      "theme": "高阶HDI",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 37.7,
+      "win_probability_pct": 37.7,
+      "brief": "股性:历史晋级率0.4 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "002491",
+      "name": "通鼎互联",
+      "theme": "网络安全",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 35.6,
+      "win_probability_pct": 35.6,
+      "brief": "股性:历史晋级率0.2222 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "003036",
+      "name": "泰坦股份",
+      "theme": "电子布织机",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 35.5,
+      "win_probability_pct": 35.5,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "002474",
+      "name": "榕基软件",
+      "theme": "数据要素",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 35.1,
+      "win_probability_pct": 35.1,
+      "brief": "股性:历史晋级率0.3333 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "603969",
+      "name": "银龙股份",
+      "theme": "水利管网",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 33.5,
+      "win_probability_pct": 33.5,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "600241",
+      "name": "时代万恒",
+      "theme": "锂电池",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 33.2,
+      "win_probability_pct": 33.2,
+      "brief": "股性:历史晋级率0.625 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "000908",
+      "name": "石药景峰",
+      "theme": "股份回购",
+      "catalyst_type": "业绩",
+      "role": "龙头",
+      "score": 33.1,
+      "win_probability_pct": 33.1,
+      "brief": "股性:历史晋级率0.1429 梯队:龙头(题材1.0家) 催化:业绩(证据等级3.0)"
+    },
+    {
+      "code": "002045",
+      "name": "国光电器",
+      "theme": "AI智能硬件",
+      "catalyst_type": "股权",
+      "role": "龙头",
+      "score": 32.7,
+      "win_probability_pct": 32.7,
+      "brief": "股性:历史晋级率0.2308 梯队:龙头(题材1.0家) 催化:股权(证据等级3.0)"
+    },
+    {
+      "code": "600371",
+      "name": "万向德农",
+      "theme": "玉米种子",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 32.2,
+      "win_probability_pct": 32.2,
+      "brief": "股性:历史晋级率0.3889 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "603169",
+      "name": "兰石重装",
+      "theme": "核氢储",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 32.1,
+      "win_probability_pct": 32.1,
+      "brief": "股性:历史晋级率0.2 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "002235",
+      "name": "安妮股份",
+      "theme": "版权服务",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 32.0,
+      "win_probability_pct": 32.0,
+      "brief": "股性:历史晋级率0.2 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "603261",
+      "name": "立航科技",
+      "theme": "航空装备",
+      "catalyst_type": "股权",
+      "role": "龙头",
+      "score": 31.6,
+      "win_probability_pct": 31.6,
+      "brief": "股性:历史晋级率0.1667 梯队:龙头(题材1.0家) 催化:股权(证据等级3.0)"
+    },
+    {
+      "code": "002633",
+      "name": "申科股份",
+      "theme": "燃气轮机",
+      "catalyst_type": "政策",
+      "role": "龙头",
+      "score": 31.5,
+      "win_probability_pct": 31.5,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:政策(证据等级2.0)"
+    },
+    {
+      "code": "003016",
+      "name": "欣贺股份",
+      "theme": "高端女装",
+      "catalyst_type": "业绩",
+      "role": "龙头",
+      "score": 31.4,
+      "win_probability_pct": 31.4,
+      "brief": "股性:历史晋级率None 梯队:龙头(题材1.0家) 催化:业绩(证据等级3.0)"
+    },
+    {
+      "code": "603826",
+      "name": "坤彩科技",
+      "theme": "钛白粉",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 31.4,
+      "win_probability_pct": 31.4,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "002255",
+      "name": "海陆重工",
+      "theme": "可控核聚变",
+      "catalyst_type": "题材",
+      "role": "前排",
+      "score": 31.0,
+      "win_probability_pct": 31.0,
+      "brief": "股性:历史晋级率0.0 梯队:前排(题材2.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "605011",
+      "name": "杭州热电",
+      "theme": "热电联产",
+      "catalyst_type": "政策",
+      "role": "龙头",
+      "score": 30.7,
+      "win_probability_pct": 30.7,
+      "brief": "股性:历史晋级率0.2 梯队:龙头(题材1.0家) 催化:政策(证据等级2.0)"
+    },
+    {
+      "code": "603026",
+      "name": "石大胜华",
+      "theme": "电解液",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 30.2,
+      "win_probability_pct": 30.2,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "000837",
+      "name": "秦川机床",
+      "theme": "机器人概念",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 29.8,
+      "win_probability_pct": 29.8,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    },
+    {
+      "code": "600665",
+      "name": "天地源",
+      "theme": "地产剥离",
+      "catalyst_type": "重组",
+      "role": "龙头",
+      "score": 29.8,
+      "win_probability_pct": 29.8,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:重组(证据等级3.0)"
+    },
+    {
+      "code": "600234",
+      "name": "科新发展",
+      "theme": "算力租赁",
+      "catalyst_type": "题材",
+      "role": "龙头",
+      "score": 29.7,
+      "win_probability_pct": 29.7,
+      "brief": "股性:历史晋级率0.0 梯队:龙头(题材1.0家) 催化:题材(证据等级1.0)"
+    }
+  ],
+  "drift": {
+    "status": "insufficient_data",
+    "realized": 0,
+    "alert": false
+  }
+}

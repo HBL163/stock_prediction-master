@@ -1,0 +1,1689 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""「今日涨停 → 明日追入 → 后天出场」预测 + 回测模型。
+
+策略：T 日涨停的股票，T+1 日买入（A股 T+1 制度下最早 T+2 日卖出），
+主方案 T+2 开盘卖出。回测多个入场/出场变体，并用分层特征体系训练
+逻辑回归（纯 Python，复用 model.py 的实现）做 walk-forward 滚动验证，
+与「无脑全追」基准对比。
+
+特征分层（能拿到数据的实现，拿不到的预留接口并在报告标注数据缺口）：
+1. 个股股性/历史行为：历史涨停次日溢价、连板成功率、炸板率、近20日涨停
+   次数、近60日最大连板、历史追入收益；
+2. 涨停质量微观结构：封单/成交额、封单/流通市值、回封时长、炸板深度
+   （日线低点近似）、换手/成交量相对自身20日均值倍数；
+3. 板块/题材结构：梯队位置（龙头/前排/跟风）、题材涨停家数占比、题材
+   连续活跃天数与家数环比、龙头是否一字；
+4. 市场情绪周期：涨停家数、连板晋级率、昨日涨停股今日平均溢价（赚钱
+   效应）、最高连板及变化、情绪阶段（冰点/修复/高潮/退潮）；
+5. 资金席位：龙虎榜净买入/机构席位（接口预留，默认无数据）；
+6. 催化真实性：涨停原因类型（政策/业绩/订单/题材）、新闻命中（接口预留）；
+7. T+1 竞价：竞价涨幅（开盘涨幅近似；竞价量数据缺口，接口预留）；
+8. 位置与估值：距20/60日高点、近5/20日累计涨幅（PE/PB 分位接口预留）。
+
+数据：涨停池历史用仓库已回填的同花顺历史（data/limitup_history_full.json，
+约130个交易日）；个股日线用腾讯行情直连接口批量抓取并缓存
+（data/chase_cache/price_cache.json，断点可续）。东财涨停池接口
+（akshare stock_zt_pool_em）实测只保留最近数日，不适合回补长历史，
+仅提供 --fetch-pool-akshare 作为补充入口。
+
+纪律：严格按时间 walk-forward（前段训练、后段预测、滚动推进），
+绝不随机切分；计入佣金/印花税/滑点；T+1 一字涨停视为买不进并剔除；
+T+2 一字跌停视为卖不出，顺延到下一个可卖日开盘（标注）。
+所有输出仅供研究，不构成投资建议。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import sys
+import time
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from model import _fit_logistic, _fit_scaler, _num, _sigmoid, _vector, auc_score  # noqa: E402
+
+CN_TZ = timezone(timedelta(hours=8))
+ROOT = Path(__file__).resolve().parents[2]
+
+# 交易成本假设
+COMMISSION_RATE = 0.00025   # 佣金万2.5，双边
+STAMP_TAX_RATE = 0.0005     # 印花税卖出 0.05%
+SLIPPAGE_RATE = 0.002       # 滑点 0.2%（买入价上浮、卖出价下浮）
+
+BASIC_FEATURES = [
+    "boards", "seal_to_cap_pct", "first_limit_minutes", "open_times",
+    "turnover_rate", "is_yizi", "is_t", "float_market_cap_100m",
+    "theme_count", "market_limitup_total", "market_max_board", "t1_open_premium_pct",
+]
+CHARACTER_FEATURES = [
+    "hist_limitup_count_20d", "hist_max_board_60d", "hist_promotion_rate",
+    "hist_next_premium_avg_pct", "hist_chase_return_avg_pct", "hist_open_rate",
+]
+MICRO_FEATURES = [
+    "seal_to_amount_pct", "reseal_minutes", "open_depth_pct",
+    "volume_ratio_20d", "amount_ratio_20d",
+]
+THEME_FEATURES = [
+    "theme_rank", "is_theme_leader", "theme_share_pct", "theme_active_streak",
+    "theme_count_change", "theme_count_5d_avg", "leader_is_yizi",
+]
+SENTIMENT_FEATURES = [
+    "market_promotion_rate", "yesterday_premium_avg_pct", "max_board_change",
+    "first_board_ratio", "emotion_stage_code",
+]
+CATALYST_FEATURES = [
+    "catalyst_policy", "catalyst_earnings", "catalyst_order", "catalyst_price_up",
+    "catalyst_restructure", "catalyst_equity", "catalyst_theme_only",
+    "evidence_level", "is_rumor", "catalyst_persistence_score", "prior_runup_5d_pct",
+]
+# 梯队位置：板块整体状态 + 梯队结构 + 个股位置 + 龙头带动 + 中军验证 + 退潮预警
+LADDER_FEATURES = [
+    "theme_ladder_thickness", "theme_ladder_gap", "theme_max_board",
+    "boards_rank_in_theme", "seal_time_rank_in_theme", "amount_share_in_theme_pct",
+    "cap_percentile_in_theme", "role_code", "leader_seal_time_diff_min",
+    "theme_amount_share_market_pct", "theme_follower_ratio",
+    "core_stock_change_pct", "core_stock_amount_share_pct", "ebb_warning",
+]
+POSITION_FEATURES = ["dist_to_20d_high_pct", "dist_to_60d_high_pct", "ret_5d_pct", "ret_20d_pct"]
+# 股性细化：长期趋势 + 短期趋势 + 成交量结构 + 承接判断
+TREND_FEATURES = [
+    "ma60_slope_pct", "ma120_slope_pct", "above_ma60_ratio_20d", "trend_strength_60d",
+    "pos_in_60d_range_pct", "pos_in_250d_range_pct",
+    "ma_bullish_alignment", "ret_5d_speed", "trend_acceleration", "breakout_platform",
+    "volume_ladder_5_20", "volume_ladder_20_60", "consecutive_volume_up_days",
+    "pullback_volume_shrink", "down_day_volume_share_20d",
+    "hist_big_up_next_low_open_pct", "hist_big_up_recovery_rate", "hist_big_up_3d_return_avg_pct",
+]
+# 发酵阶段与本次发酵强度
+FERMENT_FEATURES = [
+    "theme_curve_slope", "theme_batch_rank", "theme_cum_limitups_10d",
+    "theme_count_growth_rate", "theme_avg_first_seal_minutes", "theme_leader_boards",
+    "theme_leader_seal_to_cap_pct", "theme_diffusion_speed",
+]
+# 预留接口特征：默认无数据（None），接入龙虎榜/竞价量/估值分位后自动生效
+RESERVED_FEATURES = [
+    "lhb_net_buy_ratio", "lhb_institution_net_ratio", "auction_volume_ratio",
+    "pe_percentile", "pb_percentile", "news_relevance_score", "market_limit_down_total",
+]
+FULL_FEATURES = (
+    BASIC_FEATURES + CHARACTER_FEATURES + MICRO_FEATURES + THEME_FEATURES
+    + SENTIMENT_FEATURES + CATALYST_FEATURES + POSITION_FEATURES + TREND_FEATURES
+    + FERMENT_FEATURES + LADDER_FEATURES + RESERVED_FEATURES
+)
+FEATURE_LAYERS = {
+    "基础": BASIC_FEATURES,
+    "股性": CHARACTER_FEATURES,
+    "微观结构": MICRO_FEATURES,
+    "题材结构": THEME_FEATURES,
+    "情绪周期": SENTIMENT_FEATURES,
+    "催化": CATALYST_FEATURES,
+    "位置": POSITION_FEATURES,
+    "股性趋势承接": TREND_FEATURES,
+    "发酵阶段强度": FERMENT_FEATURES,
+    "梯队位置": LADDER_FEATURES,
+    "预留(无数据)": RESERVED_FEATURES,
+}
+# 交互特征（逻辑回归抓不住的非线性组合，手工构造）
+INTERACTIONS = [
+    ("boards", "theme_share_pct"),
+    ("seal_to_cap_pct", "volume_ratio_20d"),
+    ("t1_open_premium_pct", "hist_next_premium_avg_pct"),
+    ("is_theme_leader", "market_promotion_rate"),
+]
+
+POLICY_WORDS = ("政策", "国务院", "部委", "规划", "试点", "补贴", "国企改革", "央企")
+EARNINGS_WORDS = ("业绩", "扭亏", "净利润", "预增", "预盈", "分红", "回购", "增持", "年报", "季报")
+ORDER_WORDS = ("订单", "中标", "合同", "合作", "客户", "供货", "定点")
+PRICE_UP_WORDS = ("涨价", "提价", "价格上调", "供不应求", "缺货", "涨价函")
+RESTRUCTURE_WORDS = ("重组", "资产注入", "借壳", "收购", "并购", "资产置换")
+EQUITY_WORDS = ("股权转让", "实控人变更", "控制权", "举牌", "股权激励", "定增", "增发")
+RUMOR_WORDS = ("传闻", "据传", "网传", "消息称", "或将", "有望")
+# 催化持续性先验权重（历史样本校准见 catalyst_stats）
+CATALYST_PERSISTENCE_PRIOR = {
+    "政策": 0.8, "业绩": 0.7, "订单": 0.85, "涨价": 0.75,
+    "重组": 0.6, "股权": 0.5, "题材": 0.3, "无明确催化": 0.15,
+}
+
+
+def _first_limit_minutes(value: Any) -> float | None:
+    text = str(value or "").strip()
+    parts = text.split(":")
+    if len(parts) != 3:
+        return None
+    try:
+        h, m, s = (int(x) for x in parts)
+    except ValueError:
+        return None
+    return max(0.0, (h * 60 + m + s / 60.0) - (9 * 60 + 30))
+
+
+def _time_to_minutes(value: Any) -> float | None:
+    text = str(value or "").strip()
+    parts = text.split(":")
+    if len(parts) != 3:
+        return None
+    try:
+        h, m, s = (int(x) for x in parts)
+    except ValueError:
+        return None
+    return h * 60 + m + s / 60.0
+
+
+def catalyst_type(reasons: list[str]) -> str:
+    """催化分类：政策/业绩/订单/涨价/重组/股权/题材蹭热点/无明确催化。"""
+    text = "+".join(reasons or [])
+    if not text.strip():
+        return "无明确催化"
+    if any(w in text for w in RESTRUCTURE_WORDS):
+        return "重组"
+    if any(w in text for w in EARNINGS_WORDS):
+        return "业绩"
+    if any(w in text for w in ORDER_WORDS):
+        return "订单"
+    if any(w in text for w in PRICE_UP_WORDS):
+        return "涨价"
+    if any(w in text for w in EQUITY_WORDS):
+        return "股权"
+    if any(w in text for w in POLICY_WORDS):
+        return "政策"
+    return "题材"
+
+
+def catalyst_evidence_level(ctype: str, reasons: list[str], news_score: float | None = None) -> int:
+    """证据等级：3=公司公告级（业绩/订单/重组/股权类通常有公告），2=官方政策，
+    1=权威媒体/题材标签，0=传闻/无明确催化。有新闻相关度分数时按分数修正。"""
+    text = "+".join(reasons or [])
+    if any(w in text for w in RUMOR_WORDS) or ctype == "无明确催化":
+        level = 0
+    elif ctype in ("业绩", "订单", "重组", "股权"):
+        level = 3
+    elif ctype in ("政策", "涨价"):
+        level = 2
+    else:
+        level = 1
+    if news_score is not None:
+        if news_score >= 12:
+            level = max(level, 2)
+        elif news_score < 0:
+            level = min(level, 0)
+    return level
+
+
+def emotion_stage(total: int, promotion_rate: float | None, max_board: int) -> tuple[str, int]:
+    """情绪阶段粗判：冰点/修复/高潮/退潮，返回 (名称, 编码)。"""
+    pr = promotion_rate if promotion_rate is not None else 0.0
+    if total >= 80 and max_board >= 5 and pr >= 0.25:
+        return "高潮", 3
+    if total <= 30 or max_board <= 2:
+        return "冰点", 0
+    if pr < 0.12 and total < 50:
+        return "退潮", 1
+    return "修复", 2
+
+
+# ---------- 收益与成本（纯逻辑，单元测试覆盖） ----------
+
+def net_return_pct(buy_price: float, sell_price: float,
+                   commission: float = COMMISSION_RATE,
+                   stamp_tax: float = STAMP_TAX_RATE,
+                   slippage: float = SLIPPAGE_RATE) -> float:
+    """含佣金（双边）、印花税（卖出）、滑点的净收益率（%）。"""
+    if not buy_price or buy_price <= 0 or not sell_price:
+        return 0.0
+    effective_buy = buy_price * (1 + slippage)
+    effective_sell = sell_price * (1 - slippage)
+    gross = effective_sell / effective_buy
+    cost = (1 - commission) * (1 - commission - stamp_tax)
+    return round((gross * cost - 1) * 100, 4)
+
+
+def is_one_word_limit_up(day: dict[str, Any] | None, prev_close: float | None, limit_pct: float = 9.8) -> bool:
+    """一字涨停近似判定：开盘即涨停且全天最低价不低于开盘价（买不进）。"""
+    if not day or not prev_close:
+        return False
+    open_p, low_p = _num(day.get("open")), _num(day.get("low"))
+    if open_p is None or low_p is None:
+        return False
+    return open_p >= prev_close * (1 + limit_pct / 100) and low_p >= open_p * 0.999
+
+
+def is_one_word_limit_down(day: dict[str, Any] | None, prev_close: float | None, limit_pct: float = 9.8) -> bool:
+    """一字跌停近似判定：开盘即跌停且全天最高价不高于开盘价（卖不出）。"""
+    if not day or not prev_close:
+        return False
+    open_p, high_p = _num(day.get("open")), _num(day.get("high"))
+    if open_p is None or high_p is None:
+        return False
+    return open_p <= prev_close * (1 - limit_pct / 100) and high_p <= open_p * 1.001
+
+
+def limit_pct_for_code(code: str) -> float:
+    """涨跌幅限制近似：科创板/创业板 20%，北交所 30%，主板 10%（ST 不单独处理）。"""
+    if code.startswith(("688", "300", "301")):
+        return 19.8
+    if code.startswith(("4", "8", "92")):
+        return 29.8
+    return 9.8
+
+
+# ---------- 数据抓取与缓存 ----------
+
+def _tx_symbol(code: str) -> str:
+    return ("sh" if code[0] in "69" else "bj" if code[0] in "48" else "sz") + code
+
+
+def fetch_price_history_tx(code: str, start: str, end: str, session: Any = None) -> dict[str, dict[str, float]]:
+    """腾讯行情直连日线（不复权），返回 {date: {open, close, high, low, volume}}。"""
+    import requests
+
+    getter = session.get if session is not None else requests.get
+    resp = getter(
+        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+        params={"param": f"{_tx_symbol(code)},day,{start},{end},640,"},
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=20,
+    )
+    resp.raise_for_status()
+    payload = resp.json()
+    node = (payload.get("data") or {}).get(_tx_symbol(code)) or {}
+    rows = node.get("day") or node.get("qfqday") or []
+    out: dict[str, dict[str, float]] = {}
+    for r in rows:
+        if len(r) < 6:
+            continue
+        try:
+            out[str(r[0])[:10]] = {
+                "open": float(r[1]), "close": float(r[2]),
+                "high": float(r[3]), "low": float(r[4]), "volume": float(r[5]),
+            }
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def load_price_cache(path: Path) -> dict[str, dict[str, dict[str, float]]]:
+    if Path(path).exists():
+        try:
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except ValueError:
+            pass
+    return {}
+
+
+def fetch_prices_cached(codes: list[str], start: str, end: str, cache_path: Path,
+                        workers: int = 8, pause: float = 0.05) -> dict[str, Any]:
+    """批量抓取日线并缓存到文件（断点可续：已缓存且覆盖 end 的股票跳过）。"""
+    import requests
+
+    cache = load_price_cache(cache_path)
+    todo = [c for c in codes if not (cache.get(c) and max(cache[c]) >= end)]
+    errors: list[str] = []
+    done = 0
+
+    def job(code: str) -> tuple[str, dict[str, Any] | None, str | None]:
+        try:
+            with requests.Session() as sess:
+                return code, fetch_price_history_tx(code, start, end, sess), None
+        except Exception as exc:  # noqa: BLE001
+            return code, None, f"{code}: {type(exc).__name__}: {exc}"
+
+    if todo:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(job, c) for c in todo]
+            for fut in as_completed(futures):
+                code, rows, err = fut.result()
+                done += 1
+                if err:
+                    errors.append(err)
+                elif rows:
+                    cache.setdefault(code, {}).update(rows)
+                if done % 200 == 0:
+                    print(f"[价格缓存] {done}/{len(todo)} 已处理，失败 {len(errors)}", flush=True)
+                    cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    cache_path.write_text(json.dumps(cache), encoding="utf-8")
+                if pause:
+                    time.sleep(pause)
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(cache), encoding="utf-8")
+    return {"cache": cache, "fetched": len(todo), "errors": errors}
+
+
+# ---------- 样本与分层特征构建 ----------
+
+def _series(prices: dict[str, Any], code: str) -> list[tuple[str, dict[str, Any]]]:
+    raw = (prices or {}).get(code) or {}
+    return sorted((str(d)[:10], v) for d, v in raw.items() if isinstance(v, dict))
+
+
+def _day_at(series: list[tuple[str, dict[str, Any]]], date: str) -> dict[str, Any] | None:
+    for d, v in series:
+        if d == date:
+            return v
+    return None
+
+
+def _future_days(series: list[tuple[str, dict[str, Any]]], date: str, n: int) -> list[tuple[str, dict[str, Any]]]:
+    return [(d, v) for d, v in series if d > date][:n]
+
+
+def _past_days(series: list[tuple[str, dict[str, Any]]], date: str, n: int) -> list[tuple[str, dict[str, Any]]]:
+    return [(d, v) for d, v in series if d < date][-n:]
+
+
+def _ma(values: list[float], n: int) -> float | None:
+    vals = [v for v in values if v is not None]
+    if len(vals) < n:
+        return None
+    return sum(vals[-n:]) / n
+
+
+def _linreg_slope_pct(values: list[float]) -> float | None:
+    """线性回归斜率（每日涨幅%，相对均价），衡量趋势方向与强度。"""
+    vals = [v for v in values if v is not None and v > 0]
+    if len(vals) < 10:
+        return None
+    n = len(vals)
+    x_mean = (n - 1) / 2
+    y_mean = sum(vals) / n
+    denom = sum((i - x_mean) ** 2 for i in range(n))
+    if denom == 0 or y_mean == 0:
+        return None
+    slope = sum((i - x_mean) * (v - y_mean) for i, v in enumerate(vals)) / denom
+    return round(slope / y_mean * 100, 4)
+
+
+def _range_position(close: float, highs: list[float], lows: list[float]) -> float | None:
+    if not highs or not lows:
+        return None
+    hi, lo = max(highs), min(lows)
+    if hi <= lo:
+        return None
+    return round((close - lo) / (hi - lo) * 100, 2)
+
+
+def build_samples(
+    pool_days: dict[str, Any],
+    prices: dict[str, Any],
+    *,
+    lhb: dict[str, Any] | None = None,
+    news_scores: dict[str, Any] | None = None,
+    valuation_pct: dict[str, Any] | None = None,
+    limit_down_counts: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
+    """从涨停池历史 + 日线构建追涨停样本（每只 T 日涨停股一条）。
+
+    lhb/news_scores/valuation_pct/limit_down_counts 为预留接口：
+    传入 {date: {code: {...}}} 结构即可填充对应特征，默认 None 时特征留空。
+    样本包含特征、T+1/T+2 价格与各变体净收益；买不进/数据缺失单独标注。
+    """
+    dates = sorted(pool_days or {})
+    date_index = {d: i for i, d in enumerate(dates)}
+    # 题材每日涨停家数（主原因 = reasons[0]）
+    theme_counts: dict[str, Counter] = {}
+    for d in dates:
+        counter: Counter = Counter()
+        for s in pool_days[d].get("stocks") or []:
+            reasons = s.get("reasons") or []
+            if reasons:
+                counter[reasons[0]] += 1
+        theme_counts[d] = counter
+    # 个股历史涨停事件（股性特征，只用 T 日之前的数据，防未来函数）
+    events_by_code: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+    for d in dates:
+        for s in pool_days[d].get("stocks") or []:
+            events_by_code[str(s.get("code"))].append((d, s))
+
+    samples: list[dict[str, Any]] = []
+    for idx, d in enumerate(dates):
+        stocks = pool_days[d].get("stocks") or []
+        if not stocks:
+            continue
+        prev_date = dates[idx - 1] if idx > 0 else None
+        prev_codes = {str(s.get("code")) for s in (pool_days[prev_date].get("stocks") or [])} if prev_date else set()
+        today_codes = {str(s.get("code")) for s in stocks}
+        max_board = max((int(_num(s.get("boards")) or 0) for s in stocks), default=0)
+        prev_max_board = (
+            max((int(_num(s.get("boards")) or 0) for s in pool_days[prev_date].get("stocks") or []), default=0)
+            if prev_date else 0
+        )
+        promotion_rate = (len(prev_codes & today_codes) / len(prev_codes)) if prev_codes else None
+        # 昨日涨停股今日平均溢价（赚钱效应）
+        yesterday_premiums = []
+        if prev_date:
+            for s in pool_days[prev_date].get("stocks") or []:
+                code = str(s.get("code"))
+                series = _series(prices, code)
+                prev_day = _day_at(series, prev_date)
+                today_day = _day_at(series, d)
+                if prev_day and today_day and _num(prev_day.get("close")):
+                    yesterday_premiums.append((_num(today_day.get("open")) / _num(prev_day.get("close")) - 1) * 100)
+        yesterday_premium_avg = (
+            round(sum(yesterday_premiums) / len(yesterday_premiums), 4) if yesterday_premiums else None
+        )
+        stage_name, stage_code = emotion_stage(len(stocks), promotion_rate, max_board)
+        # 题材梯队排序：连板数高、封板早者靠前
+        theme_members: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for s in stocks:
+            reasons = s.get("reasons") or []
+            if reasons:
+                theme_members[reasons[0]].append(s)
+        theme_rank: dict[str, tuple[int, dict[str, Any]]] = {}
+        for theme, members in theme_members.items():
+            ordered = sorted(
+                members,
+                key=lambda s: (-(int(_num(s.get("boards")) or 0)),
+                               _first_limit_minutes(s.get("first_limit_up_time")) or 9999),
+            )
+            for rank, s in enumerate(ordered, start=1):
+                theme_rank[str(s.get("code"))] = (rank, ordered[0])
+
+        for s in stocks:
+            code = str(s.get("code") or "")
+            if not code:
+                continue
+            series = _series(prices, code)
+            day_t = _day_at(series, d)
+            future = _future_days(series, d, 6)
+            if not day_t or len(future) < 2:
+                samples.append({"date": d, "code": code, "name": s.get("name"),
+                                "status": "missing_price", "features": {}})
+                continue
+            (d1, day1), (d2, day2) = future[0], future[1]
+            close_t = _num(day_t.get("close"))
+            open1, close1 = _num(day1.get("open")), _num(day1.get("close"))
+            open2, close2 = _num(day2.get("open")), _num(day2.get("close"))
+            if not close_t or not open1 or not open2:
+                samples.append({"date": d, "code": code, "name": s.get("name"),
+                                "status": "missing_price", "features": {}})
+                continue
+            limit_pct = limit_pct_for_code(code)
+            buyable = not is_one_word_limit_up(day1, close_t, limit_pct)
+            # T+2 一字跌停卖不出：顺延到下一个可卖日开盘
+            sell_day, sell_open, sell_delayed = d2, open2, False
+            if is_one_word_limit_down(day2, close1, limit_pct):
+                sell_delayed = True
+                prev_close = close1
+                sell_open = None
+                for fd, fv in future[1:]:
+                    if not is_one_word_limit_down(fv, prev_close, limit_pct):
+                        sell_day, sell_open = fd, _num(fv.get("open"))
+                        break
+                    prev_close = _num(fv.get("close")) or prev_close
+            reasons = list(s.get("reasons") or [])
+            theme = reasons[0] if reasons else ""
+            rank, leader = theme_rank.get(code, (None, {}))
+            # 题材生命周期：连续活跃天数（家数>=2 视为活跃）与家数环比
+            streak = 0
+            for back in range(idx, -1, -1):
+                if theme_counts[dates[back]].get(theme, 0) >= 2:
+                    streak += 1
+                else:
+                    break
+            theme_today = theme_counts[d].get(theme, 0)
+            theme_prev = theme_counts[prev_date].get(theme, 0) if prev_date else 0
+            theme_5d = [theme_counts[dates[j]].get(theme, 0) for j in range(max(0, idx - 4), idx + 1)]
+            # 股性：T 日之前的历史涨停事件
+            hist_events = [(ed, es) for ed, es in events_by_code.get(code, []) if ed < d]
+            hist_20 = [(ed, es) for ed, es in hist_events if date_index[d] - date_index[ed] <= 20]
+            hist_60 = [(ed, es) for ed, es in hist_events if date_index[d] - date_index[ed] <= 60]
+            hist_premiums, hist_chase, hist_promoted, hist_opened = [], [], [], []
+            for ed, es in hist_events:
+                e_idx = date_index[ed]
+                next_pool_date = dates[e_idx + 1] if e_idx + 1 < len(dates) else None
+                if next_pool_date:
+                    hist_promoted.append(code in {str(x.get("code")) for x in pool_days[next_pool_date].get("stocks") or []})
+                e_series = series
+                e_day = _day_at(e_series, ed)
+                e_future = _future_days(e_series, ed, 2)
+                if e_day and len(e_future) >= 2 and _num(e_day.get("close")):
+                    e_open1 = _num(e_future[0][1].get("open"))
+                    e_open2 = _num(e_future[1][1].get("open"))
+                    if e_open1:
+                        hist_premiums.append((e_open1 / _num(e_day.get("close")) - 1) * 100)
+                        if e_open2 and not is_one_word_limit_up(e_future[0][1], _num(e_day.get("close")), limit_pct):
+                            hist_chase.append(net_return_pct(e_open1, e_open2))
+                hist_opened.append(1.0 if (_num(es.get("open_times")) or 0) > 0 else 0.0)
+            # 微观结构与位置（日线）
+            past20 = _past_days(series, d, 20)
+            past60 = _past_days(series, d, 60)
+            vol_t = _num(day_t.get("volume"))
+            vol_20_avg = (sum(_num(v.get("volume")) or 0 for _, v in past20) / len(past20)) if past20 else None
+            amount_t = (close_t * vol_t) if vol_t else None
+            amount_20_avg = (
+                sum((_num(v.get("close")) or 0) * (_num(v.get("volume")) or 0) for _, v in past20) / len(past20)
+            ) if past20 else None
+            seal = _num(s.get("seal_amount"))
+            float_cap = _num(s.get("float_market_cap"))
+            turnover = _num(s.get("turnover_rate"))
+            # 当日成交额近似 = 流通市值 × 换手率
+            amount_approx = float_cap * turnover / 100 if float_cap and turnover else None
+            first_min = _first_limit_minutes(s.get("first_limit_up_time"))
+            last_min = _time_to_minutes(s.get("last_limit_up_time"))
+            first_abs = _time_to_minutes(s.get("first_limit_up_time"))
+            low_t = _num(day_t.get("low"))
+            # ---- 股性细化：长期/短期趋势 + 量能结构 + 承接 ----
+            past_all = [(pd_, pv) for pd_, pv in series if pd_ < d]
+            closes_hist = [_num(v.get("close")) for _, v in past_all]
+            closes_with_today = closes_hist + [close_t]
+            vols_hist = [_num(v.get("volume")) or 0 for _, v in past_all]
+            ma5, ma10 = _ma(closes_with_today, 5), _ma(closes_with_today, 10)
+            ma20, ma60 = _ma(closes_with_today, 20), _ma(closes_with_today, 60)
+            ma60_prev = _ma(closes_hist, 60)
+            ma120 = _ma(closes_with_today, 120)
+            ma120_prev = _ma(closes_hist, 120)
+            above_ma60 = None
+            if len(closes_with_today) >= 80:
+                ratios = []
+                for i in range(len(closes_with_today) - 20, len(closes_with_today)):
+                    window_ma = _ma(closes_with_today[: i + 1], 60)
+                    if window_ma:
+                        ratios.append(1.0 if closes_with_today[i] > window_ma else 0.0)
+                above_ma60 = round(sum(ratios) / len(ratios), 4) if ratios else None
+            # 趋势强度：60日回归斜率 / 60日收益波动
+            rets_60 = [
+                (closes_hist[i] / closes_hist[i - 1] - 1) * 100
+                for i in range(max(1, len(closes_hist) - 59), len(closes_hist))
+                if closes_hist[i] and closes_hist[i - 1]
+            ]
+            vol_60 = (sum((r - sum(rets_60) / len(rets_60)) ** 2 for r in rets_60) / len(rets_60)) ** 0.5 if len(rets_60) > 5 else None
+            slope_60 = _linreg_slope_pct(closes_hist[-60:])
+            trend_strength = round(slope_60 / vol_60, 4) if slope_60 is not None and vol_60 else None
+            highs_60 = [_num(v.get("high")) or 0 for _, v in past60] + [_num(day_t.get("high")) or close_t]
+            lows_60 = [_num(v.get("low")) or close_t for _, v in past60] + [low_t or close_t]
+            highs_250 = [_num(v.get("high")) or 0 for _, v in past_all[-249:]] + [_num(day_t.get("high")) or close_t]
+            lows_250 = [_num(v.get("low")) or close_t for _, v in past_all[-249:]] + [low_t or close_t]
+            ret5 = (close_t / closes_hist[-5] - 1) * 100 if len(closes_hist) >= 5 and closes_hist[-5] else None
+            ret5_prev = (
+                (closes_hist[-5] / closes_hist[-10] - 1) * 100
+                if len(closes_hist) >= 10 and closes_hist[-10] else None
+            )
+            # 平台突破：今日收盘创近20日（不含今日）新高
+            breakout = 1.0 if past20 and close_t > max(_num(v.get("high")) or 0 for _, v in past20) else 0.0
+            # 量能阶梯与连续放量
+            vol5_avg = sum(vols_hist[-5:]) / 5 if len(vols_hist) >= 5 else None
+            vol60_avg = sum(vols_hist[-60:]) / 60 if len(vols_hist) >= 60 else None
+            consec_vol_up = 0
+            vol_seq = vols_hist + [vol_t or 0]
+            for i in range(len(vol_seq) - 1, 0, -1):
+                if vol_seq[i] > vol_seq[i - 1]:
+                    consec_vol_up += 1
+                else:
+                    break
+            # 承接：近20日下跌日量占比、回调缩量（最近3日均量/20日均量，回调期越低承接越稳）
+            down_vol = total_vol = 0.0
+            for i in range(max(1, len(past_all) - 19), len(past_all)):
+                v = _num(past_all[i][1].get("volume")) or 0
+                total_vol += v
+                if closes_hist[i] and closes_hist[i - 1] and closes_hist[i] < closes_hist[i - 1]:
+                    down_vol += v
+            # 历史大涨（涨幅>=7%）后承接：次日低开幅度、收复率（次日收盘>=大涨日收盘）、3日收益
+            big_low_opens, big_recovery, big_3d = [], [], []
+            for i in range(1, len(past_all)):
+                prev_c, cur_c = closes_hist[i - 1], closes_hist[i]
+                if not prev_c or not cur_c or cur_c / prev_c - 1 < 0.07:
+                    continue
+                nxt = past_all[i + 1][1] if i + 1 < len(past_all) else day_t
+                nxt_open, nxt_close = _num(nxt.get("open")), _num(nxt.get("close"))
+                if nxt_open:
+                    big_low_opens.append((nxt_open / cur_c - 1) * 100)
+                if nxt_close:
+                    big_recovery.append(1.0 if nxt_close >= cur_c else 0.0)
+                if i + 3 < len(past_all) and _num(past_all[i + 3][1].get("close")):
+                    big_3d.append((_num(past_all[i + 3][1].get("close")) / cur_c - 1) * 100)
+            # ---- 发酵阶段与强度 ----
+            theme_series = [theme_counts[dates[j]].get(theme, 0) for j in range(max(0, idx - 9), idx + 1)]
+            theme_curve_slope = _linreg_slope_pct([float(x) + 1 for x in theme_series]) if theme else None
+            # 个股是题材第几批：该题材本轮活跃以来，个股首次涨停在第几天
+            batch_rank = None
+            if theme:
+                first_theme_day = idx - streak + 1 if streak else idx
+                own_days = [date_index[ed] for ed, _ in hist_events
+                            if (pool_days[ed].get("stocks") and theme in
+                                [ (x.get("reasons") or [""])[0] for x in pool_days[ed]["stocks"] if str(x.get("code")) == code])]
+                own_in_round = [x for x in own_days if x >= first_theme_day]
+                batch_rank = float((min(own_in_round) if own_in_round else idx) - first_theme_day + 1)
+            theme_members_today = theme_members.get(theme) or []
+            avg_seal_min = (
+                round(sum(_first_limit_minutes(x.get("first_limit_up_time")) or 240 for x in theme_members_today)
+                      / len(theme_members_today), 2)
+                if theme_members_today else None
+            )
+            # ---- 梯队位置 ----
+            members = theme_members_today
+            member_boards = [int(_num(x.get("boards")) or 0) for x in members]
+            theme_max_b = max(member_boards, default=0)
+            ladder_thickness = sum(1 for b in member_boards if b >= 2)
+            ladder_gap = 1.0 if theme_max_b >= 3 and (theme_max_b - 1) not in member_boards else 0.0
+            boards_rank = 1 + sum(1 for b in member_boards if b > int(_num(s.get("boards")) or 0))
+            seal_mins = [_first_limit_minutes(x.get("first_limit_up_time")) for x in members]
+            my_seal_min = _first_limit_minutes(s.get("first_limit_up_time"))
+            seal_rank = (
+                1 + sum(1 for m in seal_mins if m is not None and my_seal_min is not None and m < my_seal_min)
+            ) if members else None
+            def _amount_of(x: dict[str, Any]) -> float:
+                cap, turn = _num(x.get("float_market_cap")), _num(x.get("turnover_rate"))
+                return cap * turn / 100 if cap and turn else 0.0
+            theme_amount = sum(_amount_of(x) for x in members)
+            market_amount = sum(_amount_of(x) for x in stocks)
+            my_amount = _amount_of(s)
+            caps = sorted(_num(x.get("float_market_cap")) or 0 for x in members)
+            cap_pct = (
+                round(sum(1 for c in caps if c <= (float_cap or 0)) / len(caps) * 100, 2) if caps else None
+            )
+            role_code = 2.0 if rank == 1 else (1.0 if rank and rank <= 3 else 0.0)  # 龙头2/前排1/跟风0
+            leader_seal_min = _first_limit_minutes(leader.get("first_limit_up_time")) if leader else None
+            follower_ratio = (
+                round(sum(1 for b in member_boards if b <= 1) / len(member_boards), 4)
+                if member_boards else None
+            )
+            # 中军：题材内流通市值最大股（涨停池内近似，成分股全量数据为缺口）
+            core = max(members, key=lambda x: _num(x.get("float_market_cap")) or 0) if members else {}
+            ebb_warning = 1.0 if (
+                theme_today < theme_prev and (follower_ratio or 0) > 0.8
+                and (_num(leader.get("seal_to_cap_pct")) or 99) < 1.0
+            ) else 0.0
+            ctype = catalyst_type(reasons)
+            news_score_val = _num(((news_scores or {}).get(d) or {}).get(code))
+            lhb_row = ((lhb or {}).get(d) or {}).get(code) or {}
+            val_row = ((valuation_pct or {}).get(d) or {}).get(code) or {}
+            features = {
+                # 基础
+                "boards": _num(s.get("boards")),
+                "seal_to_cap_pct": _num(s.get("seal_to_cap_pct")),
+                "first_limit_minutes": first_min,
+                "open_times": _num(s.get("open_times")),
+                "turnover_rate": turnover,
+                "is_yizi": 1.0 if s.get("limit_up_type") == "一字板" else 0.0,
+                "is_t": 1.0 if s.get("limit_up_type") == "T字板" else 0.0,
+                "float_market_cap_100m": round(float_cap / 1e8, 4) if float_cap else None,
+                "theme_count": float(theme_today),
+                "market_limitup_total": float(len(stocks)),
+                "market_max_board": float(max_board),
+                "t1_open_premium_pct": round((open1 / close_t - 1) * 100, 4),
+                # 股性
+                "hist_limitup_count_20d": float(len(hist_20)),
+                "hist_max_board_60d": float(max((int(_num(es.get("boards")) or 0) for _, es in hist_60), default=0)),
+                "hist_promotion_rate": round(sum(hist_promoted) / len(hist_promoted), 4) if hist_promoted else None,
+                "hist_next_premium_avg_pct": round(sum(hist_premiums) / len(hist_premiums), 4) if hist_premiums else None,
+                "hist_chase_return_avg_pct": round(sum(hist_chase) / len(hist_chase), 4) if hist_chase else None,
+                "hist_open_rate": round(sum(hist_opened) / len(hist_opened), 4) if hist_opened else None,
+                # 微观结构
+                "seal_to_amount_pct": round(seal / amount_approx * 100, 4) if seal and amount_approx else None,
+                "reseal_minutes": round(last_min - first_abs, 2) if last_min is not None and first_abs is not None else None,
+                "open_depth_pct": round((close_t - low_t) / close_t * 100, 4) if low_t and (_num(s.get("open_times")) or 0) > 0 else 0.0,
+                "volume_ratio_20d": round(vol_t / vol_20_avg, 4) if vol_t and vol_20_avg else None,
+                "amount_ratio_20d": round(amount_t / amount_20_avg, 4) if amount_t and amount_20_avg else None,
+                # 题材结构
+                "theme_rank": float(rank) if rank else None,
+                "is_theme_leader": 1.0 if rank == 1 else 0.0,
+                "theme_share_pct": round(theme_today / len(stocks) * 100, 4) if stocks else None,
+                "theme_active_streak": float(streak),
+                "theme_count_change": float(theme_today - theme_prev),
+                "theme_count_5d_avg": round(sum(theme_5d) / len(theme_5d), 4) if theme_5d else None,
+                "leader_is_yizi": 1.0 if leader.get("limit_up_type") == "一字板" else 0.0,
+                # 情绪周期
+                "market_promotion_rate": round(promotion_rate, 4) if promotion_rate is not None else None,
+                "yesterday_premium_avg_pct": yesterday_premium_avg,
+                "max_board_change": float(max_board - prev_max_board),
+                "first_board_ratio": round(
+                    sum(1 for x in stocks if int(_num(x.get("boards")) or 0) <= 1) / len(stocks), 4
+                ) if stocks else None,
+                "emotion_stage_code": float(stage_code),
+                # 催化真实性
+                "catalyst_policy": 1.0 if ctype == "政策" else 0.0,
+                "catalyst_earnings": 1.0 if ctype == "业绩" else 0.0,
+                "catalyst_order": 1.0 if ctype == "订单" else 0.0,
+                "catalyst_price_up": 1.0 if ctype == "涨价" else 0.0,
+                "catalyst_restructure": 1.0 if ctype == "重组" else 0.0,
+                "catalyst_equity": 1.0 if ctype == "股权" else 0.0,
+                "catalyst_theme_only": 1.0 if ctype in ("题材", "无明确催化") else 0.0,
+                "evidence_level": float(catalyst_evidence_level(ctype, reasons, news_score_val)),
+                "is_rumor": 1.0 if any(w in "+".join(reasons) for w in RUMOR_WORDS) else 0.0,
+                "catalyst_persistence_score": CATALYST_PERSISTENCE_PRIOR.get(ctype, 0.3),
+                "prior_runup_5d_pct": round(ret5, 4) if ret5 is not None else None,
+                # 梯队位置
+                "theme_ladder_thickness": float(ladder_thickness),
+                "theme_ladder_gap": ladder_gap,
+                "theme_max_board": float(theme_max_b),
+                "boards_rank_in_theme": float(boards_rank),
+                "seal_time_rank_in_theme": float(seal_rank) if seal_rank else None,
+                "amount_share_in_theme_pct": round(my_amount / theme_amount * 100, 4) if theme_amount else None,
+                "cap_percentile_in_theme": cap_pct,
+                "role_code": role_code,
+                "leader_seal_time_diff_min": (
+                    round(my_seal_min - leader_seal_min, 2)
+                    if my_seal_min is not None and leader_seal_min is not None else None
+                ),
+                "theme_amount_share_market_pct": (
+                    round(theme_amount / market_amount * 100, 4) if market_amount else None
+                ),
+                "theme_follower_ratio": follower_ratio,
+                "core_stock_change_pct": _num(core.get("change_pct")) if core else None,
+                "core_stock_amount_share_pct": (
+                    round(_amount_of(core) / theme_amount * 100, 4) if core and theme_amount else None
+                ),
+                "ebb_warning": ebb_warning,
+                # 位置
+                "dist_to_20d_high_pct": (
+                    round((close_t / max(_num(v.get("high")) or close_t for _, v in past20 + [(d, day_t)]) - 1) * 100, 4)
+                    if past20 else None
+                ),
+                "dist_to_60d_high_pct": (
+                    round((close_t / max(_num(v.get("high")) or close_t for _, v in past60 + [(d, day_t)]) - 1) * 100, 4)
+                    if past60 else None
+                ),
+                "ret_5d_pct": (
+                    round((close_t / _num(past20[-5][1].get("close")) - 1) * 100, 4)
+                    if len(past20) >= 5 and _num(past20[-5][1].get("close")) else None
+                ),
+                "ret_20d_pct": (
+                    round((close_t / _num(past20[0][1].get("close")) - 1) * 100, 4)
+                    if len(past20) >= 20 and _num(past20[0][1].get("close")) else None
+                ),
+                # 股性细化：趋势/量能/承接
+                "ma60_slope_pct": round((ma60 / ma60_prev - 1) * 100, 4) if ma60 and ma60_prev else None,
+                "ma120_slope_pct": round((ma120 / ma120_prev - 1) * 100, 4) if ma120 and ma120_prev else None,
+                "above_ma60_ratio_20d": above_ma60,
+                "trend_strength_60d": trend_strength,
+                "pos_in_60d_range_pct": _range_position(close_t, highs_60, lows_60),
+                "pos_in_250d_range_pct": _range_position(close_t, highs_250, lows_250),
+                "ma_bullish_alignment": (
+                    1.0 if ma5 and ma10 and ma20 and ma5 > ma10 > ma20 else 0.0
+                ),
+                "ret_5d_speed": round(ret5 / 5, 4) if ret5 is not None else None,
+                "trend_acceleration": round(ret5 - ret5_prev, 4) if ret5 is not None and ret5_prev is not None else None,
+                "breakout_platform": breakout,
+                "volume_ladder_5_20": round(vol5_avg / vol_20_avg, 4) if vol5_avg and vol_20_avg else None,
+                "volume_ladder_20_60": round(vol_20_avg / vol60_avg, 4) if vol_20_avg and vol60_avg else None,
+                "consecutive_volume_up_days": float(consec_vol_up),
+                "pullback_volume_shrink": (
+                    round((sum(vols_hist[-3:]) / 3) / vol_20_avg, 4)
+                    if len(vols_hist) >= 3 and vol_20_avg else None
+                ),
+                "down_day_volume_share_20d": round(down_vol / total_vol, 4) if total_vol else None,
+                "hist_big_up_next_low_open_pct": round(sum(big_low_opens) / len(big_low_opens), 4) if big_low_opens else None,
+                "hist_big_up_recovery_rate": round(sum(big_recovery) / len(big_recovery), 4) if big_recovery else None,
+                "hist_big_up_3d_return_avg_pct": round(sum(big_3d) / len(big_3d), 4) if big_3d else None,
+                # 发酵阶段与强度
+                "theme_curve_slope": theme_curve_slope,
+                "theme_batch_rank": batch_rank,
+                "theme_cum_limitups_10d": float(sum(theme_series)),
+                "theme_count_growth_rate": (
+                    round((theme_today - theme_prev) / theme_prev, 4) if theme_prev else None
+                ),
+                "theme_avg_first_seal_minutes": avg_seal_min,
+                "theme_leader_boards": float(int(_num(leader.get("boards")) or 0)) if leader else None,
+                "theme_leader_seal_to_cap_pct": _num(leader.get("seal_to_cap_pct")) if leader else None,
+                "theme_diffusion_speed": round(theme_today - theme_prev, 4),
+                # 预留接口（默认无数据）
+                "lhb_net_buy_ratio": _num(lhb_row.get("net_buy_ratio")),
+                "lhb_institution_net_ratio": _num(lhb_row.get("institution_net_ratio")),
+                "auction_volume_ratio": None,
+                "pe_percentile": _num(val_row.get("pe_percentile")),
+                "pb_percentile": _num(val_row.get("pb_percentile")),
+                "news_relevance_score": _num(((news_scores or {}).get(d) or {}).get(code)),
+                "market_limit_down_total": (
+                    float(limit_down_counts[d]) if limit_down_counts and d in limit_down_counts else None
+                ),
+            }
+            samples.append(
+                {
+                    "date": d, "code": code, "name": s.get("name"), "theme": theme,
+                    "catalyst_type": ctype, "emotion_stage": stage_name,
+                    "status": "ok" if buyable else "unbuyable_one_word",
+                    "buyable": buyable, "sell_delayed": sell_delayed,
+                    "t1_date": d1, "t2_date": d2, "sell_date": sell_day,
+                    "close_t": close_t, "open_t1": open1, "close_t1": close1,
+                    "open_t2": open2, "close_t2": close2,
+                    "features": features,
+                    "return_open_t2_pct": net_return_pct(open1, sell_open) if buyable and sell_open else None,
+                    "return_close_t2_pct": net_return_pct(open1, close2) if buyable and close2 else None,
+                }
+            )
+    return samples
+
+
+# ---------- 回测变体与指标 ----------
+
+VARIANTS = {
+    "A_开盘全追_T2开盘卖": lambda s: True,
+    "B_高开0-5%_T2开盘卖": lambda s: 0 <= (s["features"].get("t1_open_premium_pct") or -99) <= 5,
+    "B2_低开至高开3%_T2开盘卖": lambda s: -3 <= (s["features"].get("t1_open_premium_pct") or -99) <= 3,
+    "C_T1打板_T2开盘卖": lambda s: (s.get("close_t1") or 0) >= (s.get("close_t") or 1) * (1 + limit_pct_for_code(s["code"]) / 100) * 0.999,
+    "A2_开盘全追_T2收盘卖": lambda s: True,
+}
+
+
+def _variant_return(sample: dict[str, Any], variant: str) -> float | None:
+    if variant.endswith("T2收盘卖"):
+        return sample.get("return_close_t2_pct")
+    if variant.startswith("C_"):
+        # 打板买入价按 T+1 涨停价（收盘价）近似
+        if sample.get("close_t1") and sample.get("open_t2"):
+            return net_return_pct(sample["close_t1"], sample["open_t2"])
+        return None
+    return sample.get("return_open_t2_pct")
+
+
+def backtest_metrics(trades: list[dict[str, Any]]) -> dict[str, Any]:
+    """胜率/平均净收益/盈亏比/最大回撤（按出场日等权组合净值曲线）。"""
+    rets = [t["return_pct"] for t in trades if t.get("return_pct") is not None]
+    if not rets:
+        return {"trades": 0}
+    wins = [r for r in rets if r > 0]
+    losses = [r for r in rets if r <= 0]
+    by_day: dict[str, list[float]] = defaultdict(list)
+    for t in trades:
+        if t.get("return_pct") is not None:
+            by_day[t.get("sell_date") or t["date"]].append(t["return_pct"])
+    equity, peak, max_dd = 1.0, 1.0, 0.0
+    for day in sorted(by_day):
+        equity *= 1 + (sum(by_day[day]) / len(by_day[day])) / 100
+        peak = max(peak, equity)
+        max_dd = min(max_dd, equity / peak - 1)
+    return {
+        "trades": len(rets),
+        "win_rate_pct": round(len(wins) / len(rets) * 100, 2),
+        "avg_net_return_pct": round(sum(rets) / len(rets), 4),
+        "median_net_return_pct": round(sorted(rets)[len(rets) // 2], 4),
+        "profit_loss_ratio": (
+            round((sum(wins) / len(wins)) / abs(sum(losses) / len(losses)), 4)
+            if wins and losses and sum(losses) != 0 else None
+        ),
+        "max_drawdown_pct": round(max_dd * 100, 2),
+        "final_equity": round(equity, 4),
+    }
+
+
+def run_variants(samples: list[dict[str, Any]]) -> dict[str, Any]:
+    ok = [s for s in samples if s.get("status") == "ok"]
+    out: dict[str, Any] = {}
+    for name, cond in VARIANTS.items():
+        trades = [
+            {"date": s["date"], "sell_date": s.get("sell_date"), "code": s["code"],
+             "return_pct": _variant_return(s, name)}
+            for s in ok if cond(s)
+        ]
+        out[name] = backtest_metrics(trades)
+    return out
+
+
+# ---------- 模型：walk-forward + 消融 ----------
+
+def _design_row(sample: dict[str, Any], feature_names: list[str], scaler: dict[str, Any]) -> list[float]:
+    row = {"features": dict(sample.get("features") or {})}
+    base = _vector(row, feature_names, scaler)
+    pos = {f: i for i, f in enumerate(feature_names)}
+    extra = []
+    for a, b in INTERACTIONS:
+        if a in pos and b in pos:
+            extra.append(base[pos[a]] * base[pos[b]])
+    return base + extra
+
+
+def walk_forward_model(
+    samples: list[dict[str, Any]],
+    feature_names: list[str],
+    *,
+    train_days: int = 60,
+    test_days: int = 20,
+    max_folds: int | None = None,
+) -> dict[str, Any]:
+    """滚动验证：前 train_days 个交易日训练、后 test_days 个交易日预测，滚动推进。
+
+    只用 status=ok（买得进）的样本；标签为 T+2 开盘卖净收益是否为正。
+    输出 AUC、打分前20%/后20% 分组收益、特征重要性（|权重| 排序）。
+    """
+    ok = [s for s in samples if s.get("status") == "ok" and s.get("return_open_t2_pct") is not None]
+    dates = sorted({s["date"] for s in ok})
+    scored: list[dict[str, Any]] = []
+    folds = []
+    fold_starts = list(range(train_days, len(dates), test_days))
+    if max_folds:
+        fold_starts = fold_starts[-max_folds:]
+    last_weights: dict[str, float] = {}
+    for start in fold_starts:
+        # 扩展窗口：用验证期之前全部历史训练（样本量有限时比固定窗口更稳）
+        train_dates = set(dates[:start])
+        test_dates = dates[start:start + test_days]
+        train = [s for s in ok if s["date"] in train_dates]
+        test = [s for s in ok if s["date"] in set(test_dates)]
+        if train and test:
+            scaler = _fit_scaler([{"features": s["features"]} for s in train], feature_names)
+            X = [_design_row(s, feature_names, scaler) for s in train]
+            y = [1 if s["return_open_t2_pct"] > 0 else 0 for s in train]
+            if 0 < sum(y) < len(y):
+                w, b = _fit_logistic(X, y, epochs=40)
+                names = feature_names + [f"{a}×{bb}" for a, bb in INTERACTIONS if a in feature_names and bb in feature_names]
+                last_weights = {n: round(v, 4) for n, v in zip(names, w)}
+                for s in test:
+                    x = _design_row(s, feature_names, scaler)
+                    p = _sigmoid(b + sum(wj * xj for wj, xj in zip(w, x)))
+                    scored.append({**s, "score": round(p, 4)})
+                folds.append({"train_end": dates[start - 1], "test_start": test_dates[0],
+                              "test_end": test_dates[-1], "train_samples": len(train),
+                              "test_samples": len(test)})
+    if not scored:
+        return {"status": "insufficient_data", "folds": folds, "scored_samples": 0}
+    scores = [s["score"] for s in scored]
+    labels = [1 if s["return_open_t2_pct"] > 0 else 0 for s in scored]
+    order = sorted(scored, key=lambda s: -s["score"])
+    group = max(1, int(len(order) * 0.2))
+    def group_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        return backtest_metrics([
+            {"date": s["date"], "sell_date": s.get("sell_date"), "return_pct": s["return_open_t2_pct"]}
+            for s in rows
+        ])
+    importance = sorted(last_weights.items(), key=lambda kv: -abs(kv[1]))
+    return {
+        "status": "ok",
+        "folds": folds,
+        "scored_samples": len(scored),
+        "auc": auc_score(scores, labels),
+        "top20": group_metrics(order[:group]),
+        "bottom20": group_metrics(order[-group:]),
+        "all_scored_baseline": group_metrics(scored),
+        "feature_importance": [{"feature": k, "weight": v} for k, v in importance[:20]],
+        "scored": scored,
+    }
+
+
+def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any]) -> dict[str, Any]:
+    samples = build_samples(pool_days, prices)
+    ok = [s for s in samples if s.get("status") == "ok"]
+    dates = sorted(pool_days or {})
+    variants = run_variants(samples)
+    basic = walk_forward_model(samples, BASIC_FEATURES)
+    full = walk_forward_model(samples, FULL_FEATURES)
+    # 消融：基础 / +股性趋势承接 / +发酵阶段强度 / 全特征
+    def _ablation_entry(res: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "auc": res.get("auc"),
+            "top20_avg": (res.get("top20") or {}).get("avg_net_return_pct"),
+            "top20_win_rate": (res.get("top20") or {}).get("win_rate_pct"),
+            "bottom20_avg": (res.get("bottom20") or {}).get("avg_net_return_pct"),
+        }
+    ablation = {"基础": _ablation_entry(basic)}
+    char_set = BASIC_FEATURES + CHARACTER_FEATURES + TREND_FEATURES
+    ablation["+股性趋势承接"] = _ablation_entry(walk_forward_model(samples, char_set))
+    ferment_set = char_set + THEME_FEATURES + FERMENT_FEATURES
+    ablation["+发酵阶段强度"] = _ablation_entry(walk_forward_model(samples, ferment_set))
+    ablation["+梯队位置层"] = _ablation_entry(
+        walk_forward_model(samples, ferment_set + LADDER_FEATURES))
+    ablation["+催化真实性层"] = _ablation_entry(
+        walk_forward_model(samples, ferment_set + LADDER_FEATURES + CATALYST_FEATURES))
+    ablation["全特征"] = _ablation_entry(full)
+    for res in (basic, full):
+        res.pop("scored", None)
+    # 各类催化历史统计：次日溢价 / 晋级率 / 追入净收益（数据校准持续性）
+    catalyst_stats: dict[str, Any] = {}
+    by_type: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for smp in ok:
+        if smp.get("return_open_t2_pct") is not None:
+            by_type[smp.get("catalyst_type") or "题材"].append(smp)
+    for ctype_name, rows in sorted(by_type.items(), key=lambda kv: -len(kv[1])):
+        premiums = [r["features"]["t1_open_premium_pct"] for r in rows
+                    if r["features"].get("t1_open_premium_pct") is not None]
+        promoted = [
+            1.0 if (r.get("close_t1") or 0) >= (r.get("close_t") or 1) * (1 + limit_pct_for_code(r["code"]) / 100) * 0.999 else 0.0
+            for r in rows
+        ]
+        catalyst_stats[ctype_name] = {
+            "samples": len(rows),
+            "next_premium_avg_pct": round(sum(premiums) / len(premiums), 4) if premiums else None,
+            "promotion_rate_pct": round(sum(promoted) / len(promoted) * 100, 2) if promoted else None,
+            "chase_avg_net_return_pct": round(
+                sum(r["return_open_t2_pct"] for r in rows) / len(rows), 4),
+            "chase_win_rate_pct": round(
+                sum(1 for r in rows if r["return_open_t2_pct"] > 0) / len(rows) * 100, 2),
+            "persistence_prior": CATALYST_PERSISTENCE_PRIOR.get(ctype_name),
+        }
+    return {
+        "meta": {
+            "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
+            "pool_days": len(dates),
+            "pool_range": [dates[0], dates[-1]] if dates else [],
+            "total_samples": len(samples),
+            "buyable_samples": len(ok),
+            "unbuyable_one_word": sum(1 for s in samples if s.get("status") == "unbuyable_one_word"),
+            "missing_price": sum(1 for s in samples if s.get("status") == "missing_price"),
+            "sell_delayed": sum(1 for s in ok if s.get("sell_delayed")),
+            "cost_assumptions": {
+                "commission_rate": COMMISSION_RATE, "stamp_tax_rate": STAMP_TAX_RATE,
+                "slippage_rate": SLIPPAGE_RATE,
+            },
+            "note": "T日涨停、T+1买入、T+2卖出；含成本与滑点；一字涨停买不进已剔除；仅供研究，不构成投资建议。",
+        },
+        "variants": variants,
+        "model_basic": basic,
+        "model_full": full,
+        "ablation": ablation,
+        "catalyst_stats": catalyst_stats,
+        "model_comparison": compare_models(samples),
+        "update_modes": compare_update_modes(samples),
+    }
+
+
+
+# ---------- 模型对比（同一特征集/同一切分/同一标签） ----------
+
+def _matrix(rows: list[dict[str, Any]], feature_names: list[str],
+            impute: dict[str, float] | None = None) -> tuple[list[list[float]], dict[str, float]]:
+    """特征矩阵：缺失值用训练集内中位数填充（严禁用全样本均值，防未来泄漏）。"""
+    if impute is None:
+        impute = {}
+        for f in feature_names:
+            vals = sorted(v for v in (_num(r["features"].get(f)) for r in rows) if v is not None)
+            impute[f] = vals[len(vals) // 2] if vals else 0.0
+    matrix = [
+        [(_num(r["features"].get(f)) if _num(r["features"].get(f)) is not None else impute[f])
+         for f in feature_names]
+        for r in rows
+    ]
+    return matrix, impute
+
+
+def _brier(scores: list[float], labels: list[int]) -> float | None:
+    if not scores:
+        return None
+    return round(sum((p - y) ** 2 for p, y in zip(scores, labels)) / len(scores), 4)
+
+
+def compare_models(samples: list[dict[str, Any]], feature_names: list[str] | None = None,
+                   *, train_days: int = 60, test_days: int = 20) -> dict[str, Any]:
+    """模型公平对比：逻辑回归 / LightGBM / 随机森林 / MLP / LGBM排序 / 集成。
+
+    sklearn/lightgbm 为可选依赖（不进 requirements.txt）：环境装了才参与对比，
+    没装的在结果里标注 unavailable。所有模型用同一 walk-forward 切分与标签。
+    """
+    feature_names = feature_names or FULL_FEATURES
+    ok = [s for s in samples if s.get("status") == "ok" and s.get("return_open_t2_pct") is not None]
+    dates = sorted({s["date"] for s in ok})
+    folds = []
+    start = train_days
+    while start < len(dates):
+        folds.append((set(dates[:start]), set(dates[start:start + test_days])))
+        start += test_days
+    if not folds:
+        return {"status": "insufficient_data", "models": {}}
+
+    try:
+        import lightgbm as lgb  # type: ignore
+    except ImportError:
+        lgb = None
+    try:
+        from sklearn.ensemble import RandomForestClassifier  # type: ignore
+        from sklearn.neural_network import MLPClassifier  # type: ignore
+        from sklearn.preprocessing import StandardScaler  # type: ignore
+        has_sklearn = True
+    except ImportError:
+        has_sklearn = False
+
+    model_names = ["逻辑回归"]
+    if lgb is not None:
+        model_names += ["LightGBM", "LGBMRanker(排序)"]
+    if has_sklearn:
+        model_names += ["随机森林", "MLP"]
+    unavailable = []
+    if lgb is None:
+        unavailable += ["LightGBM", "LGBMRanker(排序)"]
+    if not has_sklearn:
+        unavailable += ["随机森林", "MLP"]
+
+    scored_by_model: dict[str, list[dict[str, Any]]] = {name: [] for name in model_names}
+    train_seconds: dict[str, float] = {name: 0.0 for name in model_names}
+    for train_dates, test_dates in folds:
+        train = [s for s in ok if s["date"] in train_dates]
+        test = [s for s in ok if s["date"] in test_dates]
+        if not train or not test:
+            continue
+        y_train = [1 if s["return_open_t2_pct"] > 0 else 0 for s in train]
+        if not (0 < sum(y_train) < len(y_train)):
+            continue
+        X_train, impute = _matrix(train, feature_names)
+        X_test, _ = _matrix(test, feature_names, impute)
+        predictions: dict[str, list[float]] = {}
+
+        t0 = time.time()
+        scaler = _fit_scaler([{"features": s["features"]} for s in train], feature_names)
+        Xtr = [_design_row(s, feature_names, scaler) for s in train]
+        w, b = _fit_logistic(Xtr, y_train, epochs=40)
+        predictions["逻辑回归"] = [
+            _sigmoid(b + sum(wj * xj for wj, xj in zip(w, _design_row(s, feature_names, scaler))))
+            for s in test
+        ]
+        train_seconds["逻辑回归"] += time.time() - t0
+
+        if lgb is not None:
+            t0 = time.time()
+            clf = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=31,
+                                     subsample=0.8, colsample_bytree=0.8, verbose=-1)
+            clf.fit(X_train, y_train)
+            predictions["LightGBM"] = [float(p) for p in clf.predict_proba(X_test)[:, 1]]
+            train_seconds["LightGBM"] += time.time() - t0
+            t0 = time.time()
+            # 排序模型：以净收益分档为相关性等级，按交易日分组
+            rel = [2 if s["return_open_t2_pct"] > 3 else (1 if s["return_open_t2_pct"] > 0 else 0)
+                   for s in train]
+            groups = [sum(1 for s in train if s["date"] == d) for d in sorted(train_dates)
+                      if any(s["date"] == d for s in train)]
+            ranker = lgb.LGBMRanker(objective="lambdarank", n_estimators=300,
+                                    learning_rate=0.05, num_leaves=31, verbose=-1)
+            # 训练集需按日期连续排列
+            order = sorted(range(len(train)), key=lambda i: train[i]["date"])
+            ranker.fit([X_train[i] for i in order], [rel[i] for i in order], group=groups)
+            raw = [float(v) for v in ranker.predict(X_test)]
+            lo, hi = min(raw), max(raw)
+            predictions["LGBMRanker(排序)"] = [
+                (v - lo) / (hi - lo) if hi > lo else 0.5 for v in raw
+            ]
+            train_seconds["LGBMRanker(排序)"] += time.time() - t0
+        if has_sklearn:
+            t0 = time.time()
+            rf = RandomForestClassifier(n_estimators=300, max_depth=8, n_jobs=-1, random_state=42)
+            rf.fit(X_train, y_train)
+            predictions["随机森林"] = [float(p) for p in rf.predict_proba(X_test)[:, 1]]
+            train_seconds["随机森林"] += time.time() - t0
+            t0 = time.time()
+            sc = StandardScaler().fit(X_train)
+            mlp = MLPClassifier(hidden_layer_sizes=(32,), max_iter=100, random_state=42)
+            mlp.fit(sc.transform(X_train), y_train)
+            predictions["MLP"] = [float(p) for p in mlp.predict_proba(sc.transform(X_test))[:, 1]]
+            train_seconds["MLP"] += time.time() - t0
+        for name, preds in predictions.items():
+            for smp, p in zip(test, preds):
+                scored_by_model[name].append({**smp, "score": round(float(p), 4)})
+
+    # 集成：逻辑回归 + LightGBM 简单平均（两者都可用时）
+    if "LightGBM" in scored_by_model and scored_by_model["LightGBM"]:
+        lgb_map = {(s["date"], s["code"]): s["score"] for s in scored_by_model["LightGBM"]}
+        ensemble = []
+        for s in scored_by_model["逻辑回归"]:
+            other = lgb_map.get((s["date"], s["code"]))
+            if other is not None:
+                ensemble.append({**s, "score": round((s["score"] + other) / 2, 4)})
+        if ensemble:
+            scored_by_model["集成(逻辑回归+LightGBM)"] = ensemble
+            train_seconds["集成(逻辑回归+LightGBM)"] = (
+                train_seconds["逻辑回归"] + train_seconds["LightGBM"]
+            )
+
+    results: dict[str, Any] = {}
+    for name, scored in scored_by_model.items():
+        if not scored:
+            continue
+        scores = [s["score"] for s in scored]
+        labels = [1 if s["return_open_t2_pct"] > 0 else 0 for s in scored]
+        order = sorted(scored, key=lambda s: -s["score"])
+        group = max(1, int(len(order) * 0.2))
+        def gm(rows: list[dict[str, Any]]) -> dict[str, Any]:
+            return backtest_metrics([
+                {"date": r["date"], "sell_date": r.get("sell_date"),
+                 "return_pct": r["return_open_t2_pct"]} for r in rows
+            ])
+        results[name] = {
+            "scored_samples": len(scored),
+            "auc": auc_score(scores, labels),
+            "brier": _brier(scores, labels),
+            "top20": gm(order[:group]),
+            "bottom20": gm(order[-group:]),
+            "train_seconds": round(train_seconds.get(name, 0.0), 2),
+        }
+    # 最优模型概率校准（Platt：用 OOF 分数拟合一元逻辑回归，Brier 前后对比）
+    calibration = None
+    if results:
+        best_name = max(results, key=lambda n: results[n]["auc"] or 0)
+        scored = scored_by_model[best_name]
+        scores = [s["score"] for s in scored]
+        labels = [1 if s["return_open_t2_pct"] > 0 else 0 for s in scored]
+        eps = 1e-6
+        logits = [[math.log(min(max(p, eps), 1 - eps) / (1 - min(max(p, eps), 1 - eps)))] for p in scores]
+        w, b = _fit_logistic(logits, labels, epochs=40)
+        calibrated = [_sigmoid(b + w[0] * x[0]) for x in logits]
+        calibration = {
+            "model": best_name,
+            "method": "Platt(OOF拟合, 略乐观)",
+            "brier_before": _brier(scores, labels),
+            "brier_after": _brier(calibrated, labels),
+        }
+    return {
+        "status": "ok" if results else "insufficient_data",
+        "models": results,
+        "unavailable": unavailable,
+        "calibration": calibration,
+        "note": "同一特征集/同一walk-forward切分/同一标签；sklearn/lightgbm 为可选依赖，未写入 requirements.txt。",
+    }
+
+def render_report(result: dict[str, Any]) -> str:
+    meta = result["meta"]
+    lines = [
+        "# 追涨停回测报告（今日涨停 → 明日追入 → 后天出场）",
+        "",
+        f"- 生成时间：{meta['generated_at']}",
+        f"- 涨停池历史：{meta['pool_days']} 个交易日（{meta['pool_range'][0]} ~ {meta['pool_range'][1]}）"
+        if meta["pool_range"] else "- 涨停池历史：无",
+        f"- 总样本 {meta['total_samples']}，可买入 {meta['buyable_samples']}，"
+        f"T+1一字涨停买不进剔除 {meta['unbuyable_one_word']}，价格缺失 {meta['missing_price']}，"
+        f"T+2一字跌停顺延卖出 {meta['sell_delayed']}",
+        f"- 成本假设：佣金万2.5双边、印花税卖出0.05%、滑点{SLIPPAGE_RATE * 100:.1f}%",
+        "",
+        "## 策略变体（无脑执行，不经模型筛选）",
+        "",
+        "| 变体 | 交易数 | 胜率% | 平均净收益% | 中位数% | 盈亏比 | 最大回撤% |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for name, m in result["variants"].items():
+        if m.get("trades"):
+            lines.append(
+                f"| {name} | {m['trades']} | {m['win_rate_pct']} | {m['avg_net_return_pct']} | "
+                f"{m['median_net_return_pct']} | {m['profit_loss_ratio']} | {m['max_drawdown_pct']} |"
+            )
+    lines += ["", "## 模型 walk-forward 验证（前60个交易日训练、后20日预测滚动）", ""]
+    for label, key in (("基础特征", "model_basic"), ("全分层特征", "model_full")):
+        m = result[key]
+        if m.get("status") != "ok":
+            lines.append(f"- {label}：样本不足，未能验证")
+            continue
+        lines.append(
+            f"- {label}：验证样本 {m['scored_samples']}，AUC {m['auc']}；"
+            f"打分前20% 胜率 {(m['top20'] or {}).get('win_rate_pct')}%、平均净收益 {(m['top20'] or {}).get('avg_net_return_pct')}%；"
+            f"后20% 胜率 {(m['bottom20'] or {}).get('win_rate_pct')}%、平均净收益 {(m['bottom20'] or {}).get('avg_net_return_pct')}%；"
+            f"同期无脑全追平均净收益 {(m['all_scored_baseline'] or {}).get('avg_net_return_pct')}%"
+        )
+    lines += ["", "## 特征分层消融（逐层叠加）", "", "| 特征集 | AUC | 前20%平均净收益% |", "|---|---|---|"]
+    for name, a in result["ablation"].items():
+        lines.append(f"| {name} | {a.get('auc')} | {a.get('top20_avg')} |")
+    full = result["model_full"]
+    if full.get("feature_importance"):
+        lines += ["", "## 全特征模型重要性 Top20（逻辑回归权重绝对值）", ""]
+        for item in full["feature_importance"]:
+            lines.append(f"- {item['feature']}：{item['weight']}")
+    if result.get("catalyst_stats"):
+        lines += ["", "## 各类催化历史表现（追入是否赚钱）", "",
+                  "| 催化类型 | 样本 | 次日溢价均值% | 晋级率% | 追入平均净收益% | 追入胜率% |",
+                  "|---|---|---|---|---|---|"]
+        for name, st in result["catalyst_stats"].items():
+            lines.append(
+                f"| {name} | {st['samples']} | {st['next_premium_avg_pct']} | {st['promotion_rate_pct']} | "
+                f"{st['chase_avg_net_return_pct']} | {st['chase_win_rate_pct']} |"
+            )
+    comp = result.get("model_comparison") or {}
+    if comp.get("models"):
+        lines += ["", "## 模型对比（同一特征集/同一切分/同一标签）", "",
+                  "| 模型 | AUC | Brier | 前20%胜率% | 前20%平均净收益% | 前20%最大回撤% | 训练耗时s |",
+                  "|---|---|---|---|---|---|---|"]
+        for name, m in comp["models"].items():
+            top = m.get("top20") or {}
+            lines.append(
+                f"| {name} | {m.get('auc')} | {m.get('brier')} | {top.get('win_rate_pct')} | "
+                f"{top.get('avg_net_return_pct')} | {top.get('max_drawdown_pct')} | {m.get('train_seconds')} |"
+            )
+        if comp.get("unavailable"):
+            lines.append(f"\n环境未安装而未参与对比：{'、'.join(comp['unavailable'])}（可选依赖，未写入 requirements.txt；本地 pip install scikit-learn lightgbm 后重跑即自动参与）。")
+        cal = comp.get("calibration")
+        if cal:
+            lines.append(f"\n概率校准（{cal['model']}，{cal['method']}）：Brier {cal['brier_before']} → {cal['brier_after']}。")
+    um = result.get("update_modes") or {}
+    if um.get("modes"):
+        lines += ["", "## 递归更新方式对比", "",
+                  "| 更新方式 | AUC | 前20%平均净收益% | 前20%胜率% |", "|---|---|---|---|"]
+        for name, m in um["modes"].items():
+            lines.append(f"| {name} | {m.get('auc')} | {m.get('top20_avg_net_return_pct')} | {m.get('top20_win_rate_pct')} |")
+        lines.append(f"\n当前数据下最优：{um.get('best_mode')}。每日闭环：预测→账本记录→T+2结果回填→新样本入训→模型更新→次日预测；漂移监控见预测JSON。")
+    lines += [
+        "",
+        "## 外部项目借鉴与取舍",
+        "",
+        "- microsoft/qlib：采纳其 walk-forward 滚动训练与多模型公平对比方法论；不引入为依赖（平台过重，本任务单脚本可完成）。",
+        "- Tick级首次触板预测类项目：采纳样本纯度与防未来函数填充纪律（缺失值只用训练集内统计量填充）；无 Tick 数据，盘口特征列为缺口。",
+        "- limit-up-sniper（MIT）：采纳「股性候选池 → 情绪/板块/资金逐层确认」的漏斗结构，与本模型特征分层一致；LLM 只做催化文本理解与候选发现，不做买卖决策。",
+        "- 一进二竞价打板付费项目：只借鉴竞价评分选 TOP 的产品形态，其宣称胜率不可验证，不采信。",
+        "- QMT 量化打板执行框架：借鉴执行与股票池管理思路；本仓库无 QMT 环境，不做实盘执行。",
+        "- A股本地数据湖/连板梯队档案/情绪周期面板类项目：作为历史数据回补与梯队、情绪指标定义的备选参考；当前用同花顺涨停池回填 + 腾讯日线已可跑通，未切换数据源。",
+        "- LLM 微调（仓库 finetune/ LoRA）定位：适合催化文本理解与特征抽取，不适合直接做收益预测；分工为 LLM 抽催化特征 → GBDT/排序模型做选股排序。",
+    ]
+    lines += [
+        "",
+        "## 数据缺口与局限",
+        "",
+        "- 龙虎榜席位、T+1竞价成交量、PE/PB分位、跌停家数、新闻相关度：接口已预留，当前无数据，特征为空。",
+        "- 炸板深度用日线最低价近似，无分时数据；封单变化（尾盘）无数据。",
+        "- 涨停池历史约130个交易日，walk-forward 验证期有限，结论需更长历史复核。",
+        "- 打板变体按涨停价成交近似，实际排队成交率更低，收益高估。",
+        "- 本报告仅供研究，不构成投资建议。",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+BACKFILL_TARGET_DAYS = 750  # 约3年交易日
+
+
+def backfill_state(pool_days: dict[str, Any], target_days: int = BACKFILL_TARGET_DAYS) -> dict[str, Any]:
+    """回补进度：已完成区间/目标/百分比，供状态文件与页面展示。"""
+    dates = sorted(pool_days or {})
+    done = len(dates)
+    return {
+        "done_days": done,
+        "target_days": target_days,
+        "percent": round(min(done / target_days, 1.0) * 100, 1) if target_days else 100.0,
+        "range": [dates[0], dates[-1]] if dates else [],
+        "complete": done >= target_days,
+        "updated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
+    }
+
+
+def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int = 30) -> dict[str, Any]:
+    """当日预测排序：用全部已标注样本训练（不含 T+1 竞价涨幅，因收盘时未知），
+    给最新交易日涨停池打分排序。T+1 竞价后可用含竞价特征的模型复核。"""
+    samples = build_samples(pool_days, prices)
+    dates = sorted(pool_days or {})
+    if not dates:
+        return {"status": "no_data", "predictions": []}
+    latest = dates[-1]
+    feature_names = [f for f in FULL_FEATURES if f != "t1_open_premium_pct"]
+    train = [x for x in samples if x.get("status") == "ok" and x["date"] < latest and x.get("return_open_t2_pct") is not None]
+    # 最新日样本因无未来价格被标 missing_price：注入平价未来日仅为构造特征
+    synthetic = {code: dict(series) for code, series in (prices or {}).items()}
+    for stock in pool_days[latest].get("stocks") or []:
+        code = str(stock.get("code"))
+        series = _series(prices, code)
+        last = _day_at(series, latest)
+        if not last:
+            continue
+        base = _num(last.get("close")) or 0
+        synthetic.setdefault(code, {})
+        for offset in (1, 2):
+            fake_date = (datetime.strptime(latest, "%Y-%m-%d") + timedelta(days=offset)).strftime("%Y-%m-%d")
+            synthetic[code].setdefault(fake_date, {"open": base, "close": base, "high": base, "low": base, "volume": 0})
+    latest_rows = [x for x in build_samples(pool_days, synthetic)
+                   if x["date"] == latest and x.get("features")]
+    if not train or not latest_rows:
+        return {"status": "insufficient_data", "trade_date": latest, "predictions": []}
+    y = [1 if x["return_open_t2_pct"] > 0 else 0 for x in train]
+    scaler = _fit_scaler([{"features": x["features"]} for x in train], feature_names)
+    X = [_design_row(x, feature_names, scaler) for x in train]
+    w, b = _fit_logistic(X, y, epochs=40)
+    predictions = []
+    for row in latest_rows:
+        x = _design_row(row, feature_names, scaler)
+        score = _sigmoid(b + sum(wj * xj for wj, xj in zip(w, x)))
+        feat = row["features"]
+        role_label = {2.0: "龙头", 1.0: "前排", 0.0: "跟风"}.get(feat.get("role_code"), "-")
+        predictions.append({
+            "code": row["code"], "name": row.get("name"), "theme": row.get("theme"),
+            "catalyst_type": row.get("catalyst_type"), "role": role_label,
+            "score": round(score * 100, 1),
+            "win_probability_pct": round(score * 100, 1),
+            "brief": (
+                f"股性:历史晋级率{feat.get('hist_promotion_rate')} "
+                f"梯队:{role_label}(题材{feat.get('theme_count')}家) "
+                f"催化:{row.get('catalyst_type')}(证据等级{feat.get('evidence_level')})"
+            ),
+        })
+    predictions.sort(key=lambda r: -r["score"])
+    return {
+        "status": "ok",
+        "model_version": "chase-v1",
+        "backfill": backfill_state(pool_days),
+        "trade_date": latest,
+        "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
+        "train_samples": len(train),
+        "note": "T日收盘后预测排序（未含T+1竞价涨幅）；T+1竞价后应结合竞价涨幅复核。仅供研究，不构成投资建议。",
+        "predictions": predictions[:top_n],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="追涨停预测+回测（T涨停→T+1买→T+2卖）")
+    parser.add_argument("--pool", default=str(ROOT / "data" / "limitup_history_full.json"))
+    parser.add_argument("--cache", default=str(ROOT / "data" / "chase_cache" / "price_cache.json"))
+    parser.add_argument("--fetch-prices", action="store_true", help="抓取/补齐日线价格缓存")
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--report", default=str(ROOT / "docs" / "chase_backtest_report.md"))
+    parser.add_argument("--json", default=str(ROOT / "data" / "chase_backtest.json"))
+    parser.add_argument("--predict", action="store_true", help="生成最新交易日涨停池预测排序")
+    parser.add_argument("--prediction", default=str(ROOT / "site" / "chase" / "predictions.json"))
+    args = parser.parse_args()
+
+    pool = json.loads(Path(args.pool).read_text(encoding="utf-8"))
+    pool_days = pool.get("days") or {}
+    dates = sorted(pool_days)
+    codes = sorted({str(s.get("code")) for d in dates for s in pool_days[d].get("stocks") or [] if s.get("code")})
+    cache_path = Path(args.cache)
+    if args.fetch_prices:
+        start = (datetime.strptime(dates[0], "%Y-%m-%d") - timedelta(days=100)).strftime("%Y-%m-%d")
+        end = (datetime.strptime(dates[-1], "%Y-%m-%d") + timedelta(days=10)).strftime("%Y-%m-%d")
+        info = fetch_prices_cached(codes, start, end, cache_path, workers=args.workers)
+        print(f"价格缓存：抓取 {info['fetched']} 只，失败 {len(info['errors'])} 只")
+        for err in info["errors"][:10]:
+            print(" ", err)
+        prices = info["cache"]
+    else:
+        prices = load_price_cache(cache_path)
+    result = run_backtest(pool_days, prices)
+    Path(args.json).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    Path(args.report).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.report).write_text(render_report(result), encoding="utf-8")
+    state_path = ROOT / "data" / "chase" / "backfill_state.json"
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(json.dumps(backfill_state(pool_days), ensure_ascii=False, indent=2),
+                          encoding="utf-8")
+    if args.predict:
+        prediction = predict_latest(pool_days, prices)
+        # 递归闭环：账本回填实际结果 → 漂移监控 → 当日预测入账 → 模型版本留档
+        ledger_path = ROOT / "data" / "chase" / "predictions_ledger.json"
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        ledger = []
+        if ledger_path.exists():
+            try:
+                ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+            except ValueError:
+                ledger = []
+        all_samples = build_samples(pool_days, prices)
+        backfill_ledger(ledger, all_samples)
+        prediction["drift"] = drift_monitor(ledger)
+        append_predictions_to_ledger(ledger, prediction)
+        ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
+        versions_dir = ROOT / "data" / "chase" / "model_versions"
+        versions_dir.mkdir(parents=True, exist_ok=True)
+        version_file = versions_dir / f"model_{prediction.get('trade_date')}.json"
+        version_file.write_text(json.dumps(
+            {"trade_date": prediction.get("trade_date"), "model_version": prediction.get("model_version"),
+             "train_samples": prediction.get("train_samples"), "drift": prediction.get("drift")},
+            ensure_ascii=False, indent=2), encoding="utf-8")
+        for old_file in sorted(versions_dir.glob("model_*.json"))[:-10]:
+            old_file.unlink()
+        Path(args.prediction).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.prediction).write_text(
+            json.dumps(prediction, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"预测排序已写入 {args.prediction}（{prediction.get('status')}）")
+    print(json.dumps(result["meta"], ensure_ascii=False, indent=2))
+    print(f"报告已写入 {args.report} 与 {args.json}")
+
+
+
+# ---------- 递归更新：预测账本 / 标签回填 / 漂移监控 / 更新方式对比 ----------
+
+RECURSIVE_FEATURES = ["model_recent_win_rate", "stock_model_win_rate", "theme_model_win_rate"]
+
+
+def append_predictions_to_ledger(ledger: list[dict[str, Any]], prediction: dict[str, Any]) -> list[dict[str, Any]]:
+    """把当日预测写入账本（同日期+代码去重，重复运行幂等）。"""
+    seen = {(e.get("date"), e.get("code")) for e in ledger}
+    for pred in prediction.get("predictions") or []:
+        key = (prediction.get("trade_date"), pred.get("code"))
+        if key in seen:
+            continue
+        ledger.append({
+            "date": prediction.get("trade_date"), "code": pred.get("code"),
+            "name": pred.get("name"), "theme": pred.get("theme"),
+            "score": pred.get("score"), "model_version": prediction.get("model_version"),
+            "actual_return_pct": None, "actual_win": None,
+        })
+        seen.add(key)
+    return ledger
+
+
+def backfill_ledger(ledger: list[dict[str, Any]], samples: list[dict[str, Any]]) -> int:
+    """用已实现样本回填账本实际结果（T+2 净收益），返回新回填条数。"""
+    by_key = {(s["date"], s["code"]): s for s in samples if s.get("status") == "ok"}
+    filled = 0
+    for entry in ledger:
+        if entry.get("actual_return_pct") is not None:
+            continue
+        sample = by_key.get((entry.get("date"), entry.get("code")))
+        if sample and sample.get("return_open_t2_pct") is not None:
+            entry["actual_return_pct"] = sample["return_open_t2_pct"]
+            entry["actual_win"] = bool(sample["return_open_t2_pct"] > 0)
+            filled += 1
+    return filled
+
+
+def drift_monitor(ledger: list[dict[str, Any]], window: int = 200) -> dict[str, Any]:
+    """漂移监控：近期已实现预测的 AUC/胜率，低于阈值报警。"""
+    realized = [e for e in ledger if e.get("actual_win") is not None][-window:]
+    if len(realized) < 30:
+        return {"status": "insufficient_data", "realized": len(realized), "alert": False}
+    scores = [float(e.get("score") or 0) for e in realized]
+    labels = [1 if e["actual_win"] else 0 for e in realized]
+    auc = auc_score(scores, labels)
+    win_rate = round(sum(labels) / len(labels) * 100, 2)
+    alert = bool((auc is not None and auc < 0.52) or win_rate < 45)
+    return {
+        "status": "ok", "realized": len(realized), "recent_auc": auc,
+        "recent_win_rate_pct": win_rate, "alert": alert,
+        "action": "触发全量重训并检查特征漂移" if alert else "正常",
+    }
+
+
+def add_recursive_features(samples: list[dict[str, Any]], ledger: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """递归特征：模型自身历史预测表现（严格只用样本日期之前已实现的结果，防泄漏）。"""
+    realized = [e for e in ledger if e.get("actual_win") is not None]
+    for sample in samples:
+        past = [e for e in realized if str(e.get("date")) < sample["date"]]
+        def win_rate(rows: list[dict[str, Any]]) -> float | None:
+            return round(sum(1 for e in rows if e["actual_win"]) / len(rows), 4) if rows else None
+        sample["features"]["model_recent_win_rate"] = win_rate(past[-200:])
+        sample["features"]["stock_model_win_rate"] = win_rate(
+            [e for e in past if e.get("code") == sample["code"]])
+        sample["features"]["theme_model_win_rate"] = win_rate(
+            [e for e in past if e.get("theme") == sample.get("theme")])
+    return samples
+
+
+def _fit_logistic_weighted(X: list[list[float]], y: list[int], weights: list[float],
+                           *, l2: float = 1.0, lr: float = 0.2, epochs: int = 40) -> tuple[list[float], float]:
+    """带样本权重的逻辑回归（时间衰减权重用）。"""
+    n = len(X)
+    d = len(X[0]) if X else 0
+    if not n or not d:
+        return [], 0.0
+    w = [0.0] * d
+    total_w = sum(weights) or 1.0
+    pos_rate = min(max(sum(wi * yi for wi, yi in zip(weights, y)) / total_w, 1e-3), 1 - 1e-3)
+    b = math.log(pos_rate / (1 - pos_rate))
+    for _ in range(epochs):
+        gw = [0.0] * d
+        gb = 0.0
+        for xi, yi, wi in zip(X, y, weights):
+            err = (_sigmoid(b + sum(wj * xij for wj, xij in zip(w, xi))) - yi) * wi
+            for j in range(d):
+                gw[j] += err * xi[j]
+            gb += err
+        for j in range(d):
+            w[j] -= lr * (gw[j] / total_w + l2 * w[j] / n)
+        b -= lr * gb / total_w
+    return w, b
+
+
+def compare_update_modes(samples: list[dict[str, Any]], feature_names: list[str] | None = None,
+                         *, train_days: int = 60, test_days: int = 20,
+                         half_life_days: float = 40.0) -> dict[str, Any]:
+    """递归更新方式对比：(a)固定窗口滚动重训 (b)时间衰减权重 (c)LightGBM增量续训。
+
+    同一切分/同一标签，输出各方式 AUC 与前20%分组收益。
+    """
+    feature_names = feature_names or FULL_FEATURES
+    ok = [s for s in samples if s.get("status") == "ok" and s.get("return_open_t2_pct") is not None]
+    dates = sorted({s["date"] for s in ok})
+    date_index = {d: i for i, d in enumerate(dates)}
+    try:
+        import lightgbm as lgb  # type: ignore
+    except ImportError:
+        lgb = None
+    modes = ["滚动窗口重训(60日)", "时间衰减权重"]
+    if lgb is not None:
+        modes.append("LightGBM增量续训")
+    scored: dict[str, list[dict[str, Any]]] = {m: [] for m in modes}
+    lgb_model = None
+    start = train_days
+    while start < len(dates):
+        test_dates = set(dates[start:start + test_days])
+        test = [s for s in ok if s["date"] in test_dates]
+        if not test:
+            start += test_days
+            continue
+        # (a) 固定窗口
+        window_dates = set(dates[start - train_days:start])
+        train_w = [s for s in ok if s["date"] in window_dates]
+        # (b) 扩展窗口 + 时间衰减
+        train_all = [s for s in ok if date_index[s["date"]] < start]
+        for mode, train in (("滚动窗口重训(60日)", train_w), ("时间衰减权重", train_all)):
+            if not train:
+                continue
+            y = [1 if s["return_open_t2_pct"] > 0 else 0 for s in train]
+            if not (0 < sum(y) < len(y)):
+                continue
+            scaler = _fit_scaler([{"features": s["features"]} for s in train], feature_names)
+            X = [_design_row(s, feature_names, scaler) for s in train]
+            if mode == "时间衰减权重":
+                weights = [0.5 ** ((start - 1 - date_index[s["date"]]) / half_life_days) for s in train]
+                w, b = _fit_logistic_weighted(X, y, weights)
+            else:
+                w, b = _fit_logistic(X, y, epochs=40)
+            for s in test:
+                x = _design_row(s, feature_names, scaler)
+                scored[mode].append({**s, "score": round(_sigmoid(b + sum(wj * xj for wj, xj in zip(w, x))), 4)})
+        # (c) LightGBM warm start：在上一折模型上用新数据继续训练
+        if lgb is not None and train_all:
+            y = [1 if s["return_open_t2_pct"] > 0 else 0 for s in train_all]
+            if 0 < sum(y) < len(y):
+                X_train, impute = _matrix(train_all, feature_names)
+                X_test, _ = _matrix(test, feature_names, impute)
+                clf = lgb.LGBMClassifier(n_estimators=100, learning_rate=0.05, num_leaves=31, verbose=-1)
+                clf.fit(X_train, y, init_model=lgb_model)
+                lgb_model = clf
+                for s, p in zip(test, clf.predict_proba(X_test)[:, 1]):
+                    scored["LightGBM增量续训"].append({**s, "score": round(float(p), 4)})
+        start += test_days
+    out: dict[str, Any] = {}
+    for mode, rows in scored.items():
+        if not rows:
+            continue
+        scores = [r["score"] for r in rows]
+        labels = [1 if r["return_open_t2_pct"] > 0 else 0 for r in rows]
+        order = sorted(rows, key=lambda r: -r["score"])
+        group = max(1, int(len(order) * 0.2))
+        top = backtest_metrics([{"date": r["date"], "sell_date": r.get("sell_date"),
+                                 "return_pct": r["return_open_t2_pct"]} for r in order[:group]])
+        out[mode] = {"scored_samples": len(rows), "auc": auc_score(scores, labels),
+                     "top20_avg_net_return_pct": top.get("avg_net_return_pct"),
+                     "top20_win_rate_pct": top.get("win_rate_pct")}
+    best = max(out, key=lambda m: out[m]["auc"] or 0) if out else None
+    return {"modes": out, "best_mode": best,
+            "note": "LightGBM增量续训需可选依赖 lightgbm；其余两种纯Python实现。"}
+
+
+if __name__ == "__main__":
+    main()

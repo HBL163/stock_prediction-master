@@ -233,6 +233,94 @@ US_MAJOR_KEYS = ("cnbc", "new york times", "nytimes", "wall street journal", "ws
                  "politico", "axios", "cnn", "fortune", "forbes", "business insider", "insideevs")
 
 
+# 来源分层权重：官方/通讯社/专业财经快讯 > 主流媒体 > 聚合与自媒体。
+# 权重进入相关度打分与同事件聚类时的代表条目选择；黑名单来源只降权不硬删，
+# 避免某类新闻只剩低质来源时整类为空（但排序会沉底）。
+SOURCE_WEIGHT_TIERS: tuple[tuple[float, tuple[str, ...]], ...] = (
+    (3.0, ("gov.cn", "中国政府网", "国务院", "证监会", "中国人民银行", "人民银行", "央行",
+           "工信部", "工业和信息化部", "发改委", "国家发展改革委", "财政部官网", "商务部官网",
+           "新华社", "新华网", "人民网", "央视", "reuters", "路透")),
+    (2.5, ("财联社", "华尔街见闻", "证券时报", "上海证券报", "中国证券报", "经济日报",
+           "bloomberg", "彭博", "financial times", "ft.com", "wall street journal", "wsj")),
+    (2.0, ("cnbc", "new york times", "nytimes", "bbc", "nikkei", "scmp", "south china morning post",
+           "associated press", "ap news", "politico", "axios", "the verge", "techcrunch",
+           "东方财富", "同花顺新闻", "36氪", "第一财经", "财新", "界面新闻")),
+    (1.0, ("新浪", "sina", "腾讯", "网易", "搜狐", "凤凰", "环球市场播报", "google news")),
+    (0.2, ("facebook", "instagram", "tiktok", "youtube", "yahoo finance", "yahoo", "biggo",
+           "msn.com", "aol.com", "investing.com", "seeking alpha", "motley fool", "globe and mail")),
+)
+DEFAULT_SOURCE_WEIGHT = 1.0
+BLOCKED_SOURCE_KEYS = ("facebook", "instagram", "tiktok", "biggo")
+
+
+def source_weight(item: dict[str, Any] | None) -> float:
+    """按来源/渠道/URL 给新闻定权重（越大越权威），未知来源为 1.0。"""
+    if not isinstance(item, dict):
+        return DEFAULT_SOURCE_WEIGHT
+    haystack = " ".join(
+        str(item.get(k) or "") for k in ("source", "publisher", "channel", "url")
+    ).lower()
+    for weight, keys in SOURCE_WEIGHT_TIERS:
+        if any(k.lower() in haystack for k in keys):
+            return weight
+    return DEFAULT_SOURCE_WEIGHT
+
+
+def is_low_quality_source(item: dict[str, Any] | None) -> bool:
+    """社交平台/内容农场类来源（Facebook、BigGo 等），相关度打分中额外降权。"""
+    if not isinstance(item, dict):
+        return False
+    haystack = " ".join(str(item.get(k) or "") for k in ("source", "publisher", "channel")).lower()
+    return any(k in haystack for k in BLOCKED_SOURCE_KEYS)
+
+
+# 国家感知：外国政府部门的常规新闻（巴西财政部债务、法国财政部遭黑客、美国国债拍卖等）
+# 与 A 股相关度低，不应靠“财政部/国债”等关键词堆叠排到前面；
+# 但明确涉及中国/对华政策（关税、制裁、出口管制）或美联储货币政策的仍保留权重。
+FOREIGN_COUNTRIES = (
+    "巴西", "法国", "德国", "英国", "日本", "韩国", "印度", "俄罗斯", "加拿大", "澳大利亚",
+    "意大利", "西班牙", "荷兰", "瑞士", "墨西哥", "阿根廷", "土耳其", "印尼", "印度尼西亚",
+    "越南", "泰国", "马来西亚", "菲律宾", "新加坡", "南非", "沙特", "以色列", "乌克兰",
+    "波兰", "瑞典", "挪威", "丹麦", "芬兰", "爱尔兰", "葡萄牙", "希腊", "埃及", "尼日利亚",
+    "巴基斯坦", "孟加拉", "斯里兰卡", "智利", "秘鲁", "哥伦比亚", "委内瑞拉", "伊朗", "伊拉克",
+)
+FOREIGN_GOV_WORDS = ("财政部", "央行", "中央银行", "政府", "国债", "债务", "预算", "议会", "总统", "总理")
+CHINA_RELEVANT_WORDS = (
+    "中国", "对华", "中方", "A股", "人民币", "关税", "制裁", "出口管制", "实体清单",
+    "中美", "中欧", "中日", "中韩", "稀土", "芯片禁令",
+)
+US_ROUTINE_RE = re.compile(r"美国(财政部|国债|政府).{0,12}(拍卖|发行|得标|投标|债务上限|停摆)|外国央行持有美国国债")
+CHINA_DEPT_WORDS = ("证监会", "央行", "人民银行", "工信部", "工业和信息化部", "发改委", "国家发展改革委",
+                    "财政部", "商务部", "国务院", "政治局", "国资委", "金融监管总局", "统计局", "海关总署")
+INDUSTRY_WORDS = (
+    "芯片", "半导体", "人工智能", "算力", "新能源", "光伏", "锂电", "电池", "汽车", "医药",
+    "创新药", "军工", "稀土", "机器人", "低空经济", "数据要素", "数字经济", "信创", "网络安全",
+    "量子", "核电", "电力", "储能", "房地产", "消费", "资本市场", "A股", "上市公司", "并购重组",
+)
+
+
+def is_foreign_routine_news(item: dict[str, Any] | None) -> bool:
+    """外国政府常规新闻（与中国/A股无直接关系），相关度打分时降权。"""
+    if not isinstance(item, dict):
+        return False
+    title = str(item.get("title") or "")
+    if any(w in title for w in CHINA_RELEVANT_WORDS):
+        return False
+    if US_ROUTINE_RE.search(title):
+        return True
+    return any(c in title for c in FOREIGN_COUNTRIES) and any(w in title for w in FOREIGN_GOV_WORDS)
+
+
+def has_china_dept_industry(item: dict[str, Any] | None) -> bool:
+    """中国部委 + 产业/资本市场关键词同时出现（真政策催化），打分时加权。"""
+    if not isinstance(item, dict):
+        return False
+    title = str(item.get("title") or "")
+    if is_foreign_routine_news(item):
+        return False
+    return any(w in title for w in CHINA_DEPT_WORDS) and any(w in title for w in INDUSTRY_WORDS)
+
+
 def classify_item(item: dict[str, Any]) -> str:
     """按来源与标题把新闻线索分为 中国政府政策 / 美国/国际主流媒体 / 其他媒体。"""
     source = str(item.get("source") or item.get("publisher") or "")
@@ -240,8 +328,11 @@ def classify_item(item: dict[str, Any]) -> str:
     channel = str(item.get("channel") or "")
     if any(k in source or k in channel for k in GOV_SOURCE_KEYS) or "中国官方" in channel:
         return CATEGORY_GOV
-    if "gov.cn" in str(item.get("url") or "") or any(w in title for w in GOV_POLICY_WORDS) and any(
-        w in title for w in ("国务院", "中央", "证监会", "央行", "发改委", "工信部", "财政部", "商务部", "部委", "政治局")
+    # 外国财政部/央行等常规新闻不算中国政府政策（如“巴西财政部预计债务…”）
+    if not is_foreign_routine_news(item) and (
+        "gov.cn" in str(item.get("url") or "")
+        or any(w in title for w in GOV_POLICY_WORDS)
+        and any(w in title for w in ("国务院", "中央", "证监会", "央行", "发改委", "工信部", "财政部", "商务部", "部委", "政治局"))
     ):
         return CATEGORY_GOV
     low = source.lower()
@@ -267,7 +358,15 @@ def within_window(item: dict[str, Any], start_date, end_date) -> bool:
 def sort_items_by_priority(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for it in items:
         it.setdefault("category", classify_item(it))
-    return sorted(items, key=lambda x: (CATEGORY_PRIORITY.get(x.get("category"), 2), _neg_time(x.get("time"))))
+        it.setdefault("source_weight", source_weight(it))
+    return sorted(
+        items,
+        key=lambda x: (
+            CATEGORY_PRIORITY.get(x.get("category"), 2),
+            -float(x.get("source_weight") or DEFAULT_SOURCE_WEIGHT),
+            _neg_time(x.get("time")),
+        ),
+    )
 
 
 def _priority_time_key(x: dict[str, Any]):
@@ -753,8 +852,14 @@ def within_datetime_window(item: dict[str, Any], start_dt: datetime, end_dt: dat
 
 
 def score_stock_relevance(item: dict[str, Any]) -> tuple[int, list[str]]:
-    """规则打分：新闻与股市/宏观政策的相关度（关键词命中 + 核心政策词 + 来源类别）。"""
-    text = f"{item.get('title') or ''} {item.get('summary') or ''}"
+    """规则打分：新闻与股市/宏观政策的相关度。
+
+    关键词命中 + 核心政策词 + 来源类别 + 来源权重，并做国家感知修正：
+    外国政府常规新闻（巴西财政部债务、美国国债拍卖等）大幅降权，
+    中国部委 + 产业关键词的真政策催化额外加权，低质来源（Facebook/BigGo）降权。
+    """
+    title = str(item.get("title") or "")
+    text = f"{title} {item.get('summary') or ''}"
     low = text.lower()
     hits = []
     for kw in STOCK_RELEVANT_KEYWORDS:
@@ -762,11 +867,209 @@ def score_stock_relevance(item: dict[str, Any]) -> tuple[int, list[str]]:
         if (kw in text or k in low) and kw not in hits:
             hits.append(kw)
     score = len(hits) * 2
-    if any(w in str(item.get("title") or "") for w in CORE_POLICY_WORDS):
+    foreign_routine = is_foreign_routine_news(item)
+    if not foreign_routine and any(w in title for w in CORE_POLICY_WORDS):
         score += 4
-    if item.get("category") in (CATEGORY_GOV, CATEGORY_US):
+    if item.get("category") in (CATEGORY_GOV, CATEGORY_US) and not foreign_routine:
         score += 2
+    # 来源权重：官方/通讯社 +4，专业快讯 +3，主流媒体 +2，聚合 0，低质来源 -3 左右
+    score += round((source_weight(item) - DEFAULT_SOURCE_WEIGHT) * 2)
+    if has_china_dept_industry(item):
+        score += 4
+    if foreign_routine:
+        score -= 10
+    if is_low_quality_source(item):
+        score -= 6
     return score, hits[:8]
+
+
+def _title_ngrams(title: Any, n: int = 2) -> set[str]:
+    text = re.sub(r"[\s\W_]+", "", str(title or "")).lower()
+    if len(text) < n:
+        return {text} if text else set()
+    return {text[i:i + n] for i in range(len(text) - n + 1)}
+
+
+def title_similarity(a: Any, b: Any) -> float:
+    """标题字符 bigram Jaccard 相似度（0-1），用于同事件聚类。"""
+    ga, gb = _title_ngrams(a), _title_ngrams(b)
+    if not ga or not gb:
+        return 0.0
+    return len(ga & gb) / len(ga | gb)
+
+
+def cluster_items(items: list[dict[str, Any]], threshold: float = 0.45, limit: int | None = None) -> list[dict[str, Any]]:
+    """同事件聚类去重：标题相似的条目只保留一条代表，其余记入 related_sources。
+
+    代表条目优先选来源权重高、相关度分数高、时间新的；被合并条目的
+    来源/标题/链接保留在 related_sources 里，不丢信息。返回顺序按代表条目
+    首次出现顺序，调用方可再按分数排序。
+    """
+    clusters: list[dict[str, Any]] = []
+    for item in items or []:
+        if not isinstance(item, dict) or not item.get("title"):
+            continue
+        matched = None
+        for cluster in clusters:
+            if title_similarity(item.get("title"), cluster["rep"].get("title")) >= threshold:
+                matched = cluster
+                break
+        entry = dict(item)
+        entry.setdefault("source_weight", source_weight(entry))
+        if matched is None:
+            clusters.append({"rep": entry, "related": []})
+            continue
+        rep = matched["rep"]
+        def rank(x: dict[str, Any]) -> tuple[float, float, str]:
+            return (
+                float(x.get("source_weight") or DEFAULT_SOURCE_WEIGHT),
+                float(x.get("relevance_score") or 0),
+                str(x.get("time") or ""),
+            )
+        if rank(entry) > rank(rep):
+            matched["related"].append(rep)
+            matched["rep"] = entry
+        else:
+            matched["related"].append(entry)
+    out = []
+    for cluster in clusters:
+        rep = cluster["rep"]
+        related = cluster["related"]
+        if related:
+            rep["related_sources"] = [
+                {"source": r.get("source"), "title": r.get("title"), "url": r.get("url"), "time": r.get("time")}
+                for r in related
+            ]
+            rep["cluster_size"] = len(related) + 1
+        out.append(rep)
+        if limit is not None and len(out) >= limit:
+            break
+    return out
+
+
+# 中国政策一手源：部委官网新闻列表直连抓取（替代只靠 Google site:gov.cn 兜底）。
+# 站点结构可能改版，解析失败只记 source_errors 并跳过，不影响其他来源；
+# 可用环境变量 NEWS_GOV_DEPT=0 关闭，或 NEWS_GOV_DEPT_SOURCES 传 JSON 覆盖配置。
+GOV_DEPT_SOURCES: list[dict[str, str]] = [
+    {"dept": "证监会/资本市场", "name": "证监会官网", "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml"},
+    {"dept": "央行/货币政策", "name": "中国人民银行官网", "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html"},
+    {"dept": "发改委/工信部/商务部", "name": "工信部官网", "url": "https://www.miit.gov.cn/xwdt/gxdt/index.html"},
+    {"dept": "发改委/工信部/商务部", "name": "国家发展改革委官网", "url": "https://www.ndrc.gov.cn/xwdt/xwfb/"},
+    {"dept": "财政部/财政政策", "name": "财政部官网", "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/"},
+    {"dept": "发改委/工信部/商务部", "name": "商务部官网", "url": "https://www.mofcom.gov.cn/xwfb/index.html"},
+]
+_GOV_LINK_RE = re.compile(
+    r"<a\b[^>]*href=[\"'](?P<href>[^\"'#]+)[\"'][^>]*?(?:title=[\"'](?P<title_attr>[^\"']+)[\"'])?[^>]*>(?P<text>.*?)</a>",
+    re.IGNORECASE | re.DOTALL,
+)
+_GOV_DATE_RE = re.compile(r"(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})日?")
+
+
+def parse_gov_list_html(
+    html_text: str | bytes,
+    *,
+    source_name: str,
+    dept: str,
+    base_url: str,
+    max_items: int = 15,
+) -> list[dict[str, Any]]:
+    """解析部委官网新闻列表页 HTML，提取标题/链接/日期（日期取链接附近文本，取不到留空）。
+
+    只保留标题长度足够、看起来像新闻条目的链接，过滤导航/页脚类短链接。
+    """
+    if isinstance(html_text, bytes):
+        text = html_text.decode("utf-8", errors="ignore")
+    else:
+        text = str(html_text or "")
+    from urllib.parse import urljoin
+
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for m in _GOV_LINK_RE.finditer(text):
+        title = _clean_text(m.group("title_attr") or m.group("text"))
+        if len(title) < 8 or title in seen:
+            continue
+        if any(w in title for w in ("首页", "上一页", "下一页", "尾页", "网站地图", "联系我们", "版权所有")):
+            continue
+        href = (m.group("href") or "").strip()
+        if href.startswith("javascript:") or href == "#":
+            continue
+        # 日期通常紧跟链接（如 <span>2026-12-29</span>）或紧贴链接之前；
+        # 先查链接后 80 字符、再查链接前 40 字符，避免串到相邻条目的日期
+        dm = _GOV_DATE_RE.search(text[m.end(): m.end() + 80]) or _GOV_DATE_RE.search(
+            text[max(0, m.start() - 40): m.start()]
+        )
+        date_text = ""
+        if dm:
+            date_text = f"{dm.group(1)}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}"
+        seen.add(title)
+        out.append(
+            {
+                "title": title[:200],
+                "summary": "",
+                "url": urljoin(base_url, href)[:400],
+                "time": date_text,
+                "source": source_name,
+                "publisher": source_name,
+                "channel": "部委官网直连",
+                "language": "zh-CN",
+                "category": CATEGORY_GOV,
+                "dept": dept,
+                "source_weight": source_weight({"source": source_name, "channel": "部委官网直连"}),
+            }
+        )
+        if len(out) >= max_items:
+            break
+    return out
+
+
+def fetch_gov_dept_news(
+    timeout: float,
+    session: requests.Session | None = None,
+    sources: list[dict[str, str]] | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """直连抓取部委官网新闻列表；单站失败记 source_errors 后跳过，绝不抛异常。"""
+    items: list[dict[str, Any]] = []
+    errors: list[str] = []
+    getter = session.get if session is not None else requests.get
+    for src in sources if sources is not None else GOV_DEPT_SOURCES:
+        name = str(src.get("name") or "部委官网")
+        url = str(src.get("url") or "")
+        if not url:
+            continue
+        try:
+            resp = getter(url, headers={"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9"}, timeout=timeout)
+            if resp.status_code != 200:
+                errors.append(f"{name} HTTP {resp.status_code}")
+                continue
+            rows = parse_gov_list_html(
+                resp.content, source_name=name, dept=str(src.get("dept") or ""), base_url=url
+            )
+            if not rows:
+                errors.append(f"{name} 未解析到新闻条目（页面结构可能已改版）")
+            items.extend(rows)
+        except Exception as exc:  # noqa: BLE001 - 单站失败不影响整体
+            errors.append(f"{name} 请求失败: {type(exc).__name__}: {exc}")
+    return items, errors
+
+
+# 覆盖率自检阈值：某类别条数低于阈值时写入 coverage_warnings，避免“政策类只有1条”还若无其事
+COVERAGE_MIN_ITEMS = {"china_policy": 3, "china": 3, "us_tech": 3, "us_economy": 3, "us_politics": 3, "intl_media": 3}
+
+
+def coverage_warnings(macro: dict[str, Any] | None, min_items: dict[str, int] | None = None) -> list[str]:
+    """检查 macro 各类别条数，低于阈值生成告警文案。"""
+    thresholds = min_items if min_items is not None else COVERAGE_MIN_ITEMS
+    warnings_out: list[str] = []
+    macro = macro if isinstance(macro, dict) else {}
+    for cat, label in MACRO_CATEGORY_LABELS.items():
+        threshold = thresholds.get(cat)
+        if threshold is None:
+            continue
+        count = len(macro.get(cat) or [])
+        if count < threshold:
+            warnings_out.append(f"覆盖率告警：{label}（{cat}）仅 {count} 条，低于阈值 {threshold} 条，相关来源可能失效或被限流")
+    return warnings_out
 
 
 def collect_macro_24h(
@@ -777,6 +1080,7 @@ def collect_macro_24h(
     timeout: float,
     google_fn: Any,
     session: requests.Session | None = None,
+    env: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """搜集最近24小时中国各大部门（国务院/央行/财政部/证监会等）与美股政治经济科技产业新闻，并提取与股市最相关新闻。"""
     now_cn = datetime.now(CN_TZ)
@@ -828,6 +1132,30 @@ def collect_macro_24h(
             r["category"] = CATEGORY_GOV
             r["dept"] = label
             china[label].append(r)
+    # 中国政策一手源：部委官网直连（NEWS_GOV_DEPT=0 可关闭，NEWS_GOV_DEPT_SOURCES 可传 JSON 覆盖配置）
+    env_map = env if env is not None else os.environ
+    if str(env_map.get("NEWS_GOV_DEPT", "1")).strip() not in ("0", "false", "False"):
+        gov_sources = None
+        raw_sources = str(env_map.get("NEWS_GOV_DEPT_SOURCES") or "").strip()
+        if raw_sources:
+            try:
+                parsed = json.loads(raw_sources)
+                if isinstance(parsed, list):
+                    gov_sources = [x for x in parsed if isinstance(x, dict)]
+            except ValueError:
+                errors.append("NEWS_GOV_DEPT_SOURCES 不是合法 JSON，已回退默认部委源配置")
+        gov_items, gov_err = fetch_gov_dept_news(timeout, session, gov_sources)
+        errors.extend(gov_err)
+        for r in gov_items:
+            # 官网列表常只有日期没有时刻：按日期落在窗口内即保留
+            d = _item_date(r)
+            if d is None or not (start_dt.date() <= d <= end_dt.date()):
+                continue
+            if NON_MARKET_RE.search(str(r.get("title") or "")) or is_company_announcement(r):
+                continue
+            label = str(r.get("dept") or "财经快讯/综合")
+            china.setdefault(label, [])
+            china[label].append(dict(r))
     # 美国 24h 查询（英文）
     for label, query, hl, gl, ceid, lang in US_CATEGORY_QUERIES:
         rows = google_fn(query, hl, gl, ceid, lang, filter_fn=keep)
@@ -839,12 +1167,18 @@ def collect_macro_24h(
 
     for bucket in (china, us):
         for key in list(bucket):
-            items = _dedupe_items(bucket[key], limit=20)
+            items = _dedupe_items(bucket[key], limit=40)
             for it in items:
                 sc, hits = score_stock_relevance(it)
                 it["relevance_score"] = sc
                 it["matched_keywords"] = hits
-            bucket[key] = sorted(items, key=lambda x: (-int(x.get("relevance_score") or 0), _neg_time(x.get("time"))))[:10]
+                it["source_weight"] = source_weight(it)
+            # 同事件多源报道聚类为一条（保留最高权重来源，其余记 related_sources）
+            items = cluster_items(items)
+            bucket[key] = sorted(
+                items,
+                key=lambda x: (-int(x.get("relevance_score") or 0), -float(x.get("source_weight") or 1.0), _neg_time(x.get("time"))),
+            )[:10]
 
     all_items = []
     for label, items in china.items():
@@ -863,8 +1197,10 @@ def collect_macro_24h(
         sc, hits = score_stock_relevance(it)
         it["relevance_score"] = sc
         it["matched_keywords"] = hits
+        it["source_weight"] = source_weight(it)
         top_scored.append(it)
-    top_scored.sort(key=lambda x: (-int(x.get("relevance_score") or 0), _neg_time(x.get("time"))))
+    top_scored = cluster_items(top_scored)
+    top_scored.sort(key=lambda x: (-int(x.get("relevance_score") or 0), -float(x.get("source_weight") or 1.0), _neg_time(x.get("time"))))
     top_relevant = top_scored[:15]
 
     return {
@@ -873,7 +1209,7 @@ def collect_macro_24h(
         "china": china,
         "us": us,
         "top_stock_relevant": top_relevant,
-        "source_errors": errors[:5],
+        "source_errors": errors[:10],
         "note": "最近24小时中国国务院/央行/财政部/证监会/发改委/工信部/商务部/经济数据与美股政治/经济/科技/产业新闻；按关键词与来源规则打分选出与股市最相关新闻，仅作信息汇总，不构成投资建议。",
     }
 
@@ -1337,6 +1673,7 @@ def collect_global_news(
         timeout=timeout,
         google_fn=google,
         session=session,
+        env=env,
     )
     errors.extend(macro_24h.get("source_errors") or [])
     # 兼容旧字段 macro（供现有函数/模型使用）
@@ -1354,7 +1691,8 @@ def collect_global_news(
         "intl_media": macro_24h["us"].get("国际媒体", []),
     }
     for cat in macro:
-        macro[cat] = sort_items_by_priority(_dedupe_items(macro[cat], limit=10))[:10]
+        macro[cat] = sort_items_by_priority(cluster_items(_dedupe_items(macro[cat], limit=20)))[:10]
+    macro_coverage_warnings = coverage_warnings(macro)
 
     theme_results = []
     for theme_idx, theme in enumerate(plan["themes"]):
@@ -1477,6 +1815,7 @@ def collect_global_news(
                 "同花顺问财新闻搜索（配置 IWENCAI_API_KEY 时）",
             ],
             "source_errors": errors[:10],
+            "coverage_warnings": macro_coverage_warnings,
             "recent_window": [str(window_start), str(window_end)],
             "timeline_window": [str(window_start - timedelta(days=29)), str(window_end)],
             "note": (

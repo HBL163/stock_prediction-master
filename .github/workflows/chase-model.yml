@@ -1,0 +1,134 @@
+name: 追涨停模型训练与预测
+
+# 每个交易日北京时间 16:45 自动运行（UTC 08:45），与 limit-up.yml
+# （08:00/12:00/20:00 北京时间）及 sector-valuation.yml 错开，避免并发冲突。
+on:
+  schedule:
+    - cron: "45 8 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "本次回补交易日数（分片断点续跑；目标约750天，未完成时每日自动补一段）"
+        required: false
+        default: "60"
+      full_price_fetch:
+        description: "是否全量抓取日线价格缓存（首次运行选 true，可断点续跑）"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: chase-model
+  cancel-in-progress: false
+
+jobs:
+  train-and-predict:
+    runs-on: ubuntu-latest
+    # Actions 单次上限 6 小时；日常增量远低于此，全量回补靠缓存断点续跑分批完成
+    timeout-minutes: 350
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 安装依赖
+        # lightgbm/scikit-learn 为模型对比的可选依赖，只在工作流安装，不进 requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install lightgbm scikit-learn
+
+      - name: 恢复历史数据缓存
+        uses: actions/cache@v4
+        with:
+          path: data/chase_cache
+          key: chase-price-cache-${{ github.run_id }}
+          restore-keys: |
+            chase-price-cache-
+
+      - name: 分片回补涨停池历史（断点续跑）
+        # 每次运行按 backfill_days 分片向历史回补，进度写入 data/chase/backfill_state.json；
+        # 达到目标（约750个交易日）后自动切换为纯增量。接口失败保留已有数据。
+        run: |
+          DAYS="${{ github.event.inputs.backfill_days || '60' }}"
+          python - <<'PY'
+          import json, pathlib
+          state_path = pathlib.Path("data/chase/backfill_state.json")
+          pool_path = pathlib.Path("data/limitup_history_full.json")
+          done = 0
+          if pool_path.exists():
+              done = len(json.loads(pool_path.read_text(encoding="utf-8")).get("days") or {})
+          print(f"回补进度：已完成 {done}/750 个交易日（{min(done/750,1)*100:.1f}%）")
+          PY
+          cp data/limitup_history_full.json /tmp/limitup_history_backup.json || true
+          python scripts/limitup/backfill_history.py --days "$DAYS" \
+            --output /tmp/limitup_history_new.json || echo "回补失败，保留已有历史数据"
+          python - <<'PY'
+          import json, pathlib
+          old_path = pathlib.Path("data/limitup_history_full.json")
+          new_path = pathlib.Path("/tmp/limitup_history_new.json")
+          old = json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {"days": {}}
+          if new_path.exists():
+              new = json.loads(new_path.read_text(encoding="utf-8"))
+              merged = dict(old.get("days") or {})
+              merged.update(new.get("days") or {})
+              if len(merged) >= len(old.get("days") or {}):
+                  old["days"] = {d: merged[d] for d in sorted(merged)}
+                  old_path.write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
+                  print(f"涨停池历史合并完成：{len(old['days'])} 个交易日")
+              else:
+                  print("新数据少于已有数据，保留原文件")
+          PY
+
+      - name: 运行 chase 模型流水线（抓价/回测/重训/预测排序）
+        run: |
+          python scripts/limitup/chase_model.py --fetch-prices --predict --workers 8
+
+      - name: 提交结果回仓库
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/limitup_history_full.json data/chase_backtest.json \
+            data/chase/backfill_state.json data/chase/predictions_ledger.json \
+            data/chase/model_versions docs/chase_backtest_report.md \
+            site/chase/predictions.json site/index.html || true
+          if git diff --cached --quiet; then
+            echo "无变更（周末/节假日或数据未更新），跳过提交"
+          else
+            git commit -m "data: chase模型每日训练与预测更新 $(date -u +%F)"
+            git push
+          fi
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: 上传完整站点
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: train-and-predict
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: 发布 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
