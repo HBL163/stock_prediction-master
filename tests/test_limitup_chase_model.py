@@ -78,8 +78,9 @@ def test_build_samples_features_and_returns():
     assert feat["t1_open_premium_pct"] == round((11.5 / 11.0 - 1) * 100, 4)
     # 股性：12-24 涨停过一次且次日晋级（12-25 仍在池中）
     assert feat["hist_limitup_count_20d"] == 1.0
-    # 小样本收缩：(1+2)/(1+10)=0.2727，不再是原始比率 1.0
-    assert feat["hist_promotion_rate"] == round(3 / 11, 4)
+    # 历史晋级率已移除：不进特征
+    assert "hist_promotion_rate" not in feat
+    assert "hist_promotion_rate" not in chase.FULL_FEATURES
     # 微观：封单/成交额近似 = 2e8 / (1e10*10%) = 20%
     assert feat["seal_to_amount_pct"] == 20.0
     assert feat["reseal_minutes"] == 25.0

@@ -188,8 +188,10 @@ BASIC_FEATURES = [
     "turnover_rate", "is_yizi", "is_t", "float_market_cap_100m",
     "theme_count", "market_limitup_total", "market_max_board", "t1_open_premium_pct",
 ]
+# 注意：hist_promotion_rate（历史晋级率）已按用户定义移除——个股过去
+# 是否晋级过不影响本次首板判断，不进特征、不加分、不展示。
 CHARACTER_FEATURES = [
-    "hist_limitup_count_20d", "hist_max_board_60d", "hist_promotion_rate",
+    "hist_limitup_count_20d", "hist_max_board_60d",
     "hist_next_premium_avg_pct", "hist_chase_return_avg_pct", "hist_open_rate",
 ]
 MICRO_FEATURES = [
@@ -849,7 +851,6 @@ def build_samples(
                 # 股性
                 "hist_limitup_count_20d": float(len(hist_20)),
                 "hist_max_board_60d": float(max((int(_num(es.get("boards")) or 0) for _, es in hist_60), default=0)),
-                "hist_promotion_rate": _shrunk_rate(sum(1 for x in hist_promoted if x), len(hist_promoted)),
                 "hist_next_premium_avg_pct": _shrunk_avg(hist_premiums),
                 "hist_chase_return_avg_pct": _shrunk_avg(hist_chase),
                 "hist_open_rate": _shrunk_rate(sum(hist_opened), len(hist_opened)),
@@ -1614,7 +1615,7 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
                 if llm_item else None
             ),
             "brief": (
-                f"股性:历史晋级率{feat.get('hist_promotion_rate')} "
+                f"股性:近20日涨停{feat.get('hist_limitup_count_20d')}次 "
                 f"梯队:{role_label}(题材{feat.get('theme_count')}家) "
                 f"催化:{row.get('catalyst_type')}(证据等级{feat.get('evidence_level')})"
             ),
