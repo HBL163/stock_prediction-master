@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""「今日涨停 → 明日追入 → 后天出场」预测 + 回测模型。
+"""「首板涨停 → 明日追入 → 后天出场」预测 + 回测模型（只针对首板）。
+
+用户定义（2026-12-29）：模型只针对首板预测。训练样本、回测口径、
+预测榜均只含首板（boards==1）；连板票不进榜。股性/梯队等特征的
+历史计算仍使用全部涨停事件（含连板），只在样本层过滤。
 
 策略：T 日涨停的股票，T+1 日买入（A股 T+1 制度下最早 T+2 日卖出），
 主方案 T+2 开盘卖出。回测多个入场/出场变体，并用分层特征体系训练
@@ -147,6 +151,31 @@ def auc_score(scores: list[float], labels: list[int]) -> float | None:
             elif p == n:
                 wins += 0.5
     return round(wins / (len(pos) * len(neg)), 4)
+def _shrunk_rate(success: float, total: float) -> float | None:
+    """小样本比率收缩平滑：(成功+2)/(总数+10)。
+
+    先验相当于预置 10 次试验、2 次成功（先验率 0.2，接近全体晋级率量级）。
+    样本少时结果被拉向先验，避免 5/12=41.7% 这类小样本运气被模型当真理；
+    样本多时收缩影响自动消失。
+    """
+    if not total:
+        return None
+    return round((success + 2.0) / (total + 10.0), 4)
+
+
+def _shrunk_avg(values: list[float]) -> float | None:
+    """小样本均值收缩：均值 × n/(n+10)，向 0 收缩，样本越少越保守。"""
+    if not values:
+        return None
+    n = len(values)
+    return round(sum(values) / n * n / (n + 10.0), 4)
+
+
+def _is_first_board(sample: dict[str, Any]) -> bool:
+    """首板判定：样本特征 boards==1（缺失时按非首板处理，不进训练/预测）。"""
+    return int(_num((sample.get("features") or {}).get("boards")) or 0) == 1
+
+
 ROOT = Path(__file__).resolve().parents[2]
 
 # 交易成本假设
@@ -166,6 +195,9 @@ CHARACTER_FEATURES = [
 MICRO_FEATURES = [
     "seal_to_amount_pct", "reseal_minutes", "open_depth_pct",
     "volume_ratio_20d", "amount_ratio_20d",
+    # 尾盘封板（14:00后首次封板）= 全天最弱板型，扣分方向；
+    # 缩量板（涨停日量/自身20日均量<1 的缺口）= 无承接接力，扣分方向
+    "is_tail_seal", "low_volume_board",
 ]
 THEME_FEATURES = [
     "theme_rank", "is_theme_leader", "theme_share_pct", "theme_active_streak",
@@ -236,7 +268,7 @@ FEATURE_LAYERS = {
 }
 # 交互特征（逻辑回归抓不住的非线性组合，手工构造）
 INTERACTIONS = [
-    ("boards", "theme_share_pct"),
+    ("is_tail_seal", "low_volume_board"),
     ("seal_to_cap_pct", "volume_ratio_20d"),
     ("t1_open_premium_pct", "hist_next_premium_avg_pct"),
     ("is_theme_leader", "market_promotion_rate"),
@@ -817,16 +849,22 @@ def build_samples(
                 # 股性
                 "hist_limitup_count_20d": float(len(hist_20)),
                 "hist_max_board_60d": float(max((int(_num(es.get("boards")) or 0) for _, es in hist_60), default=0)),
-                "hist_promotion_rate": round(sum(hist_promoted) / len(hist_promoted), 4) if hist_promoted else None,
-                "hist_next_premium_avg_pct": round(sum(hist_premiums) / len(hist_premiums), 4) if hist_premiums else None,
-                "hist_chase_return_avg_pct": round(sum(hist_chase) / len(hist_chase), 4) if hist_chase else None,
-                "hist_open_rate": round(sum(hist_opened) / len(hist_opened), 4) if hist_opened else None,
+                "hist_promotion_rate": _shrunk_rate(sum(1 for x in hist_promoted if x), len(hist_promoted)),
+                "hist_next_premium_avg_pct": _shrunk_avg(hist_premiums),
+                "hist_chase_return_avg_pct": _shrunk_avg(hist_chase),
+                "hist_open_rate": _shrunk_rate(sum(hist_opened), len(hist_opened)),
                 # 微观结构
                 "seal_to_amount_pct": round(seal / amount_approx * 100, 4) if seal and amount_approx else None,
                 "reseal_minutes": round(last_min - first_abs, 2) if last_min is not None and first_abs is not None else None,
                 "open_depth_pct": round((close_t - low_t) / close_t * 100, 4) if low_t and (_num(s.get("open_times")) or 0) > 0 else 0.0,
                 "volume_ratio_20d": round(vol_t / vol_20_avg, 4) if vol_t and vol_20_avg else None,
                 "amount_ratio_20d": round(amount_t / amount_20_avg, 4) if amount_t and amount_20_avg else None,
+                # 尾盘封板：first_min 为距9:30的分钟数（含午休），14:00 对应 270
+                "is_tail_seal": 1.0 if first_min is not None and first_min >= 270 else 0.0,
+                # 缩量板缺口：涨停日成交量相对自身20日均量越低，值越大（换手同比例）
+                "low_volume_board": (
+                    round(max(0.0, 1.0 - vol_t / vol_20_avg), 4) if vol_t and vol_20_avg else None
+                ),
                 # 题材结构
                 "theme_rank": float(rank) if rank else None,
                 "is_theme_leader": 1.0 if rank == 1 else 0.0,
@@ -915,9 +953,9 @@ def build_samples(
                     if len(vols_hist) >= 3 and vol_20_avg else None
                 ),
                 "down_day_volume_share_20d": round(down_vol / total_vol, 4) if total_vol else None,
-                "hist_big_up_next_low_open_pct": round(sum(big_low_opens) / len(big_low_opens), 4) if big_low_opens else None,
-                "hist_big_up_recovery_rate": round(sum(big_recovery) / len(big_recovery), 4) if big_recovery else None,
-                "hist_big_up_3d_return_avg_pct": round(sum(big_3d) / len(big_3d), 4) if big_3d else None,
+                "hist_big_up_next_low_open_pct": _shrunk_avg(big_low_opens),
+                "hist_big_up_recovery_rate": _shrunk_rate(sum(big_recovery), len(big_recovery)),
+                "hist_big_up_3d_return_avg_pct": _shrunk_avg(big_3d),
                 # 发酵阶段与强度
                 "theme_curve_slope": theme_curve_slope,
                 "theme_batch_rank": batch_rank,
@@ -1105,7 +1143,8 @@ def walk_forward_model(
 
 
 def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any]) -> dict[str, Any]:
-    samples = build_samples(pool_days, prices)
+    # 只针对首板：回测/训练样本过滤 boards==1（股性特征已用全部历史事件算好）
+    samples = [s for s in build_samples(pool_days, prices) if _is_first_board(s)]
     ok = [s for s in samples if s.get("status") == "ok"]
     dates = sorted(pool_days or {})
     variants = run_variants(samples)
@@ -1168,7 +1207,7 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any]) -> dict[str,
                 "commission_rate": COMMISSION_RATE, "stamp_tax_rate": STAMP_TAX_RATE,
                 "slippage_rate": SLIPPAGE_RATE,
             },
-            "note": "T日涨停、T+1买入、T+2卖出；含成本与滑点；一字涨停买不进已剔除；仅供研究，不构成投资建议。",
+            "note": "只含首板（boards==1）：T日首板涨停、T+1买入、T+2卖出；含成本与滑点；一字涨停买不进已剔除；仅供研究，不构成投资建议。",
         },
         "variants": variants,
         "model_basic": basic,
@@ -1373,11 +1412,12 @@ def compare_models(samples: list[dict[str, Any]], feature_names: list[str] | Non
 def render_report(result: dict[str, Any]) -> str:
     meta = result["meta"]
     lines = [
-        "# 追涨停回测报告（今日涨停 → 明日追入 → 后天出场）",
+        "# 追涨停回测报告（只含首板：今日首板 → 明日追入 → 后天出场）",
         "",
         f"- 生成时间：{meta['generated_at']}",
         f"- 涨停池历史：{meta['pool_days']} 个交易日（{meta['pool_range'][0]} ~ {meta['pool_range'][1]}）"
         if meta["pool_range"] else "- 涨停池历史：无",
+        f"- 样本口径：只含首板（boards==1），连板不纳入训练/回测/预测",
         f"- 总样本 {meta['total_samples']}，可买入 {meta['buyable_samples']}，"
         f"T+1一字涨停买不进剔除 {meta['unbuyable_one_word']}，价格缺失 {meta['missing_price']}，"
         f"T+2一字跌停顺延卖出 {meta['sell_delayed']}",
@@ -1491,8 +1531,8 @@ def backfill_state(pool_days: dict[str, Any], target_days: int = BACKFILL_TARGET
 
 def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int = 30,
                    llm_history: dict[str, Any] | None = None) -> dict[str, Any]:
-    """当日预测排序：用全部已标注样本训练（不含 T+1 竞价涨幅，因收盘时未知），
-    给最新交易日涨停池打分排序。T+1 竞价后可用含竞价特征的模型复核。"""
+    """当日预测排序（只针对首板）：用全部已标注首板样本训练（不含 T+1 竞价
+    涨幅，因收盘时未知），只给最新交易日首板股票打分排序，连板不进榜。"""
     samples = build_samples(pool_days, prices, llm_features=llm_history)
     dates = sorted(pool_days or {})
     if not dates:
@@ -1505,7 +1545,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
     latest_rows: list[dict[str, Any]] = []
     for candidate in reversed(dates[-5:]):
         latest = candidate
-        train = [x for x in samples if x.get("status") == "ok" and x["date"] < latest and x.get("return_open_t2_pct") is not None]
+        train = [x for x in samples if x.get("status") == "ok" and x["date"] < latest
+                 and x.get("return_open_t2_pct") is not None and _is_first_board(x)]
         synthetic = {code: dict(series) for code, series in (prices or {}).items()}
         for stock in pool_days[latest].get("stocks") or []:
             code = str(stock.get("code"))
@@ -1519,13 +1560,15 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
                 fake_date = (datetime.strptime(latest, "%Y-%m-%d") + timedelta(days=offset)).strftime("%Y-%m-%d")
                 synthetic[code].setdefault(fake_date, {"open": base, "close": base, "high": base, "low": base, "volume": 0})
         latest_rows = [x for x in build_samples(pool_days, synthetic, llm_features=llm_history)
-                       if x["date"] == latest and x.get("features")]
+                       if x["date"] == latest and x.get("features") and _is_first_board(x)]
         if train and latest_rows:
             break
     if not train or not latest_rows:
         return {"status": "insufficient_data", "trade_date": latest, "predictions": []}
     # 大模型催化分析（只用 T 日及以前新闻；未配置/失败时返回空，降级规则特征）
-    llm_results = llm_analyze_stocks(pool_days[latest].get("stocks") or [], latest)
+    llm_results = llm_analyze_stocks(
+        [s for s in pool_days[latest].get("stocks") or []
+         if int(_num(s.get("boards")) or 0) == 1], latest)
     for row in latest_rows:
         item = llm_results.get(row["code"])
         if item:
@@ -1544,7 +1587,13 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         llm_item = row.get("llm_catalyst")
         # LLM 真实性修正：综合分偏离中性 0.5 的幅度映射到 ±5 分，传闻/蹭热点扣分
         llm_bonus = round((llm_item["authenticity_score"] - 0.5) * 10, 1) if llm_item else 0.0
-        final_score = max(0.0, min(100.0, round(score * 100 + llm_bonus, 1)))
+        # 明确扣分方向（与用户盘感一致，不只靠模型学权重）：
+        # 尾盘封板 -3 分；缩量板按量能缺口扣分，量比<0.7 时最高约 -3 分
+        tail_penalty = -3.0 if feat.get("is_tail_seal") else 0.0
+        low_vol = feat.get("low_volume_board") or 0.0
+        volume_penalty = round(-3.0 * low_vol, 1) if low_vol > 0.3 else 0.0
+        final_score = max(0.0, min(100.0, round(
+            score * 100 + llm_bonus + tail_penalty + volume_penalty, 1)))
         predictions.append({
             "code": row["code"], "name": row.get("name"), "theme": row.get("theme"),
             "catalyst_type": (llm_item or {}).get("catalyst_type") or row.get("catalyst_type"),
@@ -1552,6 +1601,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             "score": final_score,
             "model_score": round(score * 100, 1),
             "llm_bonus": llm_bonus,
+            "tail_seal_penalty": tail_penalty,
+            "low_volume_penalty": volume_penalty,
             "win_probability_pct": round(score * 100, 1),
             "llm_catalyst": (
                 {"catalyst_type": llm_item["catalyst_type"],
@@ -1576,7 +1627,7 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "trade_date": latest,
         "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
         "train_samples": len(train),
-        "note": "T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)。仅供研究，不构成投资建议。",
+        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板扣分。仅供研究，不构成投资建议。",
         "llm_analyzed": len(llm_results),
         "llm_history_update": {latest: llm_results} if llm_results else {},
         "predictions": predictions[:top_n],

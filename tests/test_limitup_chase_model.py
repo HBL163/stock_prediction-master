@@ -78,7 +78,8 @@ def test_build_samples_features_and_returns():
     assert feat["t1_open_premium_pct"] == round((11.5 / 11.0 - 1) * 100, 4)
     # 股性：12-24 涨停过一次且次日晋级（12-25 仍在池中）
     assert feat["hist_limitup_count_20d"] == 1.0
-    assert feat["hist_promotion_rate"] == 1.0
+    # 小样本收缩：(1+2)/(1+10)=0.2727，不再是原始比率 1.0
+    assert feat["hist_promotion_rate"] == round(3 / 11, 4)
     # 微观：封单/成交额近似 = 2e8 / (1e10*10%) = 20%
     assert feat["seal_to_amount_pct"] == 20.0
     assert feat["reseal_minutes"] == 25.0
@@ -146,3 +147,17 @@ def test_recursive_features_no_future_leak():
     # 只能看到 12-24 的已实现结果（胜），看不到 12-29 的未来结果
     assert samples[0]["features"]["stock_model_win_rate"] == 1.0
     assert samples[0]["features"]["model_recent_win_rate"] == 1.0
+
+
+def test_shrinkage_and_first_board_filter():
+    # 收缩：样本越多越接近真实比率
+    assert chase._shrunk_rate(5, 12) == round(7 / 22, 4)
+    assert chase._shrunk_rate(50, 100) > chase._shrunk_rate(5, 10) - 0.1
+    assert chase._shrunk_rate(0, 0) is None
+    # 首板过滤：boards==1 才算首板
+    assert chase._is_first_board({"features": {"boards": 1}})
+    assert not chase._is_first_board({"features": {"boards": 2}})
+    assert not chase._is_first_board({"features": {}})
+    # 尾盘封板/缩量板特征存在于特征集
+    assert "is_tail_seal" in chase.FULL_FEATURES
+    assert "low_volume_board" in chase.FULL_FEATURES
