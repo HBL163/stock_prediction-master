@@ -162,3 +162,33 @@ def test_shrinkage_and_first_board_filter():
     # 尾盘封板/缩量板特征存在于特征集
     assert "is_tail_seal" in chase.FULL_FEATURES
     assert "low_volume_board" in chase.FULL_FEATURES
+
+
+def test_governance_hard_exclusion():
+    # 手动黑名单预置天普股份（借壳炒作/财务造假/立案处罚/实控人禁入）
+    blacklist = chase.load_governance_blacklist()
+    assert "605255" in blacklist
+    reason = chase.governance_exclusion_reason(
+        "605255", "天普股份", [], blacklist)
+    assert reason and "手动黑名单" in reason
+    # 自动关键词检测：立案/造假/处罚/禁入/审计非标命中即排除
+    for text in ("公司被证监会立案调查", "财务造假虚增收入", "收到行政处罚决定书",
+                 "实控人被市场禁入", "年报被出具无法表示意见"):
+        assert chase.governance_exclusion_reason("000001", "某股份", [text], {}), text
+    # 否定语境不误伤；正常题材不排除
+    assert chase.governance_exclusion_reason(
+        "000001", "某股份", ["公司不存在财务造假情形"], {}) is None
+    assert chase.governance_exclusion_reason(
+        "002212", "天融信", ["后量子密码+网络安全"], {}) is None
+    # ST 名称硬排除
+    assert chase.governance_exclusion_reason("000002", "*ST某股", [], {})
+    # 汇总口径：黑名单 + 池内关键词，训练/预测共用
+    pool = {"2026-12-29": {"stocks": [
+        {"code": "605255", "name": "天普股份", "boards": 1, "reasons": ["AI芯片"]},
+        {"code": "000003", "name": "某股份", "boards": 1,
+         "reasons": ["立案调查"], "reason": "立案调查"},
+        {"code": "002212", "name": "天融信", "boards": 1, "reasons": ["网络安全"]},
+    ]}}
+    excluded = chase.governance_exclusions(pool, blacklist=blacklist, news_texts={})
+    assert "605255" in excluded and "000003" in excluded
+    assert "002212" not in excluded

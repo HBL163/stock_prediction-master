@@ -5,6 +5,9 @@
 用户定义（2026-12-29）：模型只针对首板预测。训练样本、回测口径、
 预测榜均只含首板（boards==1）；连板票不进榜。股性/梯队等特征的
 历史计算仍使用全部涨停事件（含连板），只在样本层过滤。
+治理硬排除（2026-12-29）：有暴雷、造假经历的股票全部排除——手动
+黑名单（data/chase/governance_blacklist.json）+ 关键词自动检测，
+训练/回测/预测同口径剔除，预测输出 excluded 公示被剔除者。
 
 策略：T 日涨停的股票，T+1 日买入（A股 T+1 制度下最早 T+2 日卖出），
 主方案 T+2 开盘卖出。回测多个入场/出场变体，并用分层特征体系训练
@@ -288,6 +291,170 @@ CATALYST_PERSISTENCE_PRIOR = {
     "政策": 0.8, "业绩": 0.7, "订单": 0.85, "涨价": 0.75,
     "重组": 0.6, "股权": 0.5, "题材": 0.3, "无明确催化": 0.15,
 }
+
+# ---- 治理风险硬排除（用户 2026-12-29 明确：有暴雷、造假经历的全部排除）----
+# 起因：天普股份（605255）借壳炒作、财务造假、证监会立案处罚、实控人
+# 市场禁入，仍排首板预测榜第 2。技术面再好也是雷，不进榜、不进训练。
+# 两层机制：1) 手动黑名单文件兜底（可扩展，人工维护）；
+# 2) 自动关键词检测——扫描仓库现有文本字段：涨停池 reason/reasons/名称、
+#    site/limitup/global_news.json 的个股新闻标题/摘要与含公司名的快讯、
+#    LLM 催化分析 reason。仓库没有公告全文数据源，自动检测覆盖有限，
+#    漏检靠手动黑名单补；命中即剔除并在 predictions.json 的 excluded 里公示。
+GOVERNANCE_BLACKLIST_PATH = ROOT / "data" / "chase" / "governance_blacklist.json"
+GOVERNANCE_NEWS_PATH = ROOT / "site" / "limitup" / "global_news.json"
+GOVERNANCE_KEYWORDS = (
+    "立案调查", "被立案", "证监会立案", "立案告知书", "被证监会调查",
+    "财务造假", "虚增收入", "虚增利润", "虚假记载", "误导性陈述", "重大遗漏",
+    "行政处罚", "处罚决定书", "罚没", "市场禁入",
+    "实控人被调查", "实际控制人被调查", "董事长被调查", "高管被调查",
+    "非标准审计意见", "无法表示意见", "否定意见", "审计保留意见", "保留意见的审计",
+    "退市风险警示", "资金占用", "违规担保",
+)
+_GOVERNANCE_NEGATIONS = ("不存在", "未发现", "没有", "否认", "无", "未")
+
+
+def load_governance_blacklist(
+    path: Path | None = None,
+) -> dict[str, dict[str, Any]]:
+    """读手动黑名单，返回 {code: {name, reason, ...}}；文件缺失/损坏返回空。"""
+    path = path or GOVERNANCE_BLACKLIST_PATH
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    entries = data.get("blacklist") if isinstance(data, dict) else data
+    result: dict[str, dict[str, Any]] = {}
+    if isinstance(entries, dict):
+        entries = [{"code": code, **(v if isinstance(v, dict) else {"reason": v})}
+                   for code, v in entries.items()]
+    for entry in entries or []:
+        if not isinstance(entry, dict):
+            continue
+        code = str(entry.get("code") or "").strip()
+        if code:
+            result[code] = entry
+    return result
+
+
+def _governance_keyword_hit(text: str) -> str | None:
+    """文本命中治理关键词则返回该词；否定语境（无/未/不存在…）的出现不算。"""
+    for keyword in GOVERNANCE_KEYWORDS:
+        start = 0
+        while True:
+            idx = text.find(keyword, start)
+            if idx < 0:
+                break
+            prefix = text[max(0, idx - 6):idx]
+            if not any(neg in prefix for neg in _GOVERNANCE_NEGATIONS):
+                return keyword
+            start = idx + len(keyword)
+    return None
+
+
+def governance_exclusion_reason(
+    code: str,
+    name: str | None = None,
+    texts: list[str] | None = None,
+    blacklist: dict[str, dict[str, Any]] | None = None,
+) -> str | None:
+    """命中暴雷/造假硬排除返回原因，否则 None。黑名单优先，其次 ST 名称、关键词。"""
+    code = str(code or "")
+    if blacklist and code in blacklist:
+        entry = blacklist[code]
+        return f"手动黑名单：{entry.get('reason') or '暴雷/造假经历'}"
+    clean_name = str(name or "").strip().upper()
+    if clean_name.startswith(("*ST", "ST")):
+        return "ST/退市风险警示股（治理风险硬排除）"
+    for text in texts or []:
+        keyword = _governance_keyword_hit(str(text or ""))
+        if keyword:
+            return f"自动检测命中治理关键词「{keyword}」"
+    return None
+
+
+def _governance_news_texts(
+    pool_days: dict[str, Any],
+    path: Path | None = None,
+) -> dict[str, list[str]]:
+    """从 global_news.json 收集与个股绑定的新闻文本 {code: [标题+摘要]}。
+
+    个股条目按 code 直接绑定；宏观/快讯只收标题或摘要含公司名称的，
+    避免把别家公司的立案新闻误伤到无关股票。文件缺失返回空。
+    """
+    path = path or GOVERNANCE_NEWS_PATH
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    name_to_code: dict[str, str] = {}
+    for day in (pool_days or {}).values():
+        for stock in day.get("stocks") or []:
+            if stock.get("name") and stock.get("code"):
+                name_to_code[str(stock["name"])] = str(stock["code"])
+    texts: dict[str, list[str]] = defaultdict(list)
+    for entry in data.get("stocks") or []:
+        code = str(entry.get("code") or "")
+        if not code:
+            continue
+        for item in entry.get("items") or []:
+            texts[code].append(f"{item.get('title') or ''} {item.get('summary') or ''}")
+    headlines: list[dict[str, Any]] = list(data.get("global_headlines") or [])
+    macro = data.get("macro") or {}
+    if isinstance(macro, dict):
+        for items in macro.values():
+            if isinstance(items, list):
+                headlines.extend(x for x in items if isinstance(x, dict))
+    macro_24h = data.get("macro_24h") or {}
+    if isinstance(macro_24h, dict):
+        for items in macro_24h.values():
+            if isinstance(items, list):
+                headlines.extend(x for x in items if isinstance(x, dict))
+    for item in headlines:
+        text = f"{item.get('title') or ''} {item.get('summary') or ''}"
+        for name, code in name_to_code.items():
+            if name and name in text:
+                texts[code].append(text)
+    return dict(texts)
+
+
+def governance_exclusions(
+    pool_days: dict[str, Any],
+    *,
+    blacklist: dict[str, dict[str, Any]] | None = None,
+    news_texts: dict[str, list[str]] | None = None,
+    extra_texts: dict[str, list[str]] | None = None,
+) -> dict[str, str]:
+    """汇总全部治理排除 {code: reason}：黑名单 + 涨停池字段 + 新闻 + 额外文本。
+
+    训练/回测与预测共用同一口径：雷股样本不进训练，避免模型学到雷股
+    炒作溢价；代价是回测带一点事后黑名单口径，属用户要求的硬过滤。
+    """
+    if blacklist is None:
+        blacklist = load_governance_blacklist()
+    if news_texts is None:
+        news_texts = _governance_news_texts(pool_days)
+    names: dict[str, str] = {}
+    pool_texts: dict[str, list[str]] = defaultdict(list)
+    for day in (pool_days or {}).values():
+        for stock in day.get("stocks") or []:
+            code = str(stock.get("code") or "")
+            if not code:
+                continue
+            if stock.get("name"):
+                names[code] = str(stock["name"])
+            pool_texts[code].append(
+                " ".join([str(stock.get("reason") or "")]
+                         + [str(r) for r in stock.get("reasons") or []]))
+    exclusions: dict[str, str] = {}
+    for code in set(names) | set(blacklist) | set(news_texts) | set(extra_texts or {}):
+        texts = (pool_texts.get(code) or []) + (news_texts.get(code) or []) \
+            + ((extra_texts or {}).get(code) or [])
+        reason = governance_exclusion_reason(
+            code, names.get(code) or (blacklist.get(code) or {}).get("name"),
+            texts, blacklist)
+        if reason:
+            exclusions[code] = reason
+    return exclusions
 
 
 def _first_limit_minutes(value: Any) -> float | None:
@@ -1145,7 +1312,10 @@ def walk_forward_model(
 
 def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any]) -> dict[str, Any]:
     # 只针对首板：回测/训练样本过滤 boards==1（股性特征已用全部历史事件算好）
-    samples = [s for s in build_samples(pool_days, prices) if _is_first_board(s)]
+    # 治理硬排除与预测同口径：暴雷/造假股样本不进训练/回测，避免学到雷股溢价
+    gov_excluded = governance_exclusions(pool_days)
+    samples = [s for s in build_samples(pool_days, prices)
+               if _is_first_board(s) and str(s.get("code")) not in gov_excluded]
     ok = [s for s in samples if s.get("status") == "ok"]
     dates = sorted(pool_days or {})
     variants = run_variants(samples)
@@ -1208,7 +1378,8 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any]) -> dict[str,
                 "commission_rate": COMMISSION_RATE, "stamp_tax_rate": STAMP_TAX_RATE,
                 "slippage_rate": SLIPPAGE_RATE,
             },
-            "note": "只含首板（boards==1）：T日首板涨停、T+1买入、T+2卖出；含成本与滑点；一字涨停买不进已剔除；仅供研究，不构成投资建议。",
+            "governance_excluded_codes": sorted(gov_excluded),
+            "note": "只含首板（boards==1）：T日首板涨停、T+1买入、T+2卖出；含成本与滑点；一字涨停买不进已剔除；暴雷/造假治理黑名单股训练与预测同步硬排除；仅供研究，不构成投资建议。",
         },
         "variants": variants,
         "model_basic": basic,
@@ -1531,19 +1702,25 @@ def backfill_state(pool_days: dict[str, Any], target_days: int = BACKFILL_TARGET
 
 
 def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int = 30,
-                   llm_history: dict[str, Any] | None = None) -> dict[str, Any]:
+                   llm_history: dict[str, Any] | None = None,
+                   governance_blacklist: dict[str, dict[str, Any]] | None = None,
+                   ) -> dict[str, Any]:
     """当日预测排序（只针对首板）：用全部已标注首板样本训练（不含 T+1 竞价
-    涨幅，因收盘时未知），只给最新交易日首板股票打分排序，连板不进榜。"""
+    涨幅，因收盘时未知），只给最新交易日首板股票打分排序，连板不进榜。
+    暴雷/造假治理黑名单股硬排除：不进训练、不进榜，记入 excluded 公示。"""
     samples = build_samples(pool_days, prices, llm_features=llm_history)
     dates = sorted(pool_days or {})
     if not dates:
-        return {"status": "no_data", "predictions": []}
+        return {"status": "no_data", "predictions": [], "excluded": []}
+    if governance_blacklist is None:
+        governance_blacklist = load_governance_blacklist()
     feature_names = [f for f in FULL_FEATURES if f != "t1_open_premium_pct"]
     # 最新交易日可能尚无收盘价（盘中运行/价格源未更新）：向前回退到最近一个能构造特征的交易日，
     # 避免用空预测覆盖上一期好数据。
     latest = dates[-1]
     train: list[dict[str, Any]] = []
     latest_rows: list[dict[str, Any]] = []
+    gov_excluded: dict[str, str] = {}
     for candidate in reversed(dates[-5:]):
         latest = candidate
         train = [x for x in samples if x.get("status") == "ok" and x["date"] < latest
@@ -1562,14 +1739,36 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
                 synthetic[code].setdefault(fake_date, {"open": base, "close": base, "high": base, "low": base, "volume": 0})
         latest_rows = [x for x in build_samples(pool_days, synthetic, llm_features=llm_history)
                        if x["date"] == latest and x.get("features") and _is_first_board(x)]
+        # 治理硬排除：黑名单 + 涨停池/新闻关键词 + 当日 LLM 催化 reason 关键词；
+        # 训练样本与当日候选同口径剔除（雷股溢价不学、雷股不进榜）
+        llm_day = (llm_history or {}).get(latest) or {}
+        extra_texts = {
+            str(code): [str((item or {}).get("reason") or "")]
+            for code, item in llm_day.items() if isinstance(item, dict)
+        }
+        gov_excluded = governance_exclusions(
+            pool_days, blacklist=governance_blacklist, extra_texts=extra_texts)
+        train = [x for x in train if str(x.get("code")) not in gov_excluded]
+        latest_rows = [x for x in latest_rows if str(x.get("code")) not in gov_excluded]
         if train and latest_rows:
             break
+    # 当日涨停池中被治理排除的股票公示（不限首板，便于用户核对剔除了谁）
+    excluded = [
+        {"code": str(s.get("code")), "name": s.get("name"),
+         "boards": int(_num(s.get("boards")) or 0),
+         "reason": gov_excluded[str(s.get("code"))]}
+        for s in pool_days[latest].get("stocks") or []
+        if str(s.get("code")) in gov_excluded
+    ]
     if not train or not latest_rows:
-        return {"status": "insufficient_data", "trade_date": latest, "predictions": []}
-    # 大模型催化分析（只用 T 日及以前新闻；未配置/失败时返回空，降级规则特征）
+        return {"status": "insufficient_data", "trade_date": latest,
+                "predictions": [], "excluded": excluded}
+    # 大模型催化分析（只用 T 日及以前新闻；未配置/失败时返回空，降级规则特征；
+    # 治理排除股不浪费分析预算）
     llm_results = llm_analyze_stocks(
         [s for s in pool_days[latest].get("stocks") or []
-         if int(_num(s.get("boards")) or 0) == 1], latest)
+         if int(_num(s.get("boards")) or 0) == 1
+         and str(s.get("code")) not in gov_excluded], latest)
     for row in latest_rows:
         item = llm_results.get(row["code"])
         if item:
@@ -1628,7 +1827,9 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "trade_date": latest,
         "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
         "train_samples": len(train),
-        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板扣分。仅供研究，不构成投资建议。",
+        "excluded": excluded,
+        "governance_blacklist_size": len(governance_blacklist),
+        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板扣分；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
         "llm_analyzed": len(llm_results),
         "llm_history_update": {latest: llm_results} if llm_results else {},
         "predictions": predictions[:top_n],

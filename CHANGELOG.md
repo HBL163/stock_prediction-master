@@ -3,6 +3,9 @@
 遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本（SemVer）。
 
 ## [Unreleased] - 2026-12-29
+### Added
+- 追涨停模型治理硬排除：有暴雷、造假经历的股票全部排除（用户 2026-12-29 明确要求，起因天普股份借壳炒作/财务造假/立案处罚/实控人禁入仍排首板榜第 2）。新增手动黑名单 `data/chase/governance_blacklist.json`（预置天普股份 605255）+ 关键词自动检测（立案调查/财务造假/行政处罚/市场禁入/审计非标/ST 等，扫描涨停池 reason、global_news 个股新闻、LLM 催化 reason；仓库无公告全文，覆盖有限靠黑名单兜底）；训练/回测/预测同口径剔除，`predictions.json` 新增 `excluded` 公示被剔除股票与原因。
+
 ### Fixed
 - 新闻收集质量：来源分层权重（官方/通讯社/专业快讯高权重，Facebook/Yahoo/BigGo 等低质来源降权）；相关度打分改为国家感知，外国政府常规新闻（巴西财政部债务、法国财政部遭黑客、美国国债拍卖）不再靠关键词堆叠排到 A 股相关新闻前面，中国部委+产业关键词的真政策催化额外加权；同事件多源报道聚类去重（保留最高权重来源，其余记 `related_sources`）。
 - 中国政策一手源：新增证监会/央行/工信部/发改委/财政部/商务部官网新闻列表直连抓取（`NEWS_GOV_DEPT=0` 可关闭，`NEWS_GOV_DEPT_SOURCES` 可覆盖配置），单站失败记 `source_errors` 优雅降级；macro 各类别覆盖率低于阈值时在 `meta.coverage_warnings` 告警。
