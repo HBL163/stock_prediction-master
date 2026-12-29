@@ -108,7 +108,119 @@
         }
       ],
       "watchlist": [],
-      "lesson": ""
+      "lesson": "",
+      "evaluation": {
+        "next_trade_date": "2026-12-29",
+        "watchlist_size": 0,
+        "hit_count": 0,
+        "hit_rate": null,
+        "hits": [],
+        "theme_continuation": [
+          {
+            "keyword": "机器人",
+            "prev_count": 4,
+            "today_count": 4
+          },
+          {
+            "keyword": "国企改革",
+            "prev_count": 4,
+            "today_count": 1
+          },
+          {
+            "keyword": "可控核聚变",
+            "prev_count": 3,
+            "today_count": 1
+          },
+          {
+            "keyword": "股份回购",
+            "prev_count": 3,
+            "today_count": 2
+          },
+          {
+            "keyword": "网络安全",
+            "prev_count": 2,
+            "today_count": 14
+          },
+          {
+            "keyword": "量子科技",
+            "prev_count": 2,
+            "today_count": 2
+          },
+          {
+            "keyword": "政府补助",
+            "prev_count": 2,
+            "today_count": 1
+          }
+        ],
+        "evaluated_at": "2026-12-29T12:15:50+08:00"
+      }
+    },
+    "2026-12-29": {
+      "trade_date": "2026-12-29",
+      "model": "deepseek-chat",
+      "generated_at": "2026-12-29T12:16:11+08:00",
+      "top_themes": [
+        {
+          "keyword": "网络安全",
+          "count": 14
+        },
+        {
+          "keyword": "AI安全",
+          "count": 5
+        },
+        {
+          "keyword": "机器人",
+          "count": 4
+        },
+        {
+          "keyword": "AI应用",
+          "count": 4
+        },
+        {
+          "keyword": "人形机器人",
+          "count": 4
+        },
+        {
+          "keyword": "数据安全",
+          "count": 2
+        },
+        {
+          "keyword": "量子科技",
+          "count": 2
+        },
+        {
+          "keyword": "抗量子密码",
+          "count": 2
+        }
+      ],
+      "watchlist": [
+        {
+          "code": "688489",
+          "name": "三未信安",
+          "board": "网络安全"
+        },
+        {
+          "code": "300369",
+          "name": "绿盟科技",
+          "board": "网络安全"
+        },
+        {
+          "code": "300768",
+          "name": "迪普科技",
+          "board": "网络安全"
+        },
+        {
+          "code": "688168",
+          "name": "安博通",
+          "board": "网络安全"
+        },
+        {
+          "code": "300258",
+          "name": "精锻科技",
+          "board": "机器人概念"
+        }
+      ],
+      "lesson": "主线明确时聚焦龙头连板与补涨，关注政策与预算催化下的安全板块持续性。"
     }
   }
 }
