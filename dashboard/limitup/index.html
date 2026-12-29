@@ -26,7 +26,7 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 </style></head>
 <body><main>
 <header class="top">
-  <div><div class="eyebrow">A-SHARE LIMIT-UP REVIEW</div><h1>涨停复盘 · 上一交易日</h1><div class="sub">同花顺涨停池 × 涨停原因标签 × 连板梯队 × 强相关板块 × LLM 深度复盘 × 同板块观察池</div></div>
+  <div><div class="eyebrow">A-SHARE LIMIT-UP REVIEW</div><h1>涨停复盘 · 上一交易日</h1><div class="sub">同花顺涨停池 × 涨停原因标签 × 连板梯队 × 强相关板块 × 同板块观察池</div></div>
   <div class="stamp"><div id="stamp">正在读取数据…</div></div>
 </header>
 <section class="metrics">
@@ -38,8 +38,6 @@ main{max-width:1600px;margin:auto;padding:30px 26px 60px}.top{display:flex;justi
 <section class="panel"><div class="panel-head"><h2>涨停逻辑摘要</h2><span class="muted">规则汇总</span></div><ul class="summary" id="summary"><li>加载中…</li></ul></section>
 
 
-<section class="panel" id="aiPanel"><div class="panel-head"><h2>AI 深度复盘（LLM）</h2><span class="muted" id="aiMeta">—</span></div>
-<div id="aiBody"><div class="empty">加载中…</div></div></section>
 
 <section class="panel" id="modelPanel"><div class="panel-head"><h2>每日更新模型（轻量垂直模型）</h2><span class="muted" id="modelMeta">—</span></div>
 <div id="modelBody"><div class="empty">加载中…</div></div></section>
@@ -69,7 +67,7 @@ const fmtNum=(v,n=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFix
 const dn=s=>s==null?'':String(s);
 const pct=v=>v==null?'—':fmtNum(v,2)+'%';
 function fmtAmount(v){if(v==null)return '—';const n=Number(v);if(Math.abs(n)>=1e8)return (n/1e8).toFixed(2)+'亿';if(Math.abs(n)>=1e4)return (n/1e4).toFixed(0)+'万';return n.toFixed(0);}
-let report=null,related=null,ai=null,model=null,gnews=null,pattern=null,digest=null,lowVal=null;
+let report=null,related=null,model=null,gnews=null,pattern=null,digest=null,lowVal=null;
 function renderLadder(){
   const ladder=report.ladder||[];
   if(!ladder.length){$('ladder').innerHTML='<div class="empty">暂无连板数据</div>';$('ladderCount').textContent='';return;}
@@ -162,44 +160,6 @@ function renderRelated(){
   const candScores=(model&&model.scores&&model.scores.candidates)||{};
   $('candidateRows').innerHTML=cands.map(c=>{const cp=candScores[c.code];const cpTxt=cp!=null?fmtNum(cp*100,1)+'%':'—';return '<tr><td>'+c.rank+'</td><td class="code">'+safe(c.code)+'</td><td><b>'+safe(c.name)+'</b></td><td class="num up">'+pct(c.change_pct)+'</td><td class="num">'+pct(c.turnover_pct)+'</td><td class="num">'+(c.float_market_cap_100m!=null?fmtNum(c.float_market_cap_100m)+'亿':'—')+'</td><td class="num">'+fmtNum(c.pe)+'</td><td class="num">'+fmtNum(c.pb)+'</td><td class="num">'+fmtNum(c.net_profit_yoy_pct)+'%</td><td class="num">'+cpTxt+'</td><td class="reason-cell">'+safe(c.primary_board||'—')+'</td><td class="num">'+c.board_limitup_count+'</td></tr>';}).join('');
 }
-function renderAI(){
-  if(!ai){$('aiMeta').textContent='未运行';$('aiBody').innerHTML='<div class="empty">未找到 ai_analysis.json（LLM 深度分析）</div>';return;}
-  const m=ai.meta||{},a=ai.analysis,fb=ai.feedback||{};
-  $('aiMeta').textContent='状态 '+m.status+' · 模型 '+(m.model||'—')+(m.news_count?' · 参考新闻 '+m.news_count+' 条':'');
-  let html='';
-  if(m.status!=='ok'||!a){
-    html+='<div class="notice">LLM 分析未生成（状态：'+safe(m.status)+'）。'+(m.error?safe(m.error):'')+'\n当前页面仍展示规则汇总、强相关板块与观察池；配置 LLM_API_KEY 后会在下次运行时自动生成 AI 深度分析。</div>';
-  }else{
-    if(a.market_overview)html+='<div class="ai-overview">'+safe(a.market_overview)+'</div>';
-    if(a.macro_summary)html+='<div class="ai-overview"><b>宏观环境：</b>'+safe(a.macro_summary)+'</div>';
-    if((a.limit_up_logic||[]).length){
-      html+='<h3>涨停原因深度解读（涨停股 → 最强相关板块 → 最近一轮发酵时间轴 → 产业链）</h3><div class="cards">'+a.limit_up_logic.map(x=>{
-        const stocks=(x.stocks||[]).map(s=>'<span class="pill">'+safe(s)+'</span>').join('');
-        const chainRows=(x.news_chain||[]).map(nc=>{const peak=nc.is_peak||/最强|高潮/.test(nc.role||'');const ev=safe(nc.event||'');const evTxt=(peak&&!/最强/.test(ev))?'★最强发酵点：'+ev:ev;const stockLines=(nc.stocks||[]).map(s=>'<div class="muted">· <b>'+safe(s.name||s.code)+'</b> '+safe(s.code||'')+(s.role?' · '+safe(s.role):'')+(s.note?' · '+safe(s.note):'')+'</div>').join('');return '<div class="'+(peak?'peak-stage':'rel-row')+'"><b>'+safe(nc.date||'')+'</b> <span class="pill">'+safe(nc.role||'')+'</span> '+evTxt+' <span class="muted">'+safe(nc.source||'')+'</span>'+(nc.market_reaction?'<div class="meta-line">市场表现：'+safe(nc.market_reaction)+'</div>':'')+(nc.chain_impact?'<div class="muted">产业链影响：'+safe(nc.chain_impact)+'</div>':'')+(stockLines?'<div class="muted">相关标的及5日表现：</div>'+stockLines:'')+'</div>';}).join('');
-        const indCards=(x.industry_chain||[]).map(seg=>'<div class="board-card"><h4>'+safe(seg.segment||'')+'</h4>'+(seg.description?'<p class="muted">'+safe(seg.description)+'</p>':'')+((seg.catalyst_dates||[]).length?'<div class="meta-line">对应时间轴催化：'+safe((seg.catalyst_dates||[]).join('；'))+'</div>':'')+'<div class="tag-row">'+(seg.stocks||[]).map(st=>'<span class="pill">'+safe(st.name||'')+' '+safe(st.role||'')+'</span>').join('')+'</div></div>').join('');
-        return '<div class="ai-card"><h4>'+safe(x.theme||'题材')+(x.activity_level?' <span class="pill '+(x.fermentation_active?'status-multi':'status-none')+'">'+safe(x.activity_level)+'</span>':'')+'</h4>'+(stocks?'<div class="tag-row">'+stocks+'</div>':'')+
-          (x.fermentation_start?'<div class="ai-sub">近一个月发酵起始</div><p>'+safe(x.fermentation_start)+'</p>':'')+
-          (chainRows?'<div class="ai-sub">近一个月发酵时间轴 / 新闻链（按时间顺序）</div><div>'+chainRows+'</div>':'')+
-          (indCards?'<div class="ai-sub">产业链（按时间链路标注催化日期 + 最强相关标的）</div><div class="news-grid">'+indCards+'</div>':'')+
-          '</div>';
-      }).join('')+'</div>';
-    }
-    if((a.sector_analysis||[]).length){
-      html+='<h3>重点板块分析</h3><div class="cards">'+a.sector_analysis.map(x=>'<div class="ai-card"><h4>'+safe(x.board)+'</h4><p>'+safe(x.analysis||'')+'</p>'+(x.related_stocks_5d?'<div class="ai-sub">最相关标的5日涨跌</div><p>'+safe(x.related_stocks_5d)+'</p>':'')+'</div>').join('')+'</div>';
-    }
-    if((a.watchlist||[]).length){
-      html+='<h3>AI 观察名单（来自规则候选池）</h3><div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>最强相关板块</th><th>当日涨幅</th><th>换手率</th><th>入选逻辑</th><th>后续观察条件</th></tr></thead><tbody>'+a.watchlist.map(w=>'<tr><td class="code">'+safe(w.code)+'</td><td><b>'+safe(w.name)+'</b></td><td class="reason-cell">'+safe(w.board||'—')+'</td><td class="num up">'+pct(w.change_pct)+'</td><td class="num">'+pct(w.turnover_pct)+'</td><td class="reason-cell">'+safe(w.logic||'—')+'</td><td class="reason-cell">'+safe(w.trigger||'—')+'</td></tr>').join('')+'</tbody></table></div>';
-    }
-    if(a.review||a.lesson){
-      html+='<h3>复盘与经验</h3>'+(a.review?'<p>'+safe(a.review)+'</p>':'')+(a.lesson?'<div class="lesson">经验记录：'+safe(a.lesson)+'</div>':'');
-    }
-  }
-  if(fb.previous_lesson)html+='<div class="lesson">上一交易日经验：'+safe(fb.previous_lesson)+'</div>';
-  if((fb.ai_watchlist_reviews||[]).length){
-    html+='<h3>AI 观察名单次日验证</h3>'+fb.ai_watchlist_reviews.map(r=>{const e=r.evaluation||{};return '<div class="meta-line">'+safe(r.trade_date)+' 观察名单 '+e.watchlist_size+' 只 → '+safe(e.next_trade_date)+' 涨停命中 '+e.hit_count+' 只'+(e.hit_rate!=null?'（'+fmtNum(e.hit_rate*100,1)+'%）':'')+(e.hits&&e.hits.length?'：'+safe(e.hits.map(x=>x.name).join('、')):'')+'</div>';}).join('');
-  }
-  $('aiBody').innerHTML=html;
-}
 function renderModel(){
   if(!model){$('modelMeta').textContent='未生成';$('modelBody').innerHTML='<div class="empty">未找到 model.json（每日更新模型）</div>';return;}
   const m=model.meta||{},pm=model.promotion_model||{},wm=model.watchlist_model||{},pmM=pm.metrics||{},wmM=wm.metrics||{};
@@ -225,14 +185,14 @@ function render(){
   $('mYiziSub').textContent='早盘封板 '+st.early_seal_count+' · 开板回封 '+st.reopened_count;
   $('summary').innerHTML=(report.summary||[]).map(x=>'<li>'+safe(x)+'</li>').join('');
   $('method').textContent=m.note||$('method').textContent;
-  renderLadder();renderMacroNews();renderPattern();renderRelated();renderModel();renderAI();renderLowValuation();
+  renderLadder();renderMacroNews();renderPattern();renderRelated();renderModel();renderLowValuation();
 }
 async function loadOne(url){try{const r=await fetch(url);if(!r.ok)throw Error(url+' HTTP '+r.status);return await r.json();}catch(e){return null;}}
 async function load(){
   try{
     report=await loadOne('./limitup.json');
     if(!report)throw Error('limitup.json 读取失败');
-    [related,ai,model,gnews,pattern,digest,lowVal]=await Promise.all([loadOne('./related.json'),loadOne('./ai_analysis.json'),loadOne('./model.json'),loadOne('./global_news.json'),loadOne('./pattern.json'),loadOne('./news_digest.json'),loadOne('./low_valuation.json')]);
+    [related,model,gnews,pattern,digest,lowVal]=await Promise.all([loadOne('./related.json'),loadOne('./model.json'),loadOne('./global_news.json'),loadOne('./pattern.json'),loadOne('./news_digest.json'),loadOne('./low_valuation.json')]);
     render();
   }catch(e){
     $('stamp').textContent='数据加载失败：'+e.message;

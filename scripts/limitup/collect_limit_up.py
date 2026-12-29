@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""采集上一交易日同花顺涨停池，生成涨停逻辑汇总、强相关板块与 LLM 深度分析。
+"""采集上一交易日同花顺涨停池，生成涨停逻辑汇总与强相关板块。
 
 默认不传 --date：请求同花顺涨停池最新一个交易日的数据（周末/节假日自动
 回退到上一交易日）。传入 --date YYYYMMDD 可指定交易日。
@@ -33,17 +33,10 @@ from limit_up import (  # noqa: E402
     write_csv,
     write_json,
 )
-from global_news import (  # noqa: E402
-    collect_global_news,
-    flatten_macro_for_prompt,
-    flatten_news_for_prompt,
-    theme_timeline_summary,
-    verification_summary,
-)
-from llm_analysis import build_messages, run_ai_analysis  # noqa: E402
+from global_news import collect_global_news  # noqa: E402
 from news_digest import run_news_digest  # noqa: E402
 from news_feedback import fetch_github_feedback, load_feedback_store, merge_feedback_store  # noqa: E402
-from model import append_sft_record, train_models, update_samples  # noqa: E402
+from model import train_models, update_samples  # noqa: E402
 from stock_history import fetch_many_histories, fetch_many_long_histories  # noqa: E402
 from pattern_screen import screen_stocks, write_pattern_csv  # noqa: E402
 from low_valuation import build_low_valuation_report  # noqa: E402
@@ -317,21 +310,12 @@ def main() -> None:
     )
     write_json(global_news_report, output_dir / "global_news.json")
 
-    # ---------------- LLM 深度分析与每日复盘记忆 ----------------
+    # ---------------- AI 深度复盘已删除（内容数字不可靠） ----------------
+    # 仅写占位文件兼容旧校验/推送引用；news_digest 仍用 LLM 做新闻摘要，与此无关。
     if args.no_llm:
         env["LLM_API_KEY"] = ""
         env["GITHUB_TOKEN"] = ""
-    ai_result = run_ai_analysis(
-        trade_date,
-        report,
-        related_report,
-        history_path=ROOT / "data" / "limitup_ai_history.json",
-        limitup_history_path=history_path,
-        output_path=output_dir / "ai_analysis.json",
-        env=env,
-        fetch_news=not args.no_news,
-        global_news=global_news_report if not args.no_news else None,
-    )
+    write_json({"meta": {"status": "disabled", "trade_date": trade_date}}, output_dir / "ai_analysis.json")
 
     # ---------------- 用户点评反馈读取（GitHub issue → 偏好记忆 / SFT 数据） ----------------
     feedback_path = ROOT / "data" / "news_feedback.jsonl"
@@ -346,7 +330,7 @@ def main() -> None:
         global_news_report,
         output_dir / "news_digest.json",
         env=env,
-        macro_summary=((ai_result.get("analysis") or {}).get("macro_summary") or ""),
+        macro_summary="",
         feedback_records=feedback_records,
         sft_path=ROOT / "data" / "news_sft.jsonl",
     )
@@ -361,36 +345,6 @@ def main() -> None:
     model_report = train_models(samples, trade_date)
     write_json(model_report, output_dir / "model.json")
 
-    # 导出 JSONL 数据集，供后续在 GPU 环境微调垂直 LLM
-    try:
-        feedback = ai_result.get("feedback") or {}
-        sft_messages = build_messages(
-            trade_date,
-            report,
-            related_report,
-            feedback,
-            flatten_news_for_prompt(global_news_report, max_items=12),
-            verification=verification_summary(global_news_report),
-            macro_headlines=flatten_macro_for_prompt(global_news_report, per_category=2),
-            theme_timelines=theme_timeline_summary(global_news_report, max_events=18),
-        )
-        if ai_result.get("analysis"):
-            sft_response = json.dumps(ai_result["analysis"], ensure_ascii=False)
-        else:
-            sft_response = build_markdown(report)
-        append_sft_record(
-            ROOT / "data" / "limitup_sft.jsonl",
-            trade_date,
-            sft_messages,
-            sft_response,
-            meta={
-                "llm_status": (ai_result.get("meta") or {}).get("status"),
-                "model": (ai_result.get("meta") or {}).get("model"),
-                "promotion_model_status": (model_report.get("promotion_model") or {}).get("status"),
-            },
-        )
-    except Exception as exc:  # noqa: BLE001 - 数据集导出失败不阻断主流程
-        print(f"[SFT 导出] 失败（不影响发布）: {type(exc).__name__}: {exc}")
 
     print(build_markdown(report))
     top_boards = "、".join(f"{b['name']}（评分{b['score']}）" for b in related_report["boards"][:5])
@@ -399,8 +353,6 @@ def main() -> None:
     print(f"- 未涨停观察池候选：{len(related_report['candidates'])} 只")
     v_ok = sum(1 for t in global_news_report.get("themes") or [] if t.get("item_count"))
     print(f"- 全球信息核实：{v_ok}/{len(global_news_report.get('themes') or [])} 个题材检索到公开信息（来源：Google News 中英文 / 同花顺新闻 / 新浪财经）")
-    ai_meta = ai_result.get("meta") or {}
-    print(f"- LLM 分析状态：{ai_meta.get('status')}（模型 {ai_meta.get('model')}）" + (f"，{ai_meta.get('error')}" if ai_meta.get("error") else ""))
     nd_meta = news_digest.get("meta") or {}
     nd_items = sum(len(sec.get("items") or []) for sec in (news_digest.get("sections") or []))
     print(f"- 每日重大新闻简报：{nd_meta.get('status')}（分节 {len(news_digest.get('sections') or [])} 个 / 重点 {nd_items} 条 / 用户点评 {nd_meta.get('feedback_count', 0)} 条）" + (f"，{nd_meta.get('error')}" if nd_meta.get("error") else ""))

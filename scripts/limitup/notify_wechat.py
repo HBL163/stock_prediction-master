@@ -109,24 +109,9 @@ def build_message(
             )
         )
 
-    ai_meta = ai.get("meta") or {}
-    analysis = ai.get("analysis") or {}
-    if ai_meta.get("status") == "ok" and analysis:
-        overview = (analysis.get("market_overview") or "").strip()
-        if overview:
-            lines.append("- AI 摘要：" + overview[:220] + ("…" if len(overview) > 220 else ""))
-        picks = (analysis.get("watchlist") or [])[:3]
-        if picks:
-            lines.append(
-                "- AI 观察名单 Top3："
-                + "、".join(f"{w.get('name')}({w.get('board') or '—'})" for w in picks)
-            )
-    else:
-        err = ai_meta.get("error") or "未生成"
-        lines.append(f"- AI 深度分析：{ai_meta.get('status') or '未运行'}（{err}）")
 
     lines.append(f"- 详情：{page_url}")
-    lines.append("- 说明：规则汇总与 LLM 整理，非预测，不构成投资建议")
+    lines.append("- 说明：规则汇总，非预测，不构成投资建议")
     return _truncate_bytes("\n".join(lines), MAX_MESSAGE_BYTES)
 
 
