@@ -1,9 +1,9 @@
 {
   "meta": {
     "trade_date": "2026-12-29",
-    "generated_at": "2026-12-29T14:31:07+08:00",
+    "generated_at": "2026-12-29T14:37:14+08:00",
     "prompt_version": 8,
-    "cache_key": "321cae4f7374cb94424cba9e644f34fc991e026f",
+    "cache_key": "b227f3ac222845ebb20af129df0763b33e62a111",
     "item_count": 18,
     "feedback_count": 3,
     "feedback_lessons": 3,
@@ -12,130 +12,77 @@
     "model": "deepseek-chat",
     "note": "AI 根据近24小时多源新闻生成摘要与总结；仅为信息汇总，不构成投资建议。"
   },
-  "overall_summary": "本期政策面聚焦财政科学管理与2027年关税调整，财政部强调加强财政科学管理，国务院关税税则委员会发布2027年关税调整方案，释放结构性减税与精准调控信号，利好高端制造、绿色产业及进口替代链。全球科技产业方面，美国芯片出口管制立法推进但特朗普未签署，法案仍将生效，中美科技博弈延续，国产半导体设备与材料板块受益于自主可控逻辑。全球债务规模达372万亿美元、占GDP近311%，高利率下金融脆弱性上升，对全球风险偏好构成压制。A股方面，年末控制权变更密集，国资整合与司法重整并行，壳资源估值分化。整体看，政策主线围绕财税精准发力与科技自主，市场主线关注关税调整受益链及半导体国产化。",
+  "overall_summary": "本期政策面聚焦关税调整与计量技术规范落地。国务院关税税则委员会发布2027年关税调整方案，将直接影响进出口产业链成本与利润分配；市场监管总局批准发布222项国家计量技术规范，并下达大语言模型词元计量、算力等8项研制计划，为AI算力与新能源产业提供计量基础支撑。美国方面，芯片出口管制新法推进但总统未签署，对华科技限制预期仍在，国产替代逻辑延续。全球债务规模达372万亿美元、占GDP近311%，高利率下金融稳定性承压，对A股风险偏好形成外部约束。整体看，内需政策与产业标准建设稳步推进，外部科技与金融环境不确定性犹存，A股主线仍围绕自主可控与内需修复。",
   "sections": [
     {
       "title": "中国重大政策",
-      "summary": "财政部部署加强财政科学管理，国务院关税税则委员会发布2027年关税调整方案，明确明年进出口税收安排。",
+      "summary": "国务院关税税则委员会发布2027年关税调整方案，市场监管总局发布计量技术规范并部署算力计量研制计划。",
       "items": [
         {
-          "id": 1,
-          "headline": "财政部部长蓝佛安撰文：大力加强财政科学管理",
-          "document": "《学习与研究》杂志署名文章",
-          "department": "财政部",
-          "stage": "其他",
-          "date": "2026年12月29日",
-          "content": "财政部党组书记、部长蓝佛安在《学习与研究》杂志发表署名文章，提出大力加强财政科学管理；文章强调提升财政资源配置效率、强化预算约束与绩效管理、防范财政运行风险；公开摘要未披露具体量化目标与实施时间表，待核实。",
-          "beneficiary_sectors": [],
-          "negative_sectors": [],
-          "impact_reason": "文章为方向性部署，未披露具体措施与资金规模，对板块的直接影响有限，需等待后续配套政策落地。",
-          "watch": "后续是否出台财政科学管理具体实施方案及预算绩效改革细则",
-          "title": "《学习与研究》杂志刊发财政部党组书记、部长蓝佛安署名文章：大力加强财政科学管理",
-          "time": "2026-12-29",
-          "source": "财政部官网",
-          "dept": "财政部/财政政策",
-          "category": "中国政府政策",
-          "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202612/t20261228_4007566.htm"
-        },
-        {
-          "id": 2,
+          "id": 3,
           "headline": "国务院关税税则委员会发布2027年关税调整方案",
           "document": "国务院关税税则委员会关于2027年关税调整方案的公告",
           "department": "国务院关税税则委员会",
           "stage": "正式通知",
           "date": "2026年12月28日",
-          "content": "国务院关税税则委员会发布2027年关税调整方案公告，明确2027年进出口关税调整安排；公开摘要未披露具体税目税率调整清单及实施期限细节，待核实。",
-          "beneficiary_sectors": [
-            "高端制造",
-            "半导体",
-            "新能源"
-          ],
+          "content": "国务院关税税则委员会发布2027年关税调整方案公告；公开摘要未披露具体税目税率调整清单、涉及商品范围及实施起始日期，待核实；方案将按公告确定的税则税目与税率执行，影响2027年进出口商品成本与贸易流向。",
+          "beneficiary_sectors": [],
           "negative_sectors": [],
-          "impact_reason": "年度关税调整通常涉及部分商品进口税率下调或暂定税率安排，若覆盖关键设备与原材料，将降低高端制造与半导体企业进口成本，利好相关板块。",
-          "watch": "具体税目清单是否涉及半导体设备、新能源材料及消费品降税",
+          "impact_reason": "输入未披露具体税目与税率调整方向，无法判断对特定板块的利好或利空传导，暂不列示。",
+          "watch": "关注公告全文税目清单、税率升降方向及实施日期",
           "title": "国务院关税税则委员会关于2027年关税调整方案的公告",
           "time": "2026-12-28",
           "source": "财政部官网",
           "dept": "财政部/财政政策",
           "category": "中国政府政策",
           "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007457.htm"
-        }
-      ]
-    },
-    {
-      "title": "其他中国政策与数据进展",
-      "summary": "A股年末控制权变更密集，国资整合与司法重整并行；全球债务高企对金融环境构成压力。",
-      "items": [
-        {
-          "id": 5,
-          "headline": "A股年末易主潮：国资扫货逻辑迭代，司法重整占比抬升",
-          "document": "",
-          "department": "东方财富",
-          "stage": "其他",
-          "date": "2026年12月29日",
-          "content": "2026年收官之际A股控制权变更事件密集落地；英力特控制权转让获国资委批复，荣丰控股易主广州昕图落地，常铝股份迎产业资本入主；本轮变更兼具产业资本主动布局与风险出清下的被动更迭，司法重整占比抬升；公开摘要未披露具体交易金额与后续整合安排，待核实。",
-          "beneficiary_sectors": [
-            "国企改革",
-            "并购重组"
-          ],
-          "negative_sectors": [
-            "ST板块"
-          ],
-          "impact_reason": "国资整合与产业资本入主提升国企改革与并购重组主题活跃度；司法重整占比上升反映部分壳公司风险出清，压制ST板块估值。",
-          "watch": "后续国资整合案例数量及司法重整公司退市风险",
-          "title": "A股“易主潮”：国资“扫货”逻辑迭代 司法重整占比抬升",
-          "time": "2026-12-29 10:21:00",
-          "source": "东方财富",
-          "dept": "",
-          "category": "中国政府政策",
-          "url": "https://finance.eastmoney.com/a/202612293966609951.html"
         },
         {
-          "id": 4,
-          "headline": "国际金融协会：全球债务规模达372万亿美元，占GDP近311%创历史新高",
-          "document": "国际金融协会报告",
-          "department": "国际金融协会",
-          "stage": "数据发布",
+          "id": 1,
+          "headline": "市场监管总局2026年发布国家计量技术规范222项，部署大语言模型词元与算力计量研制",
+          "document": "国家计量技术规范发布及词元和算力领域研制计划",
+          "department": "市场监管总局",
+          "stage": "正式通知",
           "date": "2026年12月29日",
-          "content": "国际金融协会报告显示，截至2026年第三季度全球债务规模达372万亿美元，相当于全球GDP的近311%，创历史新高；美国国债收益率攀升、欧洲主要经济体融资成本上升、AI企业大举借债扩张；高债务存量、高融资成本与地缘政治冲击叠加，考验主要经济体财政韧性；公开摘要未披露分国别债务明细，待核实。",
-          "beneficiary_sectors": [],
-          "negative_sectors": [
-            "银行",
-            "房地产"
+          "content": "2026年批准发布国家计量技术规范222项、立项409项，连续3年稳步增长，现行有效规范达2425项；在数字计量、移动通信、新能源汽车等领域发布计量技术规范；下达《大语言模型词元计量体系框架技术规范》等8项词元和算力领域研制计划；为新兴产业和未来产业发展提供技术支撑，夯实产业高质量发展计量基础。",
+          "beneficiary_sectors": [
+            "算力",
+            "人工智能",
+            "新能源汽车"
           ],
-          "impact_reason": "全球高债务叠加高利率推升融资成本与信用风险，压制银行资产质量预期与高杠杆房地产板块估值。",
-          "watch": "美债收益率走势及主要经济体财政赤字率变化",
-          "title": "高债务叠加高利率 全球金融面临新考题",
-          "time": "2026-12-29 10:26:28",
-          "source": "东方财富",
+          "negative_sectors": [],
+          "impact_reason": "计量规范与词元、算力研制计划落地，为AI大模型与算力基础设施提供统一计量标准，降低产业协同成本，利好算力、人工智能及新能源汽车产业链。",
+          "watch": "8项词元和算力计量规范的研制进度与发布时点",
+          "title": "市场监管总局2026年发布国家计量技术规范222项",
+          "time": "2026-12-29 14:01",
+          "source": "华尔街见闻",
           "dept": "",
           "category": "中国政府政策",
-          "url": "https://finance.eastmoney.com/a/202612293966615342.html"
+          "url": "https://wallstreetcn.com/livenews/3222261"
         }
       ]
     },
     {
       "title": "美国及全球政策",
-      "summary": "美国芯片出口管制立法推进但特朗普未签署，法案仍将生效；英国监管机构警示AI智能体金融操作风险。",
+      "summary": "美国芯片出口管制新法推进但总统未签署，全球债务规模创历史新高。",
       "items": [
         {
-          "id": 6,
-          "headline": "美国芯片出口管制新法将生效，中美科技关系面临考验",
+          "id": 7,
+          "headline": "美国芯片出口管制新法推进，总统未签署但法案继续推进",
           "document": "美国芯片出口管制法案",
-          "department": "美国国会",
-          "stage": "正式通知",
+          "department": "美国国会/白宫",
+          "stage": "其他",
           "date": "2026年12月28日",
-          "content": "美国新芯片出口管制法律将生效，即使总统未签署；分析人士认为该法将考验中美今年四次峰会构建的战略稳定，短期或不致颠覆双边关系；公开摘要未披露具体管制清单与生效日期细节，待核实。",
+          "content": "美国一项新的芯片出口管制法律将考验中美今年四次峰会构建的战略稳定；分析人士认为短期内不会破坏双边关系；美国总统未签署该法案但允许其继续推进；公开摘要未披露具体管制清单、生效时间及执行细则，待核实。",
           "beneficiary_sectors": [
-            "半导体设备",
-            "半导体材料",
+            "半导体",
             "国产芯片"
           ],
           "negative_sectors": [
-            "半导体"
+            "半导体设备"
           ],
-          "impact_reason": "美国芯片出口管制收紧强化国产替代逻辑，利好半导体设备与材料板块；同时压制依赖美国技术链的半导体企业估值。",
-          "watch": "法案具体管制清单及生效时间，中方是否出台反制措施",
+          "impact_reason": "美方芯片出口管制立法推进强化国产替代预期，利好国内半导体设计与制造；同时压制依赖美系设备与技术的环节，半导体设备板块承压。",
+          "watch": "法案最终签署状态、管制清单范围及生效时间",
           "title": "US chip bill poised to test China ties, with or without Trump’s signature: analysts",
           "time": "2026-12-28 22:00",
           "source": "South China Morning Post",
@@ -144,126 +91,50 @@
           "url": "https://www.scmp.com/news/china/diplomacy/article/3379581/us-chip-bill-poised-test-china-ties-or-without-trumps-signature-analysts"
         },
         {
-          "id": 15,
-          "headline": "特朗普未签署AI芯片限制法案但允许其推进",
-          "document": "AI芯片限制法案",
-          "department": "美国白宫/国会",
-          "stage": "总统备忘录",
+          "id": 5,
+          "headline": "国际金融协会：全球债务规模达372万亿美元，占GDP近311%创历史新高",
+          "document": "国际金融协会全球债务报告",
+          "department": "国际金融协会（IIF）",
+          "stage": "数据发布",
           "date": "2026年12月29日",
-          "content": "特朗普未签署AI芯片限制法案，但允许该法案继续推进；公开摘要未披露法案具体条款、生效时间及总统不签署的具体原因，待核实。",
-          "beneficiary_sectors": [
-            "半导体设备",
-            "国产芯片"
-          ],
+          "content": "截至2026年第三季度，全球债务规模达372万亿美元，相当于全球GDP的近311%，创历史新高；美国国债收益率攀升，欧洲主要经济体融资成本上升，人工智能企业大举借债扩张；高债务存量、高融资成本与地缘政治冲击相互叠加，考验主要经济体财政韧性，全球金融市场面临新的不确定性。",
+          "beneficiary_sectors": [],
           "negative_sectors": [
-            "半导体"
+            "银行",
+            "房地产"
           ],
-          "impact_reason": "法案推进意味着AI芯片出口限制延续，强化国产替代预期，利好半导体设备与国产芯片；对依赖海外AI芯片供应链的板块构成压制。",
-          "watch": "法案最终生效时间及是否包含更严格的对华AI芯片限制条款",
-          "title": "Tech Bytes: Trump backs away from signing AI chip restrictions but allows bill to proceed - Proactive financial news",
-          "time": "2026-12-29 11:26",
-          "source": "Proactive financial news",
-          "dept": "美国科技",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOekNuT0NGaThkaG5keFJCUU1HRUJubVVXaHJ3eGV2RUQ3S00wVllkX3VGMVFfUkZvbzhCdzQ2aHF2MWRjSEZzZldjc3l4eF9FQzFQSGJtSjZWWS1CNmtRNlVmam40VGpVV29KeldPNWlWZGJ0Vm80cTI5bVRHS1VEMVE0eEpzZ1N3Sjd6OFBxNWZEX2tiMmFIM09EVFB0Y3QwWEtBUU1rY3ZBamNBRXBVNHJBS3FJWDRSX24tU3h6SUR3QmU5STNscDVTMGFaZ3ZNZWh0M3diYWZXM0VjcHhNNFE1UDJVS3JuVG5CN2dBYVo?oc=5"
-        },
-        {
-          "id": 11,
-          "headline": "英国金融行为监管局警告勿向AI智能体透露银行账户信息",
-          "document": "",
-          "department": "英国金融行为监管局",
-          "stage": "其他",
-          "date": "2026年12月29日",
-          "content": "英国金融行为监管局提醒消费者不要向AI智能体提供银行账户密码或登录信息；战略事务主管克拉克表示，向AI咨询与授权其直接操作是两回事，授权前需设定明确权限边界并核查访问范围及自主操作权限；公开摘要未披露具体监管规则或处罚措施，待核实。",
-          "beneficiary_sectors": [
-            "网络安全",
-            "金融科技"
-          ],
-          "negative_sectors": [],
-          "impact_reason": "监管警示提升AI金融应用的安全合规要求，利好网络安全与金融科技合规服务需求。",
-          "watch": "英国是否出台AI金融操作的具体监管规则",
-          "title": "英国监管机构警告勿向AI智能体透露银行账户信息",
-          "time": "2026-12-29 13:49",
-          "source": "同花顺新闻",
+          "impact_reason": "全球高债务叠加高利率推升融资成本与信用风险，压制银行资产质量预期与高杠杆地产板块估值。",
+          "watch": "美债收益率走势、主要经济体融资成本变化",
+          "title": "高债务叠加高利率 全球金融面临新考题",
+          "time": "2026-12-29 10:26:28",
+          "source": "东方财富",
           "dept": "",
           "category": "中国政府政策",
-          "url": "https://news.10jqka.com.cn/20261229/c683374155.shtml"
-        }
-      ]
-    },
-    {
-      "title": "全球科技与产业进展",
-      "summary": "美国关税或重塑储能供应链，印度出口股面临关税重置预期。",
-      "items": [
-        {
-          "id": 16,
-          "headline": "美国关税或重塑储能供应链，电池股受关注",
-          "document": "",
-          "department": "美国产业与市场",
-          "stage": "其他",
-          "date": "2026年12月29日",
-          "content": "美国关税政策可能重塑能源存储供应链，电池相关股票受到关注；公开摘要未披露具体关税税率、涉及产品清单及实施时间，待核实。",
-          "beneficiary_sectors": [
-            "储能",
-            "锂电池"
-          ],
-          "negative_sectors": [],
-          "impact_reason": "美国关税重塑储能供应链可能加速国内储能与锂电池企业本土化替代或海外产能布局，利好相关板块。",
-          "watch": "美国对储能电池的具体关税税率及生效时间",
-          "title": "Battery Stocks To Watch If U.S. Tariffs Reshape Energy Storage Supply Chains - Simply Wall St",
-          "time": "2026-12-29 13:11",
-          "source": "Simply Wall St",
-          "dept": "美国产业与市场",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNV28yWWVJWkkyXy1DdEl2U3BNNUFqbjR3ZUVnVXZQQThGbERfVFYydkxXbHNVbnZmN1pqODhVdE1XQmJLZzVzLUlWUnpvemFIOXFnQkc2UmMwZVgtZHpfTFhPZ3FidVZYXzE4U0xUbzA3aFlRSGtvNmlpbTljV0N1RWpsdTItcVVUNThBaU1vaWFlVDVlcmxUc3JKdWNRU2hsMDA2YWRmOEU2c01WcHhmcVIwSkpvaTNxVVBIRk5wTnQ0b041U1JxWXQ4cXVtNkt6cEtFRl9TVHFXcHJRVXpjbtIB5gFBVV95cUxObmVKNVFqVjNXa195eUpWM2ZNb3lITUhYRjFYaXJ1cW9"
-        },
-        {
-          "id": 17,
-          "headline": "印度出口股或迎美国关税重置",
-          "document": "",
-          "department": "美国产业与市场",
-          "stage": "其他",
-          "date": "2026年12月29日",
-          "content": "印度出口相关股票可能因美国关税重置而迎来变化；公开摘要未披露关税调整的具体税率、涉及商品及时间表，待核实。",
-          "beneficiary_sectors": [],
-          "negative_sectors": [],
-          "impact_reason": "该事件主要影响印度出口股，对A股板块的直接传导逻辑不明确，暂不列入利好或利空。",
-          "watch": "美国对印度关税调整的具体方案及对全球贸易流向的影响",
-          "title": "India Export Stocks Poised For A U.S. Tariff Reset - Yahoo Finance",
-          "time": "2026-12-29 08:12",
-          "source": "Yahoo Finance",
-          "dept": "美国产业与市场",
-          "category": "美国/国际主流媒体",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcGFkVzVuN1B1cnJSV0h3ZjhiMFhUbGRHSVplXzhXMF9fYnF0N2tFQ29OazRTWVVvc29VSVUtaVVDQjlTTmt4cENPeG4zRkg2cWdNRGdQTFZQQ3d6dm1ocWw4Qlh1WTA2QU1kX043X3Y2eWtUd19wUTAzdGlneUlmVElleFhGZ09QMVFxSEFIQTdfcGxsSm51cg?oc=5"
+          "url": "https://finance.eastmoney.com/a/202612293966615342.html"
         }
       ]
     }
   ],
   "watchlist": [
     {
-      "event": "2027年关税调整方案具体税目清单",
+      "event": "2027年关税调整方案",
       "stage": "正式通知",
-      "variable": "是否涉及半导体设备、新能源材料降税"
+      "variable": "税目清单与税率升降方向"
     },
     {
-      "event": "美国芯片出口管制法案生效",
+      "event": "大语言模型词元与算力计量规范研制",
       "stage": "正式通知",
-      "variable": "管制清单范围及中方反制措施"
+      "variable": "8项规范研制进度与发布时点"
     },
     {
-      "event": "财政科学管理配套政策",
+      "event": "美国芯片出口管制法案",
       "stage": "其他",
-      "variable": "是否出台具体实施方案与预算绩效改革细则"
+      "variable": "总统签署状态与管制清单范围"
     },
     {
-      "event": "全球债务与美债收益率走势",
+      "event": "全球债务与融资成本",
       "stage": "数据发布",
-      "variable": "美债收益率是否持续攀升及主要经济体财政赤字变化"
-    },
-    {
-      "event": "美国储能电池关税调整",
-      "stage": "其他",
-      "variable": "具体税率及生效时间"
+      "variable": "美债收益率与主要经济体融资成本"
     }
   ]
 }
