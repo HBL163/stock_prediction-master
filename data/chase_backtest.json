@@ -1,16 +1,16 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T12:06:40+08:00",
+    "generated_at": "2026-12-29T15:32:36+08:00",
     "pool_days": 130,
     "pool_range": [
-      "2026-06-22",
-      "2026-12-28"
+      "2026-06-23",
+      "2026-12-29"
     ],
-    "total_samples": 8964,
-    "buyable_samples": 7912,
-    "unbuyable_one_word": 322,
-    "missing_price": 730,
-    "sell_delayed": 33,
+    "total_samples": 8892,
+    "buyable_samples": 8421,
+    "unbuyable_one_word": 339,
+    "missing_price": 132,
+    "sell_delayed": 34,
     "cost_assumptions": {
       "commission_rate": 0.00025,
       "stamp_tax_rate": 0.0005,
@@ -20,160 +20,160 @@
   },
   "variants": {
     "A_开盘全追_T2开盘卖": {
-      "trades": 7911,
-      "win_rate_pct": 38.84,
-      "avg_net_return_pct": -1.3751,
-      "median_net_return_pct": -1.5383,
-      "profit_loss_ratio": 0.9139,
-      "max_drawdown_pct": -89.32,
-      "final_equity": 0.1068
+      "trades": 8420,
+      "win_rate_pct": 39.04,
+      "avg_net_return_pct": -1.3479,
+      "median_net_return_pct": -1.5241,
+      "profit_loss_ratio": 0.9191,
+      "max_drawdown_pct": -88.88,
+      "final_equity": 0.1112
     },
     "B_高开0-5%_T2开盘卖": {
-      "trades": 3408,
-      "win_rate_pct": 39.61,
-      "avg_net_return_pct": -1.0279,
-      "median_net_return_pct": -1.4669,
-      "profit_loss_ratio": 0.9985,
-      "max_drawdown_pct": -84.79,
-      "final_equity": 0.1521
+      "trades": 3633,
+      "win_rate_pct": 40.1,
+      "avg_net_return_pct": -0.9825,
+      "median_net_return_pct": -1.4266,
+      "profit_loss_ratio": 0.9976,
+      "max_drawdown_pct": -83.17,
+      "final_equity": 0.1683
     },
     "B2_低开至高开3%_T2开盘卖": {
-      "trades": 4351,
-      "win_rate_pct": 37.37,
-      "avg_net_return_pct": -1.1916,
-      "median_net_return_pct": -1.5164,
-      "profit_loss_ratio": 0.971,
-      "max_drawdown_pct": -85.04,
-      "final_equity": 0.1496
+      "trades": 4658,
+      "win_rate_pct": 37.53,
+      "avg_net_return_pct": -1.1967,
+      "median_net_return_pct": -1.4938,
+      "profit_loss_ratio": 0.966,
+      "max_drawdown_pct": -85.16,
+      "final_equity": 0.1484
     },
     "C_T1打板_T2开盘卖": {
-      "trades": 1299,
-      "win_rate_pct": 52.19,
-      "avg_net_return_pct": 1.0993,
-      "median_net_return_pct": 0.3124,
-      "profit_loss_ratio": 1.562,
-      "max_drawdown_pct": -8.63,
-      "final_equity": 4.1938
+      "trades": 1400,
+      "win_rate_pct": 52.21,
+      "avg_net_return_pct": 1.1197,
+      "median_net_return_pct": 0.3102,
+      "profit_loss_ratio": 1.5764,
+      "max_drawdown_pct": -7.55,
+      "final_equity": 4.1979
     },
     "A2_开盘全追_T2收盘卖": {
-      "trades": 7912,
-      "win_rate_pct": 42.42,
-      "avg_net_return_pct": -1.1276,
-      "median_net_return_pct": -1.5111,
-      "profit_loss_ratio": 0.9451,
-      "max_drawdown_pct": -83.93,
-      "final_equity": 0.1607
+      "trades": 8421,
+      "win_rate_pct": 42.52,
+      "avg_net_return_pct": -1.1393,
+      "median_net_return_pct": -1.5069,
+      "profit_loss_ratio": 0.9397,
+      "max_drawdown_pct": -83.49,
+      "final_equity": 0.1651
     }
   },
   "model_basic": {
     "status": "ok",
     "folds": [
       {
-        "train_end": "2026-09-11",
-        "test_start": "2026-09-14",
-        "test_end": "2026-10-19",
-        "train_samples": 3999,
-        "test_samples": 967
+        "train_end": "2026-09-14",
+        "test_start": "2026-09-15",
+        "test_end": "2026-10-20",
+        "train_samples": 4252,
+        "test_samples": 1043
       },
       {
-        "train_end": "2026-10-19",
-        "test_start": "2026-10-20",
-        "test_end": "2026-11-16",
-        "train_samples": 4966,
-        "test_samples": 1076
+        "train_end": "2026-10-20",
+        "test_start": "2026-10-21",
+        "test_end": "2026-11-17",
+        "train_samples": 5295,
+        "test_samples": 1140
       },
       {
-        "train_end": "2026-11-16",
-        "test_start": "2026-11-17",
-        "test_end": "2026-12-14",
-        "train_samples": 6042,
-        "test_samples": 1532
+        "train_end": "2026-11-17",
+        "test_start": "2026-11-18",
+        "test_end": "2026-12-15",
+        "train_samples": 6435,
+        "test_samples": 1659
       },
       {
-        "train_end": "2026-12-14",
-        "test_start": "2026-12-15",
+        "train_end": "2026-12-15",
+        "test_start": "2026-12-16",
         "test_end": "2026-12-24",
-        "train_samples": 7574,
-        "test_samples": 337
+        "train_samples": 8094,
+        "test_samples": 326
       }
     ],
-    "scored_samples": 3912,
-    "auc": 0.6191,
+    "scored_samples": 4168,
+    "auc": 0.6169,
     "top20": {
-      "trades": 782,
-      "win_rate_pct": 62.66,
-      "avg_net_return_pct": 1.303,
-      "median_net_return_pct": 1.596,
-      "profit_loss_ratio": 1.0803,
-      "max_drawdown_pct": -60.18,
-      "final_equity": 0.4089
+      "trades": 833,
+      "win_rate_pct": 62.06,
+      "avg_net_return_pct": 1.2845,
+      "median_net_return_pct": 1.4399,
+      "profit_loss_ratio": 1.1088,
+      "max_drawdown_pct": -66.87,
+      "final_equity": 0.3709
     },
     "bottom20": {
-      "trades": 782,
-      "win_rate_pct": 31.84,
-      "avg_net_return_pct": -3.1833,
-      "median_net_return_pct": -3.4764,
-      "profit_loss_ratio": 0.7976,
-      "max_drawdown_pct": -92.83,
-      "final_equity": 0.073
+      "trades": 833,
+      "win_rate_pct": 33.01,
+      "avg_net_return_pct": -2.6546,
+      "median_net_return_pct": -3.188,
+      "profit_loss_ratio": 0.859,
+      "max_drawdown_pct": -90.89,
+      "final_equity": 0.1123
     },
     "all_scored_baseline": {
-      "trades": 3912,
-      "win_rate_pct": 40.29,
-      "avg_net_return_pct": -1.3313,
-      "median_net_return_pct": -1.3872,
-      "profit_loss_ratio": 0.8938,
-      "max_drawdown_pct": -72.97,
-      "final_equity": 0.2703
+      "trades": 4168,
+      "win_rate_pct": 40.57,
+      "avg_net_return_pct": -1.2719,
+      "median_net_return_pct": -1.3832,
+      "profit_loss_ratio": 0.9046,
+      "max_drawdown_pct": -71.67,
+      "final_equity": 0.2894
     },
     "feature_importance": [
       {
         "feature": "market_limitup_total",
-        "weight": 0.3428
+        "weight": 0.3474
       },
       {
         "feature": "first_limit_minutes",
-        "weight": 0.0813
+        "weight": 0.0788
       },
       {
         "feature": "boards",
-        "weight": 0.0741
+        "weight": 0.0663
       },
       {
         "feature": "turnover_rate",
-        "weight": 0.0488
-      },
-      {
-        "feature": "theme_count",
-        "weight": 0.0433
+        "weight": 0.044
       },
       {
         "feature": "seal_to_cap_pct",
-        "weight": -0.0415
+        "weight": -0.0439
+      },
+      {
+        "feature": "theme_count",
+        "weight": 0.0434
       },
       {
         "feature": "is_t",
-        "weight": 0.0329
-      },
-      {
-        "feature": "market_max_board",
-        "weight": -0.0222
-      },
-      {
-        "feature": "is_yizi",
-        "weight": -0.0165
-      },
-      {
-        "feature": "float_market_cap_100m",
-        "weight": 0.0164
+        "weight": 0.0334
       },
       {
         "feature": "t1_open_premium_pct",
-        "weight": 0.0134
+        "weight": 0.0229
+      },
+      {
+        "feature": "float_market_cap_100m",
+        "weight": 0.0213
+      },
+      {
+        "feature": "market_max_board",
+        "weight": -0.02
+      },
+      {
+        "feature": "is_yizi",
+        "weight": -0.0187
       },
       {
         "feature": "open_times",
-        "weight": 0.0026
+        "weight": 0.0142
       }
     ]
   },
@@ -181,239 +181,239 @@
     "status": "ok",
     "folds": [
       {
-        "train_end": "2026-09-11",
-        "test_start": "2026-09-14",
-        "test_end": "2026-10-19",
-        "train_samples": 3999,
-        "test_samples": 967
+        "train_end": "2026-09-14",
+        "test_start": "2026-09-15",
+        "test_end": "2026-10-20",
+        "train_samples": 4252,
+        "test_samples": 1043
       },
       {
-        "train_end": "2026-10-19",
-        "test_start": "2026-10-20",
-        "test_end": "2026-11-16",
-        "train_samples": 4966,
-        "test_samples": 1076
+        "train_end": "2026-10-20",
+        "test_start": "2026-10-21",
+        "test_end": "2026-11-17",
+        "train_samples": 5295,
+        "test_samples": 1140
       },
       {
-        "train_end": "2026-11-16",
-        "test_start": "2026-11-17",
-        "test_end": "2026-12-14",
-        "train_samples": 6042,
-        "test_samples": 1532
+        "train_end": "2026-11-17",
+        "test_start": "2026-11-18",
+        "test_end": "2026-12-15",
+        "train_samples": 6435,
+        "test_samples": 1659
       },
       {
-        "train_end": "2026-12-14",
-        "test_start": "2026-12-15",
+        "train_end": "2026-12-15",
+        "test_start": "2026-12-16",
         "test_end": "2026-12-24",
-        "train_samples": 7574,
-        "test_samples": 337
+        "train_samples": 8094,
+        "test_samples": 326
       }
     ],
-    "scored_samples": 3912,
-    "auc": 0.5523,
+    "scored_samples": 4168,
+    "auc": 0.5638,
     "top20": {
-      "trades": 782,
-      "win_rate_pct": 45.52,
-      "avg_net_return_pct": -0.5124,
-      "median_net_return_pct": -0.5294,
-      "profit_loss_ratio": 0.9702,
-      "max_drawdown_pct": -71.68,
-      "final_equity": 0.2997
+      "trades": 833,
+      "win_rate_pct": 49.82,
+      "avg_net_return_pct": -0.0077,
+      "median_net_return_pct": -0.0196,
+      "profit_loss_ratio": 1.0039,
+      "max_drawdown_pct": -67.65,
+      "final_equity": 0.3925
     },
     "bottom20": {
-      "trades": 782,
-      "win_rate_pct": 36.57,
-      "avg_net_return_pct": -1.9431,
-      "median_net_return_pct": -1.9671,
-      "profit_loss_ratio": 0.8659,
-      "max_drawdown_pct": -89.23,
-      "final_equity": 0.1077
+      "trades": 833,
+      "win_rate_pct": 36.97,
+      "avg_net_return_pct": -1.857,
+      "median_net_return_pct": -1.9683,
+      "profit_loss_ratio": 0.8997,
+      "max_drawdown_pct": -89.24,
+      "final_equity": 0.1076
     },
     "all_scored_baseline": {
-      "trades": 3912,
-      "win_rate_pct": 40.29,
-      "avg_net_return_pct": -1.3313,
-      "median_net_return_pct": -1.3872,
-      "profit_loss_ratio": 0.8938,
-      "max_drawdown_pct": -72.97,
-      "final_equity": 0.2703
+      "trades": 4168,
+      "win_rate_pct": 40.57,
+      "avg_net_return_pct": -1.2719,
+      "median_net_return_pct": -1.3832,
+      "profit_loss_ratio": 0.9046,
+      "max_drawdown_pct": -71.67,
+      "final_equity": 0.2894
     },
     "feature_importance": [
       {
         "feature": "market_limitup_total",
-        "weight": 0.2352
+        "weight": 0.2385
       },
       {
         "feature": "core_stock_change_pct",
-        "weight": 0.0846
+        "weight": 0.081
       },
       {
         "feature": "dist_to_60d_high_pct",
-        "weight": -0.0742
+        "weight": -0.0706
       },
       {
         "feature": "dist_to_20d_high_pct",
-        "weight": -0.0725
+        "weight": -0.07
       },
       {
         "feature": "is_rumor",
-        "weight": 0.0677
-      },
-      {
-        "feature": "boards×theme_share_pct",
-        "weight": 0.056
-      },
-      {
-        "feature": "hist_big_up_recovery_rate",
-        "weight": -0.0507
-      },
-      {
-        "feature": "hist_max_board_60d",
-        "weight": 0.044
+        "weight": 0.0656
       },
       {
         "feature": "yesterday_premium_avg_pct",
-        "weight": 0.0424
+        "weight": 0.0555
       },
       {
-        "feature": "hist_limitup_count_20d",
-        "weight": 0.0418
+        "feature": "boards×theme_share_pct",
+        "weight": 0.0531
       },
       {
-        "feature": "open_depth_pct",
-        "weight": 0.0404
-      },
-      {
-        "feature": "hist_open_rate",
-        "weight": 0.0403
-      },
-      {
-        "feature": "volume_ladder_20_60",
-        "weight": 0.0399
-      },
-      {
-        "feature": "ma60_slope_pct",
-        "weight": -0.0394
-      },
-      {
-        "feature": "breakout_platform",
-        "weight": -0.0386
-      },
-      {
-        "feature": "theme_leader_boards",
-        "weight": 0.0381
-      },
-      {
-        "feature": "theme_max_board",
-        "weight": 0.0381
-      },
-      {
-        "feature": "first_limit_minutes",
-        "weight": 0.0366
+        "feature": "hist_big_up_recovery_rate",
+        "weight": -0.0491
       },
       {
         "feature": "catalyst_price_up",
-        "weight": 0.0362
+        "weight": 0.0402
+      },
+      {
+        "feature": "breakout_platform",
+        "weight": -0.0397
+      },
+      {
+        "feature": "pos_in_60d_range_pct",
+        "weight": -0.0396
+      },
+      {
+        "feature": "volume_ladder_20_60",
+        "weight": 0.0372
+      },
+      {
+        "feature": "theme_leader_boards",
+        "weight": 0.037
+      },
+      {
+        "feature": "theme_max_board",
+        "weight": 0.037
+      },
+      {
+        "feature": "first_limit_minutes",
+        "weight": 0.0364
+      },
+      {
+        "feature": "open_depth_pct",
+        "weight": 0.0359
+      },
+      {
+        "feature": "market_max_board",
+        "weight": -0.0332
       },
       {
         "feature": "theme_share_pct",
-        "weight": -0.0361
+        "weight": -0.033
+      },
+      {
+        "feature": "catalyst_earnings",
+        "weight": 0.0326
+      },
+      {
+        "feature": "hist_promotion_rate",
+        "weight": -0.0318
       }
     ]
   },
   "ablation": {
     "基础": {
-      "auc": 0.6191,
-      "top20_avg": 1.303,
-      "top20_win_rate": 62.66,
-      "bottom20_avg": -3.1833
+      "auc": 0.6169,
+      "top20_avg": 1.2845,
+      "top20_win_rate": 62.06,
+      "bottom20_avg": -2.6546
     },
     "+股性趋势承接": {
-      "auc": 0.6143,
-      "top20_avg": 0.9383,
-      "top20_win_rate": 59.21,
-      "bottom20_avg": -2.9583
+      "auc": 0.6231,
+      "top20_avg": 1.1846,
+      "top20_win_rate": 62.06,
+      "bottom20_avg": -2.7699
     },
     "+发酵阶段强度": {
-      "auc": 0.5836,
-      "top20_avg": 0.2864,
-      "top20_win_rate": 53.58,
-      "bottom20_avg": -2.6852
+      "auc": 0.5973,
+      "top20_avg": 0.9715,
+      "top20_win_rate": 58.94,
+      "bottom20_avg": -2.2359
     },
     "+梯队位置层": {
-      "auc": 0.5692,
-      "top20_avg": 0.1356,
-      "top20_win_rate": 51.28,
-      "bottom20_avg": -2.3019
+      "auc": 0.5825,
+      "top20_avg": 0.7229,
+      "top20_win_rate": 56.9,
+      "bottom20_avg": -2.2633
     },
     "+催化真实性层": {
-      "auc": 0.5642,
-      "top20_avg": 0.054,
-      "top20_win_rate": 50.13,
-      "bottom20_avg": -2.265
+      "auc": 0.5789,
+      "top20_avg": 0.7034,
+      "top20_win_rate": 56.54,
+      "bottom20_avg": -2.3321
     },
     "全特征": {
-      "auc": 0.5523,
-      "top20_avg": -0.5124,
-      "top20_win_rate": 45.52,
-      "bottom20_avg": -1.9431
+      "auc": 0.5638,
+      "top20_avg": -0.0077,
+      "top20_win_rate": 49.82,
+      "bottom20_avg": -1.857
     }
   },
   "catalyst_stats": {
     "题材": {
-      "samples": 4735,
-      "next_premium_avg_pct": 1.4961,
-      "promotion_rate_pct": 17.0,
-      "chase_avg_net_return_pct": -1.3929,
-      "chase_win_rate_pct": 38.42,
+      "samples": 5025,
+      "next_premium_avg_pct": 1.4791,
+      "promotion_rate_pct": 17.37,
+      "chase_avg_net_return_pct": -1.3666,
+      "chase_win_rate_pct": 38.49,
       "persistence_prior": 0.3
     },
     "业绩": {
-      "samples": 1732,
-      "next_premium_avg_pct": 1.5689,
-      "promotion_rate_pct": 15.24,
-      "chase_avg_net_return_pct": -1.0104,
-      "chase_win_rate_pct": 41.11,
+      "samples": 1825,
+      "next_premium_avg_pct": 1.5213,
+      "promotion_rate_pct": 15.23,
+      "chase_avg_net_return_pct": -0.9948,
+      "chase_win_rate_pct": 41.48,
       "persistence_prior": 0.7
     },
     "重组": {
-      "samples": 474,
-      "next_premium_avg_pct": 1.6294,
-      "promotion_rate_pct": 17.09,
-      "chase_avg_net_return_pct": -1.952,
-      "chase_win_rate_pct": 36.29,
+      "samples": 526,
+      "next_premium_avg_pct": 1.6544,
+      "promotion_rate_pct": 16.92,
+      "chase_avg_net_return_pct": -1.9182,
+      "chase_win_rate_pct": 36.5,
       "persistence_prior": 0.6
     },
     "政策": {
-      "samples": 355,
-      "next_premium_avg_pct": 1.4613,
-      "promotion_rate_pct": 18.03,
-      "chase_avg_net_return_pct": -1.7312,
-      "chase_win_rate_pct": 36.06,
+      "samples": 366,
+      "next_premium_avg_pct": 1.3604,
+      "promotion_rate_pct": 18.31,
+      "chase_avg_net_return_pct": -1.5446,
+      "chase_win_rate_pct": 37.43,
       "persistence_prior": 0.8
     },
     "股权": {
-      "samples": 300,
-      "next_premium_avg_pct": 1.4327,
-      "promotion_rate_pct": 14.0,
-      "chase_avg_net_return_pct": -1.8527,
-      "chase_win_rate_pct": 35.33,
+      "samples": 331,
+      "next_premium_avg_pct": 1.4414,
+      "promotion_rate_pct": 13.9,
+      "chase_avg_net_return_pct": -1.9854,
+      "chase_win_rate_pct": 35.05,
       "persistence_prior": 0.5
     },
     "订单": {
-      "samples": 245,
-      "next_premium_avg_pct": 1.6287,
-      "promotion_rate_pct": 11.02,
-      "chase_avg_net_return_pct": -1.5136,
-      "chase_win_rate_pct": 41.22,
+      "samples": 275,
+      "next_premium_avg_pct": 1.6557,
+      "promotion_rate_pct": 11.64,
+      "chase_avg_net_return_pct": -1.3534,
+      "chase_win_rate_pct": 41.45,
       "persistence_prior": 0.85
     },
     "涨价": {
-      "samples": 70,
-      "next_premium_avg_pct": 1.0979,
-      "promotion_rate_pct": 22.86,
-      "chase_avg_net_return_pct": -0.9453,
-      "chase_win_rate_pct": 50.0,
+      "samples": 72,
+      "next_premium_avg_pct": 1.0247,
+      "promotion_rate_pct": 20.83,
+      "chase_avg_net_return_pct": -0.8759,
+      "chase_win_rate_pct": 51.39,
       "persistence_prior": 0.75
     }
   },
@@ -421,178 +421,178 @@
     "status": "ok",
     "models": {
       "逻辑回归": {
-        "scored_samples": 3912,
-        "auc": 0.5523,
-        "brier": 0.2447,
+        "scored_samples": 4168,
+        "auc": 0.5638,
+        "brier": 0.2425,
         "top20": {
-          "trades": 782,
-          "win_rate_pct": 45.52,
-          "avg_net_return_pct": -0.5124,
-          "median_net_return_pct": -0.5294,
-          "profit_loss_ratio": 0.9702,
-          "max_drawdown_pct": -71.68,
-          "final_equity": 0.2997
+          "trades": 833,
+          "win_rate_pct": 49.82,
+          "avg_net_return_pct": -0.0077,
+          "median_net_return_pct": -0.0196,
+          "profit_loss_ratio": 1.0039,
+          "max_drawdown_pct": -67.65,
+          "final_equity": 0.3925
         },
         "bottom20": {
-          "trades": 782,
-          "win_rate_pct": 36.57,
-          "avg_net_return_pct": -1.9431,
-          "median_net_return_pct": -1.9671,
-          "profit_loss_ratio": 0.8659,
-          "max_drawdown_pct": -89.23,
-          "final_equity": 0.1077
+          "trades": 833,
+          "win_rate_pct": 36.97,
+          "avg_net_return_pct": -1.857,
+          "median_net_return_pct": -1.9683,
+          "profit_loss_ratio": 0.8997,
+          "max_drawdown_pct": -89.24,
+          "final_equity": 0.1076
         },
-        "train_seconds": 32.9
+        "train_seconds": 11.51
       },
       "LightGBM": {
-        "scored_samples": 3912,
-        "auc": 0.5872,
-        "brier": 0.2455,
+        "scored_samples": 4168,
+        "auc": 0.5492,
+        "brier": 0.2549,
         "top20": {
-          "trades": 782,
-          "win_rate_pct": 51.66,
-          "avg_net_return_pct": 0.0479,
-          "median_net_return_pct": 0.2624,
-          "profit_loss_ratio": 0.954,
-          "max_drawdown_pct": -78.94,
-          "final_equity": 0.2106
+          "trades": 833,
+          "win_rate_pct": 44.66,
+          "avg_net_return_pct": -0.6467,
+          "median_net_return_pct": -0.5531,
+          "profit_loss_ratio": 0.9507,
+          "max_drawdown_pct": -74.38,
+          "final_equity": 0.2764
         },
         "bottom20": {
-          "trades": 782,
-          "win_rate_pct": 30.43,
-          "avg_net_return_pct": -2.6122,
-          "median_net_return_pct": -2.6533,
-          "profit_loss_ratio": 0.8881,
-          "max_drawdown_pct": -79.73,
-          "final_equity": 0.2027
+          "trades": 833,
+          "win_rate_pct": 34.81,
+          "avg_net_return_pct": -2.0037,
+          "median_net_return_pct": -2.2532,
+          "profit_loss_ratio": 0.878,
+          "max_drawdown_pct": -78.12,
+          "final_equity": 0.2188
         },
-        "train_seconds": 22.05
+        "train_seconds": 2.71
       },
       "LGBMRanker(排序)": {
-        "scored_samples": 3912,
-        "auc": 0.5411,
-        "brier": 0.2566,
+        "scored_samples": 4168,
+        "auc": 0.5123,
+        "brier": 0.265,
         "top20": {
-          "trades": 782,
-          "win_rate_pct": 44.37,
-          "avg_net_return_pct": -0.7139,
-          "median_net_return_pct": -0.7546,
-          "profit_loss_ratio": 0.9775,
-          "max_drawdown_pct": -68.34,
-          "final_equity": 0.3168
+          "trades": 833,
+          "win_rate_pct": 38.9,
+          "avg_net_return_pct": -1.2425,
+          "median_net_return_pct": -1.6595,
+          "profit_loss_ratio": 1.0391,
+          "max_drawdown_pct": -72.51,
+          "final_equity": 0.2853
         },
         "bottom20": {
-          "trades": 782,
-          "win_rate_pct": 34.4,
-          "avg_net_return_pct": -2.0298,
-          "median_net_return_pct": -1.9901,
-          "profit_loss_ratio": 0.8241,
-          "max_drawdown_pct": -80.29,
-          "final_equity": 0.1971
+          "trades": 833,
+          "win_rate_pct": 38.42,
+          "avg_net_return_pct": -1.6696,
+          "median_net_return_pct": -1.6194,
+          "profit_loss_ratio": 0.8139,
+          "max_drawdown_pct": -78.34,
+          "final_equity": 0.2194
         },
-        "train_seconds": 27.3
+        "train_seconds": 4.02
       },
       "随机森林": {
-        "scored_samples": 3912,
-        "auc": 0.6296,
-        "brier": 0.2307,
+        "scored_samples": 4168,
+        "auc": 0.6108,
+        "brier": 0.234,
         "top20": {
-          "trades": 782,
-          "win_rate_pct": 58.57,
-          "avg_net_return_pct": 0.9311,
-          "median_net_return_pct": 1.1365,
-          "profit_loss_ratio": 1.052,
-          "max_drawdown_pct": -74.97,
-          "final_equity": 0.2503
+          "trades": 833,
+          "win_rate_pct": 55.7,
+          "avg_net_return_pct": 0.7838,
+          "median_net_return_pct": 0.7673,
+          "profit_loss_ratio": 1.1331,
+          "max_drawdown_pct": -40.57,
+          "final_equity": 0.7969
         },
         "bottom20": {
-          "trades": 782,
-          "win_rate_pct": 28.13,
-          "avg_net_return_pct": -2.9827,
-          "median_net_return_pct": -3.1332,
-          "profit_loss_ratio": 0.8991,
-          "max_drawdown_pct": -88.64,
-          "final_equity": 0.1136
+          "trades": 833,
+          "win_rate_pct": 29.05,
+          "avg_net_return_pct": -2.8684,
+          "median_net_return_pct": -2.8336,
+          "profit_loss_ratio": 0.883,
+          "max_drawdown_pct": -90.74,
+          "final_equity": 0.0926
         },
-        "train_seconds": 25.58
+        "train_seconds": 5.32
       },
       "MLP": {
-        "scored_samples": 3912,
-        "auc": 0.5004,
-        "brier": 0.3121,
+        "scored_samples": 4168,
+        "auc": 0.469,
+        "brier": 0.3262,
         "top20": {
-          "trades": 782,
-          "win_rate_pct": 43.22,
-          "avg_net_return_pct": -1.0452,
-          "median_net_return_pct": -0.7652,
-          "profit_loss_ratio": 0.8599,
-          "max_drawdown_pct": -68.58,
-          "final_equity": 0.3176
+          "trades": 833,
+          "win_rate_pct": 42.26,
+          "avg_net_return_pct": -0.9713,
+          "median_net_return_pct": -0.8561,
+          "profit_loss_ratio": 0.9147,
+          "max_drawdown_pct": -66.64,
+          "final_equity": 0.4204
         },
         "bottom20": {
-          "trades": 782,
-          "win_rate_pct": 43.22,
-          "avg_net_return_pct": -1.1431,
-          "median_net_return_pct": -1.147,
-          "profit_loss_ratio": 0.8747,
-          "max_drawdown_pct": -84.65,
-          "final_equity": 0.1535
+          "trades": 833,
+          "win_rate_pct": 49.46,
+          "avg_net_return_pct": -0.5301,
+          "median_net_return_pct": -0.1782,
+          "profit_loss_ratio": 0.8432,
+          "max_drawdown_pct": -80.63,
+          "final_equity": 0.1937
         },
-        "train_seconds": 13.61
+        "train_seconds": 4.04
       },
       "集成(逻辑回归+LightGBM)": {
-        "scored_samples": 3912,
-        "auc": 0.5832,
-        "brier": 0.2387,
+        "scored_samples": 4168,
+        "auc": 0.5584,
+        "brier": 0.2432,
         "top20": {
-          "trades": 782,
-          "win_rate_pct": 50.9,
-          "avg_net_return_pct": 0.0222,
-          "median_net_return_pct": 0.1102,
-          "profit_loss_ratio": 0.9737,
-          "max_drawdown_pct": -78.67,
-          "final_equity": 0.2133
+          "trades": 833,
+          "win_rate_pct": 46.82,
+          "avg_net_return_pct": -0.2585,
+          "median_net_return_pct": -0.4427,
+          "profit_loss_ratio": 1.0185,
+          "max_drawdown_pct": -65.57,
+          "final_equity": 0.4701
         },
         "bottom20": {
-          "trades": 782,
-          "win_rate_pct": 32.61,
-          "avg_net_return_pct": -2.523,
-          "median_net_return_pct": -2.474,
-          "profit_loss_ratio": 0.8347,
-          "max_drawdown_pct": -88.16,
-          "final_equity": 0.1184
+          "trades": 833,
+          "win_rate_pct": 34.93,
+          "avg_net_return_pct": -1.9013,
+          "median_net_return_pct": -2.1806,
+          "profit_loss_ratio": 0.9273,
+          "max_drawdown_pct": -84.29,
+          "final_equity": 0.1571
         },
-        "train_seconds": 54.95
+        "train_seconds": 14.23
       }
     },
     "unavailable": [],
     "calibration": {
       "model": "随机森林",
       "method": "Platt(OOF拟合, 略乐观)",
-      "brier_before": 0.2307,
-      "brier_after": 0.238
+      "brier_before": 0.234,
+      "brier_after": 0.2394
     },
     "note": "同一特征集/同一walk-forward切分/同一标签；sklearn/lightgbm 为可选依赖，未写入 requirements.txt。"
   },
   "update_modes": {
     "modes": {
       "滚动窗口重训(60日)": {
-        "scored_samples": 3912,
-        "auc": 0.4375,
-        "top20_avg_net_return_pct": -1.2522,
-        "top20_win_rate_pct": 38.24
+        "scored_samples": 4168,
+        "auc": 0.4568,
+        "top20_avg_net_return_pct": -0.7624,
+        "top20_win_rate_pct": 41.54
       },
       "时间衰减权重": {
-        "scored_samples": 3912,
-        "auc": 0.5265,
-        "top20_avg_net_return_pct": -0.8464,
-        "top20_win_rate_pct": 42.97
+        "scored_samples": 4168,
+        "auc": 0.5483,
+        "top20_avg_net_return_pct": -0.3986,
+        "top20_win_rate_pct": 45.5
       },
       "LightGBM增量续训": {
-        "scored_samples": 3912,
-        "auc": 0.5134,
-        "top20_avg_net_return_pct": -0.654,
-        "top20_win_rate_pct": 44.63
+        "scored_samples": 4168,
+        "auc": 0.526,
+        "top20_avg_net_return_pct": -0.8364,
+        "top20_win_rate_pct": 43.94
       }
     },
     "best_mode": "时间衰减权重",
