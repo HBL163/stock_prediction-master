@@ -2,6 +2,14 @@
 
 遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本（SemVer）。
 
+## [Unreleased] - 2026-12-30
+### Fixed
+- 催化真实性分析未被模型使用（llm_analyzed 恒为 0）：`predict_latest` 旧逻辑只认外部 LLM 调用结果，Muse 每日写入 `data/chase/llm_catalyst_history.json` 的分析只进了训练特征、没进打分修正。现优先读取历史文件当日分析（source=muse），历史没有的票才调外部 LLM 兜底；`predictions.json` 新增 `llm_from_history`/`llm_from_external` 来源计数；外部结果回写改为按代码合并，不再整日覆盖 Muse 结果。
+
+### Changed
+- 预测打分模型选型：逻辑回归 / LightGBM / 随机森林三候选，walk-forward（扩展窗口 60 日训练/20 日验证）按 AUC（主）与 Top20% 平均净收益（次）选优，选型明细写入 `predictions.json.model_selection`，模型版本记为 `chase-v2-<chosen>`；无树模型库或训练失败自动降级逻辑回归。本地 130 天首板样本验证（2812 个验证样本）：随机森林 AUC 0.6123、Top20% 平均净收益 +1.00%、胜率 56.05%；LightGBM AUC 0.5769、+0.63%；逻辑回归 AUC 0.5293、-0.01%。
+- 新增分歧特征：换手率×60日位置分位、量比×距60日高点、炸板次数×位置分位（高位分歧偏出货、低位分歧偏吸筹）；封单衰减（峰值到收盘缩减比例）预留接口，涨停池目前只有收盘封单快照、无峰值数据，该特征为 None 中性填充，`seal_peak_amount` 字段接入后自动生效。
+
 ## [Unreleased] - 2026-12-29
 ### Added
 - 追涨停模型治理硬排除：有暴雷、造假经历的股票全部排除（用户 2026-12-29 明确要求，起因天普股份借壳炒作/财务造假/立案处罚/实控人禁入仍排首板榜第 2）。新增手动黑名单 `data/chase/governance_blacklist.json`（预置天普股份 605255）+ 关键词自动检测（立案调查/财务造假/行政处罚/市场禁入/审计非标/ST 等，扫描涨停池 reason、global_news 个股新闻、LLM 催化 reason；仓库无公告全文，覆盖有限靠黑名单兜底）；训练/回测/预测同口径剔除，`predictions.json` 新增 `excluded` 公示被剔除股票与原因。

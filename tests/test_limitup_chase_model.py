@@ -192,3 +192,63 @@ def test_governance_hard_exclusion():
     excluded = chase.governance_exclusions(pool, blacklist=blacklist, news_texts={})
     assert "605255" in excluded and "000003" in excluded
     assert "002212" not in excluded
+
+
+def test_divergence_features():
+    pool, prices = _pool_and_prices()
+    samples = chase.build_samples(pool, prices)
+    feat = samples[0]["features"]
+    for name in chase.DIVERGENCE_FEATURES:
+        assert name in chase.FULL_FEATURES and name in feat
+    # 无封单峰值数据时衰减特征中性填充（None），不编造
+    assert feat["seal_decay_ratio"] is None
+    # 有峰值字段时自动生效：峰值4亿、收盘2亿 -> 衰减50%
+    pool2, prices2 = _pool_and_prices()
+    for day in pool2.values():
+        for s in day["stocks"]:
+            s["seal_peak_amount"] = 4.0e8
+    feat2 = chase.build_samples(pool2, prices2)[0]["features"]
+    assert feat2["seal_decay_ratio"] == 0.5
+    # 分歧×位置交互可计算（换手10% × 位置分位）
+    if feat["pos_in_60d_range_pct"] is not None:
+        assert feat["turnover_x_pos60"] == round(
+            feat["turnover_rate"] * feat["pos_in_60d_range_pct"] / 100, 4)
+
+
+def test_llm_history_used_in_predict():
+    # Muse 历史文件当日分析必须进入打分（旧逻辑只认外部 LLM，恒为 0）
+    pool, prices = _pool_and_prices()
+    for day in pool.values():
+        for s in day["stocks"]:
+            s["boards"] = 1
+    pool["2026-12-29"] = {"stocks": [dict(pool["2026-12-25"]["stocks"][0])]}
+    llm_history = {"2026-12-29": {"002212": {
+        "catalyst_type": "题材", "evidence_level": 2, "business_relevance": 0.9,
+        "is_rumor": False, "expectation_gap": 0.1, "persistence_score": 0.6,
+        "authenticity_score": 0.8, "reason": "主业正宗", "source": "muse"}}}
+    result = chase.predict_latest(pool, prices, llm_history=llm_history,
+                                  governance_blacklist={})
+    assert result["status"] == "ok", result
+    assert result["llm_analyzed"] == 1
+    assert result["llm_from_history"] == 1
+    assert result["llm_from_external"] == 0
+    pred = result["predictions"][0]
+    assert pred["llm_bonus"] == 3.0  # (0.8-0.5)*10
+    assert pred["llm_catalyst"]["authenticity_score"] == 0.8
+    # 不回写历史结果，避免覆盖 Muse 当日文件
+    assert result["llm_history_update"] == {}
+
+
+def test_model_selection_fallback_and_normalize():
+    # 样本日期不足 60 天时选型降级逻辑回归，不报错
+    train = [{"date": "2026-12-29", "code": "002212", "status": "ok",
+              "return_open_t2_pct": 1.0, "features": {}}]
+    selection = chase.select_prediction_model(train, chase.FULL_FEATURES)
+    assert selection["chosen"] == "logistic"
+    # 历史条目缺 authenticity 时按公式补算；垃圾条目返回 None
+    item = chase._normalize_llm_item(
+        {"evidence_level": 3, "business_relevance": 1.0,
+         "persistence_score": 1.0, "is_rumor": False, "source": "muse"})
+    assert item["authenticity_score"] == 1.0 and item["source"] == "muse"
+    assert chase._normalize_llm_item({"foo": 1}) is None
+    assert chase._normalize_llm_item(None) is None

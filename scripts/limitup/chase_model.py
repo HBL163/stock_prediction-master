@@ -246,6 +246,14 @@ RESERVED_FEATURES = [
     "lhb_net_buy_ratio", "lhb_institution_net_ratio", "auction_volume_ratio",
     "pe_percentile", "pb_percentile", "news_relevance_score", "market_limit_down_total",
 ]
+# 分歧特征（2026-12-30 新增）：有交易就有分歧，关键看分歧的方向——
+# 高位放量分歧偏出货、低位放量分歧偏吸筹，故构造分歧×位置交互；
+# 封单衰减需要封单峰值数据，涨停池目前只有收盘封单快照、无峰值，
+# 该特征在数据接入前为 None 中性填充（seal_peak_amount 字段出现后自动生效）。
+DIVERGENCE_FEATURES = [
+    "seal_decay_ratio", "turnover_x_pos60", "volratio_x_dist60high",
+    "open_times_x_pos60",
+]
 # 大模型催化真实性特征（llm_catalyst.py；无历史积累时中性填充，llm_available 标注）
 LLM_FEATURES = [
     "llm_evidence_level", "llm_business_relevance", "llm_is_rumor",
@@ -255,7 +263,8 @@ LLM_FEATURES = [
 FULL_FEATURES = (
     BASIC_FEATURES + CHARACTER_FEATURES + MICRO_FEATURES + THEME_FEATURES
     + SENTIMENT_FEATURES + CATALYST_FEATURES + POSITION_FEATURES + TREND_FEATURES
-    + FERMENT_FEATURES + LADDER_FEATURES + RESERVED_FEATURES + LLM_FEATURES
+    + FERMENT_FEATURES + LADDER_FEATURES + DIVERGENCE_FEATURES
+    + RESERVED_FEATURES + LLM_FEATURES
 )
 FEATURE_LAYERS = {
     "基础": BASIC_FEATURES,
@@ -268,6 +277,7 @@ FEATURE_LAYERS = {
     "股性趋势承接": TREND_FEATURES,
     "发酵阶段强度": FERMENT_FEATURES,
     "梯队位置": LADDER_FEATURES,
+    "分歧": DIVERGENCE_FEATURES,
     "预留(无数据)": RESERVED_FEATURES,
     "大模型催化": LLM_FEATURES,
 }
@@ -1001,6 +1011,19 @@ def build_samples(
             news_score_val = _num(((news_scores or {}).get(d) or {}).get(code))
             lhb_row = ((lhb or {}).get(d) or {}).get(code) or {}
             val_row = ((valuation_pct or {}).get(d) or {}).get(code) or {}
+            pos60 = _range_position(close_t, highs_60, lows_60)
+            pos250 = _range_position(close_t, highs_250, lows_250)
+            dist60_high = (
+                round((close_t / max(_num(v.get("high")) or close_t for _, v in past60 + [(d, day_t)]) - 1) * 100, 4)
+                if past60 else None
+            )
+            vol_ratio_20d = round(vol_t / vol_20_avg, 4) if vol_t and vol_20_avg else None
+            # 封单衰减：(峰值封单-收盘封单)/峰值封单；无峰值字段时 None 中性填充
+            seal_peak = _num(s.get("seal_peak_amount")) or _num(s.get("seal_amount_peak"))
+            seal_decay = (
+                round(max(0.0, min(1.0, (seal_peak - seal) / seal_peak)), 4)
+                if seal_peak and seal is not None and seal_peak > 0 else None
+            )
             features = {
                 # 基础
                 "boards": _num(s.get("boards")),
@@ -1025,7 +1048,7 @@ def build_samples(
                 "seal_to_amount_pct": round(seal / amount_approx * 100, 4) if seal and amount_approx else None,
                 "reseal_minutes": round(last_min - first_abs, 2) if last_min is not None and first_abs is not None else None,
                 "open_depth_pct": round((close_t - low_t) / close_t * 100, 4) if low_t and (_num(s.get("open_times")) or 0) > 0 else 0.0,
-                "volume_ratio_20d": round(vol_t / vol_20_avg, 4) if vol_t and vol_20_avg else None,
+                "volume_ratio_20d": vol_ratio_20d,
                 "amount_ratio_20d": round(amount_t / amount_20_avg, 4) if amount_t and amount_20_avg else None,
                 # 尾盘封板：first_min 为距9:30的分钟数（含午休），14:00 对应 270
                 "is_tail_seal": 1.0 if first_min is not None and first_min >= 270 else 0.0,
@@ -1088,10 +1111,7 @@ def build_samples(
                     round((close_t / max(_num(v.get("high")) or close_t for _, v in past20 + [(d, day_t)]) - 1) * 100, 4)
                     if past20 else None
                 ),
-                "dist_to_60d_high_pct": (
-                    round((close_t / max(_num(v.get("high")) or close_t for _, v in past60 + [(d, day_t)]) - 1) * 100, 4)
-                    if past60 else None
-                ),
+                "dist_to_60d_high_pct": dist60_high,
                 "ret_5d_pct": (
                     round((close_t / _num(past20[-5][1].get("close")) - 1) * 100, 4)
                     if len(past20) >= 5 and _num(past20[-5][1].get("close")) else None
@@ -1105,8 +1125,8 @@ def build_samples(
                 "ma120_slope_pct": round((ma120 / ma120_prev - 1) * 100, 4) if ma120 and ma120_prev else None,
                 "above_ma60_ratio_20d": above_ma60,
                 "trend_strength_60d": trend_strength,
-                "pos_in_60d_range_pct": _range_position(close_t, highs_60, lows_60),
-                "pos_in_250d_range_pct": _range_position(close_t, highs_250, lows_250),
+                "pos_in_60d_range_pct": pos60,
+                "pos_in_250d_range_pct": pos250,
                 "ma_bullish_alignment": (
                     1.0 if ma5 and ma10 and ma20 and ma5 > ma10 > ma20 else 0.0
                 ),
@@ -1135,6 +1155,18 @@ def build_samples(
                 "theme_leader_boards": float(int(_num(leader.get("boards")) or 0)) if leader else None,
                 "theme_leader_seal_to_cap_pct": _num(leader.get("seal_to_cap_pct")) if leader else None,
                 "theme_diffusion_speed": round(theme_today - theme_prev, 4),
+                # 分歧：封单衰减（无峰值数据时 None）+ 分歧×位置交互
+                "seal_decay_ratio": seal_decay,
+                "turnover_x_pos60": (
+                    round(turnover * pos60 / 100, 4) if turnover is not None and pos60 is not None else None
+                ),
+                "volratio_x_dist60high": (
+                    round(vol_ratio_20d * dist60_high, 4)
+                    if vol_ratio_20d is not None and dist60_high is not None else None
+                ),
+                "open_times_x_pos60": (
+                    round((_num(s.get("open_times")) or 0) * pos60 / 100, 4) if pos60 is not None else None
+                ),
                 # 预留接口（默认无数据）
                 "lhb_net_buy_ratio": _num(lhb_row.get("net_buy_ratio")),
                 "lhb_institution_net_ratio": _num(lhb_row.get("institution_net_ratio")),
@@ -1701,6 +1733,132 @@ def backfill_state(pool_days: dict[str, Any], target_days: int = BACKFILL_TARGET
     }
 
 
+# ---------- 预测模型选型：逻辑回归 vs 树模型（walk-forward 验证选优）----------
+# 2026-12-30 升级：逻辑回归是线性打分，学不了分歧×位置等交互；
+# 候选 LightGBM / 随机森林（GitHub Actions 已 pip install lightgbm
+# scikit-learn），本地无库时自动降级。选型只看 walk-forward 验证的
+# AUC（主）与 Top20% 平均净收益（次），不许拍脑袋换模型。
+
+def _normalize_llm_item(raw: Any) -> dict[str, Any] | None:
+    """规范化历史文件/外部 LLM 的单票催化结果；缺 authenticity 时按公式补算。"""
+    if not isinstance(raw, dict):
+        return None
+    evidence = _num(raw.get("evidence_level"))
+    relevance = _num(raw.get("business_relevance"))
+    persistence = _num(raw.get("persistence_score"))
+    authenticity = _num(raw.get("authenticity_score"))
+    if authenticity is None:
+        if evidence is None or relevance is None or persistence is None:
+            return None
+        authenticity = evidence / 3 * 0.4 + relevance * 0.35 + persistence * 0.25
+        if raw.get("is_rumor"):
+            authenticity *= 0.4
+    return {
+        "catalyst_type": str(raw.get("catalyst_type") or "题材"),
+        "evidence_level": evidence if evidence is not None else 1.0,
+        "business_relevance": relevance if relevance is not None else 0.5,
+        "is_rumor": bool(raw.get("is_rumor")),
+        "expectation_gap": _num(raw.get("expectation_gap")) or 0.0,
+        "persistence_score": persistence if persistence is not None else 0.5,
+        "authenticity_score": round(max(0.0, min(1.0, authenticity)), 4),
+        "reason": str(raw.get("reason") or "")[:120],
+        "source": str(raw.get("source") or "history"),
+    }
+
+
+def _fit_predict_scores(model_name: str, train: list[dict[str, Any]],
+                        rows: list[dict[str, Any]],
+                        feature_names: list[str]) -> list[float]:
+    """用指定模型在 train 上训练、给 rows 打分（概率 0-1）。"""
+    y = [1 if x["return_open_t2_pct"] > 0 else 0 for x in train]
+    if model_name == "logistic":
+        scaler = _fit_scaler([{"features": x["features"]} for x in train], feature_names)
+        w, b = _fit_logistic(
+            [_design_row(x, feature_names, scaler) for x in train], y, epochs=40)
+        return [_sigmoid(b + sum(wj * xj for wj, xj in zip(
+            w, _design_row(r, feature_names, scaler)))) for r in rows]
+    X_train, impute = _matrix(train, feature_names)
+    X_rows, _ = _matrix(rows, feature_names, impute)
+    if model_name == "lightgbm":
+        import lightgbm as lgb  # type: ignore
+        clf = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05,
+                                 num_leaves=31, subsample=0.8,
+                                 colsample_bytree=0.8, verbose=-1)
+    elif model_name == "random_forest":
+        from sklearn.ensemble import RandomForestClassifier  # type: ignore
+        clf = RandomForestClassifier(n_estimators=300, max_depth=8,
+                                     n_jobs=-1, random_state=42)
+    else:
+        raise ValueError(f"未知模型 {model_name}")
+    clf.fit(X_train, y)
+    return [float(p) for p in clf.predict_proba(X_rows)[:, 1]]
+
+
+def select_prediction_model(train: list[dict[str, Any]],
+                            feature_names: list[str]) -> dict[str, Any]:
+    """walk-forward（扩展窗口 60 日训练/20 日验证滚动）比较候选模型。
+
+    返回 {chosen, candidates:{name:{auc,top20_avg_return_pct,top20_win_rate,
+    scored_samples}}, unavailable:[...]}。样本/日期不足时直接用逻辑回归。
+    """
+    candidates = ["logistic"]
+    unavailable = []
+    try:
+        import lightgbm  # noqa: F401
+        candidates.append("lightgbm")
+    except ImportError:
+        unavailable.append("lightgbm")
+    try:
+        import sklearn  # noqa: F401
+        candidates.append("random_forest")
+    except ImportError:
+        unavailable.append("random_forest")
+    dates = sorted({x["date"] for x in train})
+    folds = [(set(dates[:s]), set(dates[s:s + 20]))
+             for s in range(60, len(dates), 20)]
+    if not folds or len(candidates) == 1:
+        return {"chosen": "logistic", "candidates": {}, "unavailable": unavailable,
+                "note": "验证折不足或无树模型库，降级逻辑回归"}
+    scored: dict[str, list[dict[str, Any]]] = {n: [] for n in candidates}
+    for train_dates, test_dates in folds:
+        tr = [x for x in train if x["date"] in train_dates]
+        te = [x for x in train if x["date"] in test_dates]
+        if not tr or not te:
+            continue
+        for name in candidates:
+            try:
+                probs = _fit_predict_scores(name, tr, te, feature_names)
+            except Exception as exc:  # noqa: BLE001 单模型失败不拖垮流水线
+                print(f"[model-select] {name} 验证失败，跳过: {exc}")
+                scored[name] = []
+                continue
+            scored[name].extend({**x, "score": p} for x, p in zip(te, probs))
+    results: dict[str, Any] = {}
+    for name, rows in scored.items():
+        if not rows:
+            continue
+        labels = [1 if x["return_open_t2_pct"] > 0 else 0 for x in rows]
+        order = sorted(rows, key=lambda x: -x["score"])
+        top = order[:max(1, int(len(order) * 0.2))]
+        metrics = backtest_metrics([
+            {"date": x["date"], "sell_date": x.get("sell_date"),
+             "return_pct": x["return_open_t2_pct"]} for x in top])
+        results[name] = {
+            "auc": auc_score([x["score"] for x in rows], labels),
+            "top20_avg_return_pct": metrics.get("avg_net_return_pct"),
+            "top20_win_rate_pct": metrics.get("win_rate_pct"),
+            "scored_samples": len(rows),
+        }
+    if not results:
+        return {"chosen": "logistic", "candidates": {}, "unavailable": unavailable,
+                "note": "全部候选验证失败，降级逻辑回归"}
+    chosen = max(results, key=lambda n: (
+        results[n]["auc"] or 0, results[n]["top20_avg_return_pct"] or -99))
+    return {"chosen": chosen, "candidates": results, "unavailable": unavailable,
+            "note": "walk-forward 扩展窗口60/20日；AUC主、Top20%平均净收益次"}
+
+
+
 def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int = 30,
                    llm_history: dict[str, Any] | None = None,
                    governance_blacklist: dict[str, dict[str, Any]] | None = None,
@@ -1763,25 +1921,45 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
     if not train or not latest_rows:
         return {"status": "insufficient_data", "trade_date": latest,
                 "predictions": [], "excluded": excluded}
-    # 大模型催化分析（只用 T 日及以前新闻；未配置/失败时返回空，降级规则特征；
-    # 治理排除股不浪费分析预算）
-    llm_results = llm_analyze_stocks(
-        [s for s in pool_days[latest].get("stocks") or []
-         if int(_num(s.get("boards")) or 0) == 1
-         and str(s.get("code")) not in gov_excluded], latest)
+    # 催化真实性：优先读 llm_catalyst_history.json 当日分析（Muse 每日
+    # 15:10 写入，source=muse）；历史文件没有的票才调外部 LLM 兜底。
+    # 旧逻辑只认外部调用结果，外部未配置时 llm_analyzed 恒为 0，
+    # Muse 的分析从未进入打分修正——这是 2026-12-30 修复的根源问题。
+    candidate_codes = {row["code"] for row in latest_rows}
+    llm_results: dict[str, dict[str, Any]] = {}
+    for code, raw in ((llm_history or {}).get(latest) or {}).items():
+        item = _normalize_llm_item(raw)
+        if item and str(code) in candidate_codes:
+            llm_results[str(code)] = item
+    llm_from_history = len(llm_results)
+    missing_stocks = [
+        s for s in pool_days[latest].get("stocks") or []
+        if int(_num(s.get("boards")) or 0) == 1
+        and str(s.get("code")) not in gov_excluded
+        and str(s.get("code")) not in llm_results]
+    external_results = llm_analyze_stocks(missing_stocks, latest) if missing_stocks else {}
+    for code, raw in external_results.items():
+        item = _normalize_llm_item(raw)
+        if item:
+            llm_results[str(code)] = item
+    llm_from_external = len(llm_results) - llm_from_history
     for row in latest_rows:
         item = llm_results.get(row["code"])
         if item:
             row["features"].update(llm_to_features(item))
             row["llm_catalyst"] = item
-    y = [1 if x["return_open_t2_pct"] > 0 else 0 for x in train]
-    scaler = _fit_scaler([{"features": x["features"]} for x in train], feature_names)
-    X = [_design_row(x, feature_names, scaler) for x in train]
-    w, b = _fit_logistic(X, y, epochs=40)
+    selection = select_prediction_model(train, feature_names)
+    chosen_model = selection["chosen"]
+    try:
+        row_scores = _fit_predict_scores(chosen_model, train, latest_rows, feature_names)
+    except Exception as exc:  # noqa: BLE001 树模型全量训练失败时降级
+        print(f"[model-select] {chosen_model} 全量训练失败，降级逻辑回归: {exc}")
+        chosen_model = "logistic"
+        selection = {**selection, "chosen": "logistic",
+                     "note": selection.get("note", "") + "；全量训练失败降级"}
+        row_scores = _fit_predict_scores("logistic", train, latest_rows, feature_names)
     predictions = []
-    for row in latest_rows:
-        x = _design_row(row, feature_names, scaler)
-        score = _sigmoid(b + sum(wj * xj for wj, xj in zip(w, x)))
+    for row, score in zip(latest_rows, row_scores):
         feat = row["features"]
         role_label = {2.0: "龙头", 1.0: "前排", 0.0: "跟风"}.get(feat.get("role_code"), "-")
         llm_item = row.get("llm_catalyst")
@@ -1822,7 +2000,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
     predictions.sort(key=lambda r: -r["score"])
     return {
         "status": "ok",
-        "model_version": "chase-v1",
+        "model_version": f"chase-v2-{chosen_model}",
+        "model_selection": selection,
         "backfill": backfill_state(pool_days),
         "trade_date": latest,
         "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
@@ -1831,7 +2010,12 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "governance_blacklist_size": len(governance_blacklist),
         "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板扣分；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
         "llm_analyzed": len(llm_results),
-        "llm_history_update": {latest: llm_results} if llm_results else {},
+        "llm_from_history": llm_from_history,
+        "llm_from_external": llm_from_external,
+        # 只回写外部新分析，避免覆盖 Muse 已写入的历史文件当日结果
+        "llm_history_update": (
+            {latest: {c: llm_results[c] for c in external_results if c in llm_results}}
+            if external_results else {}),
         "predictions": predictions[:top_n],
     }
 
@@ -1883,7 +2067,10 @@ def main() -> None:
         prediction = predict_latest(pool_days, prices, llm_history=llm_history)
         update = prediction.pop("llm_history_update", {})
         if update:
-            llm_history.update(update)
+            for day_key, day_items in update.items():
+                merged = dict(llm_history.get(day_key) or {})
+                merged.update(day_items or {})
+                llm_history[day_key] = merged
             llm_hist_path.parent.mkdir(parents=True, exist_ok=True)
             llm_hist_path.write_text(json.dumps(llm_history, ensure_ascii=False, indent=2),
                                      encoding="utf-8")
