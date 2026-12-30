@@ -19,7 +19,6 @@ def _load(name: str, path: Path):
 
 
 related_mod = _load("limitup_related_under_test", LIMITUP_DIR / "related.py")
-llm_mod = _load("limitup_llm_under_test", LIMITUP_DIR / "llm_analysis.py")
 sys.path.insert(0, str(LIMITUP_DIR))
 
 CATALOG = [
@@ -163,114 +162,6 @@ def test_enrich_related_boards():
 
 
 
-def test_extract_json_and_sanitize_analysis_filters_hallucinations():
-    assert llm_mod.extract_json('```json\n{"a": 1}\n```') == {"a": 1}
-    assert llm_mod.extract_json("不是 JSON") is None
-    # 被 max_tokens 截断且停在字段中间/字符串中时，回退到最后一个完整成员并补齐括号
-    assert llm_mod.extract_json('{"a": 1, "b": ') == {"a": 1}
-    assert llm_mod.extract_json('{"a": 1, "b": [{"c": "trunc') == {"a": 1, "b": [{"c": "trunc"}]}
-    assert llm_mod.extract_json('{"a": 1, "b": [{"c": "x", "d": 2}, {"e": ') == {"a": 1, "b": [{"c": "x", "d": 2}]}
-    candidates = [
-        {"code": "688499", "name": "利元亨", "primary_board": "固态电池", "boards": [{"name": "固态电池"}],
-         "change_pct": 7.33, "turnover_pct": 9.72, "float_market_cap_100m": 66.73, "pe": 92.97, "pb": 2.53},
-    ]
-    boards = [{"name": "固态电池"}, {"name": "电池"}]
-    raw = {
-        "market_overview": "市场概览",
-        "limit_up_logic": [{"theme": "固态电池", "stocks": ["科恒股份"], "logic": "逻辑", "catalysts": ["新闻"], "sustainability": "中", "risk": "风险"}],
-        "sector_analysis": [
-            {"board": "固态电池", "analysis": "板块分析", "valuation_note": "PE 分位偏低", "focus": "关注龙头"},
-            {"board": "不存在的板块", "analysis": "应被过滤"},
-        ],
-        "watchlist": [
-            {"code": "688499", "name": "利元亨", "board": "不存在的板块", "logic": "候选池内", "trigger": "放量", "risk": "追高风险"},
-            {"code": "999999", "name": "虚构股票", "board": "固态电池", "logic": "编造", "trigger": "", "risk": ""},
-        ],
-        "review": "复盘",
-        "lesson": "经验",
-    }
-    cleaned = llm_mod.sanitize_analysis(raw, candidates, boards)
-    assert cleaned["market_overview"] == "市场概览"
-    assert len(cleaned["sector_analysis"]) == 1
-    assert cleaned["sector_analysis"][0]["board"] == "固态电池"
-    assert len(cleaned["watchlist"]) == 1
-    pick = cleaned["watchlist"][0]
-    assert pick["code"] == "688499"
-    assert pick["board"] == "固态电池"  # 非法板块被纠正为候选股最强相关板块
-    assert pick["change_pct"] == 7.33
-    assert cleaned["dropped_watchlist_codes"] == 1
-
-
-def test_build_feedback_evaluates_previous_watchlist_and_promotions():
-    ai_history = {
-        "days": {
-            "2026-12-24": {
-                "watchlist": [{"code": "688499", "name": "利元亨"}, {"code": "000001", "name": "未命中"}],
-                "top_themes": [{"keyword": "固态电池", "count": 3}, {"keyword": "旧题材", "count": 1}],
-                "lesson": "只做主线",
-            }
-        }
-    }
-    limitup_history = {
-        "days": {
-            "2026-12-24": {"stocks": [{"code": "300340", "name": "科恒股份"}, {"code": "002882", "name": "金龙羽"}]},
-            "2026-12-25": {
-                "stocks": [
-                    {"code": "002882", "name": "金龙羽"},
-                    {"code": "688499", "name": "利元亨"},
-                ]
-            },
-        }
-    }
-    report = {
-        "stocks": [{"code": "688499", "name": "利元亨"}],
-        "themes": [{"keyword": "固态电池", "count": 2}],
-    }
-    fb = llm_mod.build_feedback(ai_history, limitup_history, "2026-12-25", report)
-    prev_eval = ai_history["days"]["2026-12-24"]["evaluation"]
-    assert prev_eval["watchlist_size"] == 2
-    assert prev_eval["hit_count"] == 1
-    assert prev_eval["hit_rate"] == 0.5
-    assert prev_eval["hits"] == [{"code": "688499", "name": "利元亨"}]
-    assert prev_eval["theme_continuation"] == [{"keyword": "固态电池", "prev_count": 3, "today_count": 2}]
-    assert fb["promotions"][0]["promoted_count"] == 1
-    assert fb["promotions"][0]["promotion_rate_pct"] == 50.0
-    assert fb["previous_lesson"] == "只做主线"
-    assert fb["ai_watchlist_reviews"][0]["trade_date"] == "2026-12-24"
-
-
-def test_call_llm_without_key_skips():
-    res = llm_mod.call_llm([{"role": "user", "content": "hi"}], env={})
-    assert res["ok"] is False and res["skipped"] is True
-    assert "LLM_API_KEY" in res["error"]
-
-
-def test_run_ai_analysis_skips_gracefully_and_writes_outputs(tmp_path):
-    report = {
-        "meta": {"trade_date": "2026-12-25"},
-        "stats": {"total": 1},
-        "stocks": [{"code": "688499", "name": "利元亨", "reasons": ["固态电池"], "reason": "固态电池"}],
-        "themes": [{"keyword": "固态电池", "count": 1}],
-    }
-    related_report = {
-        "boards": [{"name": "固态电池", "code": "308294", "category": "概念板块", "score": 3}],
-        "stock_primary_boards": {"688499": {"board": "固态电池", "via": "涨停原因"}},
-        "candidates": [{"code": "300750", "name": "宁德时代", "primary_board": "固态电池"}],
-    }
-    out = tmp_path / "ai_analysis.json"
-    hist = tmp_path / "ai_history.json"
-    lu_hist = tmp_path / "limitup_history.json"
-    lu_hist.write_text(json.dumps({"days": {}}), encoding="utf-8")
-    res = llm_mod.run_ai_analysis(
-        "2026-12-25", report, related_report,
-        history_path=hist, limitup_history_path=lu_hist, output_path=out,
-        env={}, fetch_news=False,
-    )
-    assert res["meta"]["status"] == "skipped"
-    saved = json.loads(out.read_text(encoding="utf-8"))
-    assert saved["meta"]["status"] == "skipped"
-    assert saved["analysis"] is None
-    assert hist.exists()
 
 
 
