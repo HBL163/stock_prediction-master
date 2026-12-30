@@ -295,10 +295,12 @@ def test_leader_is_core_stock_not_first_seal_and_lone_not_leader():
                    "persistence_score": 0.1, "is_rumor": True,
                    "authenticity_score": 0.05, "expectation_gap": 0.0,
                    "catalyst_type": "题材", "reason": "蹭热点"},
-        "000002": {"evidence_level": 3, "business_relevance": 0.95,
-                   "persistence_score": 0.9, "is_rumor": False,
-                   "authenticity_score": 0.92, "expectation_gap": 0.2,
-                   "catalyst_type": "政策", "reason": "主业正宗"},
+        # 核心标的题材营收占比极低/真实性分低，仍应凭市值/成交/趋势居核心
+        # （业绩权重压低：如吉大正元零PQC营收、电科网安亏损仍是核心）
+        "000002": {"evidence_level": 2, "business_relevance": 0.05,
+                   "persistence_score": 0.8, "is_rumor": False,
+                   "authenticity_score": 0.25, "expectation_gap": 0.2,
+                   "catalyst_type": "政策", "reason": "题材归属核心但营收占比低"},
     }}
     samples = chase.build_samples(pool, prices, llm_features=llm)
     feat = {s["code"]: s["features"] for s in samples if s.get("features")}

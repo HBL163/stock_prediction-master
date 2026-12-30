@@ -740,9 +740,13 @@ def _core_score(stock: dict[str, Any], members: list[dict[str, Any]],
                 llm_item: dict[str, Any] | None) -> float:
     """板块核心分（0-1）：龙头=相关板块核心标的，与封板先后无关。
 
-    构成（用户2026-12-30定义）：业务正宗度（催化真实性/业务相关度，
-    无 LLM 分析时中性 0.5，不编造）35% + 流通市值题材内分位 25% +
-    成交额题材内分位 20% + 趋势位置（近20日涨幅，趋势向上加分）20%。
+    构成（用户2026-12-30定义）：题材归属正宗度 15% + 流通市值题材内
+    分位 30% + 成交额题材内分位 25% + 趋势位置（近20日涨幅）30%。
+    业绩权重压低（用户补充）：盈利/题材营收占比低不否定核心地位
+    （电科网安亏损、吉大正元零PQC营收仍是核心），正宗度只作弱参考
+    且设下限，核心主要看市值/成交地位、趋势与资金认可；造假/暴雷/
+    被留置仍走治理硬排除，不在核心分里打折。无 LLM 分析时正宗度
+    中性 0.5，不编造。
     封板时间、连板数不参与核心判定（首封/高度只是情绪，不是核心身份）。
     局限：只能在当日涨停池成员内判定，未涨停的核心中军（如电科网安
     不涨停时）不在池内，无法被标为龙头——这是数据源缺口，非定义问题。
@@ -763,8 +767,10 @@ def _core_score(stock: dict[str, Any], members: list[dict[str, Any]],
         trend = (max(-10.0, min(50.0, ret20)) + 10.0) / 60.0
     else:
         trend = 0.5  # 历史日线不足时中性，不编造趋势
-    return round(0.35 * authenticity + 0.25 * cap_pct
-                 + 0.20 * amount_pct + 0.20 * trend, 4)
+    # 正宗度下限 0.3：营收占比低/亏损不把核心分打穿
+    authenticity_adj = 0.3 + 0.7 * authenticity
+    return round(0.15 * authenticity_adj + 0.30 * cap_pct
+                 + 0.25 * amount_pct + 0.30 * trend, 4)
 
 
 def build_samples(
@@ -1818,7 +1824,9 @@ def _normalize_llm_item(raw: Any) -> dict[str, Any] | None:
     if authenticity is None:
         if evidence is None or relevance is None or persistence is None:
             return None
-        authenticity = evidence / 3 * 0.4 + relevance * 0.35 + persistence * 0.25
+        # 业绩/营收占比权重压低（用户2026-12-30）：重证据与持续性（资金认可），
+        # relevance 仅 15%，亏损/低营收占比不否定题材地位；造假暴雷走硬排除
+        authenticity = evidence / 3 * 0.5 + relevance * 0.15 + persistence * 0.35
         if raw.get("is_rumor"):
             authenticity *= 0.4
     return {

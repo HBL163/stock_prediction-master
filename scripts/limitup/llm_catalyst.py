@@ -77,7 +77,8 @@ def normalize_item(raw: dict[str, Any]) -> dict[str, Any]:
     gap = _clamp(raw.get("expectation_gap"), -1, 1, 0.0)
     persistence = _clamp(raw.get("persistence_score"), 0, 1, 0.5)
     # 真实性综合分：证据+相关度+持续性加权，传闻直接打折
-    authenticity = (evidence / 3 * 0.4 + relevance * 0.35 + persistence * 0.25)
+    # 业绩/营收占比权重压低（用户2026-12-30）：relevance 仅15%，重证据与持续性
+    authenticity = (evidence / 3 * 0.5 + relevance * 0.15 + persistence * 0.35)
     if is_rumor:
         authenticity *= 0.4
     return {
