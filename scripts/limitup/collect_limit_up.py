@@ -33,9 +33,6 @@ from limit_up import (  # noqa: E402
     write_csv,
     write_json,
 )
-from global_news import collect_global_news  # noqa: E402
-from news_digest import run_news_digest  # noqa: E402
-from news_feedback import fetch_github_feedback, load_feedback_store, merge_feedback_store  # noqa: E402
 from stock_history import fetch_many_histories, fetch_many_long_histories  # noqa: E402
 from pattern_screen import screen_stocks, write_pattern_csv  # noqa: E402
 from low_valuation import build_low_valuation_report  # noqa: E402
@@ -288,58 +285,20 @@ def main() -> None:
     low_val_report = build_low_valuation_report(ROOT / "site" / "valuation", top_n=5)
     write_json(low_val_report, output_dir / "low_valuation.json")
 
-    # ---------------- 全球多源新闻线索与原因核实 ----------------
-    env = dict(os.environ)
+    # ---------------- 全量涨停历史快照（模型训练用） ----------------
     full_history_path = ROOT / "data" / "limitup_history_full.json"
     limitup_full_history = load_json_file(full_history_path, {})
-    # 先并入当日涨停池：题材活跃度（month_hits / 最强发酵点）才能包含当日涨停股
     limitup_full_history = upsert_full_history(limitup_full_history, report)
     try:
         full_history_path.parent.mkdir(parents=True, exist_ok=True)
         full_history_path.write_text(json.dumps(limitup_full_history, ensure_ascii=False) + "\n", encoding="utf-8")
-    except OSError as exc:  # 写盘失败不阻断主流程，内存中的数据仍用于本次统计
+    except OSError as exc:
         print(f"[历史全量快照] 写入失败（不影响本次运行）: {type(exc).__name__}: {exc}")
-    global_news_report = collect_global_news(
-        trade_date, report, related_report, env=env, limitup_full_history=limitup_full_history
-    )
-    write_json(global_news_report, output_dir / "global_news.json")
-
-    # ---------------- AI 深度复盘已删除（内容数字不可靠） ----------------
-    # 仅写占位文件兼容旧校验/推送引用；news_digest 仍用 LLM 做新闻摘要，与此无关。
-    if args.no_llm:
-        env["LLM_API_KEY"] = ""
-        env["GITHUB_TOKEN"] = ""
-    write_json({"meta": {"status": "disabled", "trade_date": trade_date}}, output_dir / "ai_analysis.json")
-
-    # ---------------- 用户点评反馈读取（GitHub issue → 偏好记忆 / SFT 数据） ----------------
-    feedback_path = ROOT / "data" / "news_feedback.jsonl"
-    feedback_records = load_feedback_store(feedback_path)
-    fetched_feedback = fetch_github_feedback(env)
-    if fetched_feedback:
-        feedback_records = merge_feedback_store(feedback_path, fetched_feedback)
-
-    # ---------------- 每日重大新闻 AI 摘要与总结 ----------------
-    news_digest = run_news_digest(
-        trade_date,
-        global_news_report,
-        output_dir / "news_digest.json",
-        env=env,
-        macro_summary="",
-        feedback_records=feedback_records,
-        sft_path=ROOT / "data" / "news_sft.jsonl",
-    )
-
-
 
     print(build_markdown(report))
     top_boards = "、".join(f"{b['name']}（评分{b['score']}）" for b in related_report["boards"][:5])
     print(f"\n## 强相关板块（Top {len(related_report['boards'])}）\n\n- {top_boards or '无'}")
     print(f"- 板块行情来源：{live_status}（实时 {live_boards} 个，缓存回退 {fallback_boards} 个）")
-    v_ok = sum(1 for t in global_news_report.get("themes") or [] if t.get("item_count"))
-    print(f"- 全球信息核实：{v_ok}/{len(global_news_report.get('themes') or [])} 个题材检索到公开信息（来源：Google News 中英文 / 同花顺新闻 / 新浪财经）")
-    nd_meta = news_digest.get("meta") or {}
-    nd_items = sum(len(sec.get("items") or []) for sec in (news_digest.get("sections") or []))
-    print(f"- 每日重大新闻简报：{nd_meta.get('status')}（分节 {len(news_digest.get('sections') or [])} 个 / 重点 {nd_items} 条 / 用户点评 {nd_meta.get('feedback_count', 0)} 条）" + (f"，{nd_meta.get('error')}" if nd_meta.get("error") else ""))
     lv_meta = low_val_report.get("meta") or {}
     lv_top = "、".join(
         f"{r.get('name')}（当前PE {r.get('current_pe')} / 最低线 {r.get('low_line_pe')}）"
