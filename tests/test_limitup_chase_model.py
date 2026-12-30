@@ -407,3 +407,95 @@ def test_predict_latest_synthesizes_missing_today_bar_not_stale():
     assert result["pool_latest_date"] == "2026-12-30"
     assert result["stale"] is False
     assert result["predictions"]
+
+
+def test_core_ignores_market_cap_and_fermentation_scope():
+    # 用户2026-12-30：龙头/核心不看市值；发酵归属先行——板块发酵找
+    # 核心/正宗标的，个股发酵个股本身即标的，强催化独苗不扣分。
+    from datetime import date, timedelta
+    days = [(date(2026, 11, 1) + timedelta(days=i)).isoformat() for i in range(30)]
+    pool_day = days[26]
+
+    def prices_for(base=10.0):
+        return {d: {"open": base, "close": base, "high": base, "low": base,
+                    "volume": 1000} for d in days}
+
+    def stock(code, name, theme, cap, turnover):
+        return {"code": code, "name": name, "boards": 1,
+                "limit_up_type": "换手板", "first_limit_up_time": "10:00:00",
+                "last_limit_up_time": "10:00:00", "open_times": 0,
+                "turnover_rate": turnover, "float_market_cap": cap,
+                "seal_amount": 1.0e8, "seal_to_cap_pct": 1.0,
+                "reasons": [theme], "reason": theme}
+
+    stocks = [
+        # 大市值、低正宗度、成交地位低：不得因市值标龙头
+        stock("000011", "大市值蹭热点", "后量子密码", 1.0e11, 0.1),
+        # 小市值、高正宗度、成交地位高：可标龙头
+        stock("000012", "小市值正宗核心", "后量子密码", 1.0e9, 20.0),
+        stock("000013", "中位跟风", "后量子密码", 5.0e9, 1.0),
+        # 个股发酵独苗：公司自身大订单、证据强
+        stock("000014", "个股订单独苗", "某公司订单", 3.0e9, 8.0),
+        # 无明确催化独苗
+        stock("000015", "无催化独苗", "冷门题材", 3.0e9, 8.0),
+    ]
+    llm = {pool_day: {
+        "000011": {"catalyst_type": "题材", "evidence_level": 0,
+                   "business_relevance": 0.05, "persistence_score": 0.1,
+                   "is_rumor": True, "authenticity_score": 0.05,
+                   "expectation_gap": 0.0, "reason": "蹭热点"},
+        "000012": {"catalyst_type": "政策", "evidence_level": 3,
+                   "business_relevance": 0.9, "persistence_score": 0.9,
+                   "is_rumor": False, "authenticity_score": 0.9,
+                   "expectation_gap": 0.2, "reason": "板块正宗核心"},
+        "000014": {"catalyst_type": "订单", "evidence_level": 3,
+                   "business_relevance": 0.8, "persistence_score": 0.8,
+                   "is_rumor": False, "authenticity_score": 0.85,
+                   "expectation_gap": 0.3, "reason": "公司公告大额订单"},
+        "000015": {"catalyst_type": "无明确催化", "evidence_level": 0,
+                   "business_relevance": 0.1, "persistence_score": 0.1,
+                   "is_rumor": False, "authenticity_score": 0.08,
+                   "expectation_gap": 0.0, "reason": "已搜公告媒体无明确催化"},
+    }}
+    pool = {pool_day: {"stocks": stocks}}
+    prices = {s["code"]: prices_for() for s in stocks}
+    samples = chase.build_samples(pool, prices, llm_features=llm)
+    rows = {s["code"]: s for s in samples if s.get("features")}
+    # 不看市值：大市值低正宗度不是龙头，小市值高正宗度是龙头
+    assert rows["000011"]["features"]["is_theme_core"] == 0.0
+    assert rows["000012"]["features"]["is_theme_core"] == 1.0
+    assert rows["000012"]["features"]["core_score"] > rows["000011"]["features"]["core_score"]
+    # 发酵归属：3家梯队=板块发酵；强订单独苗=个股发酵且strong=1
+    assert rows["000012"]["fermentation_scope"] == "板块发酵"
+    assert rows["000014"]["fermentation_scope"] == "个股发酵"
+    assert rows["000014"]["features"]["individual_catalyst_strong"] == 1.0
+    assert rows["000014"]["features"]["is_individual_fermentation"] == 1.0
+    assert rows["000015"]["features"]["individual_catalyst_strong"] == 0.0
+    # 归属判定单元：政策驱动独苗仍是板块发酵（梯队未形成）
+    scope = chase.fermentation_scope(1, {"catalyst_type": "政策",
+        "evidence_level": 3, "business_relevance": 0.8,
+        "persistence_score": 0.8, "is_rumor": False,
+        "authenticity_score": 0.8, "reason": "板块政策"})
+    assert scope["scope"] == "板块发酵"
+    for name in ("is_sector_fermentation", "is_individual_fermentation",
+                 "individual_catalyst_strong"):
+        assert name in chase.FULL_FEATURES
+    # 预测层：强催化个股独苗不扣分并标注归属，无催化独苗仍扣3分
+    pool2, prices2 = _pool_and_prices()
+    for day in pool2.values():
+        for s in day["stocks"]:
+            s["boards"] = 1
+    pool2["2026-12-29"] = {"stocks": [dict(pool2["2026-12-25"]["stocks"][0])]}
+    strong = chase.predict_latest(pool2, prices2, governance_blacklist={},
+        llm_history={"2026-12-29": {"002212": {
+            "catalyst_type": "订单", "evidence_level": 3,
+            "business_relevance": 0.8, "persistence_score": 0.8,
+            "is_rumor": False, "authenticity_score": 0.85,
+            "expectation_gap": 0.3, "reason": "公司公告大额订单"}}})
+    pred = strong["predictions"][0]
+    assert pred["fermentation_scope"] == "个股发酵"
+    assert pred["lone_penalty"] == 0.0
+    assert "发酵:个股发酵" in pred["brief"]
+    weak = chase.predict_latest(pool2, prices2, llm_history={},
+                                 governance_blacklist={})
+    assert weak["predictions"][0]["lone_penalty"] == -3.0

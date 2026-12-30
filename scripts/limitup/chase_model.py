@@ -21,7 +21,8 @@
    （日线低点近似）、换手/成交量相对自身20日均值倍数；
 3. 板块/题材结构：梯队位置（龙头=板块核心标的/前排/跟风/独苗）、题材
    涨停家数占比、题材连续活跃天数与家数环比、核心标的是否一字；
-   龙头按业务正宗度/市值地位/成交份额/趋势位置判定，与封板先后无关，
+   龙头按业务正宗度/成交份额/趋势位置判定（不看市值），与封板先后无关；
+   发酵归属先行：板块发酵找板块核心/正宗标的，个股发酵个股本身即标的，
    题材只有1家是独苗、不标龙头（用户2026-12-30定义）；
 4. 市场情绪周期：涨停家数、连板晋级率、昨日涨停股今日平均溢价（赚钱
    效应）、最高连板及变化、情绪阶段（冰点/修复/高潮/退潮）；
@@ -245,6 +246,9 @@ FERMENT_FEATURES = [
     "theme_core_seal_to_cap_pct", "theme_diffusion_speed",
     # 板块阶段（启动0/发酵1/扩散2/退潮3/独苗-1）与扩散期概念股风险
     "theme_stage_code", "is_diffusion_stage", "diffusion_risk",
+    # 发酵归属：板块发酵(找核心) vs 个股发酵(个股即标的)
+    "is_sector_fermentation", "is_individual_fermentation",
+    "individual_catalyst_strong",
 ]
 # 预留接口特征：默认无数据（None），接入龙虎榜/竞价量/估值分位后自动生效
 RESERVED_FEATURES = [
@@ -732,9 +736,53 @@ def _range_position(close: float, highs: list[float], lows: list[float]) -> floa
 
 
 def _stock_amount(stock: dict[str, Any]) -> float:
-    """当日成交额近似 = 流通市值 × 换手率（池内无成交额字段时）。"""
+    """当日成交额：优先池内真实成交额字段；无字段时以流通市值×换手率近似。
+
+    注意：近似式只是成交额的数据兜底，核心判定本身不看市值（用户
+    2026-12-30：不看市值，大市值不等于核心）。
+    """
+    for key in ("amount", "turnover_amount", "amount_yuan", "deal_amount"):
+        val = _num(stock.get(key))
+        if val:
+            return val
     cap, turn = _num(stock.get("float_market_cap")), _num(stock.get("turnover_rate"))
     return cap * turn / 100 if cap and turn else 0.0
+
+
+# 个股自身催化类型（公司公告/订单/业绩/重组/股权）vs 板块驱动类型
+INDIVIDUAL_CATALYST_TYPES = {"订单", "业绩", "重组", "股权"}
+SECTOR_CATALYST_TYPES = {"政策", "涨价"}
+
+
+def fermentation_scope(theme_count: int, llm_item: dict[str, Any] | None) -> dict[str, Any]:
+    """发酵归属判定（用户2026-12-30）：先看发酵和个股相关还是和板块相关。
+
+    - 板块发酵：题材多家涨停形成梯队，或催化本身是政策/涨价等板块
+      驱动——找板块核心/正宗标的，非核心概念股（尤其扩散期）扣分提醒。
+    - 个股发酵：题材无梯队且催化是公司自身公告/订单/业绩/重组/股权
+      且证据强——个股本身就是标的，不找板块核心、不因独苗扣分。
+    - 无梯队且无明确强催化：归个股发酵但 strong=False，独苗仍扣分
+      （与蹭板块扩散的跟风区分：前者是无催化独苗，后者走扩散扣分）。
+    """
+    item = _normalize_llm_item(llm_item) if llm_item else None
+    ctype = (item or {}).get("catalyst_type") or ""
+    evidence = (item or {}).get("evidence_level") or 0.0
+    authenticity = (item or {}).get("authenticity_score") or 0.0
+    strong_individual = bool(
+        item and ctype in INDIVIDUAL_CATALYST_TYPES and evidence >= 2
+        and not item.get("is_rumor") and authenticity >= 0.45)
+    if theme_count >= 3:
+        return {"scope": "板块发酵", "strong_individual": False,
+                "basis": f"题材{theme_count}家涨停形成梯队，板块发酵找核心/正宗标的"}
+    if strong_individual:
+        return {"scope": "个股发酵", "strong_individual": True,
+                "basis": f"题材仅{theme_count}家无梯队，催化为公司自身{ctype}"
+                         f"(证据等级{evidence:.0f})，个股本身即标的"}
+    if item and ctype in SECTOR_CATALYST_TYPES and evidence >= 2:
+        return {"scope": "板块发酵", "strong_individual": False,
+                "basis": f"催化为{ctype}等板块驱动，题材仅{theme_count}家梯队未形成"}
+    return {"scope": "个股发酵", "strong_individual": False,
+            "basis": f"题材仅{theme_count}家无梯队且无明确强催化，独苗仍扣分"}
 
 
 THEME_STAGE_LABELS = {-1.0: "独苗", 0.0: "启动", 1.0: "发酵",
@@ -777,11 +825,12 @@ def _core_score(stock: dict[str, Any], members: list[dict[str, Any]],
                 llm_item: dict[str, Any] | None) -> float:
     """板块核心分（0-1）：龙头=相关板块核心标的，与封板先后无关。
 
-    构成（用户2026-12-30定义）：题材归属正宗度 15% + 流通市值题材内
-    分位 30% + 成交额题材内分位 25% + 趋势位置（近20日涨幅）30%。
+    构成（用户2026-12-30定义）：题材归属正宗度 25% + 成交额题材内
+    分位 35% + 趋势位置（近20日涨幅）40%。不看市值（用户补充：
+    大市值不等于核心），市值不进核心分、同分也不以市值优先。
     业绩权重压低（用户补充）：盈利/题材营收占比低不否定核心地位
-    （电科网安亏损、吉大正元零PQC营收仍是核心），正宗度只作弱参考
-    且设下限，核心主要看市值/成交地位、趋势与资金认可；造假/暴雷/
+    （电科网安亏损、吉大正元零PQC营收仍是核心），正宗度设下限，
+    核心主要看正宗度、成交地位、趋势与资金认可；造假/暴雷/
     被留置仍走治理硬排除，不在核心分里打折。无 LLM 分析时正宗度
     中性 0.5，不编造。
     封板时间、连板数不参与核心判定（首封/高度只是情绪，不是核心身份）。
@@ -790,9 +839,6 @@ def _core_score(stock: dict[str, Any], members: list[dict[str, Any]],
     """
     item = _normalize_llm_item(llm_item) if llm_item else None
     authenticity = item["authenticity_score"] if item else 0.5
-    caps = sorted(_num(x.get("float_market_cap")) or 0 for x in members)
-    cap = _num(stock.get("float_market_cap")) or 0
-    cap_pct = (sum(1 for c in caps if c <= cap) / len(caps)) if caps else 0.5
     amounts = sorted(_stock_amount(x) for x in members)
     amount = _stock_amount(stock)
     amount_pct = (sum(1 for a in amounts if a <= amount) / len(amounts)) if amounts else 0.5
@@ -806,8 +852,8 @@ def _core_score(stock: dict[str, Any], members: list[dict[str, Any]],
         trend = 0.5  # 历史日线不足时中性，不编造趋势
     # 正宗度下限 0.3：营收占比低/亏损不把核心分打穿
     authenticity_adj = 0.3 + 0.7 * authenticity
-    return round(0.15 * authenticity_adj + 0.30 * cap_pct
-                 + 0.25 * amount_pct + 0.30 * trend, 4)
+    return round(0.25 * authenticity_adj + 0.35 * amount_pct
+                 + 0.40 * trend, 4)
 
 
 def build_samples(
@@ -885,10 +931,11 @@ def build_samples(
                 (s, _core_score(s, members, prices, d, llm_day.get(str(s.get("code")))))
                 for s in members
             ]
-            # 同分时以流通市值大者优先（地位），仍不看封板先后
+            # 同分时以成交额大者优先（成交地位），不看市值、不看封板先后
             ordered = sorted(
                 scored,
-                key=lambda x: (-x[1], -(_num(x[0].get("float_market_cap")) or 0)),
+                key=lambda x: (-x[1], -_stock_amount(x[0]),
+                               str(x[0].get("code") or "")),
             )
             lone = len(members) == 1
             for rank, (s, score) in enumerate(ordered, start=1):
@@ -901,10 +948,15 @@ def build_samples(
                     role_code = 1.0   # 前排
                 else:
                     role_code = 0.0   # 跟风
+                scope = fermentation_scope(
+                    len(members), llm_day.get(str(s.get("code"))))
                 theme_core[str(s.get("code"))] = {
                     "rank": rank, "core_score": score, "is_core": is_core,
                     "role_code": role_code, "is_lone": lone,
                     "core_stock": ordered[0][0] if not lone else {},
+                    "fermentation_scope": scope["scope"],
+                    "fermentation_basis": scope["basis"],
+                    "individual_catalyst_strong": scope["strong_individual"],
                 }
 
         for s in stocks:
@@ -1122,6 +1174,7 @@ def build_samples(
             is_diffusion = 1.0 if stage_code_val == 2.0 else 0.0
             diffusion_risk = (
                 1.0 if stage_code_val in (2.0, 3.0)
+                and core_info.get("fermentation_scope") == "板块发酵"
                 and not core_info.get("is_core")
                 and not core_info.get("is_lone") else 0.0
             )
@@ -1279,6 +1332,12 @@ def build_samples(
                 "theme_stage_code": stage_code_val,
                 "is_diffusion_stage": is_diffusion,
                 "diffusion_risk": diffusion_risk,
+                "is_sector_fermentation": (
+                    1.0 if core_info.get("fermentation_scope") == "板块发酵" else 0.0),
+                "is_individual_fermentation": (
+                    1.0 if core_info.get("fermentation_scope") == "个股发酵" else 0.0),
+                "individual_catalyst_strong": (
+                    1.0 if core_info.get("individual_catalyst_strong") else 0.0),
                 # 分歧：封单衰减（无峰值数据时 None）+ 分歧×位置交互
                 "seal_decay_ratio": seal_decay,
                 "turnover_x_pos60": (
@@ -1307,6 +1366,8 @@ def build_samples(
             samples.append(
                 {
                     "date": d, "code": code, "name": s.get("name"), "theme": theme,
+                    "fermentation_scope": core_info.get("fermentation_scope"),
+                    "fermentation_basis": core_info.get("fermentation_basis"),
                     "catalyst_type": ctype, "emotion_stage": stage_name,
                     "status": "ok" if buyable else "unbuyable_one_word",
                     "buyable": buyable, "sell_delayed": sell_delayed,
@@ -2110,8 +2171,11 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         # 明确扣分方向（与用户盘感一致，不只靠模型学权重）：
         # 尾盘封板 -3 分；缩量板按量能缺口扣分，量比<0.7 时最高约 -3 分
         tail_penalty = -3.0 if feat.get("is_tail_seal") else 0.0
-        # 独苗（题材仅1家、无梯队验证）-3 分：不立于危墙之下，不标龙头
-        lone_penalty = -3.0 if feat.get("is_lone_theme") else 0.0
+        # 独苗扣分看发酵归属：个股发酵且催化真实证据强，个股本身即标的，
+        # 不因独苗扣分；无明确催化的独苗仍 -3（不立于危墙之下）
+        lone_penalty = (
+            -3.0 if feat.get("is_lone_theme")
+            and not feat.get("individual_catalyst_strong") else 0.0)
         # 扩散/退潮期概念股（非核心）扣分+危险提醒；核心标的不误伤。
         # 前排扣2分、跟风扣4分（扩散期后排涨停是退潮前兆）
         stage_code_val = feat.get("theme_stage_code")
@@ -2137,6 +2201,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             "low_volume_penalty": volume_penalty,
             "lone_penalty": lone_penalty,
             "theme_stage": stage_label,
+            "fermentation_scope": row.get("fermentation_scope"),
+            "fermentation_basis": row.get("fermentation_basis"),
             "diffusion_penalty": diffusion_penalty,
             "warning": warning,
             "win_probability_pct": round(score * 100, 1),
@@ -2153,7 +2219,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
                 f"股性:近20日涨停{feat.get('hist_limitup_count_20d')}次 "
                 f"梯队:{role_label}(题材{feat.get('theme_count')}家) "
                 f"催化:{row.get('catalyst_type')}(证据等级{feat.get('evidence_level')}) "
-                f"阶段:{stage_label}" + (f" ⚠{warning}" if warning else "")
+                f"阶段:{stage_label} 发酵:{row.get('fermentation_scope')}"
+                + (f" ⚠{warning}" if warning else "")
             ),
         })
     predictions.sort(key=lambda r: -r["score"])
@@ -2169,7 +2236,7 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "train_samples": len(train),
         "excluded": excluded,
         "governance_blacklist_size": len(governance_blacklist),
-        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板/独苗扣分；龙头=板块核心标的（与封板先后无关），题材仅1家标独苗；扩散/退潮期非核心概念股扣分并标危险提醒（warning字段），核心不误伤；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
+        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板/独苗扣分；龙头=板块核心标的（不看市值、与封板先后无关）；发酵归属见fermentation_scope/basis：板块发酵找核心/正宗标的，个股发酵个股本身即标的、强催化独苗不扣分，无明确催化独苗扣3分；扩散/退潮期非核心概念股扣分并标危险提醒（warning字段），核心不误伤；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
         "llm_analyzed": len(llm_results),
         "llm_from_history": llm_from_history,
         "llm_from_external": llm_from_external,
