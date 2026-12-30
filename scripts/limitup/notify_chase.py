@@ -50,6 +50,9 @@ def main() -> None:
     if not data.get("predictions"):
         print("暂无预测数据，跳过推送")
         return
+    if data.get("stale"):
+        print(f"榜单已过期（trade_date={data.get('trade_date')} pool_latest_date={data.get('pool_latest_date')}），跳过推送，避免把旧榜推给用户")
+        return
     message = build_message(data)
     print(message)
     top = "、".join(
@@ -64,6 +67,8 @@ def main() -> None:
     }
     channel, ok, detail = notify(message, mp_fields=mp_fields)
     print(f"推送通道={channel} 成功={ok} {detail}")
+    if channel == "error":
+        sys.exit(1)
 
 
 if __name__ == "__main__":

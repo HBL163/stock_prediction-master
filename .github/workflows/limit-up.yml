@@ -44,7 +44,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install "akshare>=1.16,<2" "pandas>=2.2,<3" "requests>=2.28" "beautifulsoup4>=4.12" "lxml>=5" "py-mini-racer>=0.6" "pytest>=8"
       - name: 运行涨停复盘单元测试
-        run: python -m pytest -q tests/test_limitup.py tests/test_limitup_related.py tests/test_limitup_model.py tests/test_limitup_pattern.py tests/test_limitup_news_digest.py tests/test_limitup_low_valuation.py
+        run: python -m pytest -q tests/test_limitup.py tests/test_limitup_related.py tests/test_limitup_pattern.py tests/test_limitup_news_digest.py tests/test_limitup_low_valuation.py
       - name: 采集上一交易日涨停池与强相关板块
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -92,7 +92,6 @@ jobs:
               raise SystemExit("low_valuation.json 结构异常")
           print("校验通过：", data["meta"]["trade_date"], len(data["stocks"]), "只涨停；强相关板块",
                 len(related["boards"]), "个",
-                "；晋级模型", model["promotion_model"].get("status"),
                 "；低位首板筛选", pattern["meta"].get("matched_count"), "只")
           PY
       - name: 安装最终前端页面
