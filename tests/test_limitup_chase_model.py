@@ -499,3 +499,66 @@ def test_core_ignores_market_cap_and_fermentation_scope():
     weak = chase.predict_latest(pool2, prices2, llm_history={},
                                  governance_blacklist={})
     assert weak["predictions"][0]["lone_penalty"] == -3.0
+
+
+def test_seal_quality_core_and_open_board_penalty():
+    # 用户2026-12-30指出重大问题：中国一重炸3次13:33才封被标龙头，
+    # 中铝国际09:33直线涨停零开板大封单却标跟风。封板质量必须进模型。
+    from datetime import date, timedelta
+    days = [(date(2026, 11, 1) + timedelta(days=i)).isoformat() for i in range(30)]
+    pool_day = days[26]
+    def prices_for():
+        return {d: {"open": 10.0, "close": 10.0, "high": 10.0, "low": 10.0,
+                    "volume": 1000} for d in days}
+    # 中铝国际型：09:33直线板、零开板、封单5亿、成交额仅0.4亿（锁筹）
+    zhonglv = {"code": "601068", "name": "中铝国际型", "boards": 1,
+               "limit_up_type": "换手板", "first_limit_up_time": "09:33:00",
+               "last_limit_up_time": "09:33:00", "open_times": 0,
+               "turnover_rate": 0.4, "float_market_cap": 1.0e10,
+               "seal_amount": 5.0e8, "seal_to_cap_pct": 5.0,
+               "reasons": ["中字头"], "reason": "中字头"}
+    # 中国一重型：多次开板、13:33才封死、成交额5.23亿、封单小
+    yizhong = {"code": "601106", "name": "中国一重型", "boards": 1,
+               "limit_up_type": "换手板", "first_limit_up_time": "09:36:00",
+               "last_limit_up_time": "13:33:00", "open_times": 3,
+               "turnover_rate": 5.23, "float_market_cap": 1.0e10,
+               "seal_amount": 1.0e7, "seal_to_cap_pct": 0.1,
+               "reasons": ["中字头"], "reason": "中字头"}
+    filler = {"code": "000717", "name": "跟风股", "boards": 1,
+              "limit_up_type": "换手板", "first_limit_up_time": "09:36:00",
+              "last_limit_up_time": "09:36:00", "open_times": 0,
+              "turnover_rate": 2.0, "float_market_cap": 5.0e9,
+              "seal_amount": 5.0e7, "seal_to_cap_pct": 1.0,
+              "reasons": ["中字头"], "reason": "中字头"}
+    stocks = [zhonglv, yizhong, filler]
+    assert chase.seal_quality_score(zhonglv) > 0.9
+    assert chase.seal_quality_score(yizhong) < 0.4
+    pool = {pool_day: {"stocks": stocks}}
+    prices = {s["code"]: prices_for() for s in stocks}
+    llm = {pool_day: {c: {"evidence_level": 2, "business_relevance": 0.6,
+                          "persistence_score": 0.6, "is_rumor": False,
+                          "authenticity_score": 0.6, "expectation_gap": 0.0,
+                          "catalyst_type": "政策", "reason": "央企稳市政策"}
+                      for c in ("601068", "601106", "000717")}}
+    samples = chase.build_samples(pool, prices, llm_features=llm)
+    feat = {s["code"]: s["features"] for s in samples if s.get("features")}
+    # 零开板直线板核心分高于多次开板晚封板，龙头不再给一重型
+    assert feat["601068"]["core_score"] > feat["601106"]["core_score"]
+    assert feat["601068"]["core_rank_in_theme"] < feat["601106"]["core_rank_in_theme"]
+    assert feat["601106"]["is_theme_core"] == 0.0
+    assert feat["601068"]["seal_quality"] > feat["601106"]["seal_quality"]
+    for name in ("seal_quality", "last_seal_minutes", "seal_lock_ratio"):
+        assert name in chase.FULL_FEATURES
+    # 预测层：开板扣分与最终封板晚扣分生效，锁筹小成交额不扣缩量分
+    pool2 = {days[24]: {"stocks": [dict(zhonglv), dict(yizhong), dict(filler)]},
+             days[25]: {"stocks": [dict(zhonglv), dict(yizhong), dict(filler)]},
+             pool_day: {"stocks": stocks}}
+    result = chase.predict_latest(pool2, prices, llm_history=llm,
+                                  governance_blacklist={})
+    assert result["status"] == "ok", result
+    preds = {p["code"]: p for p in result["predictions"]}
+    assert preds["601106"]["open_board_penalty"] == -4.5
+    assert preds["601106"]["late_seal_penalty"] == -1.5
+    assert preds["601068"]["open_board_penalty"] == 0.0
+    assert preds["601068"]["low_volume_penalty"] == 0.0
+    assert preds["601068"]["score"] > preds["601106"]["score"]

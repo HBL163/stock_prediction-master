@@ -206,6 +206,8 @@ MICRO_FEATURES = [
     # 尾盘封板（14:00后首次封板）= 全天最弱板型，扣分方向；
     # 缩量板（涨停日量/自身20日均量<1 的缺口）= 无承接接力，扣分方向
     "is_tail_seal", "low_volume_board",
+    # 封板质量：开板次数/最终封板时间/封单锁筹强度综合分(0-1)
+    "seal_quality", "last_seal_minutes", "seal_lock_ratio",
 ]
 THEME_FEATURES = [
     "core_rank_in_theme", "is_theme_core", "theme_share_pct", "theme_active_streak",
@@ -820,27 +822,83 @@ def theme_stage(theme_today: int, theme_prev: int, streak: int,
     return "发酵", 1.0
 
 
+def seal_quality_score(stock: dict[str, Any]) -> float:
+    """封板质量分 0-1（用户2026-12-30：封板质量没进模型是重大问题）。
+
+    数据字段（涨停池真实字段）：open_times 开板次数、
+    last_limit_up_time 最终封板时间、seal_amount 收盘封单金额、
+    seal_to_cap_pct 封单/流通市值。构成：开板次数40%（零开板=1，
+    每多开一次明显降）+ 最终封板时间30%（越早封死越强，13:33才
+    封死明显弱）+ 锁筹强度30%（封单/成交额比，早封大封单小成交额
+    是锁筹不是没承接）。字段缺失时该项中性0.5，不编造。
+    注意：这是封板质量维度，不是"第一个封板=龙头"——核心判定仍
+    与正宗度/成交地位/趋势一起看。
+    """
+    open_times = _num(stock.get("open_times"))
+    if open_times is None:
+        open_part = 0.5
+    else:
+        open_part = {0: 1.0, 1: 0.7, 2: 0.45, 3: 0.25}.get(int(open_times), 0.1)
+    last_min = _first_limit_minutes(stock.get("last_limit_up_time"))
+    if last_min is None:
+        last_min = _first_limit_minutes(stock.get("first_limit_up_time"))
+    if last_min is None:
+        time_part = 0.5
+    elif last_min <= 30:
+        time_part = 1.0
+    elif last_min <= 120:
+        time_part = 0.8
+    elif last_min <= 210:
+        time_part = 0.55
+    elif last_min <= 270:
+        time_part = 0.35
+    else:
+        time_part = 0.15
+    seal = _num(stock.get("seal_amount"))
+    amount = _stock_amount(stock)
+    seal_to_cap = _num(stock.get("seal_to_cap_pct"))
+    lock_candidates = []
+    if seal and amount:
+        ratio = seal / amount
+        lock_candidates.append(
+            1.0 if ratio >= 5 else 0.85 if ratio >= 2 else 0.7 if ratio >= 1
+            else 0.55 if ratio >= 0.5 else 0.4 if ratio >= 0.2 else 0.25)
+    if seal_to_cap is not None:
+        lock_candidates.append(
+            1.0 if seal_to_cap >= 3 else 0.85 if seal_to_cap >= 1.5
+            else 0.7 if seal_to_cap >= 0.8 else 0.55 if seal_to_cap >= 0.4
+            else 0.35)
+    lock_part = max(lock_candidates) if lock_candidates else 0.5
+    return round(0.40 * open_part + 0.30 * time_part + 0.30 * lock_part, 4)
+
+
 def _core_score(stock: dict[str, Any], members: list[dict[str, Any]],
                 prices: dict[str, Any], date: str,
                 llm_item: dict[str, Any] | None) -> float:
     """板块核心分（0-1）：龙头=相关板块核心标的，与封板先后无关。
 
-    构成（用户2026-12-30定义）：题材归属正宗度 25% + 成交额题材内
-    分位 35% + 趋势位置（近20日涨幅）40%。不看市值（用户补充：
+    构成（用户2026-12-30定义）：题材归属正宗度 20% + 成交地位
+    （成交额+封单）题材内分位 30% + 趋势位置（近20日涨幅）25%
+    + 封板质量 25%（开板次数/最终封板时间/锁筹强度）。不看市值（用户补充：
     大市值不等于核心），市值不进核心分、同分也不以市值优先。
     业绩权重压低（用户补充）：盈利/题材营收占比低不否定核心地位
     （电科网安亏损、吉大正元零PQC营收仍是核心），正宗度设下限，
     核心主要看正宗度、成交地位、趋势与资金认可；造假/暴雷/
     被留置仍走治理硬排除，不在核心分里打折。无 LLM 分析时正宗度
     中性 0.5，不编造。
-    封板时间、连板数不参与核心判定（首封/高度只是情绪，不是核心身份）。
+    连板数不参与核心判定；封板先后本身不决定龙头，但封板质量
+    （零开板直线板 vs 多次开板晚封）是核心判定的一个维度。
     局限：只能在当日涨停池成员内判定，未涨停的核心中军（如电科网安
     不涨停时）不在池内，无法被标为龙头——这是数据源缺口，非定义问题。
     """
     item = _normalize_llm_item(llm_item) if llm_item else None
     authenticity = item["authenticity_score"] if item else 0.5
-    amounts = sorted(_stock_amount(x) for x in members)
-    amount = _stock_amount(stock)
+    # 成交地位用"成交额+封单"：早封大封单锁筹的票成交额小是买不到，
+    # 不是没承接（中铝国际型），封单本身就是资金认可，不许惩罚锁筹。
+    def _effective_amount(x: dict[str, Any]) -> float:
+        return _stock_amount(x) + (_num(x.get("seal_amount")) or 0.0)
+    amounts = sorted(_effective_amount(x) for x in members)
+    amount = _effective_amount(stock)
     amount_pct = (sum(1 for a in amounts if a <= amount) / len(amounts)) if amounts else 0.5
     series = _series(prices, str(stock.get("code") or ""))
     closes = [_num(v.get("close")) for d_, v in series if d_ <= date]
@@ -852,8 +910,8 @@ def _core_score(stock: dict[str, Any], members: list[dict[str, Any]],
         trend = 0.5  # 历史日线不足时中性，不编造趋势
     # 正宗度下限 0.3：营收占比低/亏损不把核心分打穿
     authenticity_adj = 0.3 + 0.7 * authenticity
-    return round(0.25 * authenticity_adj + 0.35 * amount_pct
-                 + 0.40 * trend, 4)
+    return round(0.20 * authenticity_adj + 0.30 * amount_pct
+                 + 0.25 * trend + 0.25 * seal_quality_score(stock), 4)
 
 
 def build_samples(
@@ -1223,6 +1281,12 @@ def build_samples(
                 "amount_ratio_20d": round(amount_t / amount_20_avg, 4) if amount_t and amount_20_avg else None,
                 # 尾盘封板：first_min 为距9:30的分钟数（含午休），14:00 对应 270
                 "is_tail_seal": 1.0 if first_min is not None and first_min >= 270 else 0.0,
+                "seal_quality": seal_quality_score(s),
+                "last_seal_minutes": (
+                    _first_limit_minutes(s.get("last_limit_up_time"))
+                    if s.get("last_limit_up_time") else first_min),
+                "seal_lock_ratio": (
+                    round(seal / amount_approx, 4) if seal and amount_approx else None),
                 # 缩量板缺口：涨停日成交量相对自身20日均量越低，值越大（换手同比例）
                 "low_volume_board": (
                     round(max(0.0, 1.0 - vol_t / vol_20_avg), 4) if vol_t and vol_20_avg else None
@@ -2187,9 +2251,27 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             warning = f"{stage_label}期概念股，注意危险"
         low_vol = feat.get("low_volume_board") or 0.0
         volume_penalty = round(-3.0 * low_vol, 1) if low_vol > 0.3 else 0.0
+        # 锁筹豁免：零开板+封单/成交额>=2 的早封大封单，小成交额是
+        # 锁筹买不到，不是没承接，缩量扣分取消（中铝国际型）。
+        if (feat.get("open_times") or 0) == 0 and (feat.get("seal_lock_ratio") or 0) >= 2:
+            volume_penalty = 0.0
+        # 开板扣分：每次开板 -1.5，上限 -6（多次开板=分歧大、封板质量差）
+        open_times_val = feat.get("open_times") or 0
+        open_board_penalty = round(-min(6.0, 1.5 * open_times_val), 1)
+        # 最终封板晚扣分：13:00后才封死 -1.5，14:00后 -3（与尾盘封板衔接，
+        # 取两者较大扣分不重复叠加）
+        last_seal_min = feat.get("last_seal_minutes")
+        late_seal_penalty = 0.0
+        if last_seal_min is not None:
+            if last_seal_min >= 270:
+                late_seal_penalty = -3.0
+            elif last_seal_min >= 210:
+                late_seal_penalty = -1.5
+        late_seal_penalty = min(late_seal_penalty, tail_penalty) if tail_penalty else late_seal_penalty
+        tail_penalty = 0.0  # 已并入 late_seal_penalty，避免重复扣分
         final_score = max(0.0, min(100.0, round(
             score * 100 + llm_bonus + tail_penalty + volume_penalty + lone_penalty
-            + diffusion_penalty, 1)))
+            + diffusion_penalty + open_board_penalty + late_seal_penalty, 1)))
         predictions.append({
             "code": row["code"], "name": row.get("name"), "theme": row.get("theme"),
             "catalyst_type": (llm_item or {}).get("catalyst_type") or row.get("catalyst_type"),
@@ -2198,6 +2280,9 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             "model_score": round(score * 100, 1),
             "llm_bonus": llm_bonus,
             "tail_seal_penalty": tail_penalty,
+            "open_board_penalty": open_board_penalty,
+            "late_seal_penalty": late_seal_penalty,
+            "seal_quality": feat.get("seal_quality"),
             "low_volume_penalty": volume_penalty,
             "lone_penalty": lone_penalty,
             "theme_stage": stage_label,
@@ -2236,7 +2321,7 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "train_samples": len(train),
         "excluded": excluded,
         "governance_blacklist_size": len(governance_blacklist),
-        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板/独苗扣分；龙头=板块核心标的（不看市值、与封板先后无关）；发酵归属见fermentation_scope/basis：板块发酵找核心/正宗标的，个股发酵个股本身即标的、强催化独苗不扣分，无明确催化独苗扣3分；扩散/退潮期非核心概念股扣分并标危险提醒（warning字段），核心不误伤；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
+        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-开板次数扣分(每次-1.5上限-6)-最终封板晚/尾盘封板扣分-缩量板/独苗扣分；封板质量(开板/最终封板/锁筹)进核心判定，早封大封单锁筹小成交额不惩罚；龙头=板块核心标的（不看市值、与封板先后无关）；发酵归属见fermentation_scope/basis：板块发酵找核心/正宗标的，个股发酵个股本身即标的、强催化独苗不扣分，无明确催化独苗扣3分；扩散/退潮期非核心概念股扣分并标危险提醒（warning字段），核心不误伤；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
         "llm_analyzed": len(llm_results),
         "llm_from_history": llm_from_history,
         "llm_from_external": llm_from_external,
