@@ -848,5 +848,285 @@
     "model_version": "chase-v2-random_forest",
     "actual_return_pct": null,
     "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "603876",
+    "name": "鼎胜新材",
+    "theme": "固态电池",
+    "score": 45.2,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "002812",
+    "name": "恩捷股份",
+    "theme": "锂电池隔膜",
+    "score": 41.3,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "301292",
+    "name": "海科新源",
+    "theme": "固态电池",
+    "score": 40.9,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "000839",
+    "name": "国安股份",
+    "theme": "网络安全",
+    "score": 40.9,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "002805",
+    "name": "丰元股份",
+    "theme": "固态电池",
+    "score": 40.2,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "300374",
+    "name": "中铁装配",
+    "theme": "中字头",
+    "score": 38.5,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "000151",
+    "name": "中成股份",
+    "theme": "中字头",
+    "score": 38.3,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "000717",
+    "name": "中南股份",
+    "theme": "中字头",
+    "score": 37.9,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "603458",
+    "name": "勘设股份",
+    "theme": "数据中心设计",
+    "score": 37.7,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "000688",
+    "name": "国城矿业",
+    "theme": "收购国城锂业股权",
+    "score": 36.6,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "601106",
+    "name": "中国一重",
+    "theme": "中字头",
+    "score": 36.1,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "002543",
+    "name": "万和电气",
+    "theme": "壁挂炉国补",
+    "score": 36.1,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "002221",
+    "name": "东华能源",
+    "theme": "担保逾期化解",
+    "score": 36.0,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "002378",
+    "name": "章源钨业",
+    "theme": "钨全产业链",
+    "score": 35.7,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "001257",
+    "name": "盛龙股份",
+    "theme": "钼精矿",
+    "score": 35.2,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "601068",
+    "name": "中铝国际",
+    "theme": "中字头",
+    "score": 34.2,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "002105",
+    "name": "信隆健康",
+    "theme": "外骨骼机器人",
+    "score": 34.1,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "600850",
+    "name": "电科数字",
+    "theme": "网络安全",
+    "score": 33.9,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "600654",
+    "name": "中安科",
+    "theme": "网络安全",
+    "score": 33.9,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "002116",
+    "name": "中国海诚",
+    "theme": "中字头",
+    "score": 33.9,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "002482",
+    "name": "广田集团",
+    "theme": "深投控增持",
+    "score": 33.1,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "001306",
+    "name": "夏厦精密",
+    "theme": "人形机器人",
+    "score": 32.4,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "603103",
+    "name": "横店影视",
+    "theme": "AI短剧",
+    "score": 32.3,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "000020",
+    "name": "深华发A",
+    "theme": "深圳旧改",
+    "score": 30.3,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "605318",
+    "name": "法狮龙",
+    "theme": "AI算力",
+    "score": 28.2,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "002972",
+    "name": "科安达",
+    "theme": "轨交计轴",
+    "score": 26.9,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "600881",
+    "name": "亚泰集团",
+    "theme": "长春金控增持",
+    "score": 25.9,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-30",
+    "code": "605366",
+    "name": "宏柏新材",
+    "theme": "功能性硅烷",
+    "score": 25.3,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
   }
 ]

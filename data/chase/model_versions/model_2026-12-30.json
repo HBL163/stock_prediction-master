@@ -1,0 +1,10 @@
+{
+  "trade_date": "2026-12-30",
+  "model_version": "chase-v2-random_forest",
+  "train_samples": 6192,
+  "drift": {
+    "status": "insufficient_data",
+    "realized": 0,
+    "alert": false
+  }
+}

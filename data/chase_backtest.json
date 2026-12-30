@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-30T15:59:38+08:00",
+    "generated_at": "2026-12-30T16:19:26+08:00",
     "pool_days": 131,
     "pool_range": [
       "2026-06-23",
@@ -449,7 +449,7 @@
           "max_drawdown_pct": -81.45,
           "final_equity": 0.1855
         },
-        "train_seconds": 11.79
+        "train_seconds": 6.91
       },
       "LightGBM": {
         "scored_samples": 2991,
@@ -473,7 +473,7 @@
           "max_drawdown_pct": -80.16,
           "final_equity": 0.202
         },
-        "train_seconds": 2.54
+        "train_seconds": 2.01
       },
       "LGBMRanker(排序)": {
         "scored_samples": 2991,
@@ -497,7 +497,7 @@
           "max_drawdown_pct": -86.69,
           "final_equity": 0.1485
         },
-        "train_seconds": 3.8
+        "train_seconds": 2.73
       },
       "随机森林": {
         "scored_samples": 2991,
@@ -521,7 +521,7 @@
           "max_drawdown_pct": -90.37,
           "final_equity": 0.0963
         },
-        "train_seconds": 4.34
+        "train_seconds": 3.08
       },
       "MLP": {
         "scored_samples": 2991,
@@ -545,7 +545,7 @@
           "max_drawdown_pct": -88.25,
           "final_equity": 0.1194
         },
-        "train_seconds": 3.9
+        "train_seconds": 2.53
       },
       "集成(逻辑回归+LightGBM)": {
         "scored_samples": 2991,
@@ -569,7 +569,7 @@
           "max_drawdown_pct": -85.0,
           "final_equity": 0.15
         },
-        "train_seconds": 14.33
+        "train_seconds": 8.93
       }
     },
     "unavailable": [],
