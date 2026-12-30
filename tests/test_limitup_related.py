@@ -297,7 +297,7 @@ def test_wechat_message_and_payloads():
     assert "强相关板块" in msg and "固态电池" in msg
     assert "天融信→网络安全" in msg
     assert "观察池" not in msg
-    assert "AI 摘要" in msg
+    assert "AI 摘要" not in msg  # AI深度复盘已按用户要求删除，推送不再带AI摘要
     assert "不构成投资建议" in msg
     assert len(msg.encode("utf-8")) <= notify_mod.MAX_MESSAGE_BYTES
     assert notify_mod.build_wecom_payload(msg)["msgtype"] == "markdown"
