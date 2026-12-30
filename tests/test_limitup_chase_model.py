@@ -387,3 +387,23 @@ def test_theme_stage_and_diffusion_warning():
     assert "注意危险" in by_code["000102"]["brief"]
     assert by_code["000101"]["warning"] == ""
     assert by_code["000101"]["diffusion_penalty"] == 0.0
+
+
+def test_predict_latest_synthesizes_missing_today_bar_not_stale():
+    # 2026-12-30事故回归：池子有当日涨停、价格源当日日线未更新时，
+    # 必须用涨停池change_pct合成当日K线出当日榜，不得回退推旧榜。
+    pool, prices = _pool_and_prices()
+    for day in pool.values():
+        for s in day["stocks"]:
+            s["boards"] = 1
+    latest_stock = dict(pool["2026-12-25"]["stocks"][0], boards=1,
+                        change_pct=10.0)
+    pool["2026-12-30"] = {"stocks": [latest_stock]}
+    # prices 无 2026-12-30 日线（只有到12-29）
+    result = chase.predict_latest(pool, prices, llm_history={},
+                                  governance_blacklist={})
+    assert result["status"] == "ok", result
+    assert result["trade_date"] == "2026-12-30"
+    assert result["pool_latest_date"] == "2026-12-30"
+    assert result["stale"] is False
+    assert result["predictions"]

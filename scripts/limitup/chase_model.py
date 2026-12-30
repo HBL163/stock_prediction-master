@@ -2015,7 +2015,23 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             series = _series(prices, code)
             last = _day_at(series, latest)
             if not last:
-                continue
+                # 价格源当日日线未更新（如收盘后腾讯日线延迟）时，用涨停池
+                # change_pct + 前收合成当日K线兜底，避免整榜回退到上一交易日
+                # 推旧榜（2026-12-30事故：池子有当日41只却出12-29榜）。
+                past = [(d, v) for d, v in series if d < latest]
+                chg = _num(stock.get("change_pct"))
+                if not past or chg is None:
+                    continue
+                prev_close = _num(past[-1][1].get("close")) or 0
+                if prev_close <= 0:
+                    continue
+                close = prev_close * (1 + chg / 100)
+                amount = _stock_amount(stock)
+                volume = amount / close / 100 if amount and close else (
+                    _num(past[-1][1].get("volume")) or 0)
+                last = {"open": close, "close": close, "high": close,
+                        "low": close, "volume": volume}
+                synthetic.setdefault(code, {})[latest] = last
             base = _num(last.get("close")) or 0
             synthetic.setdefault(code, {})
             for offset in (1, 2):
@@ -2147,6 +2163,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "model_selection": selection,
         "backfill": backfill_state(pool_days),
         "trade_date": latest,
+        "pool_latest_date": dates[-1],
+        "stale": latest < dates[-1],
         "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
         "train_samples": len(train),
         "excluded": excluded,
