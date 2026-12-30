@@ -19,8 +19,10 @@
    次数、近60日最大连板、历史追入收益；
 2. 涨停质量微观结构：封单/成交额、封单/流通市值、回封时长、炸板深度
    （日线低点近似）、换手/成交量相对自身20日均值倍数；
-3. 板块/题材结构：梯队位置（龙头/前排/跟风）、题材涨停家数占比、题材
-   连续活跃天数与家数环比、龙头是否一字；
+3. 板块/题材结构：梯队位置（龙头=板块核心标的/前排/跟风/独苗）、题材
+   涨停家数占比、题材连续活跃天数与家数环比、核心标的是否一字；
+   龙头按业务正宗度/市值地位/成交份额/趋势位置判定，与封板先后无关，
+   题材只有1家是独苗、不标龙头（用户2026-12-30定义）；
 4. 市场情绪周期：涨停家数、连板晋级率、昨日涨停股今日平均溢价（赚钱
    效应）、最高连板及变化、情绪阶段（冰点/修复/高潮/退潮）；
 5. 资金席位：龙虎榜净买入/机构席位（接口预留，默认无数据）；
@@ -205,8 +207,8 @@ MICRO_FEATURES = [
     "is_tail_seal", "low_volume_board",
 ]
 THEME_FEATURES = [
-    "theme_rank", "is_theme_leader", "theme_share_pct", "theme_active_streak",
-    "theme_count_change", "theme_count_5d_avg", "leader_is_yizi",
+    "core_rank_in_theme", "is_theme_core", "theme_share_pct", "theme_active_streak",
+    "theme_count_change", "theme_count_5d_avg", "core_is_yizi",
 ]
 SENTIMENT_FEATURES = [
     "market_promotion_rate", "yesterday_premium_avg_pct", "max_board_change",
@@ -221,7 +223,8 @@ CATALYST_FEATURES = [
 LADDER_FEATURES = [
     "theme_ladder_thickness", "theme_ladder_gap", "theme_max_board",
     "boards_rank_in_theme", "seal_time_rank_in_theme", "amount_share_in_theme_pct",
-    "cap_percentile_in_theme", "role_code", "leader_seal_time_diff_min",
+    "cap_percentile_in_theme", "role_code", "core_seal_time_diff_min",
+    "core_score", "is_lone_theme",
     "theme_amount_share_market_pct", "theme_follower_ratio",
     "core_stock_change_pct", "core_stock_amount_share_pct", "ebb_warning",
 ]
@@ -238,8 +241,8 @@ TREND_FEATURES = [
 # 发酵阶段与本次发酵强度
 FERMENT_FEATURES = [
     "theme_curve_slope", "theme_batch_rank", "theme_cum_limitups_10d",
-    "theme_count_growth_rate", "theme_avg_first_seal_minutes", "theme_leader_boards",
-    "theme_leader_seal_to_cap_pct", "theme_diffusion_speed",
+    "theme_count_growth_rate", "theme_avg_first_seal_minutes", "theme_core_boards",
+    "theme_core_seal_to_cap_pct", "theme_diffusion_speed",
 ]
 # 预留接口特征：默认无数据（None），接入龙虎榜/竞价量/估值分位后自动生效
 RESERVED_FEATURES = [
@@ -286,7 +289,7 @@ INTERACTIONS = [
     ("is_tail_seal", "low_volume_board"),
     ("seal_to_cap_pct", "volume_ratio_20d"),
     ("t1_open_premium_pct", "hist_next_premium_avg_pct"),
-    ("is_theme_leader", "market_promotion_rate"),
+    ("is_theme_core", "market_promotion_rate"),
 ]
 
 POLICY_WORDS = ("政策", "国务院", "部委", "规划", "试点", "补贴", "国企改革", "央企")
@@ -726,6 +729,44 @@ def _range_position(close: float, highs: list[float], lows: list[float]) -> floa
     return round((close - lo) / (hi - lo) * 100, 2)
 
 
+def _stock_amount(stock: dict[str, Any]) -> float:
+    """当日成交额近似 = 流通市值 × 换手率（池内无成交额字段时）。"""
+    cap, turn = _num(stock.get("float_market_cap")), _num(stock.get("turnover_rate"))
+    return cap * turn / 100 if cap and turn else 0.0
+
+
+def _core_score(stock: dict[str, Any], members: list[dict[str, Any]],
+                prices: dict[str, Any], date: str,
+                llm_item: dict[str, Any] | None) -> float:
+    """板块核心分（0-1）：龙头=相关板块核心标的，与封板先后无关。
+
+    构成（用户2026-12-30定义）：业务正宗度（催化真实性/业务相关度，
+    无 LLM 分析时中性 0.5，不编造）35% + 流通市值题材内分位 25% +
+    成交额题材内分位 20% + 趋势位置（近20日涨幅，趋势向上加分）20%。
+    封板时间、连板数不参与核心判定（首封/高度只是情绪，不是核心身份）。
+    局限：只能在当日涨停池成员内判定，未涨停的核心中军（如电科网安
+    不涨停时）不在池内，无法被标为龙头——这是数据源缺口，非定义问题。
+    """
+    item = _normalize_llm_item(llm_item) if llm_item else None
+    authenticity = item["authenticity_score"] if item else 0.5
+    caps = sorted(_num(x.get("float_market_cap")) or 0 for x in members)
+    cap = _num(stock.get("float_market_cap")) or 0
+    cap_pct = (sum(1 for c in caps if c <= cap) / len(caps)) if caps else 0.5
+    amounts = sorted(_stock_amount(x) for x in members)
+    amount = _stock_amount(stock)
+    amount_pct = (sum(1 for a in amounts if a <= amount) / len(amounts)) if amounts else 0.5
+    series = _series(prices, str(stock.get("code") or ""))
+    closes = [_num(v.get("close")) for d_, v in series if d_ <= date]
+    closes = [c for c in closes if c]
+    if len(closes) >= 21 and closes[-21]:
+        ret20 = (closes[-1] / closes[-21] - 1) * 100
+        trend = (max(-10.0, min(50.0, ret20)) + 10.0) / 60.0
+    else:
+        trend = 0.5  # 历史日线不足时中性，不编造趋势
+    return round(0.35 * authenticity + 0.25 * cap_pct
+                 + 0.20 * amount_pct + 0.20 * trend, 4)
+
+
 def build_samples(
     pool_days: dict[str, Any],
     prices: dict[str, Any],
@@ -787,21 +828,41 @@ def build_samples(
             round(sum(yesterday_premiums) / len(yesterday_premiums), 4) if yesterday_premiums else None
         )
         stage_name, stage_code = emotion_stage(len(stocks), promotion_rate, max_board)
-        # 题材梯队排序：连板数高、封板早者靠前
+        # 题材核心判定：龙头=板块核心标的（核心分最高且达门槛），
+        # 与是不是第一个涨停无关；题材只有1家=独苗，永不标龙头。
         theme_members: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for s in stocks:
             reasons = s.get("reasons") or []
             if reasons:
                 theme_members[reasons[0]].append(s)
-        theme_rank: dict[str, tuple[int, dict[str, Any]]] = {}
+        llm_day = ((llm_features or {}).get(d) or {})
+        theme_core: dict[str, dict[str, Any]] = {}
         for theme, members in theme_members.items():
+            scored = [
+                (s, _core_score(s, members, prices, d, llm_day.get(str(s.get("code")))))
+                for s in members
+            ]
+            # 同分时以流通市值大者优先（地位），仍不看封板先后
             ordered = sorted(
-                members,
-                key=lambda s: (-(int(_num(s.get("boards")) or 0)),
-                               _first_limit_minutes(s.get("first_limit_up_time")) or 9999),
+                scored,
+                key=lambda x: (-x[1], -(_num(x[0].get("float_market_cap")) or 0)),
             )
-            for rank, s in enumerate(ordered, start=1):
-                theme_rank[str(s.get("code"))] = (rank, ordered[0])
+            lone = len(members) == 1
+            for rank, (s, score) in enumerate(ordered, start=1):
+                is_core = (not lone) and rank == 1 and score >= 0.45
+                if lone:
+                    role_code = -1.0  # 独苗
+                elif is_core:
+                    role_code = 2.0   # 龙头（核心标的）
+                elif rank <= 3 and score >= 0.35:
+                    role_code = 1.0   # 前排
+                else:
+                    role_code = 0.0   # 跟风
+                theme_core[str(s.get("code"))] = {
+                    "rank": rank, "core_score": score, "is_core": is_core,
+                    "role_code": role_code, "is_lone": lone,
+                    "core_stock": ordered[0][0] if not lone else {},
+                }
 
         for s in stocks:
             code = str(s.get("code") or "")
@@ -837,7 +898,9 @@ def build_samples(
                     prev_close = _num(fv.get("close")) or prev_close
             reasons = list(s.get("reasons") or [])
             theme = reasons[0] if reasons else ""
-            rank, leader = theme_rank.get(code, (None, {}))
+            core_info = theme_core.get(code) or {}
+            rank = core_info.get("rank")
+            leader = core_info.get("core_stock") or {}  # 板块核心标的（非首封股）
             # 题材生命周期：连续活跃天数（家数>=2 视为活跃）与家数环比
             streak = 0
             for back in range(idx, -1, -1):
@@ -996,14 +1059,15 @@ def build_samples(
             cap_pct = (
                 round(sum(1 for c in caps if c <= (float_cap or 0)) / len(caps) * 100, 2) if caps else None
             )
-            role_code = 2.0 if rank == 1 else (1.0 if rank and rank <= 3 else 0.0)  # 龙头2/前排1/跟风0
+            # 龙头2=核心标的 / 前排1 / 跟风0 / 独苗-1（题材仅1家，不标龙头）
+            role_code = core_info.get("role_code", 0.0)
             leader_seal_min = _first_limit_minutes(leader.get("first_limit_up_time")) if leader else None
             follower_ratio = (
                 round(sum(1 for b in member_boards if b <= 1) / len(member_boards), 4)
                 if member_boards else None
             )
-            # 中军：题材内流通市值最大股（涨停池内近似，成分股全量数据为缺口）
-            core = max(members, key=lambda x: _num(x.get("float_market_cap")) or 0) if members else {}
+            # 中军即核心标的本身（核心分判定；独苗无中军，留空）
+            core = leader
             ebb_warning = 1.0 if (
                 theme_today < theme_prev and (follower_ratio or 0) > 0.8
                 and (_num(leader.get("seal_to_cap_pct")) or 99) < 1.0
@@ -1058,13 +1122,13 @@ def build_samples(
                     round(max(0.0, 1.0 - vol_t / vol_20_avg), 4) if vol_t and vol_20_avg else None
                 ),
                 # 题材结构
-                "theme_rank": float(rank) if rank else None,
-                "is_theme_leader": 1.0 if rank == 1 else 0.0,
+                "core_rank_in_theme": float(rank) if rank else None,
+                "is_theme_core": 1.0 if core_info.get("is_core") else 0.0,
                 "theme_share_pct": round(theme_today / len(stocks) * 100, 4) if stocks else None,
                 "theme_active_streak": float(streak),
                 "theme_count_change": float(theme_today - theme_prev),
                 "theme_count_5d_avg": round(sum(theme_5d) / len(theme_5d), 4) if theme_5d else None,
-                "leader_is_yizi": 1.0 if leader.get("limit_up_type") == "一字板" else 0.0,
+                "core_is_yizi": 1.0 if leader.get("limit_up_type") == "一字板" else 0.0,
                 # 情绪周期
                 "market_promotion_rate": round(promotion_rate, 4) if promotion_rate is not None else None,
                 "yesterday_premium_avg_pct": yesterday_premium_avg,
@@ -1094,10 +1158,13 @@ def build_samples(
                 "amount_share_in_theme_pct": round(my_amount / theme_amount * 100, 4) if theme_amount else None,
                 "cap_percentile_in_theme": cap_pct,
                 "role_code": role_code,
-                "leader_seal_time_diff_min": (
+                # 与核心标的的封板时间差仅作弱参考，不参与龙头判定
+                "core_seal_time_diff_min": (
                     round(my_seal_min - leader_seal_min, 2)
                     if my_seal_min is not None and leader_seal_min is not None else None
                 ),
+                "core_score": core_info.get("core_score"),
+                "is_lone_theme": 1.0 if core_info.get("is_lone") else 0.0,
                 "theme_amount_share_market_pct": (
                     round(theme_amount / market_amount * 100, 4) if market_amount else None
                 ),
@@ -1153,8 +1220,8 @@ def build_samples(
                     round((theme_today - theme_prev) / theme_prev, 4) if theme_prev else None
                 ),
                 "theme_avg_first_seal_minutes": avg_seal_min,
-                "theme_leader_boards": float(int(_num(leader.get("boards")) or 0)) if leader else None,
-                "theme_leader_seal_to_cap_pct": _num(leader.get("seal_to_cap_pct")) if leader else None,
+                "theme_core_boards": float(int(_num(leader.get("boards")) or 0)) if leader else None,
+                "theme_core_seal_to_cap_pct": _num(leader.get("seal_to_cap_pct")) if leader else None,
                 "theme_diffusion_speed": round(theme_today - theme_prev, 4),
                 # 分歧：封单衰减（无峰值数据时 None）+ 分歧×位置交互
                 "seal_decay_ratio": seal_decay,
@@ -1962,17 +2029,19 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
     predictions = []
     for row, score in zip(latest_rows, row_scores):
         feat = row["features"]
-        role_label = {2.0: "龙头", 1.0: "前排", 0.0: "跟风"}.get(feat.get("role_code"), "-")
+        role_label = {2.0: "龙头", 1.0: "前排", 0.0: "跟风", -1.0: "独苗"}.get(feat.get("role_code"), "-")
         llm_item = row.get("llm_catalyst")
         # LLM 真实性修正：综合分偏离中性 0.5 的幅度映射到 ±5 分，传闻/蹭热点扣分
         llm_bonus = round((llm_item["authenticity_score"] - 0.5) * 10, 1) if llm_item else 0.0
         # 明确扣分方向（与用户盘感一致，不只靠模型学权重）：
         # 尾盘封板 -3 分；缩量板按量能缺口扣分，量比<0.7 时最高约 -3 分
         tail_penalty = -3.0 if feat.get("is_tail_seal") else 0.0
+        # 独苗（题材仅1家、无梯队验证）-3 分：不立于危墙之下，不标龙头
+        lone_penalty = -3.0 if feat.get("is_lone_theme") else 0.0
         low_vol = feat.get("low_volume_board") or 0.0
         volume_penalty = round(-3.0 * low_vol, 1) if low_vol > 0.3 else 0.0
         final_score = max(0.0, min(100.0, round(
-            score * 100 + llm_bonus + tail_penalty + volume_penalty, 1)))
+            score * 100 + llm_bonus + tail_penalty + volume_penalty + lone_penalty, 1)))
         predictions.append({
             "code": row["code"], "name": row.get("name"), "theme": row.get("theme"),
             "catalyst_type": (llm_item or {}).get("catalyst_type") or row.get("catalyst_type"),
@@ -1982,6 +2051,7 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             "llm_bonus": llm_bonus,
             "tail_seal_penalty": tail_penalty,
             "low_volume_penalty": volume_penalty,
+            "lone_penalty": lone_penalty,
             "win_probability_pct": round(score * 100, 1),
             "llm_catalyst": (
                 {"catalyst_type": llm_item["catalyst_type"],
@@ -2009,7 +2079,7 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "train_samples": len(train),
         "excluded": excluded,
         "governance_blacklist_size": len(governance_blacklist),
-        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板扣分；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
+        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板/独苗扣分；龙头=板块核心标的（与封板先后无关），题材仅1家标独苗；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
         "llm_analyzed": len(llm_results),
         "llm_from_history": llm_from_history,
         "llm_from_external": llm_from_external,

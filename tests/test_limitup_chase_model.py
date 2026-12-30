@@ -258,3 +258,72 @@ def test_model_selection_fallback_and_normalize():
     assert item["authenticity_score"] == 1.0 and item["source"] == "muse"
     assert chase._normalize_llm_item({"foo": 1}) is None
     assert chase._normalize_llm_item(None) is None
+
+
+def test_leader_is_core_stock_not_first_seal_and_lone_not_leader():
+    # 龙头=板块核心标的，与是不是第一个涨停无关（用户2026-12-30定义）；
+    # 题材只有1家=独苗，永不标龙头。
+    from datetime import date, timedelta
+    days = [(date(2026, 11, 1) + timedelta(days=i)).isoformat() for i in range(30)]
+    pool_day = days[26]
+
+    def prices_for(base):
+        return {d: {"open": base, "close": base, "high": base, "low": base,
+                    "volume": 1000} for d in days}
+
+    def stock(code, name, theme, seal_time, cap, turnover):
+        return {"code": code, "name": name, "boards": 1,
+                "limit_up_type": "换手板", "first_limit_up_time": seal_time,
+                "last_limit_up_time": seal_time, "open_times": 0,
+                "turnover_rate": turnover, "float_market_cap": cap,
+                "seal_amount": 1.0e8, "seal_to_cap_pct": 1.0,
+                "reasons": [theme], "reason": theme}
+
+    stocks = [
+        # 小票垃圾股第一个封板（09:30），真实性低、市值小
+        stock("000001", "小票跟风", "后量子密码", "09:30:00", 1.0e9, 5.0),
+        # 核心标的尾盘才封板（14:00），真实性高、市值/成交占题材主导
+        stock("000002", "核心标的", "后量子密码", "14:00:00", 5.0e10, 10.0),
+        stock("000003", "中位跟风", "后量子密码", "10:00:00", 5.0e9, 5.0),
+        # 独苗：题材只有1家
+        stock("000004", "独苗股", "冷门题材", "09:31:00", 2.0e10, 8.0),
+    ]
+    pool = {pool_day: {"stocks": stocks}}
+    prices = {s["code"]: prices_for(10.0) for s in stocks}
+    llm = {pool_day: {
+        "000001": {"evidence_level": 0, "business_relevance": 0.05,
+                   "persistence_score": 0.1, "is_rumor": True,
+                   "authenticity_score": 0.05, "expectation_gap": 0.0,
+                   "catalyst_type": "题材", "reason": "蹭热点"},
+        "000002": {"evidence_level": 3, "business_relevance": 0.95,
+                   "persistence_score": 0.9, "is_rumor": False,
+                   "authenticity_score": 0.92, "expectation_gap": 0.2,
+                   "catalyst_type": "政策", "reason": "主业正宗"},
+    }}
+    samples = chase.build_samples(pool, prices, llm_features=llm)
+    feat = {s["code"]: s["features"] for s in samples if s.get("features")}
+    # 首封小票不是龙头；晚封核心标的才是龙头
+    assert feat["000001"]["is_theme_core"] == 0.0
+    assert feat["000001"]["role_code"] != 2.0
+    assert feat["000002"]["is_theme_core"] == 1.0
+    assert feat["000002"]["role_code"] == 2.0
+    assert feat["000002"]["core_score"] > feat["000001"]["core_score"]
+    # 独苗不标龙头，role=-1 且 is_lone_theme=1
+    assert feat["000004"]["role_code"] == -1.0
+    assert feat["000004"]["is_lone_theme"] == 1.0
+    assert feat["000004"]["is_theme_core"] == 0.0
+    for name in ("core_score", "is_lone_theme", "is_theme_core",
+                 "core_rank_in_theme"):
+        assert name in chase.FULL_FEATURES
+    # 预测层：独苗标"独苗"并扣3分（单票题材池）
+    pool2, prices2 = _pool_and_prices()
+    for day in pool2.values():
+        for s in day["stocks"]:
+            s["boards"] = 1
+    pool2["2026-12-29"] = {"stocks": [dict(pool2["2026-12-25"]["stocks"][0])]}
+    result = chase.predict_latest(pool2, prices2, llm_history={},
+                                  governance_blacklist={})
+    assert result["status"] == "ok", result
+    pred = result["predictions"][0]
+    assert pred["role"] == "独苗"
+    assert pred["lone_penalty"] == -3.0
