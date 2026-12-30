@@ -6,6 +6,8 @@
 ### Changed
 - 龙头定义改为板块核心标的（用户2026-12-30明确：龙头是相关板块核心标的，与是不是第一个涨停无关）：`chase_model.py` 梯队排序不再按连板数+封板早晚，改核心分判定（题材归属正宗度15%+流通市值题材分位30%+成交额题材分位25%+趋势位置30%，封板时间不参与；业绩/营收占比权重压低，亏损或零题材营收不否定核心地位，催化真实性公式 relevance 权重35%→15%，造假/暴雷/被留置仍硬排除）；题材只有1家标独苗（role=-1、预测扣3分），永不标龙头——修复中天精装/金融街/曲江文旅/证通电子独苗拿龙头梯队分的问题。特征改名 `theme_rank→core_rank_in_theme`、`is_theme_leader→is_theme_core`、`leader_*→core_*`，新增 `core_score`/`is_lone_theme`；训练/预测同口径。局限：只能在当日涨停池内判定核心，未涨停的中军不在池内无法标龙头；无催化分析时正宗度中性0.5。
 
+- 板块阶段识别（用户2026-12-30补充：板块阶段很重要，扩散期概念股危险）：按题材涨停家数变化、连续活跃天数、后排首板占比、近10日累计涨停家数判定启动/发酵/扩散/退潮/独苗；扩散/退潮期非核心概念股预测扣分（前排-2、跟风-4）并在 predictions.json 标 `theme_stage`/`warning="扩散期概念股，注意危险"`（brief 同步），核心标的不误伤；新增特征 `theme_stage_code`/`is_diffusion_stage`/`diffusion_risk`，训练/预测同口径。无板块指数累计涨幅数据，以累计涨停家数近似板块热度。
+
 ### Fixed
 - 催化真实性分析未被模型使用（llm_analyzed 恒为 0）：`predict_latest` 旧逻辑只认外部 LLM 调用结果，Muse 每日写入 `data/chase/llm_catalyst_history.json` 的分析只进了训练特征、没进打分修正。现优先读取历史文件当日分析（source=muse），历史没有的票才调外部 LLM 兜底；`predictions.json` 新增 `llm_from_history`/`llm_from_external` 来源计数；外部结果回写改为按代码合并，不再整日覆盖 Muse 结果。
 

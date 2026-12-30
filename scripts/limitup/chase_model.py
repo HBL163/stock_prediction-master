@@ -243,6 +243,8 @@ FERMENT_FEATURES = [
     "theme_curve_slope", "theme_batch_rank", "theme_cum_limitups_10d",
     "theme_count_growth_rate", "theme_avg_first_seal_minutes", "theme_core_boards",
     "theme_core_seal_to_cap_pct", "theme_diffusion_speed",
+    # 板块阶段（启动0/发酵1/扩散2/退潮3/独苗-1）与扩散期概念股风险
+    "theme_stage_code", "is_diffusion_stage", "diffusion_risk",
 ]
 # 预留接口特征：默认无数据（None），接入龙虎榜/竞价量/估值分位后自动生效
 RESERVED_FEATURES = [
@@ -735,6 +737,41 @@ def _stock_amount(stock: dict[str, Any]) -> float:
     return cap * turn / 100 if cap and turn else 0.0
 
 
+THEME_STAGE_LABELS = {-1.0: "独苗", 0.0: "启动", 1.0: "发酵",
+                      2.0: "扩散", 3.0: "退潮"}
+
+
+def theme_stage(theme_today: int, theme_prev: int, streak: int,
+                follower_ratio: float | None, cum_10d: int,
+                series: list[int]) -> tuple[str, float]:
+    """板块阶段判定（用户2026-12-30：板块阶段很重要，扩散期概念股危险）。
+
+    只用可得数据：题材涨停家数及变化、连续活跃天数（家数>=2）、
+    后排/跟风占比（首板占比）、近10日累计涨停家数（板块累计热度代理，
+    无板块指数累计涨幅数据时以此近似，不编造）。
+    启动：刚活跃/家数跳升；发酵：活跃2-3天、家数增长、梯队形成；
+    扩散：活跃>=3天且家数多、后排首板占比高——垃圾股都涨停了，
+    是退潮前兆；退潮：家数明显收缩。题材仅1家为独苗（另行扣分）。
+    """
+    if theme_today <= 1:
+        return "独苗", -1.0
+    follower = follower_ratio if follower_ratio is not None else 0.0
+    peak_10d = max(series) if series else theme_today
+    # 退潮：家数较昨日或近10日峰值明显收缩
+    if (theme_prev >= 4 and theme_today <= theme_prev * 0.6) or (
+            peak_10d >= 8 and theme_today <= peak_10d * 0.5 and streak >= 3):
+        return "退潮", 3.0
+    # 扩散：炒了多日 + 家数多 + 后排首板占比高（概念股普涨）
+    if streak >= 3 and theme_today >= 6 and follower >= 0.75:
+        return "扩散", 2.0
+    if streak >= 4 and theme_today >= 5 and cum_10d >= 25:
+        return "扩散", 2.0
+    # 启动：本轮刚活跃，或家数从无到有跳升
+    if streak <= 1 or (theme_prev <= 1 and theme_today >= 3):
+        return "启动", 0.0
+    return "发酵", 1.0
+
+
 def _core_score(stock: dict[str, Any], members: list[dict[str, Any]],
                 prices: dict[str, Any], date: str,
                 llm_item: dict[str, Any] | None) -> float:
@@ -1078,6 +1115,16 @@ def build_samples(
                 theme_today < theme_prev and (follower_ratio or 0) > 0.8
                 and (_num(leader.get("seal_to_cap_pct")) or 99) < 1.0
             ) else 0.0
+            # 板块阶段与扩散风险：扩散/退潮期非核心概念股危险，核心不误伤
+            stage_label, stage_code_val = theme_stage(
+                theme_today, theme_prev, streak, follower_ratio,
+                int(sum(theme_series)), theme_series)
+            is_diffusion = 1.0 if stage_code_val == 2.0 else 0.0
+            diffusion_risk = (
+                1.0 if stage_code_val in (2.0, 3.0)
+                and not core_info.get("is_core")
+                and not core_info.get("is_lone") else 0.0
+            )
             ctype = catalyst_type(reasons)
             news_score_val = _num(((news_scores or {}).get(d) or {}).get(code))
             lhb_row = ((lhb or {}).get(d) or {}).get(code) or {}
@@ -1229,6 +1276,9 @@ def build_samples(
                 "theme_core_boards": float(int(_num(leader.get("boards")) or 0)) if leader else None,
                 "theme_core_seal_to_cap_pct": _num(leader.get("seal_to_cap_pct")) if leader else None,
                 "theme_diffusion_speed": round(theme_today - theme_prev, 4),
+                "theme_stage_code": stage_code_val,
+                "is_diffusion_stage": is_diffusion,
+                "diffusion_risk": diffusion_risk,
                 # 分歧：封单衰减（无峰值数据时 None）+ 分歧×位置交互
                 "seal_decay_ratio": seal_decay,
                 "turnover_x_pos60": (
@@ -2046,10 +2096,20 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         tail_penalty = -3.0 if feat.get("is_tail_seal") else 0.0
         # 独苗（题材仅1家、无梯队验证）-3 分：不立于危墙之下，不标龙头
         lone_penalty = -3.0 if feat.get("is_lone_theme") else 0.0
+        # 扩散/退潮期概念股（非核心）扣分+危险提醒；核心标的不误伤。
+        # 前排扣2分、跟风扣4分（扩散期后排涨停是退潮前兆）
+        stage_code_val = feat.get("theme_stage_code")
+        stage_label = THEME_STAGE_LABELS.get(stage_code_val, "-")
+        diffusion_penalty = 0.0
+        warning = ""
+        if feat.get("diffusion_risk"):
+            diffusion_penalty = -2.0 if feat.get("role_code") == 1.0 else -4.0
+            warning = f"{stage_label}期概念股，注意危险"
         low_vol = feat.get("low_volume_board") or 0.0
         volume_penalty = round(-3.0 * low_vol, 1) if low_vol > 0.3 else 0.0
         final_score = max(0.0, min(100.0, round(
-            score * 100 + llm_bonus + tail_penalty + volume_penalty + lone_penalty, 1)))
+            score * 100 + llm_bonus + tail_penalty + volume_penalty + lone_penalty
+            + diffusion_penalty, 1)))
         predictions.append({
             "code": row["code"], "name": row.get("name"), "theme": row.get("theme"),
             "catalyst_type": (llm_item or {}).get("catalyst_type") or row.get("catalyst_type"),
@@ -2060,6 +2120,9 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             "tail_seal_penalty": tail_penalty,
             "low_volume_penalty": volume_penalty,
             "lone_penalty": lone_penalty,
+            "theme_stage": stage_label,
+            "diffusion_penalty": diffusion_penalty,
+            "warning": warning,
             "win_probability_pct": round(score * 100, 1),
             "llm_catalyst": (
                 {"catalyst_type": llm_item["catalyst_type"],
@@ -2073,7 +2136,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             "brief": (
                 f"股性:近20日涨停{feat.get('hist_limitup_count_20d')}次 "
                 f"梯队:{role_label}(题材{feat.get('theme_count')}家) "
-                f"催化:{row.get('catalyst_type')}(证据等级{feat.get('evidence_level')})"
+                f"催化:{row.get('catalyst_type')}(证据等级{feat.get('evidence_level')}) "
+                f"阶段:{stage_label}" + (f" ⚠{warning}" if warning else "")
             ),
         })
     predictions.sort(key=lambda r: -r["score"])
@@ -2087,7 +2151,7 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "train_samples": len(train),
         "excluded": excluded,
         "governance_blacklist_size": len(governance_blacklist),
-        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板/独苗扣分；龙头=板块核心标的（与封板先后无关），题材仅1家标独苗；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
+        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-尾盘封板/缩量板/独苗扣分；龙头=板块核心标的（与封板先后无关），题材仅1家标独苗；扩散/退潮期非核心概念股扣分并标危险提醒（warning字段），核心不误伤；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
         "llm_analyzed": len(llm_results),
         "llm_from_history": llm_from_history,
         "llm_from_external": llm_from_external,

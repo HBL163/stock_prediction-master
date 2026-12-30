@@ -329,3 +329,61 @@ def test_leader_is_core_stock_not_first_seal_and_lone_not_leader():
     pred = result["predictions"][0]
     assert pred["role"] == "独苗"
     assert pred["lone_penalty"] == -3.0
+
+
+def test_theme_stage_and_diffusion_warning():
+    # 阶段判定（用户2026-12-30：板块阶段很重要，扩散期概念股危险）
+    assert chase.theme_stage(1, 0, 0, 1.0, 1, [1]) == ("独苗", -1.0)
+    assert chase.theme_stage(4, 0, 1, 0.75, 4, [0, 4]) == ("启动", 0.0)
+    assert chase.theme_stage(5, 3, 2, 0.6, 12, [2, 3, 5]) == ("发酵", 1.0)
+    # 炒了3天、8家、后排首板占87.5% = 扩散（垃圾股都涨停了）
+    assert chase.theme_stage(8, 6, 3, 0.875, 20, [2, 4, 6, 8]) == ("扩散", 2.0)
+    # 家数从10家收缩到5家 = 退潮
+    assert chase.theme_stage(5, 10, 5, 0.8, 40, [4, 8, 10, 5]) == ("退潮", 3.0)
+
+    # 端到端：扩散期非核心概念股 diffusion_risk=1 并在预测中扣分+危险标注，
+    # 核心标的不误伤
+    from datetime import date, timedelta
+    days = [(date(2026, 11, 1) + timedelta(days=i)).isoformat() for i in range(34)]
+
+    def prices_for(base):
+        return {d: {"open": base, "close": base, "high": base, "low": base,
+                    "volume": 1000} for d in days}
+
+    def stock(code, cap, turnover=8.0):
+        return {"code": code, "name": f"股{code}", "boards": 1,
+                "limit_up_type": "换手板", "first_limit_up_time": "10:00:00",
+                "last_limit_up_time": "10:00:00", "open_times": 0,
+                "turnover_rate": turnover, "float_market_cap": cap,
+                "seal_amount": 1.0e8, "seal_to_cap_pct": 1.0,
+                "reasons": ["热门题材"], "reason": "热门题材"}
+
+    core = stock("000101", 8.0e10, 12.0)
+    followers = [stock(f"00010{i}", 2.0e9) for i in range(2, 9)]  # 7只后排
+    pool = {
+        days[27]: {"stocks": [core, followers[0]]},
+        days[28]: {"stocks": [core, followers[0], followers[1]]},
+        days[29]: {"stocks": [core] + followers[:4]},
+        days[30]: {"stocks": [core] + followers},  # 扩散日：8家、后排占87.5%
+    }
+    prices = {s["code"]: prices_for(10.0) for s in [core] + followers}
+    samples = chase.build_samples(pool, prices)
+    latest = {s["code"]: s["features"] for s in samples
+              if s["date"] == days[30] and s.get("features")}
+    assert latest["000101"]["theme_stage_code"] == 2.0
+    assert latest["000101"]["is_theme_core"] == 1.0
+    assert latest["000101"]["diffusion_risk"] == 0.0  # 核心不误伤
+    assert latest["000102"]["diffusion_risk"] == 1.0
+    for name in ("theme_stage_code", "is_diffusion_stage", "diffusion_risk"):
+        assert name in chase.FULL_FEATURES
+
+    result = chase.predict_latest(pool, prices, llm_history={},
+                                  governance_blacklist={})
+    assert result["status"] == "ok", result
+    by_code = {p["code"]: p for p in result["predictions"]}
+    assert by_code["000102"]["theme_stage"] == "扩散"
+    assert by_code["000102"]["warning"] == "扩散期概念股，注意危险"
+    assert by_code["000102"]["diffusion_penalty"] < 0
+    assert "注意危险" in by_code["000102"]["brief"]
+    assert by_code["000101"]["warning"] == ""
+    assert by_code["000101"]["diffusion_penalty"] == 0.0
