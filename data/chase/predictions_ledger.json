@@ -788,5 +788,65 @@
     "model_version": "chase-v1",
     "actual_return_pct": null,
     "actual_win": null
+  },
+  {
+    "date": "2026-12-29",
+    "code": "688060",
+    "name": "云涌科技",
+    "theme": "网络安全",
+    "score": 36.3,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-29",
+    "code": "600271",
+    "name": "航天信息",
+    "theme": "网络安全",
+    "score": 36.1,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-29",
+    "code": "688651",
+    "name": "盛邦安全",
+    "theme": "抗量子密码",
+    "score": 34.8,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-29",
+    "code": "300996",
+    "name": "普联软件",
+    "theme": "网络安全",
+    "score": 34.0,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-29",
+    "code": "000590",
+    "name": "古汉医药",
+    "theme": "药品库存处置",
+    "score": 34.0,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
+  },
+  {
+    "date": "2026-12-29",
+    "code": "002048",
+    "name": "宁波华翔",
+    "theme": "智元机器人",
+    "score": 33.8,
+    "model_version": "chase-v2-random_forest",
+    "actual_return_pct": null,
+    "actual_win": null
   }
 ]
