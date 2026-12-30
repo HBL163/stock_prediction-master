@@ -171,6 +171,12 @@ def test_governance_hard_exclusion():
     reason = chase.governance_exclusion_reason(
         "605255", "天普股份", [], blacklist)
     assert reason and "手动黑名单" in reason
+    # 永信至诚：实控人、董事长被监察机关留置（2026-12-29公告），硬排除
+    assert "688244" in blacklist
+    assert chase.governance_exclusion_reason(
+        "688244", "永信至诚", [], blacklist)
+    assert chase.governance_exclusion_reason(
+        "000001", "某股份", ["实际控制人、董事长被有关监察机关留置"], {})
     # 自动关键词检测：立案/造假/处罚/禁入/审计非标命中即排除
     for text in ("公司被证监会立案调查", "财务造假虚增收入", "收到行政处罚决定书",
                  "实控人被市场禁入", "年报被出具无法表示意见"):
