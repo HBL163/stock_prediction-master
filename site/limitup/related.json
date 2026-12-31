@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-31",
-    "generated_at": "2026-12-31T23:56:08+08:00",
+    "generated_at": "2027-01-01T00:06:54+08:00",
     "source": "同花顺涨停池 + 同花顺板块目录/成分股/估值快照/板块详情页",
     "live_status": "live",
     "live_note": "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）",
@@ -4841,8 +4841,9 @@
             "down_days": 2,
             "max_daily_pct": 16.05,
             "min_daily_pct": -3.99,
-            "name": "三未信安",
-            "code": "688489"
+            "code": "688489",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
