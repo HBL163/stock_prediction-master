@@ -1,7 +1,7 @@
 {
   "trade_date": "2026-12-31",
   "model_version": "chase-v2-random_forest",
-  "train_samples": 6088,
+  "train_samples": 16341,
   "drift": {
     "status": "ok",
     "realized": 51,
