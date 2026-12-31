@@ -1752,6 +1752,57 @@ def build_simple_rule_rows(
     return sorted(rows, key=lambda r: (r["entry_date"], r["code"]))
 
 
+def overlay_news_sector(rows, predictions_by_code=None, llm_by_code=None):
+    """规则版推送叠加新闻与板块发酵（用户2027-01-01定版）。
+
+    模型只给规则确认清单并附催化/梯队/真核心证据字段，最终是否推送
+    由 Muse 手动校准全球新闻发酵与真核心后决定；无新闻发酵证据或
+    非真核心默认降级标注，不直接推。校准前状态一律 pending，
+    不编造新闻结论。
+    """
+    preds = predictions_by_code or {}
+    llms = llm_by_code or {}
+    out = []
+    for r in rows or []:
+        code = str(r.get("code"))
+        pred = preds.get(code) or {}
+        llm = llms.get(code) or pred.get("llm_catalyst") or {}
+        authenticity = llm.get("authenticity_score", pred.get("catalyst_authenticity"))
+        is_core = bool(pred.get("is_true_core"))
+        reasons = []
+        if authenticity is None:
+            reasons.append("无催化真实性记录，待查全球新闻发酵")
+        elif authenticity < 0.5:
+            reasons.append("催化真实性低，新闻发酵证据弱")
+        if llm.get("is_rumor"):
+            reasons.append("催化为传闻未证实")
+        if not pred:
+            reasons.append("不在当日涨停池，无板块梯队/核心判定，待手动校准")
+        elif not is_core:
+            reasons.append("非真核心判定，板块发酵时不推后排")
+        stage = pred.get("theme_stage")
+        if stage and any(k in str(stage) for k in ("扩散", "退潮")):
+            reasons.append(f"板块阶段{stage}，扩散/退潮危险")
+        out.append({**r, "news_sector_overlay": {
+            "catalyst_authenticity": authenticity,
+            "catalyst_type": llm.get("catalyst_type"),
+            "evidence_level": llm.get("evidence_level"),
+            "business_relevance": llm.get("business_relevance"),
+            "is_rumor": llm.get("is_rumor"),
+            "catalyst_reason": llm.get("reason"),
+            "global_news_fermentation": "pending_muse_manual_check",
+            "sector_theme": pred.get("theme") or pred.get("concept"),
+            "sector_stage": stage,
+            "fermentation_scope": pred.get("fermentation_scope"),
+            "ladder_role": pred.get("role"),
+            "true_core_score": pred.get("true_core_score"),
+            "is_true_core": is_core,
+            "calibration_status": "pending_muse_manual_calibration",
+            "push_decision": "pending_calibration",
+            "downgrade_reasons": reasons,
+        }})
+    return out
+
 def evaluate_simple_rule(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """简化规则回测：入池->确认推送样本量/胜率/收益（标签同形态版）。"""
     pushed = [r for r in rows if r.get("confirmed")]
@@ -3622,10 +3673,13 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
     _simple_rows = build_simple_rule_rows(
         prices, names=_names,
         governance_blacklist={c: {} for c in gov_excluded})
-    _simple_pushes = [r for r in _simple_rows
-                      if r.get("push_date") == _latest_price_date0]
-    _simple_entries_latest = [r for r in _simple_rows
-                              if r["entry_date"] == _latest_price_date0]
+    _pred_by_code = {str(r.get("code")): r for r in predictions}
+    _simple_pushes = overlay_news_sector(
+        [r for r in _simple_rows if r.get("push_date") == _latest_price_date0],
+        _pred_by_code, llm_results)
+    _simple_entries_latest = overlay_news_sector(
+        [r for r in _simple_rows if r["entry_date"] == _latest_price_date0],
+        _pred_by_code, llm_results)
     _big_entries = scan_watchpool_entries(
         prices, names=_names, governance_blacklist=governance_blacklist)
     _latest_price_date = _price_dates[-1] if _price_dates else None

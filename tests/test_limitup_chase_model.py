@@ -1023,3 +1023,19 @@ def test_simple_rule_rows_dianke_shape():
     assert all(r["entry_date"] != days[40] for r in rows)  # 巨量不入池
     ev = chase.evaluate_simple_rule(rows)
     assert ev["confirmed_pushes"] >= 1
+
+
+def test_overlay_news_sector_downgrade():
+    rows = [{"code": "000201", "push_date": "2026-12-01"},
+            {"code": "000202", "push_date": "2026-12-01"}]
+    preds = {"000201": {"theme": "PQC", "theme_stage": "发酵",
+                        "fermentation_scope": "板块发酵", "role": "龙头",
+                        "true_core_score": 0.9, "is_true_core": True,
+                        "catalyst_authenticity": 0.85}}
+    out = chase.overlay_news_sector(rows, preds, {})
+    o1 = out[0]["news_sector_overlay"]
+    assert o1["calibration_status"] == "pending_muse_manual_calibration"
+    assert o1["downgrade_reasons"] == []
+    o2 = out[1]["news_sector_overlay"]
+    assert o2["push_decision"] == "pending_calibration"
+    assert any("无催化" in r for r in o2["downgrade_reasons"])
