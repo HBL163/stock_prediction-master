@@ -607,9 +607,9 @@ def test_ma_convergence_and_breakout():
     wp2 = chase.ma_convergence_features(rising, vols, rising[-1] * 1.1, 2500.0)
     assert wp2["ma_convergence_days"] == 0.0
     assert wp2["is_converged"] == 0.0
-    # 非粘合样本量比用大涨前20日均量作基准，形态连续可比；粘合不作开关
+    # 非粘合样本量比用大涨前20日均量作基准；均线已发散不入池（用户定版）
     assert wp2["volume_vs_convergence"] == 2.5
-    assert wp2["is_breakout"] == 1.0
+    assert wp2["is_breakout"] == 0.0
     # 历史不足120日不编造
     wp3 = chase.ma_convergence_features([10.0] * 60, [1000.0] * 60, 11.0, 2500.0)
     assert wp3["ma_convergence_width"] is None
@@ -883,3 +883,106 @@ def test_convergence_excludes_ma5_dianke_shape():
     wp5 = chase.ma_convergence_features(
         closes, vols, 12.37, 303553.0, ma_periods=(5, 30, 60, 120))
     assert wp5["is_converged"] == 0.0
+
+
+def test_giant_volume_excluded_from_pool():
+    # 用户定版：放巨量进不了池子（量比粘合均量>=5倍）；电科11-27量比1.03入池，
+    # 12-07量比10.19不入池
+    closes = [10.0] * 150
+    vols = [1000.0] * 150
+    ok = chase.ma_convergence_features(closes, vols, 10.92, 1030.0)
+    assert ok["volume_vs_convergence"] == 1.03
+    assert ok["is_giant_volume"] == 0.0 and ok["is_breakout"] == 1.0
+    giant = chase.ma_convergence_features(closes, vols, 11.0, 10190.0)
+    assert giant["volume_vs_convergence"] == 10.19
+    assert giant["is_giant_volume"] == 1.0 and giant["is_breakout"] == 0.0
+    feat = chase._watchpool_features(giant, None, None, False)
+    assert feat["in_watchpool"] == 0.0 and feat["is_giant_volume"] == 1.0
+
+
+def test_first_entry_label_observation_and_reevaluate():
+    # 第一天入池标签：观察期T+1/T+2不产生新入池，期满T+3重新评估；
+    # 巨量日不入池且不开启观察期
+    from datetime import date, timedelta
+    days = [(date(2026, 6, 1) + timedelta(days=i)).isoformat() for i in range(180)]
+    prices = {"000201": {d: {"open": 10.0, "close": 10.0, "high": 10.0,
+                             "low": 10.0, "volume": 1000} for d in days}}
+    # T大涨入池，T+1/T+2观察期再大涨，T+3重新评估再大涨，T+6巨量大涨
+    seq = [(160, 11.0, 1500), (161, 12.1, 2000), (162, 13.31, 2000),
+           (163, 14.64, 2000), (166, 17.72, 20000)]
+    prev = 10.0
+    for idx, close, vol in seq:
+        prices["000201"][days[idx]] = {"open": prev, "close": close,
+                                       "high": close, "low": prev, "volume": vol}
+        prev = close
+    samples = chase.build_big_gain_samples(prices)
+    entries = chase.label_watchpool_entries(samples, prices)
+    by_date = {s["date"]: s["watchpool"]["entry_label"] for s in samples}
+    assert by_date[days[160]] == "first_entry"
+    assert by_date[days[161]] == "observation"
+    assert by_date[days[162]] == "observation"
+    assert by_date[days[163]] == "first_entry"  # 观察期结束重新评估
+    # 巨量大涨日学习样本直接排除，不进样本池
+    assert days[166] not in by_date
+    assert [s["date"] for s in entries] == [days[160], days[163]]
+    # 学习不去重：每天假设第一天进池子，观察期大涨日也是学习样本
+    learning = chase.build_recommendation_rows(
+        samples, prices, base_scores={(days[160], "000201"): 42.0,
+                                      (days[161], "000201"): 42.0,
+                                      (days[162], "000201"): 42.0,
+                                      (days[163], "000201"): 42.0},
+        entry_mode="learning")
+    assert {r["entry_date"] for r in learning} >= {days[160], days[161],
+                                                   days[162], days[163]}
+
+
+def test_recommendation_score_decay_and_giant_stop():
+    # 确认日分数最高，位置/天数惩罚衰减，巨量硬停推，低于阈值停推
+    day2 = chase.recommendation_score(
+        42.0, position_cum_gain_pct=18.6, days_since_entry=2,
+        current_volume_vs_convergence=2.0, confirm_volume_vs_convergence=2.0)
+    day5 = chase.recommendation_score(
+        42.0, position_cum_gain_pct=50.4, days_since_entry=5,
+        current_volume_vs_convergence=1.1, confirm_volume_vs_convergence=2.0)
+    giant = chase.recommendation_score(
+        42.0, position_cum_gain_pct=65.5, days_since_entry=6,
+        current_volume_vs_convergence=11.07, confirm_volume_vs_convergence=2.0)
+    assert day2["score"] > day5["score"] > giant["score"]
+    assert day2["push"] is True and day5["push"] is True
+    assert giant["push"] is False and giant["stop_reason"] == "giant_volume"
+    assert giant["components"]["giant_volume_penalty"] > 0
+    low = chase.recommendation_score(
+        36.0, position_cum_gain_pct=80.0, days_since_entry=10,
+        current_volume_vs_convergence=2.0, confirm_volume_vs_convergence=2.0)
+    assert low["push"] is False and low["stop_reason"] == "score_below_threshold"
+
+
+def test_recommendation_rows_continuous_push():
+    # 端到端：入池->观察确认->持续推逐日行，巨量日停推
+    from datetime import date, timedelta
+    days = [(date(2026, 6, 1) + timedelta(days=i)).isoformat() for i in range(180)]
+    prices = {"000201": {d: {"open": 10.0, "close": 10.0, "high": 10.0,
+                             "low": 10.0, "volume": 1000} for d in days}}
+    path = [(160, 11.0, 1030), (161, 12.1, 2000), (162, 11.9, 2000),
+            (163, 12.5, 2100), (164, 13.0, 2000), (165, 14.3, 11000),
+            (166, 15.0, 9000), (167, 15.5, 8000)]
+    prev = 10.0
+    for idx, close, vol in path:
+        prices["000201"][days[idx]] = {"open": prev, "close": close,
+                                       "high": close, "low": prev, "volume": vol}
+        prev = close
+    samples = chase.build_big_gain_samples(prices)
+    rows = chase.build_recommendation_rows(
+        samples, prices, base_scores={(days[160], "000201"): 42.0})
+    mine = [r for r in rows if r["entry_date"] == days[160]]
+    assert mine[0]["date"] == days[162]  # T+2确认日起持续推
+    scores = [r["recommend_score"] for r in mine]
+    assert scores[0] == max(scores)  # 确认日分数最高
+    giant_row = next(r for r in mine if r["date"] == days[165])
+    assert giant_row["push"] is False
+    assert giant_row["stop_reason"] == "giant_volume"
+    assert set(mine[0]["features"]) == set(chase.RECOMMEND_FEATURES)
+    ev = chase.evaluate_recommendation(rows)
+    assert ev["giant_volume_stop_rows"] >= 1
+    model = chase.fit_recommendation_model(rows)
+    assert model["feature_names"] == chase.RECOMMEND_FEATURES

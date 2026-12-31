@@ -322,6 +322,29 @@ CONFIRM_FORMULA_COEFFICIENTS = {
 CONFIRM_MIN_TRAIN_SAMPLES = 30
 CONFIRM_MIN_CLASS_SAMPLES = 8
 CONFIRM_CUM_DROP_VETO_PCT = -5.0  # T+1~T+2 累计跌幅超 5% 否决（大跌后微跌不算承接）
+# ---- 持续推荐（用户定版：观察确认后持续推，分数衰减自动停推）----
+# 巨量线按历史分桶定（价格缓存2461只，2026-03-16至12-28）：
+# 入池日量比1-1.5倍次日追入均收益-0.32%，5-8倍-1.21%、8-12倍-0.67%；
+# 持续推期间当日量比>=8倍次日均收益-1.45%（全档最差）。
+# 用户规则：放巨量进不了池子、持续推期间放巨量停推。巨量线取5倍
+# （量比粘合均量），线以上连续惩罚 + 硬停推/入池排除双重生效。
+GIANT_VOLUME_RATIO = 5.0
+# 位置惩罚按分桶定：距粘合区累计涨幅10-20%档次日均收益-0.59%（最优档），
+# 20-35%档-0.78%、35-50%档-1.04%、80%以上-1.25%，15%起线性惩罚。
+RECOMMEND_POSITION_PENALTY_START_PCT = 15.0
+RECOMMEND_POSITION_PENALTY_PER_PCT = 0.12
+RECOMMEND_DAYS_PENALTY_PER_DAY = 0.6  # 入池后天数惩罚（确认日T+2起算）
+RECOMMEND_CONFIRM_VOLUME_PENALTY_PER_UNIT = 1.0  # 确认期量比超3倍部分
+RECOMMEND_GIANT_PENALTY_PER_DOUBLING = 8.0  # 量比超巨量线每翻倍惩罚
+RECOMMEND_PUSH_THRESHOLD = 35.0  # 分数衰减到阈值下自动停推
+RECOMMEND_MAX_DAYS_SINCE_ENTRY = 12  # 持续推跟踪窗口（入池后交易日）
+RECOMMEND_FEATURES = [
+    "recommend_watchpool_score", "recommend_confirm_cum_gain_pct",
+    "recommend_confirm_volume_vs_convergence",
+    "recommend_position_cum_gain_pct", "recommend_days_since_entry",
+    "recommend_current_volume_vs_convergence", "recommend_current_gain_pct",
+    "recommend_catalyst_authenticity", "recommend_true_core_score",
+]
 FEATURE_LAYERS = {
     "均线粘合": ["ma_convergence_width", "ma_convergence_days"],
     "大涨放量": ["breakout_gain_pct", "volume_vs_convergence",
@@ -756,12 +779,13 @@ def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
     closes_hist/vols_hist 为 T 日之前日线（不含 T 日，防未来函数）。
     粘合宽度 = (max(MA30,MA60,MA120)-min(...))/当日收盘，取 T-1 日值；
     ma_convergence_days = 截至 T-1 连续 width<5% 的交易日数；
-    is_converged = days>=20 仅作展示标记，不进特征矩阵、不作入池开关；
-    粘合宽度/天数连续形态特征学习权重。
+    is_converged = days>=20（粘合满月）：入池要求大涨前三线仍粘合，
+    均线已发散的大涨不入池；宽度/天数在池内连续形态特征学习权重，
+    is_converged 本身不进特征矩阵。
     volume_vs_convergence = T 日量 / 基准均量（粘合期>=20日用粘合期间均量，
     不足20日用大涨前20日均量作形态基准，保证非粘合样本量比可比）；
-    is_breakout = T 日涨幅>=8% 且 volume_vs_convergence>=1（用户定版样本阈值），
-    量比超出1倍部分连续学习权重。
+    is_breakout = T 日涨幅>=8% 且 1<=volume_vs_convergence<巨量线5倍
+    且大涨前三线粘合满月（用户定版入池条件），量比超出1倍部分连续学习。
     量能粘合（用户2027-01-01：量也要看是否粘合，窗口与基准均量同口径，
     只用 T 日之前量，防未来函数）：
     convergence_volume_cv = 粘合期量总体标准差/均量（越小量越平稳粘合）；
@@ -816,8 +840,16 @@ def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
     prev_close = closes[-1] if closes else None
     gain = round((close_t / prev_close - 1) * 100, 4) if close_t and prev_close else None
     is_converged = 1.0 if days >= 20 else 0.0
+    # 巨量排除（用户定版）：大涨日量比>=巨量线(5倍)进不了池子，
+    # 样本保留打标学习，in_watchpool/is_breakout 为0。
+    is_giant_volume = 1.0 if (vol_vs is not None
+                              and vol_vs >= GIANT_VOLUME_RATIO) else 0.0
+    # 入池要求大涨前30/60/120仍粘合（用户定版）：粘合满月形态成立
+    # 才入池，均线已发散的大涨不入池；宽度/天数在池内连续学习权重。
     is_breakout = 1.0 if (gain is not None and gain >= 8.0
-                          and vol_vs is not None and vol_vs >= 1.0) else 0.0
+                          and vol_vs is not None and vol_vs >= 1.0
+                          and not is_giant_volume
+                          and is_converged) else 0.0
     return {
         "ma_convergence_width": round(width, 4) if width is not None else None,
         "ma_convergence_days": float(days),
@@ -828,6 +860,7 @@ def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
         "convergence_volume_trend_slope": vol_slope,
         "recent5_volume_vs_convergence": recent5_vs,
         "is_breakout": is_breakout,
+        "is_giant_volume": is_giant_volume,
         "convergence_avg_volume": conv_avg_vol,
     }
 
@@ -1093,6 +1126,7 @@ def _watchpool_features(wp: dict[str, Any], catalyst_auth: float | None,
         "recent5_volume_vs_convergence": wp.get(
             "recent5_volume_vs_convergence"),
         "is_breakout": wp["is_breakout"],
+        "is_giant_volume": wp.get("is_giant_volume", 0.0),
         "catalyst_authenticity": catalyst_auth,
         "true_core_score": true_core_score,
         "is_true_core": 1.0 if is_true_core else 0.0,
@@ -1207,8 +1241,10 @@ def build_big_gain_samples(
             close_t, vol_t = closes[i], vols[i]
             wp = ma_convergence_features(
                 closes[:i], vols[:i], close_t, vol_t, ma_periods=ma_periods)
-            if not wp["is_breakout"]:
+            if wp["volume_vs_convergence"] is None or wp["volume_vs_convergence"] < 1.0:
                 continue  # 样本阈值：大涨>=8% + 量>=粘合均量1倍
+            if wp["is_giant_volume"]:
+                continue  # 巨量不进池子，学习样本排除巨量大涨日（用户定版）
             llm_norm = _normalize_llm_item(
                 ((llm_features or {}).get(d) or {}).get(code))
             catalyst_auth = llm_norm["authenticity_score"] if llm_norm else None
@@ -1265,43 +1301,82 @@ def build_big_gain_samples(
     return sorted(samples, key=lambda s: (s["date"], s["code"]))
 
 
+def label_watchpool_entries(
+    samples: list[dict[str, Any]], prices: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """第一天入池标签（用户定版时序）。
+
+    每天观察是否进池子：第一天满足大涨>=8%+量>=粘合均量1倍且非巨量
+    即入池打第一天标签；入池后 T+1/T+2 为观察期，观察期内再满足
+    不算第一天进、不产生新入池标签；观察期结束（T+3起）重新单独
+    评估是否第一天入池。巨量（量比>=5倍）大涨日进不了池子，
+    打 giant_volume_excluded 标签且不开启观察期。
+    就地给样本 watchpool 写 entry_label/is_first_entry/entry_date，
+    返回第一天入池样本列表。
+    """
+    day_index: dict[str, dict[str, int]] = {}
+    for code in prices or {}:
+        day_index[str(code)] = {d: i for i, (d, _)
+                                in enumerate(_series(prices, str(code)))}
+    ordered = sorted(samples, key=lambda s: (str(s["date"]), str(s["code"])))
+    last_entry: dict[str, tuple[int, str]] = {}
+    entries: list[dict[str, Any]] = []
+    for s in ordered:
+        code = str(s["code"])
+        idx = (day_index.get(code) or {}).get(s["date"])
+        wp = s.setdefault("watchpool", {})
+        f = s.get("features") or {}
+        if f.get("is_giant_volume"):
+            wp.update({"entry_label": "giant_volume_excluded",
+                       "is_first_entry": False, "entry_date": None})
+            continue
+        if not f.get("in_watchpool") or idx is None:
+            wp.update({"entry_label": "not_in_watchpool",
+                       "is_first_entry": False, "entry_date": None})
+            continue
+        prev_idx, prev_date = last_entry.get(code, (-10 ** 9, None))
+        if idx - prev_idx <= 2:
+            # 观察期（T+1/T+2）内：不算第一天进，不产生新入池标签
+            wp.update({"entry_label": "observation",
+                       "is_first_entry": False, "entry_date": prev_date})
+            continue
+        # 池外或观察期结束重新评估：满足条件即新一轮第一天入池
+        last_entry[code] = (idx, s["date"])
+        wp.update({"entry_label": "first_entry",
+                   "is_first_entry": True, "entry_date": s["date"]})
+        entries.append(s)
+    return entries
+
+
 def scan_watchpool_entries(
     prices: dict[str, Any],
     *,
     names: dict[str, str] | None = None,
     governance_blacklist: dict[str, Any] | None = None,
     ma_periods: tuple[int, ...] = (30, 60, 120),
-    dedupe_trading_days: int = 5,
+    dedupe_trading_days: int = 2,
 ) -> list[dict[str, Any]]:
-    """全市场扫描观察池入池标的（大涨>=8%+量>=粘合均量1倍，形态连续排序）。
+    """全市场扫描观察池第一天入池标的（大涨>=8%+量1倍至巨量线之间）。
 
-    同一股票 dedupe_trading_days 个交易日内重复满足只记第一次
-    （用户口径"第一次大涨"进观察池，连板日不重复入池）。
+    标签口径见 label_watchpool_entries：观察期2天不重复入池，
+    观察期结束重新评估，巨量不入池。dedupe_trading_days 保留兼容，
+    实际观察期固定2个交易日（T+1/T+2）。
     ma_periods 默认用户修正口径 30/60/120（去掉5日线）。
     """
     samples = build_big_gain_samples(
         prices, names=names, governance_blacklist=governance_blacklist,
         ma_periods=ma_periods)
-    # 每只股票交易日序号（去重窗口按交易日计，不按自然日）
-    day_index: dict[str, dict[str, int]] = {}
-    for code in prices or {}:
-        day_index[str(code)] = {d: i for i, (d, _) in enumerate(_series(prices, str(code)))}
     entries: list[dict[str, Any]] = []
-    last_entry_idx: dict[str, int] = {}
-    for s in samples:
-        if not s["features"].get("in_watchpool"):
-            continue
-        idx = day_index[s["code"]][s["date"]]
-        if idx - last_entry_idx.get(s["code"], -10 ** 9) <= dedupe_trading_days:
-            continue
-        last_entry_idx[s["code"]] = idx
+    for s in label_watchpool_entries(samples, prices):
         f = s["features"]
         entries.append({
             "date": s["date"], "code": s["code"], "name": s.get("name"),
+            "entry_label": "first_entry",
             "breakout_gain_pct": f["breakout_gain_pct"],
             "ma_convergence_days": f["ma_convergence_days"],
             "ma_convergence_width": f["ma_convergence_width"],
             "volume_vs_convergence": f["volume_vs_convergence"],
+            "is_giant_volume": bool(f.get("is_giant_volume")),
             "convergence_volume_cv": f.get("convergence_volume_cv"),
             "convergence_volume_trend_slope": f.get(
                 "convergence_volume_trend_slope"),
@@ -1312,6 +1387,248 @@ def scan_watchpool_entries(
             "ma_periods": list(ma_periods),
         })
     return entries
+
+
+def recommendation_score(base_score: float, *, position_cum_gain_pct: float,
+                         days_since_entry: int,
+                         current_volume_vs_convergence: float | None,
+                         confirm_volume_vs_convergence: float | None,
+                         ) -> dict[str, Any]:
+    """持续推分数：确认分基础 - 位置/天数/确认量/巨量惩罚。
+
+    纯逻辑回归在历史样本上学到位置动量为正（涨得越多分越高），
+    与用户定版"确认日分数最高、之后衰减停推"相反，故位置惩罚
+    按用户设计叠加，系数由历史分桶校准（见 GIANT_VOLUME_RATIO 注释）。
+    position_cum_gain_pct 用入池以来峰值累计涨幅（单调不回落），
+    保证分数随位置抬升衰减；巨量当日连续惩罚 + 硬停推。
+    """
+    import math
+    position_penalty = RECOMMEND_POSITION_PENALTY_PER_PCT * max(
+        position_cum_gain_pct - RECOMMEND_POSITION_PENALTY_START_PCT, 0.0)
+    days_penalty = RECOMMEND_DAYS_PENALTY_PER_DAY * max(days_since_entry - 2, 0)
+    confirm_volume_penalty = RECOMMEND_CONFIRM_VOLUME_PENALTY_PER_UNIT * max(
+        (confirm_volume_vs_convergence or 0.0) - 3.0, 0.0)
+    cur_vol = current_volume_vs_convergence or 0.0
+    giant_penalty = (RECOMMEND_GIANT_PENALTY_PER_DOUBLING
+                     * max(math.log2(cur_vol / GIANT_VOLUME_RATIO), 0.0)
+                     if cur_vol > 0 else 0.0)
+    score = (base_score - position_penalty - days_penalty
+             - confirm_volume_penalty - giant_penalty)
+    giant_stop = cur_vol >= GIANT_VOLUME_RATIO
+    push = score >= RECOMMEND_PUSH_THRESHOLD and not giant_stop
+    return {
+        "score": round(score, 2), "push": push,
+        "stop_reason": ("giant_volume" if giant_stop else
+                        None if push else "score_below_threshold"),
+        "components": {
+            "base_confirm_score": round(base_score, 2),
+            "position_penalty": round(position_penalty, 4),
+            "days_penalty": round(days_penalty, 4),
+            "confirm_volume_penalty": round(confirm_volume_penalty, 4),
+            "giant_volume_penalty": round(giant_penalty, 4),
+        },
+    }
+
+
+def build_recommendation_rows(
+    samples: list[dict[str, Any]], prices: dict[str, Any],
+    *, base_scores: dict[tuple[str, str], float] | None = None,
+    confirm_model: dict[str, Any] | None = None,
+    entry_mode: str = "push",
+) -> list[dict[str, Any]]:
+    """持续推逐日行：第一天入池 -> 观察2天 -> T+2确认起每天更新分数。
+
+    entry_mode="push"（推送）：第一天标签去重，观察期不重复入池；
+    entry_mode="learning"（学习，用户定版）：每天假设第一天进池子
+    学习、不去重，巨量大涨日样本已在样本构造时排除。
+
+    每行特征只用当日及之前信息；标签为次日开盘买、再下一日开盘卖
+    净收益（一字涨停买不进无标签）。base_scores 为样本外确认分
+    {(entry_date, code): score}，缺失时用 confirm_model/公式版打分。
+    跟踪至入池后 RECOMMEND_MAX_DAYS_SINCE_ENTRY 个交易日，
+    巨量日与停推日保留行供验证停推时点。
+    """
+    if entry_mode == "learning":
+        entries = [s for s in samples
+                   if (s.get("features") or {}).get("in_watchpool")]
+    else:
+        entries = label_watchpool_entries(samples, prices)
+    rows: list[dict[str, Any]] = []
+    for s in entries:
+        code = str(s["code"])
+        series = _series(prices, code)
+        idx = next((i for i, (d, _) in enumerate(series)
+                    if d == s["date"]), None)
+        if idx is None or idx + 2 >= len(series):
+            continue
+        f = s["features"]
+        wp = s.get("watchpool") or {}
+        conv_avg_vol = wp.get("convergence_avg_volume")
+        confirm = wp.get("confirm") or {}
+        cf = confirm.get("features") or {}
+        if not cf:
+            continue
+        base = (base_scores or {}).get((s["date"], code))
+        if base is None:
+            if confirm_model is not None:
+                base = predict_watchpool_confirm(confirm_model, cf)["score"]
+            else:
+                base = confirm_score_formula(cf)["score"]
+        if base is None:
+            continue
+        gain_t = f.get("breakout_gain_pct") or 0.0
+        pre_close = s["close_t"] / (1 + gain_t / 100) if s.get("close_t") else None
+        if not pre_close:
+            continue
+        confirm_vol = None
+        vols = [cf.get("confirm_t1_volume_vs_convergence"),
+                cf.get("confirm_t2_volume_vs_convergence")]
+        vols = [v for v in vols if v is not None]
+        if vols:
+            confirm_vol = sum(vols) / len(vols)
+        peak_close = s["close_t"]
+        limit_pct = limit_pct_for_code(code)
+        for k in range(2, RECOMMEND_MAX_DAYS_SINCE_ENTRY + 1):
+            j = idx + k
+            if j >= len(series):
+                break
+            d, day = series[j]
+            close = _num(day.get("close"))
+            if not close:
+                continue
+            peak_close = max(peak_close, close)
+            prev_close = _num(series[j - 1][1].get("close"))
+            cur_vol_vs = (_num(day.get("volume")) / conv_avg_vol
+                          if _num(day.get("volume")) and conv_avg_vol else None)
+            position_cum = (peak_close / pre_close - 1) * 100
+            scored = recommendation_score(
+                base, position_cum_gain_pct=position_cum,
+                days_since_entry=k,
+                current_volume_vs_convergence=cur_vol_vs,
+                confirm_volume_vs_convergence=confirm_vol)
+            label_ret, buy_date, sell_date = None, None, None
+            if j + 2 < len(series):
+                buy_date, buy_day = series[j + 1]
+                sell_date, sell_day = series[j + 2]
+                if not is_one_word_limit_up(buy_day, close, limit_pct):
+                    label_ret = net_return_pct(
+                        _num(buy_day.get("open")), _num(sell_day.get("open")))
+            rows.append({
+                "date": d, "entry_date": s["date"], "code": code,
+                "name": s.get("name"), "days_since_entry": k,
+                "close": close,
+                "features": {
+                    "recommend_watchpool_score": f.get("watchpool_score"),
+                    "recommend_confirm_cum_gain_pct": cf.get(
+                        "confirm_cum_gain_t1_t2_pct"),
+                    "recommend_confirm_volume_vs_convergence": (
+                        round(confirm_vol, 4) if confirm_vol is not None else None),
+                    "recommend_position_cum_gain_pct": round(position_cum, 4),
+                    "recommend_days_since_entry": float(k),
+                    "recommend_current_volume_vs_convergence": (
+                        round(cur_vol_vs, 4) if cur_vol_vs is not None else None),
+                    "recommend_current_gain_pct": (
+                        round((close / prev_close - 1) * 100, 4)
+                        if prev_close else None),
+                    "recommend_catalyst_authenticity": f.get(
+                        "catalyst_authenticity"),
+                    "recommend_true_core_score": f.get("true_core_score"),
+                },
+                "recommend_score": scored["score"],
+                "push": scored["push"],
+                "stop_reason": scored["stop_reason"],
+                "score_components": scored["components"],
+                "label_return_pct": label_ret,
+                "label_buy_date": buy_date, "label_sell_date": sell_date,
+            })
+    return sorted(rows, key=lambda r: (r["date"], r["code"], r["entry_date"]))
+
+
+def fit_recommendation_model(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """持续推特征逻辑回归（学习权重报告；推送分数用位置惩罚衰减分）。
+
+    如实标注：纯逻辑回归学到的位置权重方向与衰减设计可能相反，
+    权重供审查，推送/停推以 recommendation_score 为准。
+    """
+    labeled = [r for r in rows if r.get("label_return_pct") is not None]
+    labels = [1 if r["label_return_pct"] > 0 else 0 for r in labeled]
+    base = {"feature_names": list(RECOMMEND_FEATURES),
+            "train_samples": len(labeled),
+            "positive_samples": sum(labels),
+            "negative_samples": len(labels) - sum(labels),
+            "label": "次日开盘买、再下一日开盘卖净收益>0",
+            "push_threshold": RECOMMEND_PUSH_THRESHOLD,
+            "giant_volume_ratio": GIANT_VOLUME_RATIO}
+    if len(labeled) < CONFIRM_MIN_TRAIN_SAMPLES or \
+            min(sum(labels), len(labels) - sum(labels)) < CONFIRM_MIN_CLASS_SAMPLES:
+        return {**base, "method": "insufficient_sample",
+                "insufficient_sample": True}
+    scaler = _fit_scaler(labeled, RECOMMEND_FEATURES)
+    X = [_vector(r, RECOMMEND_FEATURES, scaler) for r in labeled]
+    w, b = _fit_logistic(X, labels, epochs=40)
+    return {**base, "method": "logistic", "insufficient_sample": False,
+            "scaler": scaler, "weights": [round(v, 6) for v in w],
+            "feature_weights": {name: round(v, 6) for name, v
+                                in zip(RECOMMEND_FEATURES, w)},
+            "bias": round(b, 6),
+            "note": "逻辑回归权重供审查；推送分数=确认分-位置/天数/巨量惩罚，"
+                    "巨量硬停推，分数低于阈值自动停推"}
+
+
+def evaluate_recommendation(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """持续推回测：衰减分数排序能力与推送子集收益（标签次日买再下一日卖）。"""
+    labeled = [r for r in rows if r.get("label_return_pct") is not None]
+    labels = [1 if r["label_return_pct"] > 0 else 0 for r in labeled]
+    order = sorted(labeled, key=lambda r: -r["recommend_score"])
+    pushed = [r for r in labeled if r.get("push")]
+    def _stats(rs: list[dict[str, Any]]) -> dict[str, Any]:
+        if not rs:
+            return {"samples": 0, "avg_label_return_pct": None,
+                    "win_rate_pct": None}
+        return {"samples": len(rs),
+                "avg_label_return_pct": round(
+                    sum(r["label_return_pct"] for r in rs) / len(rs), 4),
+                "win_rate_pct": round(
+                    sum(1 for r in rs if r["label_return_pct"] > 0)
+                    / len(rs) * 100, 2)}
+    return {
+        "rows": len(rows), "labeled_rows": len(labeled),
+        "auc": auc_score([r["recommend_score"] for r in labeled], labels),
+        "all": _stats(labeled),
+        "top20pct": _stats(order[:max(1, len(order) // 5)] if order else []),
+        "pushed": _stats(pushed),
+        "giant_volume_stop_rows": sum(
+            1 for r in rows if r.get("stop_reason") == "giant_volume"),
+        "push_threshold": RECOMMEND_PUSH_THRESHOLD,
+        "giant_volume_ratio": GIANT_VOLUME_RATIO,
+        "note": "分数=确认分-位置/天数/确认量/巨量惩罚；巨量硬停推；"
+                "惩罚系数按历史分桶校准，含设计偏差，不可外推",
+    }
+
+
+def _recommendation_report(samples: list[dict[str, Any]],
+                           prices: dict[str, Any],
+                           confirm_eval: dict[str, Any] | None = None,
+                           ) -> dict[str, Any]:
+    """回测用持续推报告：基础分取第二阶段扩展窗口样本外确认分。"""
+    if confirm_eval is None:
+        confirm_eval = evaluate_watchpool_confirm(samples)
+    base_scores = {(r["date"], str(r["code"])): r["confirm_score"]
+                   for r in confirm_eval.get("rows") or []}
+    learning_rows = build_recommendation_rows(
+        samples, prices, base_scores=base_scores, entry_mode="learning")
+    push_rows = build_recommendation_rows(
+        samples, prices, base_scores=base_scores, entry_mode="push")
+    return {
+        "definition": "学习:每天假设第一天进池子不去重、巨量样本排除、"
+                      "入池要求大涨前30/60/120粘合满月;推送:第一天入池"
+                      "→观察2天确认→T+2起持续推，分数=确认分-位置/天数/"
+                      "确认量/巨量惩罚，巨量硬停推、低于阈值自动停推",
+        "model": fit_recommendation_model(learning_rows),
+        "backtest": evaluate_recommendation(learning_rows),
+        "learning_rows_total": len(learning_rows),
+        "push_rows_total": len(push_rows),
+    }
 
 
 def _linreg_slope_pct(values: list[float]) -> float | None:
@@ -2224,7 +2541,8 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any],
     # 治理硬排除与预测同口径：暴雷/造假股样本不进训练/回测，避免学到雷股溢价
     gov_excluded = governance_exclusions(pool_days)
     samples = [s for s in build_samples(pool_days, prices, llm_features=llm_history)
-               if _is_first_board(s) and str(s.get("code")) not in gov_excluded]
+               if _is_first_board(s) and str(s.get("code")) not in gov_excluded
+               and not (s.get("features") or {}).get("is_giant_volume")]
     _names = {}
     for _day in (pool_days or {}).values():
         for _s in _day.get("stocks") or []:
@@ -2278,6 +2596,7 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any],
                 sum(1 for r in rows if r["return_open_t2_pct"] > 0) / len(rows) * 100, 2),
             "persistence_prior": CATALYST_PERSISTENCE_PRIOR.get(ctype_name),
         }
+    _confirm_eval = evaluate_watchpool_confirm(_confirm_samples)
     return {
         "meta": {
             "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
@@ -2307,7 +2626,11 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any],
         "stage1_feature_weights": stage1_feature_weights(
             [x for x in _confirm_samples if x.get("status") == "ok"]),
         "watchpool_confirm_model": fit_watchpool_confirm_model(_confirm_samples),
-        "watchpool_confirm_backtest": evaluate_watchpool_confirm(_confirm_samples),
+        "watchpool_confirm_backtest": _confirm_eval,
+        # 持续推荐：确认后每天更新衰减分数，巨量/低于阈值停推；
+        # 基础分用第二阶段样本外确认分，防未来函数
+        "watchpool_recommendation": _recommendation_report(
+            _confirm_samples, prices, confirm_eval=_confirm_eval),
         "watchpool_big_gain_pool": {
             "definition": "全市场当日涨幅>=8%（不要求涨停）+30/60/120日均线形态"
                           "（粘合宽度/天数连续形态特征）+量>=粘合均量1倍，量比超出部分连续学习权重",
@@ -2315,8 +2638,8 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any],
             "big_gain_samples": len(_big_samples),
             "entries_total_deduped": len(_big_entries),
             "entries": _big_entries,
-            "note": "覆盖=价格缓存内股票/日期，非全A股实时全集；同股5个交易日内"
-                    "重复满足只记第一次入池。",
+            "note": "覆盖=价格缓存内股票/日期，非全A股实时全集；第一天入池标签："
+                    "观察期2天不重复入池，期满重新评估，巨量不入池。",
         },
     }
 
@@ -2838,7 +3161,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
     for candidate in reversed(dates[-5:]):
         latest = candidate
         train = [x for x in samples if x.get("status") == "ok" and x["date"] < latest
-                 and x.get("return_open_t2_pct") is not None and _is_first_board(x)]
+                 and x.get("return_open_t2_pct") is not None and _is_first_board(x)
+                 and not (x.get("features") or {}).get("is_giant_volume")]
         _train_keys = {(x["date"], str(x.get("code"))) for x in train}
         train += [x for x in big_samples
                   if x.get("status") == "ok" and x["date"] < latest
@@ -3073,6 +3397,27 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             ),
         })
     predictions.sort(key=lambda r: -r["score"])
+    # 持续推荐：第一天入池->观察2天确认->每天更新衰减分数持续推，
+    # 巨量硬停推、分数低于阈值自动停推（用户定版）
+    _rec_keys = set()
+    _rec_samples = []
+    for x in samples + big_samples:
+        _k = (x["date"], str(x.get("code")))
+        if _k in _rec_keys or str(x.get("code")) in gov_excluded:
+            continue
+        _rec_keys.add(_k)
+        _rec_samples.append(x)
+    _rec_rows = build_recommendation_rows(
+        _rec_samples, prices, confirm_model=confirm_model, entry_mode="push")
+    _rec_learning_rows = build_recommendation_rows(
+        _rec_samples, prices, confirm_model=confirm_model, entry_mode="learning")
+    _rec_train_rows = [r for r in _rec_learning_rows
+                       if (r.get("label_sell_date") or "9999") <= latest]
+    _latest_price_date0 = _price_dates[-1] if _price_dates else latest
+    watchpool_recommendations = sorted(
+        [r for r in _rec_rows if r["date"] == _latest_price_date0],
+        key=lambda r: -r["recommend_score"])
+    watchpool_recommendation_model = fit_recommendation_model(_rec_train_rows)
     _big_entries = scan_watchpool_entries(
         prices, names=_names, governance_blacklist=governance_blacklist)
     _latest_price_date = _price_dates[-1] if _price_dates else None
@@ -3107,6 +3452,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "stage1_feature_weights": stage1_feature_weights(train, feature_names),
         "watchpool_confirm_model": confirm_model,
         "watchpool_confirmations": watchpool_confirmations,
+        "watchpool_recommendations": watchpool_recommendations,
+        "watchpool_recommendation_model": watchpool_recommendation_model,
         "watchpool_big_gain_pool": watchpool_big_gain_pool,
         "llm_analyzed": len(llm_results),
         "llm_from_history": llm_from_history,
