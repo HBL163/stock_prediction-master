@@ -986,3 +986,40 @@ def test_recommendation_rows_continuous_push():
     assert ev["giant_volume_stop_rows"] >= 1
     model = chase.fit_recommendation_model(rows)
     assert model["feature_names"] == chase.RECOMMEND_FEATURES
+
+
+def test_simple_rule_confirm_day():
+    # 简化规则确认日：放量大涨/放量微跌确认，一字板不看量
+    assert chase.simple_rule_confirm_day(10.0, 2.0, False)["kind"] == "volume_up"
+    assert chase.simple_rule_confirm_day(-1.26, 2.01, False)["confirmed"] is True
+    assert chase.simple_rule_confirm_day(-3.24, 1.12, False)["confirmed"] is False
+    assert chase.simple_rule_confirm_day(5.0, 0.5, False)["confirmed"] is False
+    one = chase.simple_rule_confirm_day(10.0, 0.1, True)
+    assert one["confirmed"] is True and one["volume_exempt"] is True
+
+
+def test_simple_rule_rows_dianke_shape():
+    # 电科形态：第一天大涨放量入池，第二天涨停放量、第三天微跌放量确认推送；
+    # 不设粘合门槛（构造无粘合历史也入池），巨量不入池
+    from datetime import date, timedelta
+    days = [(date(2026, 6, 1) + timedelta(days=i)).isoformat() for i in range(60)]
+    prices = {"000201": {d: {"open": 10.0, "close": 10.0, "high": 10.0,
+                             "low": 10.0, "volume": 1000} for d in days}}
+    path = [(30, 10.92, 1030), (31, 12.01, 2060), (32, 11.86, 2010),
+            (33, 12.10, 2000), (34, 12.50, 2000), (40, 13.75, 20000)]
+    prev = 10.0
+    for idx, close, vol in path:
+        prices["000201"][days[idx]] = {"open": prev, "close": close,
+                                       "high": close, "low": prev, "volume": vol}
+        prev = close
+    for idx in range(35, 40):
+        prices["000201"][days[idx]] = {"open": 12.5, "close": 12.5,
+                                       "high": 12.5, "low": 12.5, "volume": 1000}
+    rows = chase.build_simple_rule_rows(prices)
+    mine = [r for r in rows if r["entry_date"] == days[30]]
+    assert len(mine) == 1 and mine[0]["confirmed"] is True
+    assert mine[0]["push_date"] == days[32]
+    assert mine[0]["label_return_pct"] is not None
+    assert all(r["entry_date"] != days[40] for r in rows)  # 巨量不入池
+    ev = chase.evaluate_simple_rule(rows)
+    assert ev["confirmed_pushes"] >= 1

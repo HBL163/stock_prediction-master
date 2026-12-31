@@ -345,6 +345,18 @@ RECOMMEND_FEATURES = [
     "recommend_current_volume_vs_convergence", "recommend_current_gain_pct",
     "recommend_catalyst_authenticity", "recommend_true_core_score",
 ]
+# ---- 简化规则版（用户2027-01-01：模型泛化太差，直接规则）----
+# 第一天大涨>=8%放量入池；第二天、第三天持续放量大涨或者微跌确认；
+# 一字板不看量。放量=量比基准均量>=1倍，基准=粘合满月用粘合期间均量、
+# 否则大涨前20日均量（与形态模型同口径），量比本身作连续特征输出；
+# 巨量>=5倍不入池（用户此前定版保留）。不设粘合门槛：粘合宽度/天数
+# 只作连续特征记录，不挡入池——泛化靠规则简单，不靠形态拟合。
+# 微跌=-3%<=涨幅<=0（用户此前定版），大涨确认=涨幅>0；
+# 确认日两天都须放量（一字涨停免量），T+2收盘确认推送，
+# 标签=T+3开盘买、T+4开盘卖净收益（与形态模型同口径对比）。
+SIMPLE_RULE_ENTRY_GAIN_PCT = 8.0
+SIMPLE_RULE_VOLUME_RATIO_MIN = 1.0
+SIMPLE_RULE_PULLBACK_MIN_PCT = -3.0
 FEATURE_LAYERS = {
     "均线粘合": ["ma_convergence_width", "ma_convergence_days"],
     "大涨放量": ["breakout_gain_pct", "volume_vs_convergence",
@@ -1606,6 +1618,172 @@ def evaluate_recommendation(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def simple_rule_confirm_day(gain_pct: float | None,
+                            volume_vs_baseline: float | None,
+                            is_one_word: bool) -> dict[str, Any]:
+    """简化规则确认日判定：放量大涨或者微跌，一字板不看量。
+
+    放量=量比基准均量>=1倍（连续特征，判定只用门槛）；
+    大涨=涨幅>0，微跌=-3%<=涨幅<=0；一字涨停免量直接确认。
+    """
+    if gain_pct is None:
+        return {"confirmed": False, "kind": "missing", "volume_exempt": False}
+    if is_one_word:
+        return {"confirmed": True, "kind": "one_word_limit_up",
+                "volume_exempt": True}
+    volume_ok = (volume_vs_baseline is not None
+                 and volume_vs_baseline >= SIMPLE_RULE_VOLUME_RATIO_MIN)
+    if gain_pct > 0:
+        kind = "volume_up" if volume_ok else "up_without_volume"
+    elif gain_pct >= SIMPLE_RULE_PULLBACK_MIN_PCT:
+        kind = "volume_pullback" if volume_ok else "pullback_without_volume"
+    else:
+        kind = "drop_too_deep"
+    return {"confirmed": bool(volume_ok and kind in
+                              ("volume_up", "volume_pullback")),
+            "kind": kind, "volume_exempt": False}
+
+
+def build_simple_rule_rows(
+    prices: dict[str, Any],
+    *,
+    names: dict[str, str] | None = None,
+    governance_blacklist: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """简化规则版逐入池行（用户2027-01-01定版）。
+
+    第一天大涨>=8%放量入池（量比粘合/前20日均量>=1倍、巨量>=5倍
+    不入池、一字板不看量）；第二天第三天持续放量大涨或者微跌确认，
+    两天都确认才推送（push_date=T+2）；不设粘合门槛，粘合宽度/天数
+    与各日量比作连续特征记录。推送去重：入池后观察期2天内不重复
+    入池，期满重新评估（与形态版推送标签同口径）。
+    标签=T+3开盘买、T+4开盘卖净收益（一字涨停买不进无标签，
+    一字跌停卖出顺延），与形态模型确认标签同口径可直接对比。
+    治理黑名单硬排除。覆盖=价格缓存内股票/日期。
+    """
+    blacklist = governance_blacklist or {}
+    rows: list[dict[str, Any]] = []
+    for code in sorted(prices or {}):
+        code = str(code)
+        if code in blacklist:
+            continue
+        series = _series(prices, code)
+        closes = [_num(v.get("close")) for _, v in series]
+        vols = [_num(v.get("volume")) or 0 for _, v in series]
+        limit_pct = limit_pct_for_code(code)
+        last_entry_idx = -10 ** 9
+        for i, (d, day_t) in enumerate(series):
+            if i == 0 or not closes[i] or not closes[i - 1]:
+                continue
+            gain = (closes[i] / closes[i - 1] - 1) * 100
+            if gain < SIMPLE_RULE_ENTRY_GAIN_PCT:
+                continue
+            if i - last_entry_idx <= 2:
+                continue  # 观察期不重复入池
+            wp = ma_convergence_features(closes[:i], vols[:i],
+                                         closes[i], vols[i])
+            vol_vs = wp["volume_vs_convergence"]
+            one_word = is_one_word_limit_up(day_t, closes[i - 1], limit_pct)
+            if vol_vs is not None and vol_vs >= GIANT_VOLUME_RATIO \
+                    and not one_word:
+                continue  # 巨量不入池
+            if not one_word and (vol_vs is None
+                                 or vol_vs < SIMPLE_RULE_VOLUME_RATIO_MIN):
+                continue  # 第一天须放量（一字板不看量）
+            last_entry_idx = i
+            baseline_vol = wp["convergence_avg_volume"]
+            confirm_days = []
+            for k in (1, 2):
+                j = i + k
+                if j >= len(series) or not closes[j] or not closes[j - 1]:
+                    confirm_days.append(None)
+                    continue
+                d_k, day_k = series[j]
+                gain_k = (closes[j] / closes[j - 1] - 1) * 100
+                vol_vs_k = (vols[j] / baseline_vol
+                            if vols[j] and baseline_vol else None)
+                verdict = simple_rule_confirm_day(
+                    gain_k, vol_vs_k,
+                    is_one_word_limit_up(day_k, closes[j - 1], limit_pct))
+                confirm_days.append({
+                    "date": d_k, "gain_pct": round(gain_k, 4),
+                    "volume_vs_baseline": (round(vol_vs_k, 4)
+                                           if vol_vs_k is not None else None),
+                    **verdict,
+                })
+            confirmed = all(c and c["confirmed"] for c in confirm_days)
+            push_date = confirm_days[1]["date"] if confirmed else None
+            label_ret, buy_date, sell_date, buyable = None, None, None, None
+            if confirmed and i + 4 < len(series):
+                buy_date, buy_day = series[i + 3]
+                sell_date, sell_day = series[i + 4]
+                buyable = not is_one_word_limit_up(
+                    buy_day, closes[i + 2], limit_pct)
+                if buyable:
+                    sell_open, prev_c = _num(sell_day.get("open")), closes[i + 3]
+                    if is_one_word_limit_down(sell_day, closes[i + 3],
+                                              limit_pct):
+                        sell_open = None
+                        for fd, fv in series[i + 4:]:
+                            if not is_one_word_limit_down(fv, prev_c,
+                                                          limit_pct):
+                                sell_date, sell_open = fd, _num(fv.get("open"))
+                                break
+                            prev_c = _num(fv.get("close")) or prev_c
+                    if sell_open:
+                        label_ret = net_return_pct(
+                            _num(buy_day.get("open")), sell_open)
+            rows.append({
+                "entry_date": d, "code": code,
+                "name": (names or {}).get(code),
+                "entry_gain_pct": round(gain, 4),
+                "entry_volume_vs_baseline": vol_vs,
+                "entry_one_word": one_word,
+                "ma_convergence_width": wp["ma_convergence_width"],
+                "ma_convergence_days": wp["ma_convergence_days"],
+                "confirm_days": confirm_days,
+                "confirmed": confirmed,
+                "push_date": push_date,
+                "label_buy_date": buy_date if confirmed else None,
+                "label_sell_date": sell_date if confirmed else None,
+                "label_buyable": buyable,
+                "label_return_pct": label_ret,
+            })
+    return sorted(rows, key=lambda r: (r["entry_date"], r["code"]))
+
+
+def evaluate_simple_rule(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """简化规则回测：入池->确认推送样本量/胜率/收益（标签同形态版）。"""
+    pushed = [r for r in rows if r.get("confirmed")]
+    labeled = [r for r in pushed if r.get("label_return_pct") is not None]
+    def _stats(rs: list[dict[str, Any]]) -> dict[str, Any]:
+        if not rs:
+            return {"samples": 0, "avg_label_return_pct": None,
+                    "win_rate_pct": None}
+        return {"samples": len(rs),
+                "avg_label_return_pct": round(
+                    sum(r["label_return_pct"] for r in rs) / len(rs), 4),
+                "win_rate_pct": round(
+                    sum(1 for r in rs if r["label_return_pct"] > 0)
+                    / len(rs) * 100, 2)}
+    return {
+        "definition": "第一天大涨>=8%放量入池(量比粘合/前20日均量>=1倍、"
+                      "巨量>=5倍不入池、一字板不看量、不设粘合门槛);"
+                      "第二天第三天持续放量大涨(涨幅>0)或者微跌"
+                      "(-3%<=涨幅<=0)确认,一字板不看量;两天都确认"
+                      "T+2收盘推送,标签T+3开盘买T+4开盘卖净收益",
+        "entries": len(rows),
+        "confirmed_pushes": len(pushed),
+        "confirm_rate_pct": (round(len(pushed) / len(rows) * 100, 2)
+                             if rows else None),
+        "unbuyable_pushes": sum(1 for r in pushed
+                                if r.get("label_buyable") is False),
+        "pushed_labeled": _stats(labeled),
+        "note": "覆盖=价格缓存内股票/日期,非全A股实时全集;规则参数为用户"
+                "定版,回测含设计时已知信息,不可外推",
+    }
+
+
 def _recommendation_report(samples: list[dict[str, Any]],
                            prices: dict[str, Any],
                            confirm_eval: dict[str, Any] | None = None,
@@ -2597,6 +2775,12 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any],
             "persistence_prior": CATALYST_PERSISTENCE_PRIOR.get(ctype_name),
         }
     _confirm_eval = evaluate_watchpool_confirm(_confirm_samples)
+    _rec_report = _recommendation_report(
+        _confirm_samples, prices, confirm_eval=_confirm_eval)
+    _simple_rows = build_simple_rule_rows(
+        prices, names=_names,
+        governance_blacklist={c: {} for c in gov_excluded})
+    _simple_eval = evaluate_simple_rule(_simple_rows)
     return {
         "meta": {
             "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
@@ -2629,8 +2813,25 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any],
         "watchpool_confirm_backtest": _confirm_eval,
         # 持续推荐：确认后每天更新衰减分数，巨量/低于阈值停推；
         # 基础分用第二阶段样本外确认分，防未来函数
-        "watchpool_recommendation": _recommendation_report(
-            _confirm_samples, prices, confirm_eval=_confirm_eval),
+        "watchpool_recommendation": _rec_report,
+        # 简化规则版（用户2027-01-01）与形态模型同标签口径对比：
+        # 标签均为确认后次日开盘买、再下一日开盘卖净收益
+        "simple_rule": _simple_eval,
+        "simple_rule_vs_morphology": {
+            "label": "确认后次日开盘买、再下一日开盘卖净收益(含成本滑点)",
+            "simple_rule_pushed": _simple_eval["pushed_labeled"],
+            "morphology_confirm_top_half": {
+                "samples": None,
+                "avg_label_return_pct": _confirm_eval.get(
+                    "top_half_avg_label_return_pct"),
+                "win_rate_pct": _confirm_eval.get("top_half_win_rate_pct"),
+                "auc": _confirm_eval.get("auc"),
+            },
+            "morphology_recommendation_pushed": (
+                (_rec_report.get("backtest") or {}).get("pushed")),
+            "note": "形态版入池要求粘合满月,样本远少于规则版;"
+                    "规则版不设粘合门槛,推送量大,胜率收益直接对比",
+        },
         "watchpool_big_gain_pool": {
             "definition": "全市场当日涨幅>=8%（不要求涨停）+30/60/120日均线形态"
                           "（粘合宽度/天数连续形态特征）+量>=粘合均量1倍，量比超出部分连续学习权重",
@@ -3418,6 +3619,13 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         [r for r in _rec_rows if r["date"] == _latest_price_date0],
         key=lambda r: -r["recommend_score"])
     watchpool_recommendation_model = fit_recommendation_model(_rec_train_rows)
+    _simple_rows = build_simple_rule_rows(
+        prices, names=_names,
+        governance_blacklist={c: {} for c in gov_excluded})
+    _simple_pushes = [r for r in _simple_rows
+                      if r.get("push_date") == _latest_price_date0]
+    _simple_entries_latest = [r for r in _simple_rows
+                              if r["entry_date"] == _latest_price_date0]
     _big_entries = scan_watchpool_entries(
         prices, names=_names, governance_blacklist=governance_blacklist)
     _latest_price_date = _price_dates[-1] if _price_dates else None
@@ -3453,6 +3661,9 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "watchpool_confirm_model": confirm_model,
         "watchpool_confirmations": watchpool_confirmations,
         "watchpool_recommendations": watchpool_recommendations,
+        "simple_rule_pushes": _simple_pushes,
+        "simple_rule_entries_latest": _simple_entries_latest,
+        "simple_rule_backtest": evaluate_simple_rule(_simple_rows),
         "watchpool_recommendation_model": watchpool_recommendation_model,
         "watchpool_big_gain_pool": watchpool_big_gain_pool,
         "llm_analyzed": len(llm_results),
