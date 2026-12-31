@@ -279,11 +279,15 @@ LLM_FEATURES = [
 #    粘合宽度/天数不设满月开关，全部连续形态特征进模型学习权重。
 # 2) 大涨放量（用户定版）：样本阈值=大涨>=8% + 量>=粘合均量1倍；
 #    量比超出1倍的部分（volume_excess_vs_convergence）连续学习权重。
+# 2b) 量能粘合（用户2027-01-01：量也要看是否粘合）：粘合期间量是否平稳/萎缩，
+#    变异系数/趋势斜率/近5日均量比全部连续特征进模型学习权重，不设开关。
 # 3) 新闻发酵+真核心：催化真实性（llm_catalyst）+ 真核心分（core_score）
 WATCHPOOL_FEATURES = [
     "ma_convergence_width", "ma_convergence_days",
     "breakout_gain_pct", "volume_vs_convergence",
     "volume_excess_vs_convergence",
+    "convergence_volume_cv", "convergence_volume_trend_slope",
+    "recent5_volume_vs_convergence",
     "catalyst_authenticity", "true_core_score",
     "watchpool_score",
 ]
@@ -322,6 +326,8 @@ FEATURE_LAYERS = {
     "均线粘合": ["ma_convergence_width", "ma_convergence_days"],
     "大涨放量": ["breakout_gain_pct", "volume_vs_convergence",
                  "volume_excess_vs_convergence"],
+    "量能粘合": ["convergence_volume_cv", "convergence_volume_trend_slope",
+                 "recent5_volume_vs_convergence"],
     "新闻发酵真核心": ["catalyst_authenticity", "true_core_score",
                        "watchpool_score"],
 }
@@ -756,6 +762,13 @@ def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
     不足20日用大涨前20日均量作形态基准，保证非粘合样本量比可比）；
     is_breakout = T 日涨幅>=8% 且 volume_vs_convergence>=1（用户定版样本阈值），
     量比超出1倍部分连续学习权重。
+    量能粘合（用户2027-01-01：量也要看是否粘合，窗口与基准均量同口径，
+    只用 T 日之前量，防未来函数）：
+    convergence_volume_cv = 粘合期量总体标准差/均量（越小量越平稳粘合）；
+    convergence_volume_trend_slope = 粘合期量线性回归斜率/均量（每日相对变化，
+    负=量能萎缩、正=量能渐增）；
+    recent5_volume_vs_convergence = 近5日均量/基准均量（突破前量能是否已异动）。
+    三者全部连续形态特征进第一阶段模型学习权重，不设开关。
     历史不足最长均线周期时 width=None、days=0，不编造。
     ma_periods/width_threshold 仅供诊断口径复用，默认值即用户修正后参数
     （30/60/120、粘合一个月以上；2027-01-01用户明确去掉5日线）。
@@ -784,6 +797,22 @@ def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
     conv_vols = [v for v in vols_hist[-baseline_days:] if v]
     conv_avg_vol = sum(conv_vols) / len(conv_vols) if conv_vols else None
     vol_vs = round(vol_t / conv_avg_vol, 4) if vol_t and conv_avg_vol else None
+    # 量能粘合形态：粘合期量平稳度/萎缩趋势/突破前近5日量能异动
+    vol_cv = vol_slope = recent5_vs = None
+    if conv_avg_vol and len(conv_vols) >= 2:
+        variance = sum((v - conv_avg_vol) ** 2 for v in conv_vols) / len(conv_vols)
+        vol_cv = round(variance ** 0.5 / conv_avg_vol, 4)
+        n = len(conv_vols)
+        x_mean = (n - 1) / 2
+        denom = sum((i - x_mean) ** 2 for i in range(n))
+        if denom:
+            slope = sum((i - x_mean) * (v - conv_avg_vol)
+                        for i, v in enumerate(conv_vols)) / denom
+            vol_slope = round(slope / conv_avg_vol, 6)
+    recent5_vols = [v for v in vols_hist[-5:] if v]
+    if conv_avg_vol and recent5_vols:
+        recent5_vs = round(
+            sum(recent5_vols) / len(recent5_vols) / conv_avg_vol, 4)
     prev_close = closes[-1] if closes else None
     gain = round((close_t / prev_close - 1) * 100, 4) if close_t and prev_close else None
     is_converged = 1.0 if days >= 20 else 0.0
@@ -795,6 +824,9 @@ def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
         "is_converged": is_converged,
         "breakout_gain_pct": gain,
         "volume_vs_convergence": vol_vs,
+        "convergence_volume_cv": vol_cv,
+        "convergence_volume_trend_slope": vol_slope,
+        "recent5_volume_vs_convergence": recent5_vs,
         "is_breakout": is_breakout,
         "convergence_avg_volume": conv_avg_vol,
     }
@@ -1055,6 +1087,11 @@ def _watchpool_features(wp: dict[str, Any], catalyst_auth: float | None,
         "volume_vs_convergence": vol_vs,
         "volume_excess_vs_convergence": (
             round(max(vol_vs - 1.0, 0.0), 4) if vol_vs is not None else None),
+        "convergence_volume_cv": wp.get("convergence_volume_cv"),
+        "convergence_volume_trend_slope": wp.get(
+            "convergence_volume_trend_slope"),
+        "recent5_volume_vs_convergence": wp.get(
+            "recent5_volume_vs_convergence"),
         "is_breakout": wp["is_breakout"],
         "catalyst_authenticity": catalyst_auth,
         "true_core_score": true_core_score,
@@ -1265,6 +1302,11 @@ def scan_watchpool_entries(
             "ma_convergence_days": f["ma_convergence_days"],
             "ma_convergence_width": f["ma_convergence_width"],
             "volume_vs_convergence": f["volume_vs_convergence"],
+            "convergence_volume_cv": f.get("convergence_volume_cv"),
+            "convergence_volume_trend_slope": f.get(
+                "convergence_volume_trend_slope"),
+            "recent5_volume_vs_convergence": f.get(
+                "recent5_volume_vs_convergence"),
             "watchpool_score": f["watchpool_score"],
             "confirm_status": s["watchpool"]["confirm_status"],
             "ma_periods": list(ma_periods),
@@ -2991,6 +3033,11 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             "is_converged": bool(feat.get("is_converged")),
             "breakout_gain_pct": feat.get("breakout_gain_pct"),
             "volume_vs_convergence": feat.get("volume_vs_convergence"),
+            "convergence_volume_cv": feat.get("convergence_volume_cv"),
+            "convergence_volume_trend_slope": feat.get(
+                "convergence_volume_trend_slope"),
+            "recent5_volume_vs_convergence": feat.get(
+                "recent5_volume_vs_convergence"),
             "is_breakout": bool(feat.get("is_breakout")),
             "catalyst_authenticity": feat.get("catalyst_authenticity"),
             "true_core_score": feat.get("true_core_score"),

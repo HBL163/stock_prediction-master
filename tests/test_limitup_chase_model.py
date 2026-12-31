@@ -616,6 +616,35 @@ def test_ma_convergence_and_breakout():
     assert wp3["is_converged"] == 0.0
 
 
+def test_convergence_volume_morphology():
+    # 量也要看是否粘合（用户2027-01-01）：平稳/萎缩/突破前异动连续特征
+    closes = [10.0] * 150
+    flat = chase.ma_convergence_features(closes, [1000.0] * 150, 11.0, 2500.0)
+    assert flat["convergence_volume_cv"] == 0.0
+    assert flat["convergence_volume_trend_slope"] == 0.0
+    assert flat["recent5_volume_vs_convergence"] == 1.0
+    # 粘合期量能萎缩：最后31日量2000线性降到500
+    vols = [1000.0] * 119 + [2000.0 - 50.0 * i for i in range(31)]
+    shrink = chase.ma_convergence_features(closes, vols, 11.0, 2500.0)
+    assert shrink["convergence_volume_cv"] > 0.3
+    assert shrink["convergence_volume_trend_slope"] < 0  # 萎缩为负
+    assert shrink["recent5_volume_vs_convergence"] < 1.0
+    # 突破前近5日量能异动放大
+    vols2 = [1000.0] * 145 + [3000.0] * 5
+    surge = chase.ma_convergence_features(closes, vols2, 11.0, 2500.0)
+    assert surge["recent5_volume_vs_convergence"] > 2.0
+    assert surge["convergence_volume_trend_slope"] > 0
+    # 三特征进第一阶段矩阵学习权重，不设开关；_watchpool_features 透传
+    for name in ("convergence_volume_cv", "convergence_volume_trend_slope",
+                 "recent5_volume_vs_convergence"):
+        assert name in chase.FULL_FEATURES
+        assert name in chase.FEATURE_LAYERS["量能粘合"]
+    feat = chase._watchpool_features(shrink, None, None, False)
+    assert feat["convergence_volume_cv"] == shrink["convergence_volume_cv"]
+    assert feat["recent5_volume_vs_convergence"] == \
+        shrink["recent5_volume_vs_convergence"]
+
+
 def test_watchpool_confirm_status():
     # 次日继续上涨确认；微跌3%内承接确认；量不设开关，低量同样确认
     # （量小分低由第二阶段连续量比特征学习，不一刀切）
