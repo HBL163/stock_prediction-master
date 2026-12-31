@@ -669,3 +669,111 @@ def test_watchpool_in_samples_and_prediction_pure_model():
     top = {p["code"]: p for p in result["predictions"]}["000201"]
     assert top["in_watchpool"] is True
     assert top["watchpool_confirm_status"] == "pending"
+
+
+def _confirm_sample(date, code, feats, label, sell_date="2026-01-10"):
+    return {"date": date, "code": code, "name": code,
+            "watchpool": {"confirm": {"features": feats,
+                                      "label_return_pct": label,
+                                      "label_sell_date": sell_date,
+                                      "score_asof_date": date}}}
+
+
+def test_confirm_features_and_formula_veto():
+    feats = chase.watchpool_confirm_features(
+        5.0, 2.5, -2.0, 3.0, 2.9, 3.2, 0.9, 0.8)
+    assert list(feats) == chase.CONFIRM_FEATURES
+    out = chase.confirm_score_formula(feats)
+    assert feats["confirm_t2_t1_volume_change_pct"] == 20.0  # T+2量/T+1量-1
+    # 50+6-3+3*(0.5+1)+0.05*20+1+4+3 = 66.5
+    assert out["score"] == 66.5 and out["vetoed"] is False
+    # 北巴传媒式：大跌后微跌，累计跌幅超5%否决封顶20
+    bad = chase.watchpool_confirm_features(
+        -6.82, 7.27, -9.58, 5.48, -15.76, 3.224, None, 0.724)
+    out2 = chase.confirm_score_formula(bad)
+    assert out2["vetoed"] is True and out2["score"] <= 20.0
+    assert out2["status"] == "vetoed_cumulative_drop"
+    # 量价未齐不编造分数
+    pending = chase.watchpool_confirm_features(5.0, 2.5, None, None, None, 3.0, None, None)
+    assert chase.confirm_score_formula(pending)["score"] is None
+
+
+def test_confirm_model_insufficient_sample_formula_fallback():
+    feats = chase.watchpool_confirm_features(3.0, 3.0, 2.0, 2.5, 5.06, 3.1, None, 0.6)
+    samples = [_confirm_sample(f"2026-01-{i + 1:02d}", f"000{i:03d}", feats,
+                               2.0 if i % 2 else -2.0) for i in range(11)]
+    model = chase.fit_watchpool_confirm_model(samples)
+    assert model["method"] == "formula"
+    assert model["insufficient_sample"] is True
+    assert model["train_samples"] == 11
+    pred = chase.predict_watchpool_confirm(model, feats)
+    assert pred["method"] == "formula" and pred["score"] is not None
+
+
+def test_confirm_model_logistic_when_samples_enough():
+    samples = []
+    for i in range(60):
+        good = i % 2 == 0
+        feats = chase.watchpool_confirm_features(
+            5.0 if good else -4.0, 3.0 if good else 1.0,
+            4.0 if good else -3.0, 3.0 if good else 1.0,
+            9.2 if good else -6.88, 3.2, 0.8 if good else 0.2, 0.7)
+        samples.append(_confirm_sample(
+            f"2026-{(i // 28) + 1:02d}-{(i % 28) + 1:02d}", f"001{i:03d}",
+            feats, 5.0 if good else -5.0))
+    model = chase.fit_watchpool_confirm_model(samples)
+    assert model["method"] == "logistic"
+    assert model["insufficient_sample"] is False
+    assert set(model["volume_feature_weights"]) == set(chase.CONFIRM_VOLUME_FEATURES)
+    good_feats = samples[0]["watchpool"]["confirm"]["features"]
+    bad_feats = samples[1]["watchpool"]["confirm"]["features"]
+    assert (chase.predict_watchpool_confirm(model, good_feats)["score"]
+            > chase.predict_watchpool_confirm(model, bad_feats)["score"])
+    # 否决规则在逻辑回归下仍封顶
+    assert chase.predict_watchpool_confirm(model, bad_feats)["score"] <= 20.0
+
+
+def test_confirm_in_samples_no_leakage_into_stage1():
+    # 端到端：入池样本第二阶段特征/标签构造正确，且不进第一阶段特征矩阵
+    from datetime import date, timedelta
+    days = [(date(2026, 6, 1) + timedelta(days=i)).isoformat() for i in range(175)]
+    pool_day = days[160]
+    prices = {"000201": {d: {"open": 10.0, "close": 10.0, "high": 10.0,
+                             "low": 10.0, "volume": 1000} for d in days}}
+    prices["000201"][pool_day] = {"open": 10.5, "close": 11.0, "high": 11.0,
+                                  "low": 10.4, "volume": 2600}
+    prices["000201"][days[161]] = {"open": 11.2, "close": 11.55, "high": 11.6,
+                                   "low": 11.0, "volume": 2500}   # T+1 +5%
+    prices["000201"][days[162]] = {"open": 11.5, "close": 11.32, "high": 11.6,
+                                   "low": 11.2, "volume": 3000}   # T+2 约-2%
+    prices["000201"][days[163]] = {"open": 11.4, "close": 11.8, "high": 11.9,
+                                   "low": 11.3, "volume": 2000}   # T+3 买入日
+    prices["000201"][days[164]] = {"open": 12.0, "close": 12.1, "high": 12.2,
+                                   "low": 11.9, "volume": 2000}   # T+4 卖出日
+    stock = {"code": "000201", "name": "股000201", "boards": 1,
+             "limit_up_type": "换手板", "first_limit_up_time": "10:00:00",
+             "last_limit_up_time": "10:00:00", "open_times": 2,
+             "turnover_rate": 20.0, "float_market_cap": 5.0e9,
+             "seal_amount": 1.0e8, "seal_to_cap_pct": 1.0,
+             "reasons": ["新题材"], "reason": "新题材"}
+    samples = chase.build_samples({pool_day: {"stocks": [stock]}}, prices)
+    row = samples[0]
+    assert row["features"]["in_watchpool"] == 1.0
+    confirm = row["watchpool"]["confirm"]
+    feats = confirm["features"]
+    assert feats["confirm_t1_gain_pct"] == 5.0
+    assert feats["confirm_t1_volume_vs_convergence"] == 2.5
+    assert feats["confirm_t2_volume_vs_convergence"] == 3.0
+    assert confirm["score_asof_date"] == days[162]
+    assert confirm["label_buy_date"] == days[163]
+    assert confirm["label_sell_date"] == days[164]
+    assert confirm["label_return_pct"] == chase.net_return_pct(11.4, 12.0)
+    assert confirm["formula"]["score"] is not None
+    # 防泄漏：第二阶段字段不进第一阶段特征矩阵
+    for name in chase.CONFIRM_FEATURES:
+        assert name not in chase.FULL_FEATURES
+        assert name not in row["features"]
+    # 回测扩展窗口可跑且标注公式版
+    ev = chase.evaluate_watchpool_confirm(samples)
+    assert ev["in_watchpool_labeled_samples"] == 1
+    assert ev["rows"][0]["method"] == "formula"
