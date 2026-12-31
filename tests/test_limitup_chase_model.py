@@ -159,9 +159,10 @@ def test_shrinkage_and_first_board_filter():
     assert chase._is_first_board({"features": {"boards": 1}})
     assert not chase._is_first_board({"features": {"boards": 2}})
     assert not chase._is_first_board({"features": {}})
-    # 尾盘封板/缩量板特征存在于特征集
-    assert "is_tail_seal" in chase.FULL_FEATURES
-    assert "low_volume_board" in chase.FULL_FEATURES
+    # 旧特征已移除出特征矩阵（用户2026-12-31：其他特征不要了）
+    assert "is_tail_seal" not in chase.FULL_FEATURES
+    assert "low_volume_board" not in chase.FULL_FEATURES
+    assert chase.FULL_FEATURES == chase.WATCHPOOL_FEATURES
 
 
 def test_governance_hard_exclusion():
@@ -205,7 +206,7 @@ def test_divergence_features():
     samples = chase.build_samples(pool, prices)
     feat = samples[0]["features"]
     for name in chase.DIVERGENCE_FEATURES:
-        assert name in chase.FULL_FEATURES and name in feat
+        assert name not in chase.FULL_FEATURES and name in feat  # 仅展示计算
     # 无封单峰值数据时衰减特征中性填充（None），不编造
     assert feat["seal_decay_ratio"] is None
     # 有峰值字段时自动生效：峰值4亿、收盘2亿 -> 衰减50%
@@ -239,7 +240,9 @@ def test_llm_history_used_in_predict():
     assert result["llm_from_history"] == 1
     assert result["llm_from_external"] == 0
     pred = result["predictions"][0]
-    assert pred["llm_bonus"] == 3.0  # (0.8-0.5)*10
+    assert pred["llm_bonus"] == 0.0  # 纯模型：催化进三特征，不做榜外人工加分
+    assert pred["catalyst_authenticity"] == 0.8
+    assert pred["score"] == pred["model_score"]
     assert pred["llm_catalyst"]["authenticity_score"] == 0.8
     # 不回写历史结果，避免覆盖 Muse 当日文件
     assert result["llm_history_update"] == {}
@@ -316,8 +319,9 @@ def test_leader_is_core_stock_not_first_seal_and_lone_not_leader():
     assert feat["000004"]["is_theme_core"] == 0.0
     for name in ("core_score", "is_lone_theme", "is_theme_core",
                  "core_rank_in_theme"):
-        assert name in chase.FULL_FEATURES
-    # 预测层：独苗标"独苗"并扣3分（单票题材池）
+        assert name not in chase.FULL_FEATURES  # 旧特征仅展示
+    assert "true_core_score" in chase.FULL_FEATURES
+    # 预测层：独苗标"独苗"，纯模型不人工扣分
     pool2, prices2 = _pool_and_prices()
     for day in pool2.values():
         for s in day["stocks"]:
@@ -328,7 +332,8 @@ def test_leader_is_core_stock_not_first_seal_and_lone_not_leader():
     assert result["status"] == "ok", result
     pred = result["predictions"][0]
     assert pred["role"] == "独苗"
-    assert pred["lone_penalty"] == -3.0
+    assert pred["lone_penalty"] == 0.0
+    assert pred["score"] == pred["model_score"]
 
 
 def test_theme_stage_and_diffusion_warning():
@@ -375,7 +380,7 @@ def test_theme_stage_and_diffusion_warning():
     assert latest["000101"]["diffusion_risk"] == 0.0  # 核心不误伤
     assert latest["000102"]["diffusion_risk"] == 1.0
     for name in ("theme_stage_code", "is_diffusion_stage", "diffusion_risk"):
-        assert name in chase.FULL_FEATURES
+        assert name not in chase.FULL_FEATURES
 
     result = chase.predict_latest(pool, prices, llm_history={},
                                   governance_blacklist={})
@@ -383,7 +388,7 @@ def test_theme_stage_and_diffusion_warning():
     by_code = {p["code"]: p for p in result["predictions"]}
     assert by_code["000102"]["theme_stage"] == "扩散"
     assert by_code["000102"]["warning"] == "扩散期概念股，注意危险"
-    assert by_code["000102"]["diffusion_penalty"] < 0
+    assert by_code["000102"]["diffusion_penalty"] == 0.0  # 纯模型，警告仅展示
     assert "注意危险" in by_code["000102"]["brief"]
     assert by_code["000101"]["warning"] == ""
     assert by_code["000101"]["diffusion_penalty"] == 0.0
@@ -479,7 +484,7 @@ def test_core_ignores_market_cap_and_fermentation_scope():
     assert scope["scope"] == "板块发酵"
     for name in ("is_sector_fermentation", "is_individual_fermentation",
                  "individual_catalyst_strong"):
-        assert name in chase.FULL_FEATURES
+        assert name not in chase.FULL_FEATURES
     # 预测层：强催化个股独苗不扣分并标注归属，无催化独苗仍扣3分
     pool2, prices2 = _pool_and_prices()
     for day in pool2.values():
@@ -495,10 +500,10 @@ def test_core_ignores_market_cap_and_fermentation_scope():
     pred = strong["predictions"][0]
     assert pred["fermentation_scope"] == "个股发酵"
     assert pred["lone_penalty"] == 0.0
-    assert "发酵:个股发酵" in pred["brief"]
+    assert "观察池:" in pred["brief"]
     weak = chase.predict_latest(pool2, prices2, llm_history={},
                                  governance_blacklist={})
-    assert weak["predictions"][0]["lone_penalty"] == -3.0
+    assert weak["predictions"][0]["lone_penalty"] == 0.0
 
 
 def test_seal_quality_core_and_open_board_penalty():
@@ -548,8 +553,8 @@ def test_seal_quality_core_and_open_board_penalty():
     assert feat["601106"]["is_theme_core"] == 0.0
     assert feat["601068"]["seal_quality"] > feat["601106"]["seal_quality"]
     for name in ("seal_quality", "last_seal_minutes", "seal_lock_ratio"):
-        assert name in chase.FULL_FEATURES
-    # 预测层：开板扣分与最终封板晚扣分生效，锁筹小成交额不扣缩量分
+        assert name not in chase.FULL_FEATURES
+    # 预测层：纯模型，旧人工扣分全部为0展示字段
     pool2 = {days[24]: {"stocks": [dict(zhonglv), dict(yizhong), dict(filler)]},
              days[25]: {"stocks": [dict(zhonglv), dict(yizhong), dict(filler)]},
              pool_day: {"stocks": stocks}}
@@ -557,8 +562,110 @@ def test_seal_quality_core_and_open_board_penalty():
                                   governance_blacklist={})
     assert result["status"] == "ok", result
     preds = {p["code"]: p for p in result["predictions"]}
-    assert preds["601106"]["open_board_penalty"] == -4.5
-    assert preds["601106"]["late_seal_penalty"] == -1.5
+    assert preds["601106"]["open_board_penalty"] == 0.0
+    assert preds["601106"]["late_seal_penalty"] == 0.0
+    assert preds["601106"]["score"] == preds["601106"]["model_score"]
     assert preds["601068"]["open_board_penalty"] == 0.0
     assert preds["601068"]["low_volume_penalty"] == 0.0
-    assert preds["601068"]["score"] > preds["601106"]["score"]
+
+
+def test_watchpool_three_features_only():
+    # 用户2026-12-31：训练矩阵只保留三特征体系，旧特征不进矩阵
+    assert chase.FULL_FEATURES == chase.WATCHPOOL_FEATURES
+    for old in ("boards", "seal_quality", "hist_limitup_count_20d",
+                "theme_stage_code", "llm_authenticity_score", "core_score",
+                "t1_open_premium_pct", "is_tail_seal", "low_volume_board"):
+        assert old not in chase.FULL_FEATURES, old
+    assert chase.INTERACTIONS == []
+
+
+def test_ma_convergence_and_breakout():
+    # 构造粘合序列：150日横盘10元、量1000，T日涨10%量2500
+    closes = [10.0] * 150
+    vols = [1000.0] * 150
+    wp = chase.ma_convergence_features(closes, vols, 11.0, 2500.0)
+    assert wp["ma_convergence_width"] == 0.0
+    assert wp["ma_convergence_days"] == 31.0  # 第120日起可算MA120，共31日
+    assert wp["is_converged"] == 1.0
+    assert wp["breakout_gain_pct"] == 10.0
+    assert wp["volume_vs_convergence"] == 2.5
+    assert wp["is_breakout"] == 1.0
+    # 量不足2倍或涨幅不足8%不算突破
+    assert chase.ma_convergence_features(closes, vols, 11.0, 1500.0)["is_breakout"] == 0.0
+    assert chase.ma_convergence_features(closes, vols, 10.5, 2500.0)["is_breakout"] == 0.0
+    # 趋势发散序列不粘合
+    rising = [10.0 * (1.01 ** i) for i in range(150)]
+    wp2 = chase.ma_convergence_features(rising, vols, rising[-1] * 1.1, 2500.0)
+    assert wp2["ma_convergence_days"] == 0.0
+    assert wp2["is_converged"] == 0.0
+    assert wp2["volume_vs_convergence"] is None
+    # 历史不足120日不编造
+    wp3 = chase.ma_convergence_features([10.0] * 60, [1000.0] * 60, 11.0, 2500.0)
+    assert wp3["ma_convergence_width"] is None
+    assert wp3["is_converged"] == 0.0
+
+
+def test_watchpool_confirm_status():
+    # 次日继续放量上涨确认；微跌3%内放量承接确认；大跌/缩量不确认
+    assert chase.watchpool_confirm_status([(5.0, 2.5)]) == "confirmed_continue_up"
+    assert chase.watchpool_confirm_status([(-2.0, 2.5)]) == "confirmed_pullback_support"
+    assert chase.watchpool_confirm_status([(-3.0, 2.0)]) == "confirmed_pullback_support"
+    assert chase.watchpool_confirm_status([(-5.0, 3.0), (1.0, 1.0)]) == "not_confirmed"
+    assert chase.watchpool_confirm_status([(None, None)]) == "pending"
+    # 2日内第二日确认也算
+    assert chase.watchpool_confirm_status([(-5.0, 1.0), (3.0, 2.2)]) == "confirmed_continue_up"
+
+
+def test_watchpool_in_samples_and_prediction_pure_model():
+    # 端到端：粘合满月+大涨放量+真催化核心 -> in_watchpool，预测纯模型排序
+    from datetime import date, timedelta
+    days = [(date(2026, 6, 1) + timedelta(days=i)).isoformat() for i in range(170)]
+    pool_day = days[160]
+    prices = {}
+    for code in ("000201", "000202"):
+        prices[code] = {d: {"open": 10.0, "close": 10.0, "high": 10.0,
+                            "low": 10.0, "volume": 1000} for d in days}
+        prices[code][pool_day] = {"open": 10.5, "close": 11.0, "high": 11.0,
+                                  "low": 10.4, "volume": 2600}
+        prices[code][days[161]] = {"open": 11.2, "close": 11.5, "high": 11.6,
+                                   "low": 11.0, "volume": 2400}
+        prices[code][days[162]] = {"open": 11.6, "close": 11.8, "high": 11.9,
+                                   "low": 11.4, "volume": 2000}
+    def stock(code, cap, turnover):
+        return {"code": code, "name": f"股{code}", "boards": 1,
+                "limit_up_type": "换手板", "first_limit_up_time": "10:00:00",
+                "last_limit_up_time": "10:00:00", "open_times": 2,
+                "turnover_rate": turnover, "float_market_cap": cap,
+                "seal_amount": 1.0e8, "seal_to_cap_pct": 1.0,
+                "reasons": ["新题材"], "reason": "新题材"}
+    stocks = [stock("000201", 5.0e9, 20.0), stock("000202", 5.0e9, 2.0)]
+    pool = {pool_day: {"stocks": stocks}}
+    llm = {pool_day: {"000201": {"evidence_level": 3, "business_relevance": 0.9,
+                                 "persistence_score": 0.9, "is_rumor": False,
+                                 "authenticity_score": 0.9, "expectation_gap": 0.2,
+                                 "catalyst_type": "政策", "reason": "政策落地真核心"}}}
+    samples = chase.build_samples(pool, prices, llm_features=llm)
+    row = next(s for s in samples if s["code"] == "000201")
+    feat = row["features"]
+    assert feat["is_converged"] == 1.0 and feat["is_breakout"] == 1.0
+    assert feat["in_watchpool"] == 1.0
+    assert feat["catalyst_authenticity"] == 0.9
+    assert feat["watchpool_score"] == round(1 + 1 + 0.9 + feat["true_core_score"], 4)
+    # 确认状态只在状态字段，不进训练特征
+    assert row["watchpool"]["confirm_status"] == "confirmed_continue_up"
+    assert "confirm_status" not in feat
+    # 预测：纯模型分数，人工加减分全0，三特征字段齐全
+    pool2 = {days[158]: {"stocks": stocks}, days[159]: {"stocks": stocks},
+             pool_day: {"stocks": stocks}}
+    result = chase.predict_latest(pool2, prices, llm_history=llm,
+                                  governance_blacklist={})
+    assert result["status"] == "ok", result
+    assert result["feature_names"] == chase.WATCHPOOL_FEATURES
+    for pred in result["predictions"]:
+        assert pred["score"] == pred["model_score"]
+        assert pred["llm_bonus"] == 0.0 and pred["open_board_penalty"] == 0.0
+        assert pred["lone_penalty"] == 0.0 and pred["diffusion_penalty"] == 0.0
+        assert "ma_convergence_days" in pred and "in_watchpool" in pred
+    top = {p["code"]: p for p in result["predictions"]}["000201"]
+    assert top["in_watchpool"] is True
+    assert top["watchpool_confirm_status"] == "pending"

@@ -271,34 +271,27 @@ LLM_FEATURES = [
     "llm_expectation_gap", "llm_persistence_score", "llm_authenticity_score",
     "llm_available",
 ]
-FULL_FEATURES = (
-    BASIC_FEATURES + CHARACTER_FEATURES + MICRO_FEATURES + THEME_FEATURES
-    + SENTIMENT_FEATURES + CATALYST_FEATURES + POSITION_FEATURES + TREND_FEATURES
-    + FERMENT_FEATURES + LADDER_FEATURES + DIVERGENCE_FEATURES
-    + RESERVED_FEATURES + LLM_FEATURES
-)
-FEATURE_LAYERS = {
-    "基础": BASIC_FEATURES,
-    "股性": CHARACTER_FEATURES,
-    "微观结构": MICRO_FEATURES,
-    "题材结构": THEME_FEATURES,
-    "情绪周期": SENTIMENT_FEATURES,
-    "催化": CATALYST_FEATURES,
-    "位置": POSITION_FEATURES,
-    "股性趋势承接": TREND_FEATURES,
-    "发酵阶段强度": FERMENT_FEATURES,
-    "梯队位置": LADDER_FEATURES,
-    "分歧": DIVERGENCE_FEATURES,
-    "预留(无数据)": RESERVED_FEATURES,
-    "大模型催化": LLM_FEATURES,
-}
-# 交互特征（逻辑回归抓不住的非线性组合，手工构造）
-INTERACTIONS = [
-    ("is_tail_seal", "low_volume_board"),
-    ("seal_to_cap_pct", "volume_ratio_20d"),
-    ("t1_open_premium_pct", "hist_next_premium_avg_pct"),
-    ("is_theme_core", "market_promotion_rate"),
+# ---- 三特征观察池体系（用户 2026-12-31 晚明确：其他特征不要了，纯用模型预测）----
+# 训练/预测特征矩阵只保留以下三组，旧特征列表与计算函数保留作展示/规则判定，
+# 不进特征矩阵、不参与打分排序；治理暴雷硬排除、首板过滤、竞价过滤是规则，保留。
+# 1) 均线粘合：5/30/60/120 日均线粘合一个月以上（发酵前状态，涨停日前计算）
+# 2) 大涨放量：第一次大涨>=8%，成交量>=粘合期间均量 2 倍
+# 3) 新闻发酵+真核心：催化真实性（llm_catalyst）+ 真核心分（core_score）
+WATCHPOOL_FEATURES = [
+    "ma_convergence_width", "ma_convergence_days", "is_converged",
+    "breakout_gain_pct", "volume_vs_convergence", "is_breakout",
+    "catalyst_authenticity", "true_core_score", "is_true_core",
+    "watchpool_score", "in_watchpool",
 ]
+FULL_FEATURES = list(WATCHPOOL_FEATURES)
+FEATURE_LAYERS = {
+    "均线粘合": ["ma_convergence_width", "ma_convergence_days", "is_converged"],
+    "大涨放量": ["breakout_gain_pct", "volume_vs_convergence", "is_breakout"],
+    "新闻发酵真核心": ["catalyst_authenticity", "true_core_score", "is_true_core",
+                       "watchpool_score", "in_watchpool"],
+}
+# 旧交互特征随旧特征一并移除，不再构造
+INTERACTIONS: list[tuple[str, str]] = []
 
 POLICY_WORDS = ("政策", "国务院", "部委", "规划", "试点", "补贴", "国企改革", "央企")
 EARNINGS_WORDS = ("业绩", "扭亏", "净利润", "预增", "预盈", "分红", "回购", "增持", "年报", "季报")
@@ -711,6 +704,74 @@ def _ma(values: list[float], n: int) -> float | None:
     if len(vals) < n:
         return None
     return sum(vals[-n:]) / n
+
+
+def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
+                            close_t: float | None, vol_t: float | None) -> dict[str, Any]:
+    """三特征之1+2：均线粘合（发酵前）与大涨放量突破。
+
+    closes_hist/vols_hist 为 T 日之前日线（不含 T 日，防未来函数）。
+    粘合宽度 = (max(MA5,MA30,MA60,MA120)-min(...))/当日收盘，取 T-1 日值；
+    ma_convergence_days = 截至 T-1 连续 width<5% 的交易日数；
+    is_converged = days>=20（粘合一个月以上，约20个交易日）。
+    volume_vs_convergence = T 日量 / 粘合期间均量（粘合期量能萎缩为干净基准）；
+    is_breakout = T 日涨幅>=8% 且 volume_vs_convergence>=2。
+    历史不足120日无法算 MA120 时 width=None、days=0，不编造。
+    """
+    closes = [c for c in closes_hist if c]
+    width = None
+    days = 0
+    if len(closes) >= 120:
+        prefix = [0.0]
+        for c in closes:
+            prefix.append(prefix[-1] + c)
+        def _ma_at(i: int, n: int) -> float:
+            return (prefix[i + 1] - prefix[i + 1 - n]) / n
+        widths: list[float | None] = [None] * len(closes)
+        for i in range(119, len(closes)):
+            mas = [_ma_at(i, n) for n in (5, 30, 60, 120)]
+            widths[i] = (max(mas) - min(mas)) / closes[i] if closes[i] else None
+        width = widths[-1]
+        for w in reversed(widths):
+            if w is not None and w < 0.05:
+                days += 1
+            else:
+                break
+    conv_vols = [v for v in vols_hist[-days:] if v] if days else []
+    conv_avg_vol = sum(conv_vols) / len(conv_vols) if conv_vols else None
+    vol_vs = round(vol_t / conv_avg_vol, 4) if vol_t and conv_avg_vol else None
+    prev_close = closes[-1] if closes else None
+    gain = round((close_t / prev_close - 1) * 100, 4) if close_t and prev_close else None
+    is_converged = 1.0 if days >= 20 else 0.0
+    is_breakout = 1.0 if (gain is not None and gain >= 8.0
+                          and vol_vs is not None and vol_vs >= 2.0) else 0.0
+    return {
+        "ma_convergence_width": round(width, 4) if width is not None else None,
+        "ma_convergence_days": float(days),
+        "is_converged": is_converged,
+        "breakout_gain_pct": gain,
+        "volume_vs_convergence": vol_vs,
+        "is_breakout": is_breakout,
+        "convergence_avg_volume": conv_avg_vol,
+    }
+
+
+def watchpool_confirm_status(day_gains_vols: list[tuple[float | None, float | None]]) -> str:
+    """观察池确认状态（只作状态字段输出，不进训练特征，防未来泄漏）。
+
+    入池后 2 日内：继续放量上涨（涨幅>0 且量>=粘合均量2倍）或
+    3%以内微跌放量承接（-3%<=涨幅<=0 且量>=粘合均量2倍）即确认。
+    输入为 [(当日涨幅%, 当日量/粘合均量), ...]（T+1、T+2 顺序）。
+    """
+    seen = [(g, v) for g, v in day_gains_vols if g is not None and v is not None]
+    if not seen:
+        return "pending"
+    for gain, vol_vs in seen:
+        if vol_vs >= 2.0 and gain > 0:
+            return "confirmed_continue_up"
+        if vol_vs >= 2.0 and -3.0 <= gain <= 0:
+            return "confirmed_pullback_support"
+    return "not_confirmed"
 
 
 def _linreg_slope_pct(values: list[float]) -> float | None:
@@ -1253,7 +1314,45 @@ def build_samples(
                 round(max(0.0, min(1.0, (seal_peak - seal) / seal_peak)), 4)
                 if seal_peak and seal is not None and seal_peak > 0 else None
             )
+            # ---- 三特征观察池（唯一进训练/预测矩阵的特征）----
+            wp = ma_convergence_features(closes_hist, vols_hist, close_t, vol_t)
+            _llm_norm = _normalize_llm_item(((llm_features or {}).get(d) or {}).get(code))
+            catalyst_auth = _llm_norm["authenticity_score"] if _llm_norm else None
+            true_core_score = core_info.get("core_score")
+            wp_features = {
+                "ma_convergence_width": wp["ma_convergence_width"],
+                "ma_convergence_days": wp["ma_convergence_days"],
+                "is_converged": wp["is_converged"],
+                "breakout_gain_pct": wp["breakout_gain_pct"],
+                "volume_vs_convergence": wp["volume_vs_convergence"],
+                "is_breakout": wp["is_breakout"],
+                "catalyst_authenticity": catalyst_auth,
+                "true_core_score": true_core_score,
+                "is_true_core": 1.0 if core_info.get("is_core") else 0.0,
+                # 组合分：粘合(0/1)+突破(0/1)+催化真实性(缺失中性0.5)+真核心分
+                "watchpool_score": round(
+                    wp["is_converged"] + wp["is_breakout"]
+                    + (catalyst_auth if catalyst_auth is not None else 0.5)
+                    + (true_core_score or 0.0), 4),
+                "in_watchpool": 1.0 if (wp["is_converged"] and wp["is_breakout"]) else 0.0,
+            }
+            # 观察池确认状态：用 T+1/T+2 实际量价判定，只作状态字段，
+            # 不进 features 训练矩阵（预测时未来未知，防泄漏）
+            _conv_avg = wp["convergence_avg_volume"]
+            def _gain_vol(prev_c, day):
+                c, v = _num(day.get("close")), _num(day.get("volume"))
+                gain = (c / prev_c - 1) * 100 if c and prev_c else None
+                vol_vs = v / _conv_avg if v and _conv_avg else None
+                return gain, vol_vs
+            if wp_features["in_watchpool"]:
+                _g1 = _gain_vol(close_t, day1)
+                _g2 = _gain_vol(close1, day2)
+                wp_confirm = watchpool_confirm_status([_g1, _g2])
+            else:
+                wp_confirm = "not_in_watchpool"
             features = {
+                **wp_features,
+                # 以下旧特征仅保留计算作展示/规则判定，不进特征矩阵（FULL_FEATURES）
                 # 基础
                 "boards": _num(s.get("boards")),
                 "seal_to_cap_pct": _num(s.get("seal_to_cap_pct")),
@@ -1439,6 +1538,9 @@ def build_samples(
                     "close_t": close_t, "open_t1": open1, "close_t1": close1,
                     "open_t2": open2, "close_t2": close2,
                     "features": features,
+                    "watchpool": {**wp_features,
+                                  "convergence_avg_volume": wp["convergence_avg_volume"],
+                                  "confirm_status": wp_confirm},
                     "return_open_t2_pct": net_return_pct(open1, sell_open) if buyable and sell_open else None,
                     "return_close_t2_pct": net_return_pct(open1, close2) if buyable and close2 else None,
                 }
@@ -1591,17 +1693,19 @@ def walk_forward_model(
     }
 
 
-def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any]) -> dict[str, Any]:
+def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any],
+                 llm_history: dict[str, Any] | None = None) -> dict[str, Any]:
     # 只针对首板：回测/训练样本过滤 boards==1（股性特征已用全部历史事件算好）
     # 治理硬排除与预测同口径：暴雷/造假股样本不进训练/回测，避免学到雷股溢价
     gov_excluded = governance_exclusions(pool_days)
-    samples = [s for s in build_samples(pool_days, prices)
+    samples = [s for s in build_samples(pool_days, prices, llm_features=llm_history)
                if _is_first_board(s) and str(s.get("code")) not in gov_excluded]
     ok = [s for s in samples if s.get("status") == "ok"]
     dates = sorted(pool_days or {})
     variants = run_variants(samples)
-    basic = walk_forward_model(samples, BASIC_FEATURES)
+    # 纯三特征模型（用户2026-12-31：其他特征不要了）；basic/full 同口径保留键名兼容报告
     full = walk_forward_model(samples, FULL_FEATURES)
+    basic = full
     # 消融：基础 / +股性趋势承接 / +发酵阶段强度 / 全特征
     def _ablation_entry(res: dict[str, Any]) -> dict[str, Any]:
         return {
@@ -1610,16 +1714,7 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any]) -> dict[str,
             "top20_win_rate": (res.get("top20") or {}).get("win_rate_pct"),
             "bottom20_avg": (res.get("bottom20") or {}).get("avg_net_return_pct"),
         }
-    ablation = {"基础": _ablation_entry(basic)}
-    char_set = BASIC_FEATURES + CHARACTER_FEATURES + TREND_FEATURES
-    ablation["+股性趋势承接"] = _ablation_entry(walk_forward_model(samples, char_set))
-    ferment_set = char_set + THEME_FEATURES + FERMENT_FEATURES
-    ablation["+发酵阶段强度"] = _ablation_entry(walk_forward_model(samples, ferment_set))
-    ablation["+梯队位置层"] = _ablation_entry(
-        walk_forward_model(samples, ferment_set + LADDER_FEATURES))
-    ablation["+催化真实性层"] = _ablation_entry(
-        walk_forward_model(samples, ferment_set + LADDER_FEATURES + CATALYST_FEATURES))
-    ablation["全特征"] = _ablation_entry(full)
+    ablation = {"三特征观察池": _ablation_entry(full)}
     for res in (basic, full):
         res.pop("scored", None)
     # 各类催化历史统计：次日溢价 / 晋级率 / 追入净收益（数据校准持续性）
@@ -1888,7 +1983,7 @@ def render_report(result: dict[str, Any]) -> str:
                 f"{m['median_net_return_pct']} | {m['profit_loss_ratio']} | {m['max_drawdown_pct']} |"
             )
     lines += ["", "## 模型 walk-forward 验证（前60个交易日训练、后20日预测滚动）", ""]
-    for label, key in (("基础特征", "model_basic"), ("全分层特征", "model_full")):
+    for label, key in (("三特征观察池", "model_full"),):
         m = result[key]
         if m.get("status") != "ok":
             lines.append(f"- {label}：样本不足，未能验证")
@@ -2123,7 +2218,7 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         return {"status": "no_data", "predictions": [], "excluded": []}
     if governance_blacklist is None:
         governance_blacklist = load_governance_blacklist()
-    feature_names = [f for f in FULL_FEATURES if f != "t1_open_premium_pct"]
+    feature_names = list(FULL_FEATURES)  # 纯三特征，无竞价等旧特征
     # 最新交易日可能尚无收盘价（盘中运行/价格源未更新）：向前回退到最近一个能构造特征的交易日，
     # 避免用空预测覆盖上一期好数据。
     latest = dates[-1]
@@ -2215,6 +2310,17 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         if item:
             row["features"].update(llm_to_features(item))
             row["llm_catalyst"] = item
+            # 催化真实性作为三特征输入进模型（不做榜外人工加分）；
+            # 外部兜底新分析在此回填，同步更新组合分
+            f = row["features"]
+            f["catalyst_authenticity"] = item["authenticity_score"]
+            f["watchpool_score"] = round(
+                (f.get("is_converged") or 0.0) + (f.get("is_breakout") or 0.0)
+                + item["authenticity_score"] + (f.get("true_core_score") or 0.0), 4)
+            if isinstance(row.get("watchpool"), dict):
+                row["watchpool"].update({
+                    "catalyst_authenticity": item["authenticity_score"],
+                    "watchpool_score": f["watchpool_score"]})
     selection = select_prediction_model(train, feature_names)
     chosen_model = selection["chosen"]
     try:
@@ -2230,48 +2336,21 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         feat = row["features"]
         role_label = {2.0: "龙头", 1.0: "前排", 0.0: "跟风", -1.0: "独苗"}.get(feat.get("role_code"), "-")
         llm_item = row.get("llm_catalyst")
-        # LLM 真实性修正：综合分偏离中性 0.5 的幅度映射到 ±5 分，传闻/蹭热点扣分
-        llm_bonus = round((llm_item["authenticity_score"] - 0.5) * 10, 1) if llm_item else 0.0
-        # 明确扣分方向（与用户盘感一致，不只靠模型学权重）：
-        # 尾盘封板 -3 分；缩量板按量能缺口扣分，量比<0.7 时最高约 -3 分
-        tail_penalty = -3.0 if feat.get("is_tail_seal") else 0.0
-        # 独苗扣分看发酵归属：个股发酵且催化真实证据强，个股本身即标的，
-        # 不因独苗扣分；无明确催化的独苗仍 -3（不立于危墙之下）
-        lone_penalty = (
-            -3.0 if feat.get("is_lone_theme")
-            and not feat.get("individual_catalyst_strong") else 0.0)
-        # 扩散/退潮期概念股（非核心）扣分+危险提醒；核心标的不误伤。
-        # 前排扣2分、跟风扣4分（扩散期后排涨停是退潮前兆）
+        # 纯模型预测（用户2026-12-31）：排序/评分只由三特征模型输出决定，
+        # 不加人工主观调整；旧人工扣分/加分（llm_bonus、开板、晚封/尾盘、
+        # 缩量、独苗、扩散）全部移除，仅保留 0.0 展示字段兼容旧榜单格式。
+        # 催化真实性与真核心分已作为三特征输入进模型，不做榜外加分。
+        llm_bonus = 0.0
+        tail_penalty = 0.0
+        lone_penalty = 0.0
         stage_code_val = feat.get("theme_stage_code")
         stage_label = THEME_STAGE_LABELS.get(stage_code_val, "-")
         diffusion_penalty = 0.0
-        warning = ""
-        if feat.get("diffusion_risk"):
-            diffusion_penalty = -2.0 if feat.get("role_code") == 1.0 else -4.0
-            warning = f"{stage_label}期概念股，注意危险"
-        low_vol = feat.get("low_volume_board") or 0.0
-        volume_penalty = round(-3.0 * low_vol, 1) if low_vol > 0.3 else 0.0
-        # 锁筹豁免：零开板+封单/成交额>=2 的早封大封单，小成交额是
-        # 锁筹买不到，不是没承接，缩量扣分取消（中铝国际型）。
-        if (feat.get("open_times") or 0) == 0 and (feat.get("seal_lock_ratio") or 0) >= 2:
-            volume_penalty = 0.0
-        # 开板扣分：每次开板 -1.5，上限 -6（多次开板=分歧大、封板质量差）
-        open_times_val = feat.get("open_times") or 0
-        open_board_penalty = round(-min(6.0, 1.5 * open_times_val), 1)
-        # 最终封板晚扣分：13:00后才封死 -1.5，14:00后 -3（与尾盘封板衔接，
-        # 取两者较大扣分不重复叠加）
-        last_seal_min = feat.get("last_seal_minutes")
+        warning = f"{stage_label}期概念股，注意危险" if feat.get("diffusion_risk") else ""
+        volume_penalty = 0.0
+        open_board_penalty = 0.0
         late_seal_penalty = 0.0
-        if last_seal_min is not None:
-            if last_seal_min >= 270:
-                late_seal_penalty = -3.0
-            elif last_seal_min >= 210:
-                late_seal_penalty = -1.5
-        late_seal_penalty = min(late_seal_penalty, tail_penalty) if tail_penalty else late_seal_penalty
-        tail_penalty = 0.0  # 已并入 late_seal_penalty，避免重复扣分
-        final_score = max(0.0, min(100.0, round(
-            score * 100 + llm_bonus + tail_penalty + volume_penalty + lone_penalty
-            + diffusion_penalty + open_board_penalty + late_seal_penalty, 1)))
+        final_score = round(score * 100, 1)
         predictions.append({
             "code": row["code"], "name": row.get("name"), "theme": row.get("theme"),
             "catalyst_type": (llm_item or {}).get("catalyst_type") or row.get("catalyst_type"),
@@ -2291,6 +2370,20 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             "diffusion_penalty": diffusion_penalty,
             "warning": warning,
             "win_probability_pct": round(score * 100, 1),
+            # 三特征观察池（榜单可见；确认状态预测时为 pending，次日量价确认）
+            "ma_convergence_width": feat.get("ma_convergence_width"),
+            "ma_convergence_days": feat.get("ma_convergence_days"),
+            "is_converged": bool(feat.get("is_converged")),
+            "breakout_gain_pct": feat.get("breakout_gain_pct"),
+            "volume_vs_convergence": feat.get("volume_vs_convergence"),
+            "is_breakout": bool(feat.get("is_breakout")),
+            "catalyst_authenticity": feat.get("catalyst_authenticity"),
+            "true_core_score": feat.get("true_core_score"),
+            "is_true_core": bool(feat.get("is_true_core")),
+            "watchpool_score": feat.get("watchpool_score"),
+            "in_watchpool": bool(feat.get("in_watchpool")),
+            "watchpool_confirm_status": (
+                "pending" if feat.get("in_watchpool") else "not_in_watchpool"),
             "llm_catalyst": (
                 {"catalyst_type": llm_item["catalyst_type"],
                  "evidence_level": llm_item["evidence_level"],
@@ -2301,10 +2394,14 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
                 if llm_item else None
             ),
             "brief": (
-                f"股性:近20日涨停{feat.get('hist_limitup_count_20d')}次 "
-                f"梯队:{role_label}(题材{feat.get('theme_count')}家) "
-                f"催化:{row.get('catalyst_type')}(证据等级{feat.get('evidence_level')}) "
-                f"阶段:{stage_label} 发酵:{row.get('fermentation_scope')}"
+                f"粘合:{feat.get('ma_convergence_days')}日"
+                f"(宽{feat.get('ma_convergence_width')}) "
+                f"突破:涨{feat.get('breakout_gain_pct')}%"
+                f"量比粘合均量{feat.get('volume_vs_convergence')} "
+                f"催化真实性:{feat.get('catalyst_authenticity')} "
+                f"真核心分:{feat.get('true_core_score')} "
+                f"观察池:{'是' if feat.get('in_watchpool') else '否'} "
+                f"梯队:{role_label} 阶段:{stage_label}"
                 + (f" ⚠{warning}" if warning else "")
             ),
         })
@@ -2319,9 +2416,10 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "stale": latest < dates[-1],
         "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
         "train_samples": len(train),
+        "feature_names": feature_names,
         "excluded": excluded,
         "governance_blacklist_size": len(governance_blacklist),
-        "note": "只含首板：T日收盘后预测排序（未含T+1竞价涨幅）；分数=模型胜率+大模型催化真实性修正(±5)-开板次数扣分(每次-1.5上限-6)-最终封板晚/尾盘封板扣分-缩量板/独苗扣分；封板质量(开板/最终封板/锁筹)进核心判定，早封大封单锁筹小成交额不惩罚；龙头=板块核心标的（不看市值、与封板先后无关）；发酵归属见fermentation_scope/basis：板块发酵找核心/正宗标的，个股发酵个股本身即标的、强催化独苗不扣分，无明确催化独苗扣3分；扩散/退潮期非核心概念股扣分并标危险提醒（warning字段），核心不误伤；暴雷/造假治理黑名单股硬排除（见excluded，训练同步排除）。仅供研究，不构成投资建议。",
+        "note": "只含首板：纯三特征模型预测（均线粘合5/30/60/120满月+大涨>=8%量>=粘合均量2倍+新闻催化真实性/真核心分），排序/评分只由模型输出决定，无人工加减分；旧特征与人工扣分仅保留展示字段不参与排序；观察池标记in_watchpool，确认状态次日量价判定；治理暴雷硬排除见excluded。仅供研究，不构成投资建议。",
         "llm_analyzed": len(llm_results),
         "llm_from_history": llm_from_history,
         "llm_from_external": llm_from_external,
@@ -2360,7 +2458,14 @@ def main() -> None:
         prices = info["cache"]
     else:
         prices = load_price_cache(cache_path)
-    result = run_backtest(pool_days, prices)
+    llm_hist_path = ROOT / "data" / "chase" / "llm_catalyst_history.json"
+    llm_history: dict[str, Any] = {}
+    if llm_hist_path.exists():
+        try:
+            llm_history = json.loads(llm_hist_path.read_text(encoding="utf-8"))
+        except ValueError:
+            llm_history = {}
+    result = run_backtest(pool_days, prices, llm_history=llm_history)
     Path(args.json).parent.mkdir(parents=True, exist_ok=True)
     Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
@@ -2370,13 +2475,6 @@ def main() -> None:
     state_path.write_text(json.dumps(backfill_state(pool_days), ensure_ascii=False, indent=2),
                           encoding="utf-8")
     if args.predict:
-        llm_hist_path = ROOT / "data" / "chase" / "llm_catalyst_history.json"
-        llm_history: dict[str, Any] = {}
-        if llm_hist_path.exists():
-            try:
-                llm_history = json.loads(llm_hist_path.read_text(encoding="utf-8"))
-            except ValueError:
-                llm_history = {}
         prediction = predict_latest(pool_days, prices, llm_history=llm_history)
         update = prediction.pop("llm_history_update", {})
         if update:
