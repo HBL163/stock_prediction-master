@@ -1,0 +1,13 @@
+{
+  "trade_date": "2026-12-31",
+  "model_version": "chase-v2-random_forest",
+  "train_samples": 6088,
+  "drift": {
+    "status": "ok",
+    "realized": 51,
+    "recent_auc": 0.3694,
+    "recent_win_rate_pct": 33.33,
+    "alert": true,
+    "action": "触发全量重训并检查特征漂移"
+  }
+}
