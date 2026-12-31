@@ -274,15 +274,18 @@ LLM_FEATURES = [
 # ---- 三特征观察池体系（用户 2026-12-31 晚明确：其他特征不要了，纯用模型预测）----
 # 训练/预测特征矩阵只保留以下三组，旧特征列表与计算函数保留作展示/规则判定，
 # 不进特征矩阵、不参与打分排序；治理暴雷硬排除、首板过滤、竞价过滤是规则，保留。
-# 1) 均线粘合：30/60/120 日均线粘合一个月以上（用户2027-01-01修正：去掉5日线，
-#    粘合度只看大涨之前的30/60/120日均线；发酵前状态，大涨日前计算）
-# 2) 大涨放量：第一次大涨>=8%，成交量>=粘合期间均量 2 倍
+# 1) 均线粘合：30/60/120 日均线（用户2027-01-01修正：去掉5日线，
+#    粘合度只看大涨之前的30/60/120日均线；发酵前状态，大涨日前计算）。
+#    粘合宽度/天数不设满月开关，全部连续形态特征进模型学习权重。
+# 2) 大涨放量（用户定版）：样本阈值=大涨>=8% + 量>=粘合均量1倍；
+#    量比超出1倍的部分（volume_excess_vs_convergence）连续学习权重。
 # 3) 新闻发酵+真核心：催化真实性（llm_catalyst）+ 真核心分（core_score）
 WATCHPOOL_FEATURES = [
-    "ma_convergence_width", "ma_convergence_days", "is_converged",
-    "breakout_gain_pct", "volume_vs_convergence", "is_breakout",
-    "catalyst_authenticity", "true_core_score", "is_true_core",
-    "watchpool_score", "in_watchpool",
+    "ma_convergence_width", "ma_convergence_days",
+    "breakout_gain_pct", "volume_vs_convergence",
+    "volume_excess_vs_convergence",
+    "catalyst_authenticity", "true_core_score",
+    "watchpool_score",
 ]
 FULL_FEATURES = list(WATCHPOOL_FEATURES)
 # ---- 第二阶段确认模型（用户 2027-01-01：第二天、第三天的量和涨幅也要用模型学习）----
@@ -316,10 +319,11 @@ CONFIRM_MIN_TRAIN_SAMPLES = 30
 CONFIRM_MIN_CLASS_SAMPLES = 8
 CONFIRM_CUM_DROP_VETO_PCT = -5.0  # T+1~T+2 累计跌幅超 5% 否决（大跌后微跌不算承接）
 FEATURE_LAYERS = {
-    "均线粘合": ["ma_convergence_width", "ma_convergence_days", "is_converged"],
-    "大涨放量": ["breakout_gain_pct", "volume_vs_convergence", "is_breakout"],
-    "新闻发酵真核心": ["catalyst_authenticity", "true_core_score", "is_true_core",
-                       "watchpool_score", "in_watchpool"],
+    "均线粘合": ["ma_convergence_width", "ma_convergence_days"],
+    "大涨放量": ["breakout_gain_pct", "volume_vs_convergence",
+                 "volume_excess_vs_convergence"],
+    "新闻发酵真核心": ["catalyst_authenticity", "true_core_score",
+                       "watchpool_score"],
 }
 # 旧交互特征随旧特征一并移除，不再构造
 INTERACTIONS: list[tuple[str, str]] = []
@@ -746,9 +750,12 @@ def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
     closes_hist/vols_hist 为 T 日之前日线（不含 T 日，防未来函数）。
     粘合宽度 = (max(MA30,MA60,MA120)-min(...))/当日收盘，取 T-1 日值；
     ma_convergence_days = 截至 T-1 连续 width<5% 的交易日数；
-    is_converged = days>=20（粘合一个月以上，约20个交易日）。
-    volume_vs_convergence = T 日量 / 粘合期间均量（粘合期量能萎缩为干净基准）；
-    is_breakout = T 日涨幅>=8% 且 volume_vs_convergence>=2。
+    is_converged = days>=20 仅作展示标记，不进特征矩阵、不作入池开关；
+    粘合宽度/天数连续形态特征学习权重。
+    volume_vs_convergence = T 日量 / 基准均量（粘合期>=20日用粘合期间均量，
+    不足20日用大涨前20日均量作形态基准，保证非粘合样本量比可比）；
+    is_breakout = T 日涨幅>=8% 且 volume_vs_convergence>=1（用户定版样本阈值），
+    量比超出1倍部分连续学习权重。
     历史不足最长均线周期时 width=None、days=0，不编造。
     ma_periods/width_threshold 仅供诊断口径复用，默认值即用户修正后参数
     （30/60/120、粘合一个月以上；2027-01-01用户明确去掉5日线）。
@@ -773,14 +780,15 @@ def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
                 days += 1
             else:
                 break
-    conv_vols = [v for v in vols_hist[-days:] if v] if days else []
+    baseline_days = days if days >= 20 else 20
+    conv_vols = [v for v in vols_hist[-baseline_days:] if v]
     conv_avg_vol = sum(conv_vols) / len(conv_vols) if conv_vols else None
     vol_vs = round(vol_t / conv_avg_vol, 4) if vol_t and conv_avg_vol else None
     prev_close = closes[-1] if closes else None
     gain = round((close_t / prev_close - 1) * 100, 4) if close_t and prev_close else None
     is_converged = 1.0 if days >= 20 else 0.0
     is_breakout = 1.0 if (gain is not None and gain >= 8.0
-                          and vol_vs is not None and vol_vs >= 2.0) else 0.0
+                          and vol_vs is not None and vol_vs >= 1.0) else 0.0
     return {
         "ma_convergence_width": round(width, 4) if width is not None else None,
         "ma_convergence_days": float(days),
@@ -795,17 +803,18 @@ def ma_convergence_features(closes_hist: list[float], vols_hist: list[float],
 def watchpool_confirm_status(day_gains_vols: list[tuple[float | None, float | None]]) -> str:
     """观察池确认状态（只作状态字段输出，不进训练特征，防未来泄漏）。
 
-    入池后 2 日内：继续放量上涨（涨幅>0 且量>=粘合均量2倍）或
-    3%以内微跌放量承接（-3%<=涨幅<=0 且量>=粘合均量2倍）即确认。
+    入池后 2 日内：继续上涨（涨幅>0）或 3%以内微跌承接
+    （-3%<=涨幅<=0）即确认；量不设开关，T+1/T+2 量比纯连续特征
+    进第二阶段模型学习权重（量小分低、量大分高）。
     输入为 [(当日涨幅%, 当日量/粘合均量), ...]（T+1、T+2 顺序）。
     """
-    seen = [(g, v) for g, v in day_gains_vols if g is not None and v is not None]
+    seen = [g for g, v in day_gains_vols if g is not None]
     if not seen:
         return "pending"
-    for gain, vol_vs in seen:
-        if vol_vs >= 2.0 and gain > 0:
+    for gain in seen:
+        if gain > 0:
             return "confirmed_continue_up"
-        if vol_vs >= 2.0 and -3.0 <= gain <= 0:
+        if -3.0 <= gain <= 0:
             return "confirmed_pullback_support"
     return "not_confirmed"
 
@@ -842,7 +851,7 @@ def confirm_score_formula(features: dict[str, Any]) -> dict[str, Any]:
     """样本不足时的公式版 3 天综合确认分（0-100，逐日涨幅/量比加权）。
 
     公式：50 + 1.2*clip(T+1涨幅,-10,10) + 1.5*clip(T+2涨幅,-10,10)
-    + 3*[(min(T+1量比,4)-2) + (min(T+2量比,4)-2)]
+    + 3*[(min(T+1量比,4)-1) + (min(T+2量比,4)-1)]（量比=1中性，量小扣分量大加分）
     + 0.05*clip(T+2量/T+1量变化率%,-50,100)
     + 5*clip(观察池评分-3,-1,1) + 10*(催化真实性-0.5) + 10*(真核心分-0.5)，
     缺失项按中性 0 计；T+1~T+2 累计跌幅超 5% 否决，分数上限 20。
@@ -861,7 +870,7 @@ def confirm_score_formula(features: dict[str, Any]) -> dict[str, Any]:
         "base": 50.0,
         "t1_gain": round(1.2 * _clip(g1, -10.0, 10.0), 4),
         "t2_gain": round(1.5 * _clip(g2, -10.0, 10.0), 4),
-        "volume": round(3.0 * ((min(v1, 4.0) - 2.0) + (min(v2, 4.0) - 2.0)), 4),
+        "volume": round(3.0 * ((min(v1, 4.0) - 1.0) + (min(v2, 4.0) - 1.0)), 4),
         "t2_t1_volume_change": round(0.05 * _clip(
             _num(features.get("confirm_t2_t1_volume_change_pct")) or 0.0,
             -50.0, 100.0), 4),
@@ -925,7 +934,7 @@ def fit_watchpool_confirm_model(samples: list[dict[str, Any]]) -> dict[str, Any]
                          "分数仅作观察排序不作概率解释")}
     scaler = _fit_scaler(rows, CONFIRM_FEATURES)
     X = [_vector(r, CONFIRM_FEATURES, scaler) for r in rows]
-    w, b = _fit_logistic(X, labels, epochs=200)
+    w, b = _fit_logistic(X, labels, epochs=200 if len(rows) < 1000 else 60)
     feature_weights = {name: round(v, 6)
                        for name, v in zip(CONFIRM_FEATURES, w)}
     return {**base, "method": "logistic", "insufficient_sample": False,
@@ -967,16 +976,24 @@ def evaluate_watchpool_confirm(samples: list[dict[str, Any]]) -> dict[str, Any]:
     """
     rows = _confirm_rows(samples)
     scored = []
-    for i, row in enumerate(rows):
-        prior = [s for s in samples
-                 if str(s.get("date")) < str(row["date"])
-                 and (((s.get("watchpool") or {}).get("confirm") or {})
-                      .get("label_sell_date") or "9999") < str(row["date"])]
+    # 样本池扩到全市场大涨后入池样本数千级：按250行分块扩展窗口重训，
+    # 块内共用块首日期之前已实现标签训练的模型，防未来函数且可扩展。
+    for start in range(0, len(rows), 250):
+        block = rows[start:start + 250]
+        block_date = str(block[0]["date"])
+        prior = [{"date": r["date"], "code": r["code"], "name": r["name"],
+                  "watchpool": {"confirm": {
+                      "features": r["features"],
+                      "label_return_pct": r["label_return_pct"]}}}
+                 for r in rows
+                 if str(r["date"]) < block_date
+                 and (r.get("label_sell_date") or "9999") < block_date]
         model = fit_watchpool_confirm_model(prior)
-        pred = predict_watchpool_confirm(model, row["features"])
-        if pred["score"] is not None:
-            scored.append({**row, "confirm_score": pred["score"],
-                           "vetoed": pred["vetoed"], "method": pred["method"]})
+        for row in block:
+            pred = predict_watchpool_confirm(model, row["features"])
+            if pred["score"] is not None:
+                scored.append({**row, "confirm_score": pred["score"],
+                               "vetoed": pred["vetoed"], "method": pred["method"]})
     labels = [1 if r["label_return_pct"] > 0 else 0 for r in scored]
     order = sorted(scored, key=lambda r: -r["confirm_score"])
     half = order[:max(1, len(order) // 2)] if order else []
@@ -1004,30 +1021,48 @@ def evaluate_watchpool_confirm(samples: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _morphology_score(width: float | None, days: float | None,
+                      vol_vs: float | None, catalyst_auth: float | None,
+                      true_core_score: float | None) -> float:
+    """观察池形态分（连续排序分，非开关）：粘合天数/宽度/量比超出部分。
+
+    天数分=min(天数,60)/60，宽度分=clip(1-宽度/20%,0,1)，
+    量分=min(max(量比-1,0),2)/2，再加催化真实性(缺失中性0.5)+真核心分。
+    """
+    days_score = min(days or 0.0, 60.0) / 60.0
+    width_score = max(0.0, min(1.0, 1.0 - (width if width is not None else 0.20) / 0.20))
+    vol_score = min(max((vol_vs or 1.0) - 1.0, 0.0), 2.0) / 2.0
+    return round(days_score + width_score + vol_score
+                 + (catalyst_auth if catalyst_auth is not None else 0.5)
+                 + (true_core_score or 0.0), 4)
+
+
 def _watchpool_features(wp: dict[str, Any], catalyst_auth: float | None,
                         true_core_score: float | None,
                         is_true_core: bool) -> dict[str, Any]:
-    """三特征入池判定（用户原话）：粘合满月 + 第一天大涨>=8%且量>=粘合均量2倍。
+    """三特征入池判定（用户定版）：大涨>=8% + 量>=粘合均量1倍。
 
-    in_watchpool 只看粘合与突破两条硬条件；催化真实性/真核心进组合分与
-    模型学习，不作入池门槛（历史催化覆盖不足时不误杀入池标的）。
+    粘合宽度/天数不设满月开关、量比超出1倍部分全部连续形态特征
+    进模型学习权重；in_watchpool 只作样本/观察池标记，不进特征矩阵。
+    催化真实性/真核心进形态分与模型学习，不作入池门槛。
     """
+    vol_vs = wp["volume_vs_convergence"]
     return {
         "ma_convergence_width": wp["ma_convergence_width"],
         "ma_convergence_days": wp["ma_convergence_days"],
         "is_converged": wp["is_converged"],
         "breakout_gain_pct": wp["breakout_gain_pct"],
-        "volume_vs_convergence": wp["volume_vs_convergence"],
+        "volume_vs_convergence": vol_vs,
+        "volume_excess_vs_convergence": (
+            round(max(vol_vs - 1.0, 0.0), 4) if vol_vs is not None else None),
         "is_breakout": wp["is_breakout"],
         "catalyst_authenticity": catalyst_auth,
         "true_core_score": true_core_score,
         "is_true_core": 1.0 if is_true_core else 0.0,
-        # 组合分：粘合(0/1)+突破(0/1)+催化真实性(缺失中性0.5)+真核心分
-        "watchpool_score": round(
-            wp["is_converged"] + wp["is_breakout"]
-            + (catalyst_auth if catalyst_auth is not None else 0.5)
-            + (true_core_score or 0.0), 4),
-        "in_watchpool": 1.0 if (wp["is_converged"] and wp["is_breakout"]) else 0.0,
+        "watchpool_score": _morphology_score(
+            wp["ma_convergence_width"], wp["ma_convergence_days"], vol_vs,
+            catalyst_auth, true_core_score),
+        "in_watchpool": 1.0 if wp["is_breakout"] else 0.0,
     }
 
 
@@ -1108,8 +1143,8 @@ def build_big_gain_samples(
     """全市场大涨样本池（用户 2027-01-01：第一天大涨8个点以上，不是涨停首板）。
 
     扫描价格缓存全部股票全部交易日：当日涨幅>=min_gain_pct（不要求涨停）
-    即一条样本，三特征与入池判定与首板池同口径（粘合满月+量>=粘合均量2倍
-    才 in_watchpool）。覆盖范围 = 价格缓存内的股票与日期（非全A股实时全集，
+    且量>=粘合均量1倍即一条样本（用户定版样本阈值），粘合宽度/天数与
+    量比超出部分连续形态特征学习权重。覆盖范围 = 价格缓存内的股票与日期（非全A股实时全集，
     缓存外股票抓不到，调用方须在报告中注明覆盖）。治理黑名单硬排除。
     非涨停池标的无题材梯队信息，true_core_score=None、is_true_core=0，
     催化真实性取 llm_features 历史（缺失为 None），不编造。
@@ -1135,6 +1170,8 @@ def build_big_gain_samples(
             close_t, vol_t = closes[i], vols[i]
             wp = ma_convergence_features(
                 closes[:i], vols[:i], close_t, vol_t, ma_periods=ma_periods)
+            if not wp["is_breakout"]:
+                continue  # 样本阈值：大涨>=8% + 量>=粘合均量1倍
             llm_norm = _normalize_llm_item(
                 ((llm_features or {}).get(d) or {}).get(code))
             catalyst_auth = llm_norm["authenticity_score"] if llm_norm else None
@@ -1199,7 +1236,7 @@ def scan_watchpool_entries(
     ma_periods: tuple[int, ...] = (30, 60, 120),
     dedupe_trading_days: int = 5,
 ) -> list[dict[str, Any]]:
-    """全市场扫描观察池入池标的（大涨>=8%+粘合满月+量>=粘合均量2倍）。
+    """全市场扫描观察池入池标的（大涨>=8%+量>=粘合均量1倍，形态连续排序）。
 
     同一股票 dedupe_trading_days 个交易日内重复满足只记第一次
     （用户口径"第一次大涨"进观察池，连板日不重复入池）。
@@ -2133,6 +2170,8 @@ def walk_forward_model(
         "bottom20": group_metrics(order[-group:]),
         "all_scored_baseline": group_metrics(scored),
         "feature_importance": [{"feature": k, "weight": v} for k, v in importance[:20]],
+        "feature_weights": last_weights,
+        "volume_feature_weight": last_weights.get("volume_vs_convergence"),
         "scored": scored,
     }
 
@@ -2223,11 +2262,13 @@ def run_backtest(pool_days: dict[str, Any], prices: dict[str, Any],
         "update_modes": compare_update_modes(samples),
         # 第二阶段确认模型：入池后 T+1/T+2 量价学习，标签 T+3 买/T+4 卖；
         # 入池样本含全市场大涨池（去重，首板样本优先）
+        "stage1_feature_weights": stage1_feature_weights(
+            [x for x in _confirm_samples if x.get("status") == "ok"]),
         "watchpool_confirm_model": fit_watchpool_confirm_model(_confirm_samples),
         "watchpool_confirm_backtest": evaluate_watchpool_confirm(_confirm_samples),
         "watchpool_big_gain_pool": {
-            "definition": "全市场当日涨幅>=8%（不要求涨停）+30/60/120日均线粘合满月"
-                          "（width<5%连续>=20日）+成交量>=粘合期间均量2倍",
+            "definition": "全市场当日涨幅>=8%（不要求涨停）+30/60/120日均线形态"
+                          "（粘合宽度/天数连续形态特征）+量>=粘合均量1倍，量比超出部分连续学习权重",
             "coverage_codes": len(prices or {}),
             "big_gain_samples": len(_big_samples),
             "entries_total_deduped": len(_big_entries),
@@ -2623,6 +2664,38 @@ def _fit_predict_scores(model_name: str, train: list[dict[str, Any]],
     return [float(p) for p in clf.predict_proba(X_rows)[:, 1]]
 
 
+def stage1_feature_weights(train: list[dict[str, Any]],
+                           feature_names: list[str] | None = None) -> dict[str, Any]:
+    """第一阶段逻辑回归标准化权重（量比纯连续特征，单列量能权重）。
+
+    volume_vs_convergence 超出1倍部分作为连续特征进
+    FULL_FEATURES 训练矩阵由模型学习权重；此处在全量训练集上拟合
+    逻辑回归并报告标准化权重（正=量比越大分越高，负=量比越大分越低，
+    以数据学习结果为准，不人工定方向）。
+    """
+    feature_names = feature_names or list(FULL_FEATURES)
+    rows = [x for x in train if x.get("return_open_t2_pct") is not None]
+    if not rows:
+        return {"method": "logistic_standardized", "train_samples": 0,
+                "feature_weights": {}, "volume_feature": "volume_vs_convergence",
+                "volume_feature_weight": None}
+    y = [1 if x["return_open_t2_pct"] > 0 else 0 for x in rows]
+    if not (0 < sum(y) < len(y)):
+        return {"method": "logistic_standardized", "train_samples": len(rows),
+                "feature_weights": {}, "volume_feature": "volume_vs_convergence",
+                "volume_feature_weight": None}
+    scaler = _fit_scaler([{"features": x["features"]} for x in rows], feature_names)
+    w, b = _fit_logistic(
+        [_design_row(x, feature_names, scaler) for x in rows], y, epochs=40)
+    weights = {name: round(v, 6) for name, v in zip(feature_names, w)}
+    return {"method": "logistic_standardized", "train_samples": len(rows),
+            "feature_weights": weights,
+            "volume_feature": "volume_vs_convergence",
+            "volume_feature_weight": weights.get("volume_vs_convergence"),
+            "bias": round(b, 6),
+            "note": "量比超出1倍部分纯连续特征学习权重；标准化权重"}
+
+
 def select_prediction_model(train: list[dict[str, Any]],
                             feature_names: list[str]) -> dict[str, Any]:
     """walk-forward（扩展窗口 60 日训练/20 日验证滚动）比较候选模型。
@@ -2814,9 +2887,10 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
             # 外部兜底新分析在此回填，同步更新组合分
             f = row["features"]
             f["catalyst_authenticity"] = item["authenticity_score"]
-            f["watchpool_score"] = round(
-                (f.get("is_converged") or 0.0) + (f.get("is_breakout") or 0.0)
-                + item["authenticity_score"] + (f.get("true_core_score") or 0.0), 4)
+            f["watchpool_score"] = _morphology_score(
+                f.get("ma_convergence_width"), f.get("ma_convergence_days"),
+                f.get("volume_vs_convergence"), item["authenticity_score"],
+                f.get("true_core_score"))
             if isinstance(row.get("watchpool"), dict):
                 row["watchpool"].update({
                     "catalyst_authenticity": item["authenticity_score"],
@@ -2956,8 +3030,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         prices, names=_names, governance_blacklist=governance_blacklist)
     _latest_price_date = _price_dates[-1] if _price_dates else None
     watchpool_big_gain_pool = {
-        "definition": "全市场当日涨幅>=8%（不要求涨停）+30/60/120日均线粘合满月"
-                      "（width<5%连续>=20日）+成交量>=粘合期间均量2倍",
+        "definition": "全市场当日涨幅>=8%（不要求涨停）+30/60/120日均线形态"
+                      "（粘合宽度/天数连续形态特征）+量>=粘合均量1倍，量比超出部分连续学习权重",
         "coverage_codes": len(prices or {}),
         "coverage_date_range": [_price_dates[0], _price_dates[-1]] if _price_dates else [],
         "big_gain_samples": len(big_samples),
@@ -2982,7 +3056,8 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "feature_names": feature_names,
         "excluded": excluded,
         "governance_blacklist_size": len(governance_blacklist),
-        "note": "训练池=首板+全市场大涨>=8%样本，榜单只含首板：纯三特征模型预测（均线粘合30/60/120满月+大涨>=8%量>=粘合均量2倍+新闻催化真实性/真核心分），排序/评分只由模型输出决定，无人工加减分；旧特征与人工扣分仅保留展示字段不参与排序；观察池标记in_watchpool；第二阶段确认模型学习入池后T+1/T+2量价，T+2收盘后给3天综合确认分（watchpool_confirmations），标签T+3开盘买/T+4开盘卖，样本不足时公式版兜底并标注；治理暴雷硬排除见excluded。仅供研究，不构成投资建议。",
+        "note": "训练池=首板+全市场大涨>=8%样本，榜单只含首板：纯三特征模型预测（均线粘合30/60/120宽度/天数连续形态+大涨>=8%+量>=粘合均量1倍（量比超出部分连续学习权重）+新闻催化真实性/真核心分），排序/评分只由模型输出决定，无人工加减分；旧特征与人工扣分仅保留展示字段不参与排序；观察池标记in_watchpool；第二阶段确认模型学习入池后T+1/T+2量价，T+2收盘后给3天综合确认分（watchpool_confirmations），标签T+3开盘买/T+4开盘卖，样本不足时公式版兜底并标注；治理暴雷硬排除见excluded。仅供研究，不构成投资建议。",
+        "stage1_feature_weights": stage1_feature_weights(train, feature_names),
         "watchpool_confirm_model": confirm_model,
         "watchpool_confirmations": watchpool_confirmations,
         "watchpool_big_gain_pool": watchpool_big_gain_pool,

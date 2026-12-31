@@ -590,15 +590,26 @@ def test_ma_convergence_and_breakout():
     assert wp["breakout_gain_pct"] == 10.0
     assert wp["volume_vs_convergence"] == 2.5
     assert wp["is_breakout"] == 1.0
-    # 量不足2倍或涨幅不足8%不算突破
-    assert chase.ma_convergence_features(closes, vols, 11.0, 1500.0)["is_breakout"] == 0.0
+    # 定版样本阈值：大涨>=8% + 量>=粘合均量1倍；量比超出部分连续学习
+    for vol, expected in ((500.0, 0.0), (900.0, 0.0), (1000.0, 1.0), (1030.0, 1.0)):
+        low = chase.ma_convergence_features(closes, vols, 11.0, vol)
+        assert low["is_breakout"] == expected
+        assert low["volume_vs_convergence"] == vol / 1000.0
+    assert "volume_vs_convergence" in chase.FULL_FEATURES
+    assert "volume_excess_vs_convergence" in chase.FULL_FEATURES
+    # 粘合宽度/天数不设满月开关：开关字段不进特征矩阵
+    for switch in ("is_converged", "is_breakout", "in_watchpool", "is_true_core"):
+        assert switch not in chase.FULL_FEATURES
+    # 涨幅不足8%不算突破（与量无关）
     assert chase.ma_convergence_features(closes, vols, 10.5, 2500.0)["is_breakout"] == 0.0
     # 趋势发散序列不粘合
     rising = [10.0 * (1.01 ** i) for i in range(150)]
     wp2 = chase.ma_convergence_features(rising, vols, rising[-1] * 1.1, 2500.0)
     assert wp2["ma_convergence_days"] == 0.0
     assert wp2["is_converged"] == 0.0
-    assert wp2["volume_vs_convergence"] is None
+    # 非粘合样本量比用大涨前20日均量作基准，形态连续可比；粘合不作开关
+    assert wp2["volume_vs_convergence"] == 2.5
+    assert wp2["is_breakout"] == 1.0
     # 历史不足120日不编造
     wp3 = chase.ma_convergence_features([10.0] * 60, [1000.0] * 60, 11.0, 2500.0)
     assert wp3["ma_convergence_width"] is None
@@ -606,11 +617,13 @@ def test_ma_convergence_and_breakout():
 
 
 def test_watchpool_confirm_status():
-    # 次日继续放量上涨确认；微跌3%内放量承接确认；大跌/缩量不确认
+    # 次日继续上涨确认；微跌3%内承接确认；量不设开关，低量同样确认
+    # （量小分低由第二阶段连续量比特征学习，不一刀切）
     assert chase.watchpool_confirm_status([(5.0, 2.5)]) == "confirmed_continue_up"
-    assert chase.watchpool_confirm_status([(-2.0, 2.5)]) == "confirmed_pullback_support"
+    assert chase.watchpool_confirm_status([(5.0, 0.5)]) == "confirmed_continue_up"
+    assert chase.watchpool_confirm_status([(-2.0, 0.5)]) == "confirmed_pullback_support"
     assert chase.watchpool_confirm_status([(-3.0, 2.0)]) == "confirmed_pullback_support"
-    assert chase.watchpool_confirm_status([(-5.0, 3.0), (1.0, 1.0)]) == "not_confirmed"
+    assert chase.watchpool_confirm_status([(-5.0, 3.0), (-4.0, 1.0)]) == "not_confirmed"
     assert chase.watchpool_confirm_status([(None, None)]) == "pending"
     # 2日内第二日确认也算
     assert chase.watchpool_confirm_status([(-5.0, 1.0), (3.0, 2.2)]) == "confirmed_continue_up"
@@ -631,6 +644,11 @@ def test_watchpool_in_samples_and_prediction_pure_model():
                                    "low": 11.0, "volume": 2400}
         prices[code][days[162]] = {"open": 11.6, "close": 11.8, "high": 11.9,
                                    "low": 11.4, "volume": 2000}
+    # 000202 次日后走弱，使训练标签有正有负（量能权重可学习）
+    prices["000202"][days[161]] = {"open": 10.0, "close": 10.2, "high": 10.3,
+                                   "low": 9.9, "volume": 2000}
+    prices["000202"][days[162]] = {"open": 9.5, "close": 9.8, "high": 9.9,
+                                   "low": 9.4, "volume": 2000}
     def stock(code, cap, turnover):
         return {"code": code, "name": f"股{code}", "boards": 1,
                 "limit_up_type": "换手板", "first_limit_up_time": "10:00:00",
@@ -650,7 +668,10 @@ def test_watchpool_in_samples_and_prediction_pure_model():
     assert feat["is_converged"] == 1.0 and feat["is_breakout"] == 1.0
     assert feat["in_watchpool"] == 1.0
     assert feat["catalyst_authenticity"] == 0.9
-    assert feat["watchpool_score"] == round(1 + 1 + 0.9 + feat["true_core_score"], 4)
+    assert feat["watchpool_score"] == chase._morphology_score(
+        feat["ma_convergence_width"], feat["ma_convergence_days"],
+        feat["volume_vs_convergence"], 0.9, feat["true_core_score"])
+    assert feat["volume_excess_vs_convergence"] == 1.6
     # 确认状态只在状态字段，不进训练特征
     assert row["watchpool"]["confirm_status"] == "confirmed_continue_up"
     assert "confirm_status" not in feat
@@ -661,6 +682,8 @@ def test_watchpool_in_samples_and_prediction_pure_model():
                                   governance_blacklist={})
     assert result["status"] == "ok", result
     assert result["feature_names"] == chase.WATCHPOOL_FEATURES
+    assert "volume_vs_convergence" in result["stage1_feature_weights"]["feature_weights"]
+    assert result["stage1_feature_weights"]["volume_feature_weight"] is not None
     for pred in result["predictions"]:
         assert pred["score"] == pred["model_score"]
         assert pred["llm_bonus"] == 0.0 and pred["open_board_penalty"] == 0.0
@@ -685,8 +708,12 @@ def test_confirm_features_and_formula_veto():
     assert list(feats) == chase.CONFIRM_FEATURES
     out = chase.confirm_score_formula(feats)
     assert feats["confirm_t2_t1_volume_change_pct"] == 20.0  # T+2量/T+1量-1
-    # 50+6-3+3*(0.5+1)+0.05*20+1+4+3 = 66.5
-    assert out["score"] == 66.5 and out["vetoed"] is False
+    # 50+6-3+3*(1.5+2)+0.05*20+1+4+3 = 72.5（量比=1中性，连续计分）
+    assert out["score"] == 72.5 and out["vetoed"] is False
+    # 量小分低量大分高：同涨幅下量比单调
+    low_vol = chase.confirm_score_formula(chase.watchpool_confirm_features(
+        5.0, 0.5, -2.0, 0.5, 2.9, 3.2, 0.9, 0.8))
+    assert low_vol["score"] < out["score"]
     # 北巴传媒式：大跌后微跌，累计跌幅超5%否决封顶20
     bad = chase.watchpool_confirm_features(
         -6.82, 7.27, -9.58, 5.48, -15.76, 3.224, None, 0.724)
@@ -787,9 +814,9 @@ def test_big_gain_pool_not_only_limit_up():
     entry_day = days[160]
     prices = {"002268": {d: {"open": 10.0, "close": 10.0, "high": 10.0,
                              "low": 10.0, "volume": 1000} for d in days}}
-    # 大涨8.5%未涨停、量2.6倍粘合均量 -> 入池
+    # 大涨8.5%未涨停、量比粘合均量1.03（电科11-27形态）-> 过1倍线入池
     prices["002268"][entry_day] = {"open": 10.2, "close": 10.85, "high": 10.9,
-                                   "low": 10.1, "volume": 2600}
+                                   "low": 10.1, "volume": 1030}
     prices["002268"][days[161]] = {"open": 10.9, "close": 11.2, "high": 11.3,
                                    "low": 10.8, "volume": 2400}
     prices["002268"][days[162]] = {"open": 11.2, "close": 11.0, "high": 11.3,
@@ -801,6 +828,7 @@ def test_big_gain_pool_not_only_limit_up():
     samples = chase.build_big_gain_samples(prices, names={"002268": "电科网安"})
     row = next(s for s in samples if s["date"] == entry_day)
     assert row["features"]["breakout_gain_pct"] == 8.5
+    assert row["features"]["volume_vs_convergence"] == 1.03
     assert row["features"]["in_watchpool"] == 1.0
     assert row["watchpool"]["confirm"]["features"] is not None
     assert row["watchpool"]["confirm"]["label_return_pct"] is not None
