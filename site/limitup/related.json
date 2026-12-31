@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-31",
-    "generated_at": "2027-01-01T01:32:20+08:00",
+    "generated_at": "2027-01-01T01:44:23+08:00",
     "source": "同花顺涨停池 + 同花顺板块目录/成分股/估值快照/板块详情页",
     "live_status": "live",
     "live_note": "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）",
@@ -451,7 +451,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         },
         {
           "code": "688023",
@@ -896,7 +933,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         },
         {
           "code": "688023",
@@ -1364,7 +1438,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         },
         {
           "code": "688023",
@@ -1830,7 +1941,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         },
         {
           "code": "688607",
@@ -2277,7 +2425,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         },
         {
           "code": "688607",
@@ -2733,7 +2918,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         },
         {
           "code": "688023",
@@ -3184,7 +3406,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         },
         {
           "code": "688023",
@@ -3615,7 +3874,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         },
         {
           "code": "688023",
@@ -4057,7 +4353,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         }
       ]
     },
@@ -4429,7 +4762,44 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 29.97,
-          "five_day": null
+          "five_day": {
+            "days": 5,
+            "daily": [
+              {
+                "date": "2026-12-25",
+                "close": 21.38,
+                "change_pct": -5.06
+              },
+              {
+                "date": "2026-12-28",
+                "close": 21.38,
+                "change_pct": 0.0
+              },
+              {
+                "date": "2026-12-29",
+                "close": 22.49,
+                "change_pct": 5.19
+              },
+              {
+                "date": "2026-12-30",
+                "close": 21.22,
+                "change_pct": -5.65
+              },
+              {
+                "date": "2026-12-31",
+                "close": 27.58,
+                "change_pct": 29.97
+              }
+            ],
+            "total_pct": 22.46,
+            "up_days": 2,
+            "down_days": 2,
+            "max_daily_pct": 29.97,
+            "min_daily_pct": -5.65,
+            "code": "920207",
+            "source": "sina",
+            "name": ""
+          }
         },
         {
           "code": "688489",
