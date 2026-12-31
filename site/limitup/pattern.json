@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-31",
-    "generated_at": "2026-12-31T12:04:36+08:00",
+    "generated_at": "2026-12-31T19:55:08+08:00",
     "criteria": {
       "lookback_trading_days": 60,
       "volume_ratio_min": 2.0,
@@ -18,13 +18,57 @@
       "近5年最高价（前复权） ≥ 涨停日前60个交易日平均成交均价 × 3",
       "筑底：当前收盘价处于近5年价格区间底部20%，且近60个交易日日涨跌幅标准差 ≤ 2.5%"
     ],
-    "total_limit_up": 50,
+    "total_limit_up": 76,
     "matched_count": 0,
     "missed_data_count": 0,
     "note": "纯规则筛选，仅用于信息收集与复盘研究，不构成投资建议。价格区间/量能/波动按涨停日前60个交易日、5年高低点按近5年前复权日线计算；日均价优先成交额/成交量，备用源用(高+低+收)/3近似。"
   },
   "matched": [],
   "rows": [
+    {
+      "code": "688229",
+      "name": "博睿数据",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 7291926.0,
+        "avg_volume_prev20": 917350.0,
+        "volume_ratio": 7.95,
+        "month_avg_price_max": 65.457,
+        "month_avg_price_min": 44.513,
+        "month_avg_price_fluctuation_pct": 47.05,
+        "month_avg_price": 55.735,
+        "latest_avg_price": 76.113,
+        "five_year_high": 123.77,
+        "five_year_low": 20.18,
+        "five_year_high_multiple": 2.22,
+        "five_year_position_pct": 57.63,
+        "daily_return_std_pct": 4.19,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "大模型可观测+昇腾生态"
+    },
     {
       "code": "001257",
       "name": "盛龙股份",
@@ -51,14 +95,14 @@
         "prior_limit_up_dates_in_month": [
           "2026-12-30"
         ],
-        "day_volume": 393611.0,
+        "day_volume": 411883.0,
         "avg_volume_prev20": 67107.0,
-        "volume_ratio": 5.87,
+        "volume_ratio": 6.14,
         "month_avg_price_max": 20.474,
         "month_avg_price_min": 14.738,
         "month_avg_price_fluctuation_pct": 38.92,
         "month_avg_price": 17.604,
-        "latest_avg_price": 19.872,
+        "latest_avg_price": 19.914,
         "five_year_high": 36.77,
         "five_year_low": 14.38,
         "five_year_high_multiple": 2.09,
@@ -70,7 +114,141 @@
       "bars_count": 187,
       "latest_date": "2026-12-31",
       "primary_board": "小金属",
-      "reason": "金属铜+钼精矿+小庙岭选厂扩产"
+      "reason": "钼精矿+小庙岭选厂扩产+伴生铜回收"
+    },
+    {
+      "code": "300768",
+      "name": "迪普科技",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 675242.0,
+        "avg_volume_prev20": 123666.0,
+        "volume_ratio": 5.46,
+        "month_avg_price_max": 20.773,
+        "month_avg_price_min": 11.577,
+        "month_avg_price_fluctuation_pct": 79.44,
+        "month_avg_price": 14.662,
+        "latest_avg_price": 23.77,
+        "five_year_high": 27.96,
+        "five_year_low": 8.503,
+        "five_year_high_multiple": 1.91,
+        "five_year_position_pct": 85.46,
+        "daily_return_std_pct": 4.22,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "网络安全+AI安全+算力交换机"
+    },
+    {
+      "code": "600135",
+      "name": "乐凯胶片",
+      "high_days": "4天2板",
+      "boards": 2,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-12-28"
+        ],
+        "day_volume": 536189.0,
+        "avg_volume_prev20": 100750.0,
+        "volume_ratio": 5.32,
+        "month_avg_price_max": 7.577,
+        "month_avg_price_min": 5.467,
+        "month_avg_price_fluctuation_pct": 38.6,
+        "month_avg_price": 6.624,
+        "latest_avg_price": 7.117,
+        "five_year_high": 13.48,
+        "five_year_low": 4.28,
+        "five_year_high_multiple": 2.04,
+        "five_year_position_pct": 35.22,
+        "daily_return_std_pct": 3.28,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "塑料制品",
+      "reason": "影像材料+TAC膜+锂电隔膜+国企改革"
+    },
+    {
+      "code": "600131",
+      "name": "国网信通",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 436652.0,
+        "avg_volume_prev20": 92803.0,
+        "volume_ratio": 4.71,
+        "month_avg_price_max": 15.393,
+        "month_avg_price_min": 12.193,
+        "month_avg_price_fluctuation_pct": 26.24,
+        "month_avg_price": 13.673,
+        "latest_avg_price": 14.777,
+        "five_year_high": 25.074,
+        "five_year_low": 9.587,
+        "five_year_high_multiple": 1.83,
+        "five_year_position_pct": 36.37,
+        "daily_return_std_pct": 2.37,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "人工智能",
+      "reason": "算电协同+能源数字化+央企市值管理"
     },
     {
       "code": "688561",
@@ -97,14 +275,14 @@
         "prior_limit_up_dates_in_month": [
           "2026-12-29"
         ],
-        "day_volume": 656354.0,
+        "day_volume": 691378.0,
         "avg_volume_prev20": 157553.0,
-        "volume_ratio": 4.17,
+        "volume_ratio": 4.39,
         "month_avg_price_max": 38.673,
         "month_avg_price_min": 21.215,
         "month_avg_price_fluctuation_pct": 82.29,
         "month_avg_price": 27.466,
-        "latest_avg_price": 44.181,
+        "latest_avg_price": 44.347,
         "five_year_high": 94.98,
         "five_year_low": 20.15,
         "five_year_high_multiple": 3.46,
@@ -117,6 +295,304 @@
       "latest_date": "2026-12-31",
       "primary_board": "数据安全",
       "reason": "AI攻击风险雷达+AI安全+网络安全"
+    },
+    {
+      "code": "605255",
+      "name": "天普股份",
+      "high_days": "3天3板",
+      "boards": 3,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": true,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 8,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-19",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-27",
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "day_volume": 70842.0,
+        "avg_volume_prev20": 16317.0,
+        "volume_ratio": 4.34,
+        "month_avg_price_max": 72.941,
+        "month_avg_price_min": 24.221,
+        "month_avg_price_fluctuation_pct": 201.15,
+        "month_avg_price": 52.961,
+        "latest_avg_price": 31.654,
+        "five_year_high": 218.0,
+        "five_year_low": 8.81,
+        "five_year_high_multiple": 4.12,
+        "five_year_position_pct": 11.46,
+        "daily_return_std_pct": 6.59,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "eastmoney",
+      "bars_count": 1186,
+      "latest_date": "2026-12-31",
+      "primary_board": "汽车零部件",
+      "reason": "超跌修复+控股股东借款调整为无息+汽车胶管"
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远A",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 10,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-14",
+          "2026-10-16",
+          "2026-11-12",
+          "2026-11-27",
+          "2026-12-08",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "day_volume": 1947135.0,
+        "avg_volume_prev20": 486095.0,
+        "volume_ratio": 4.01,
+        "month_avg_price_max": 7.643,
+        "month_avg_price_min": 3.413,
+        "month_avg_price_fluctuation_pct": 123.93,
+        "month_avg_price": 4.287,
+        "latest_avg_price": 7.347,
+        "five_year_high": 7.95,
+        "five_year_low": 1.84,
+        "five_year_high_multiple": 1.85,
+        "five_year_position_pct": 97.87,
+        "daily_return_std_pct": 5.47,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "房地产",
+      "reason": "减速器+精密传动+收购金旺达+地天板"
+    },
+    {
+      "code": "001311",
+      "name": "多利科技",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-12-21"
+        ],
+        "day_volume": 233738.0,
+        "avg_volume_prev20": 62696.0,
+        "volume_ratio": 3.73,
+        "month_avg_price_max": 16.703,
+        "month_avg_price_min": 12.77,
+        "month_avg_price_fluctuation_pct": 30.8,
+        "month_avg_price": 14.868,
+        "latest_avg_price": 16.77,
+        "five_year_high": 36.131,
+        "five_year_low": 10.947,
+        "five_year_high_multiple": 2.43,
+        "five_year_position_pct": 25.9,
+        "daily_return_std_pct": 3.34,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 935,
+      "latest_date": "2026-12-31",
+      "primary_board": "机器人概念",
+      "reason": "谐波减速器+一体化压铸+汽车零部件"
+    },
+    {
+      "code": "688080",
+      "name": "映翰通",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 3583848.0,
+        "avg_volume_prev20": 973602.0,
+        "volume_ratio": 3.68,
+        "month_avg_price_max": 36.337,
+        "month_avg_price_min": 26.397,
+        "month_avg_price_fluctuation_pct": 37.66,
+        "month_avg_price": 31.129,
+        "latest_avg_price": 31.807,
+        "five_year_high": 69.02,
+        "five_year_low": 20.96,
+        "five_year_high_multiple": 2.22,
+        "five_year_position_pct": 26.57,
+        "daily_return_std_pct": 3.53,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "人工智能",
+      "reason": "边缘AI+具身智能机器人+工业物联网"
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "high_days": "12天7板",
+      "boards": 7,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": true,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 7,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-09",
+          "2026-12-16",
+          "2026-12-21",
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-28",
+          "2026-12-29"
+        ],
+        "day_volume": 3936167.0,
+        "avg_volume_prev20": 1144585.0,
+        "volume_ratio": 3.44,
+        "month_avg_price_max": 10.936,
+        "month_avg_price_min": 4.884,
+        "month_avg_price_fluctuation_pct": 123.93,
+        "month_avg_price": 6.597,
+        "latest_avg_price": 11.163,
+        "five_year_high": 20.04,
+        "five_year_low": 3.95,
+        "five_year_high_multiple": 3.04,
+        "five_year_position_pct": 46.74,
+        "daily_return_std_pct": 5.11,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "eastmoney",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "抗量子密评+银企直联防护+AI安全"
+    },
+    {
+      "code": "601360",
+      "name": "三六零",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-12-21"
+        ],
+        "day_volume": 3824651.0,
+        "avg_volume_prev20": 1234583.0,
+        "volume_ratio": 3.1,
+        "month_avg_price_max": 10.2,
+        "month_avg_price_min": 7.21,
+        "month_avg_price_fluctuation_pct": 41.47,
+        "month_avg_price": 8.313,
+        "latest_avg_price": 10.727,
+        "five_year_high": 20.402,
+        "five_year_low": 5.742,
+        "five_year_high_multiple": 2.45,
+        "five_year_position_pct": 36.14,
+        "daily_return_std_pct": 3.05,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "金蝶战略合作+金融安全+AI安全"
     },
     {
       "code": "688031",
@@ -142,14 +618,14 @@
         "prior_limit_up_dates_in_month": [
           "2026-11-27"
         ],
-        "day_volume": 154908.0,
-        "avg_volume_prev20": 53257.0,
-        "volume_ratio": 2.91,
-        "month_avg_price_max": 87.114,
-        "month_avg_price_min": 51.036,
-        "month_avg_price_fluctuation_pct": 70.69,
-        "month_avg_price": 66.961,
-        "latest_avg_price": 64.516,
+        "day_volume": 15847240.0,
+        "avg_volume_prev20": 5324773.0,
+        "volume_ratio": 2.98,
+        "month_avg_price_max": 87.123,
+        "month_avg_price_min": 51.033,
+        "month_avg_price_fluctuation_pct": 70.72,
+        "month_avg_price": 66.873,
+        "latest_avg_price": 63.547,
         "five_year_high": 264.88,
         "five_year_low": 24.75,
         "five_year_high_multiple": 3.96,
@@ -157,11 +633,427 @@
         "daily_return_std_pct": 5.43,
         "five_year_start": "2021-12-31"
       },
-      "data_source": "eastmoney",
+      "data_source": "tencent",
       "bars_count": 1023,
       "latest_date": "2026-12-31",
       "primary_board": "信创",
       "reason": "支付安全+GPU认知数据库+信创数据库"
+    },
+    {
+      "code": "688030",
+      "name": "山石网科",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 2,
+        "prior_limit_up_dates_in_month": [
+          "2026-12-02",
+          "2026-12-03"
+        ],
+        "day_volume": 29892046.0,
+        "avg_volume_prev20": 10104539.0,
+        "volume_ratio": 2.96,
+        "month_avg_price_max": 23.78,
+        "month_avg_price_min": 11.31,
+        "month_avg_price_fluctuation_pct": 110.26,
+        "month_avg_price": 17.052,
+        "latest_avg_price": 26.627,
+        "five_year_high": 32.764,
+        "five_year_low": 9.21,
+        "five_year_high_multiple": 1.92,
+        "five_year_position_pct": 81.22,
+        "daily_return_std_pct": 6.16,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "网络安全",
+      "reason": "网络安全+ASIC安全产品+海外业务放量"
+    },
+    {
+      "code": "688158",
+      "name": "优刻得",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 45584080.0,
+        "avg_volume_prev20": 15747600.0,
+        "volume_ratio": 2.89,
+        "month_avg_price_max": 30.033,
+        "month_avg_price_min": 22.85,
+        "month_avg_price_fluctuation_pct": 31.44,
+        "month_avg_price": 26.834,
+        "latest_avg_price": 27.963,
+        "five_year_high": 53.4,
+        "five_year_low": 8.6,
+        "five_year_high_multiple": 1.99,
+        "five_year_position_pct": 46.85,
+        "daily_return_std_pct": 4.63,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "海光天曦上线+AI智算+国产算力"
+    },
+    {
+      "code": "605566",
+      "name": "福莱蒽特",
+      "high_days": "4天2板",
+      "boards": 2,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 2,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-28",
+          "2026-12-28"
+        ],
+        "day_volume": 95951.0,
+        "avg_volume_prev20": 33959.0,
+        "volume_ratio": 2.83,
+        "month_avg_price_max": 33.717,
+        "month_avg_price_min": 20.76,
+        "month_avg_price_fluctuation_pct": 62.41,
+        "month_avg_price": 25.171,
+        "latest_avg_price": 27.097,
+        "five_year_high": 52.83,
+        "five_year_low": 12.261,
+        "five_year_high_multiple": 2.1,
+        "five_year_position_pct": 39.09,
+        "daily_return_std_pct": 4.61,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "机器人概念",
+      "reason": "柔性触觉传感器+机器人灵巧手+分散染料"
+    },
+    {
+      "code": "603496",
+      "name": "恒为科技",
+      "high_days": "3天2板",
+      "boards": 2,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 4,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-29"
+        ],
+        "day_volume": 333519.0,
+        "avg_volume_prev20": 122680.0,
+        "volume_ratio": 2.72,
+        "month_avg_price_max": 22.99,
+        "month_avg_price_min": 17.01,
+        "month_avg_price_fluctuation_pct": 35.16,
+        "month_avg_price": 20.556,
+        "latest_avg_price": 22.763,
+        "five_year_high": 45.844,
+        "five_year_low": 6.238,
+        "five_year_high_multiple": 2.23,
+        "five_year_position_pct": 43.56,
+        "daily_return_std_pct": 4.38,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1213,
+      "latest_date": "2026-12-31",
+      "primary_board": "网络安全",
+      "reason": "网络安全+超节点+AI应用"
+    },
+    {
+      "code": "688651",
+      "name": "盛邦安全",
+      "high_days": "3天2板",
+      "boards": 2,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 3,
+        "prior_limit_up_dates_in_month": [
+          "2026-12-03",
+          "2026-12-10",
+          "2026-12-29"
+        ],
+        "day_volume": 174483.0,
+        "avg_volume_prev20": 65128.0,
+        "volume_ratio": 2.68,
+        "month_avg_price_max": 36.094,
+        "month_avg_price_min": 15.976,
+        "month_avg_price_fluctuation_pct": 125.93,
+        "month_avg_price": 23.453,
+        "latest_avg_price": 40.953,
+        "five_year_high": 62.5,
+        "five_year_low": 15.51,
+        "five_year_high_multiple": 2.66,
+        "five_year_position_pct": 58.67,
+        "daily_return_std_pct": 7.03,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "eastmoney",
+      "bars_count": 834,
+      "latest_date": "2026-12-31",
+      "primary_board": "网络安全",
+      "reason": "网络安全+卫星互联网安全+抗量子密码"
+    },
+    {
+      "code": "300302",
+      "name": "同有科技",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 585546.0,
+        "avg_volume_prev20": 228102.0,
+        "volume_ratio": 2.57,
+        "month_avg_price_max": 25.273,
+        "month_avg_price_min": 17.283,
+        "month_avg_price_fluctuation_pct": 46.23,
+        "month_avg_price": 21.491,
+        "latest_avg_price": 22.9,
+        "five_year_high": 62.0,
+        "five_year_low": 6.0,
+        "five_year_high_multiple": 2.88,
+        "five_year_position_pct": 32.18,
+        "daily_return_std_pct": 4.99,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "AI存储+企业级SSD+定增注册获批"
+    },
+    {
+      "code": "603993",
+      "name": "洛阳钼业",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 4054611.0,
+        "avg_volume_prev20": 1599122.0,
+        "volume_ratio": 2.54,
+        "month_avg_price_max": 17.07,
+        "month_avg_price_min": 11.56,
+        "month_avg_price_fluctuation_pct": 47.66,
+        "month_avg_price": 13.324,
+        "latest_avg_price": 12.907,
+        "five_year_high": 28.399,
+        "five_year_low": 3.179,
+        "five_year_high_multiple": 2.13,
+        "five_year_position_pct": 40.45,
+        "daily_return_std_pct": 2.36,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "工业金属",
+      "reason": "铜价上涨+铜钴矿扩产+回购进展"
+    },
+    {
+      "code": "000408",
+      "name": "藏格矿业",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 247108.0,
+        "avg_volume_prev20": 100763.0,
+        "volume_ratio": 2.45,
+        "month_avg_price_max": 73.16,
+        "month_avg_price_min": 58.987,
+        "month_avg_price_fluctuation_pct": 24.03,
+        "month_avg_price": 65.374,
+        "latest_avg_price": 68.037,
+        "five_year_high": 94.787,
+        "five_year_low": 13.607,
+        "five_year_high_multiple": 1.45,
+        "five_year_position_pct": 69.71,
+        "daily_return_std_pct": 2.07,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1217,
+      "latest_date": "2026-12-31",
+      "primary_board": "农化制品",
+      "reason": "铜价上涨+巨龙铜业+盐湖提锂"
+    },
+    {
+      "code": "603803",
+      "name": "瑞斯康达",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-12-08"
+        ],
+        "day_volume": 447374.0,
+        "avg_volume_prev20": 186377.0,
+        "volume_ratio": 2.4,
+        "month_avg_price_max": 11.097,
+        "month_avg_price_min": 7.33,
+        "month_avg_price_fluctuation_pct": 51.39,
+        "month_avg_price": 8.673,
+        "latest_avg_price": 8.287,
+        "five_year_high": 17.71,
+        "five_year_low": 3.89,
+        "five_year_high_multiple": 2.04,
+        "five_year_position_pct": 33.57,
+        "daily_return_std_pct": 3.97,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "数据安全+光网络+算力网络"
     },
     {
       "code": "603458",
@@ -189,14 +1081,14 @@
         "prior_limit_up_dates_in_month": [
           "2026-12-30"
         ],
-        "day_volume": 189863.0,
-        "avg_volume_prev20": 80989.0,
-        "volume_ratio": 2.34,
-        "month_avg_price_max": 10.931,
+        "day_volume": 193594.0,
+        "avg_volume_prev20": 80963.0,
+        "volume_ratio": 2.39,
+        "month_avg_price_max": 10.867,
         "month_avg_price_min": 6.4,
-        "month_avg_price_fluctuation_pct": 70.79,
-        "month_avg_price": 9.23,
-        "latest_avg_price": 7.502,
+        "month_avg_price_fluctuation_pct": 69.79,
+        "month_avg_price": 9.237,
+        "latest_avg_price": 7.507,
         "five_year_high": 16.55,
         "five_year_low": 4.36,
         "five_year_high_multiple": 1.79,
@@ -204,11 +1096,296 @@
         "daily_return_std_pct": 4.07,
         "five_year_start": "2021-12-31"
       },
-      "data_source": "eastmoney",
+      "data_source": "tencent",
       "bars_count": 1220,
       "latest_date": "2026-12-31",
-      "primary_board": "智慧城市",
+      "primary_board": "建筑装饰",
       "reason": "无人驾驶+北斗技术+工程咨询"
+    },
+    {
+      "code": "300017",
+      "name": "网宿科技",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 2675319.0,
+        "avg_volume_prev20": 1135329.0,
+        "volume_ratio": 2.36,
+        "month_avg_price_max": 19.76,
+        "month_avg_price_min": 12.95,
+        "month_avg_price_fluctuation_pct": 52.59,
+        "month_avg_price": 15.882,
+        "latest_avg_price": 22.193,
+        "five_year_high": 23.77,
+        "five_year_low": 3.412,
+        "five_year_high_multiple": 1.5,
+        "five_year_position_pct": 98.23,
+        "daily_return_std_pct": 4.06,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "网络安全",
+      "reason": "网络安全+边缘AI+MAGI-2开源"
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 9,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-09",
+          "2026-10-12",
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07",
+          "2026-12-21",
+          "2026-12-25"
+        ],
+        "day_volume": 670610.0,
+        "avg_volume_prev20": 291115.0,
+        "volume_ratio": 2.3,
+        "month_avg_price_max": 26.54,
+        "month_avg_price_min": 11.61,
+        "month_avg_price_fluctuation_pct": 128.6,
+        "month_avg_price": 17.122,
+        "latest_avg_price": 27.387,
+        "five_year_high": 30.39,
+        "five_year_low": 7.95,
+        "five_year_high_multiple": 1.77,
+        "five_year_position_pct": 90.15,
+        "daily_return_std_pct": 5.88,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "抗量子密码+AI安全+网络安全"
+    },
+    {
+      "code": "601168",
+      "name": "西部矿业",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 837328.0,
+        "avg_volume_prev20": 396674.0,
+        "volume_ratio": 2.11,
+        "month_avg_price_max": 35.553,
+        "month_avg_price_min": 24.33,
+        "month_avg_price_fluctuation_pct": 46.13,
+        "month_avg_price": 27.921,
+        "latest_avg_price": 27.297,
+        "five_year_high": 43.29,
+        "five_year_low": 6.11,
+        "five_year_high_multiple": 1.55,
+        "five_year_position_pct": 59.36,
+        "daily_return_std_pct": 2.54,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "工业金属",
+      "reason": "铜价上涨+茶亭采矿权+玉龙三期"
+    },
+    {
+      "code": "301557",
+      "name": "常友科技",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 25185.0,
+        "avg_volume_prev20": 12122.0,
+        "volume_ratio": 2.08,
+        "month_avg_price_max": 83.467,
+        "month_avg_price_min": 52.993,
+        "month_avg_price_fluctuation_pct": 57.5,
+        "month_avg_price": 73.978,
+        "latest_avg_price": 60.757,
+        "five_year_high": 112.836,
+        "five_year_low": 44.793,
+        "five_year_high_multiple": 1.53,
+        "five_year_position_pct": 29.15,
+        "daily_return_std_pct": 3.69,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 448,
+      "latest_date": "2026-12-31",
+      "primary_board": "风电设备",
+      "reason": "无人机壳体+复合材料+风电"
+    },
+    {
+      "code": "002853",
+      "name": "皮阿诺",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-13"
+        ],
+        "day_volume": 27464.0,
+        "avg_volume_prev20": 13480.0,
+        "volume_ratio": 2.04,
+        "month_avg_price_max": 22.643,
+        "month_avg_price_min": 18.1,
+        "month_avg_price_fluctuation_pct": 25.1,
+        "month_avg_price": 19.565,
+        "latest_avg_price": 19.627,
+        "five_year_high": 33.74,
+        "five_year_low": 6.284,
+        "five_year_high_multiple": 1.72,
+        "five_year_position_pct": 50.68,
+        "daily_return_std_pct": 3.16,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1217,
+      "latest_date": "2026-12-31",
+      "primary_board": "家居用品",
+      "reason": "定增过会+定制家居+控股权巩固"
+    },
+    {
+      "code": "001326",
+      "name": "联域股份",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": true,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 5,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-23",
+          "2026-11-27",
+          "2026-12-21",
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "day_volume": 46468.0,
+        "avg_volume_prev20": 23058.0,
+        "volume_ratio": 2.02,
+        "month_avg_price_max": 103.107,
+        "month_avg_price_min": 51.62,
+        "month_avg_price_fluctuation_pct": 99.74,
+        "month_avg_price": 72.443,
+        "latest_avg_price": 64.573,
+        "five_year_high": 112.77,
+        "five_year_low": 24.97,
+        "five_year_high_multiple": 1.56,
+        "five_year_position_pct": 49.13,
+        "daily_return_std_pct": 5.34,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 764,
+      "latest_date": "2026-12-31",
+      "primary_board": "光学光电子",
+      "reason": "机器人零部件+首次回购+薄膜铌酸锂"
     },
     {
       "code": "688435",
@@ -218,13 +1395,12 @@
       "passed": false,
       "checks": {
         "first_limit_up_in_month": true,
-        "volume_ratio_2x": false,
+        "volume_ratio_2x": true,
         "price_fluctuation_within_10pct": false,
         "five_year_high_3x": true,
         "bottoming": false
       },
       "failed_checks": [
-        "涨停日成交量未达前60日均量2倍",
         "涨停日前60日成交均价波动超过10%",
         "股价不在近5年底部区域（5年价格位置>20%）",
         "近60日波动偏大（日涨跌幅标准差>2.5%）"
@@ -233,9 +1409,9 @@
         "limit_up_threshold_pct": 20.0,
         "prior_limit_up_count_in_month": 0,
         "prior_limit_up_dates_in_month": [],
-        "day_volume": 7154022.0,
+        "day_volume": 7334161.0,
         "avg_volume_prev20": 3663098.0,
-        "volume_ratio": 1.95,
+        "volume_ratio": 2.0,
         "month_avg_price_max": 38.833,
         "month_avg_price_min": 20.203,
         "month_avg_price_fluctuation_pct": 92.21,
@@ -255,10 +1431,53 @@
       "reason": "数据安全+防勒索+华为供应商"
     },
     {
-      "code": "000020",
-      "name": "深华发A",
-      "high_days": "2天2板",
-      "boards": 2,
+      "code": "600588",
+      "name": "用友网络",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": true,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 1243915.0,
+        "avg_volume_prev20": 638804.0,
+        "volume_ratio": 1.95,
+        "month_avg_price_max": 10.11,
+        "month_avg_price_min": 7.733,
+        "month_avg_price_fluctuation_pct": 30.73,
+        "month_avg_price": 8.995,
+        "latest_avg_price": 10.42,
+        "five_year_high": 40.17,
+        "five_year_low": 7.58,
+        "five_year_high_multiple": 4.47,
+        "five_year_position_pct": 9.76,
+        "daily_return_std_pct": 3.22,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "网络安全",
+      "reason": "财务系统安全+ERP+企业AI"
+    },
+    {
+      "code": "603040",
+      "name": "新坐标",
+      "high_days": "首板",
+      "boards": 1,
       "passed": false,
       "checks": {
         "first_limit_up_in_month": false,
@@ -272,34 +1491,185 @@
         "涨停日成交量未达前60日均量2倍",
         "涨停日前60日成交均价波动超过10%",
         "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 10,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-19",
+          "2026-11-11",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-16"
+        ],
+        "day_volume": 114308.0,
+        "avg_volume_prev20": 58512.0,
+        "volume_ratio": 1.95,
+        "month_avg_price_max": 53.477,
+        "month_avg_price_min": 30.813,
+        "month_avg_price_fluctuation_pct": 73.55,
+        "month_avg_price": 41.11,
+        "latest_avg_price": 47.727,
+        "five_year_high": 85.177,
+        "five_year_low": 5.917,
+        "five_year_high_multiple": 2.07,
+        "five_year_position_pct": 55.04,
+        "daily_return_std_pct": 5.85,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "机器人概念",
+      "reason": "机器人丝杠+冷精密成形+滚柱丝杠"
+    },
+    {
+      "code": "688262",
+      "name": "国芯科技",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 36758345.0,
+        "avg_volume_prev20": 19109407.0,
+        "volume_ratio": 1.92,
+        "month_avg_price_max": 35.513,
+        "month_avg_price_min": 18.397,
+        "month_avg_price_fluctuation_pct": 93.04,
+        "month_avg_price": 26.09,
+        "latest_avg_price": 36.073,
+        "five_year_high": 57.679,
+        "five_year_low": 13.63,
+        "five_year_high_multiple": 2.21,
+        "five_year_position_pct": 55.05,
+        "daily_return_std_pct": 5.77,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1209,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "抗量子密码+金融POS芯片+RAID卡"
+    },
+    {
+      "code": "000948",
+      "name": "南天信息",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
         "近60日波动偏大（日涨跌幅标准差>2.5%）"
       ],
       "metrics": {
         "limit_up_threshold_pct": 10.0,
         "prior_limit_up_count_in_month": 1,
         "prior_limit_up_dates_in_month": [
-          "2026-12-30"
+          "2026-11-27"
         ],
-        "day_volume": 155028.0,
-        "avg_volume_prev20": 91884.0,
-        "volume_ratio": 1.69,
-        "month_avg_price_max": 14.795,
-        "month_avg_price_min": 8.148,
-        "month_avg_price_fluctuation_pct": 81.58,
-        "month_avg_price": 10.559,
-        "latest_avg_price": 10.568,
-        "five_year_high": 25.66,
-        "five_year_low": 7.3,
-        "five_year_high_multiple": 2.43,
-        "five_year_position_pct": 18.08,
-        "daily_return_std_pct": 3.87,
+        "day_volume": 198958.0,
+        "avg_volume_prev20": 114216.0,
+        "volume_ratio": 1.74,
+        "month_avg_price_max": 15.297,
+        "month_avg_price_min": 11.753,
+        "month_avg_price_fluctuation_pct": 30.15,
+        "month_avg_price": 13.545,
+        "latest_avg_price": 16.287,
+        "five_year_high": 29.51,
+        "five_year_low": 9.26,
+        "five_year_high_multiple": 2.18,
+        "five_year_position_pct": 37.38,
+        "daily_return_std_pct": 3.14,
         "five_year_start": "2021-12-31"
       },
-      "data_source": "eastmoney",
+      "data_source": "tencent",
       "bars_count": 1222,
       "latest_date": "2026-12-31",
-      "primary_board": "光学光电子",
-      "reason": "深圳本地股+城市更新+物业租赁"
+      "primary_board": "数据安全",
+      "reason": "金融AI风控+智能体安全+智能办公"
+    },
+    {
+      "code": "001208",
+      "name": "华菱线缆",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-12-17"
+        ],
+        "day_volume": 235141.0,
+        "avg_volume_prev20": 135468.0,
+        "volume_ratio": 1.74,
+        "month_avg_price_max": 13.157,
+        "month_avg_price_min": 10.517,
+        "month_avg_price_fluctuation_pct": 25.1,
+        "month_avg_price": 11.821,
+        "latest_avg_price": 11.487,
+        "five_year_high": 31.835,
+        "five_year_low": 6.103,
+        "five_year_high_multiple": 2.69,
+        "five_year_position_pct": 22.02,
+        "daily_return_std_pct": 3.11,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "机器人概念",
+      "reason": "项目中标+可转债收购获批+特种线缆"
     },
     {
       "code": "603052",
@@ -328,14 +1698,14 @@
           "2026-11-30",
           "2026-12-29"
         ],
-        "day_volume": 45275.0,
-        "avg_volume_prev20": 27288.0,
-        "volume_ratio": 1.66,
+        "day_volume": 46831.0,
+        "avg_volume_prev20": 27283.0,
+        "volume_ratio": 1.72,
         "month_avg_price_max": 49.164,
         "month_avg_price_min": 27.622,
         "month_avg_price_fluctuation_pct": 77.99,
         "month_avg_price": 35.888,
-        "latest_avg_price": 30.661,
+        "latest_avg_price": 30.688,
         "five_year_high": 120.47,
         "five_year_low": 11.18,
         "five_year_high_multiple": 3.36,
@@ -348,6 +1718,203 @@
       "latest_date": "2026-12-31",
       "primary_board": "消费电子",
       "reason": "光模块现货涨价+硅光芯片+送样验证"
+    },
+    {
+      "code": "002338",
+      "name": "奥普光电",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 6,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "day_volume": 145252.0,
+        "avg_volume_prev20": 85661.0,
+        "volume_ratio": 1.7,
+        "month_avg_price_max": 49.723,
+        "month_avg_price_min": 32.813,
+        "month_avg_price_fluctuation_pct": 51.53,
+        "month_avg_price": 39.123,
+        "latest_avg_price": 47.3,
+        "five_year_high": 70.28,
+        "five_year_low": 13.245,
+        "five_year_high_multiple": 1.8,
+        "five_year_position_pct": 62.43,
+        "daily_return_std_pct": 4.79,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "机器人概念",
+      "reason": "高端装备智能制造+光栅传感器+长春光机所"
+    },
+    {
+      "code": "600850",
+      "name": "电科数字",
+      "high_days": "2天2板",
+      "boards": 2,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 3,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-27",
+          "2026-12-17",
+          "2026-12-30"
+        ],
+        "day_volume": 340503.0,
+        "avg_volume_prev20": 199918.0,
+        "volume_ratio": 1.7,
+        "month_avg_price_max": 16.721,
+        "month_avg_price_min": 11.089,
+        "month_avg_price_fluctuation_pct": 50.79,
+        "month_avg_price": 13.622,
+        "latest_avg_price": 18.623,
+        "five_year_high": 29.85,
+        "five_year_low": 10.89,
+        "five_year_high_multiple": 2.19,
+        "five_year_position_pct": 40.93,
+        "daily_return_std_pct": 4.0,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "eastmoney",
+      "bars_count": 1221,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "智能体安全+开源软件安全+数字新基建"
+    },
+    {
+      "code": "002253",
+      "name": "川大智胜",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": true,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-27"
+        ],
+        "day_volume": 117380.0,
+        "avg_volume_prev20": 71791.0,
+        "volume_ratio": 1.64,
+        "month_avg_price_max": 8.697,
+        "month_avg_price_min": 6.437,
+        "month_avg_price_fluctuation_pct": 35.11,
+        "month_avg_price": 7.64,
+        "latest_avg_price": 7.187,
+        "five_year_high": 25.18,
+        "five_year_low": 6.1,
+        "five_year_high_multiple": 3.3,
+        "five_year_position_pct": 6.97,
+        "daily_return_std_pct": 3.35,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1220,
+      "latest_date": "2026-12-31",
+      "primary_board": "网络安全",
+      "reason": "参股信息安全企业+航空空管+整改报告"
+    },
+    {
+      "code": "603039",
+      "name": "泛微网络",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-12-21"
+        ],
+        "day_volume": 204390.0,
+        "avg_volume_prev20": 126299.0,
+        "volume_ratio": 1.62,
+        "month_avg_price_max": 36.307,
+        "month_avg_price_min": 28.917,
+        "month_avg_price_fluctuation_pct": 25.56,
+        "month_avg_price": 33.128,
+        "latest_avg_price": 34.883,
+        "five_year_high": 77.294,
+        "five_year_low": 21.644,
+        "five_year_high_multiple": 2.33,
+        "five_year_position_pct": 25.74,
+        "daily_return_std_pct": 3.83,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1220,
+      "latest_date": "2026-12-31",
+      "primary_board": "AI应用",
+      "reason": "AI应用+协同办公+财税数字化+Agentic架构"
     },
     {
       "code": "002048",
@@ -379,14 +1946,14 @@
           "2026-11-30",
           "2026-12-29"
         ],
-        "day_volume": 476494.0,
-        "avg_volume_prev20": 327422.0,
-        "volume_ratio": 1.46,
+        "day_volume": 497039.0,
+        "avg_volume_prev20": 327325.0,
+        "volume_ratio": 1.52,
         "month_avg_price_max": 21.14,
         "month_avg_price_min": 16.123,
         "month_avg_price_fluctuation_pct": 31.12,
         "month_avg_price": 18.694,
-        "latest_avg_price": 22.036,
+        "latest_avg_price": 22.07,
         "five_year_high": 40.34,
         "five_year_low": 8.68,
         "five_year_high_multiple": 2.16,
@@ -397,8 +1964,62 @@
       "data_source": "eastmoney",
       "bars_count": 1222,
       "latest_date": "2026-12-31",
-      "primary_board": "汽车零部件",
+      "primary_board": "机器人概念",
       "reason": "人形机器人+智元机器人+PEEK材料"
+    },
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 7,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-18",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03"
+        ],
+        "day_volume": 2080671.0,
+        "avg_volume_prev20": 1418998.0,
+        "volume_ratio": 1.47,
+        "month_avg_price_max": 25.36,
+        "month_avg_price_min": 10.447,
+        "month_avg_price_fluctuation_pct": 142.76,
+        "month_avg_price": 15.24,
+        "latest_avg_price": 15.65,
+        "five_year_high": 39.853,
+        "five_year_low": 4.843,
+        "five_year_high_multiple": 2.61,
+        "five_year_position_pct": 32.15,
+        "daily_return_std_pct": 5.29,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "华为昇腾+算力合作+新能源电力"
     },
     {
       "code": "688132",
@@ -423,9 +2044,9 @@
         "limit_up_threshold_pct": 20.0,
         "prior_limit_up_count_in_month": 0,
         "prior_limit_up_dates_in_month": [],
-        "day_volume": 2797337.0,
+        "day_volume": 2896172.0,
         "avg_volume_prev20": 1984518.0,
-        "volume_ratio": 1.41,
+        "volume_ratio": 1.46,
         "month_avg_price_max": 15.943,
         "month_avg_price_min": 9.477,
         "month_avg_price_fluctuation_pct": 68.24,
@@ -443,6 +2064,144 @@
       "latest_date": "2026-12-31",
       "primary_board": "数据安全",
       "reason": "数据安全+AI安全计算+云电脑"
+    },
+    {
+      "code": "000547",
+      "name": "航天发展",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": true,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-12-08"
+        ],
+        "day_volume": 1019138.0,
+        "avg_volume_prev20": 702155.0,
+        "volume_ratio": 1.45,
+        "month_avg_price_max": 14.113,
+        "month_avg_price_min": 9.67,
+        "month_avg_price_fluctuation_pct": 45.95,
+        "month_avg_price": 11.656,
+        "latest_avg_price": 10.367,
+        "five_year_high": 40.65,
+        "five_year_low": 5.48,
+        "five_year_high_multiple": 3.49,
+        "five_year_position_pct": 14.73,
+        "daily_return_std_pct": 3.57,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "数据安全+容灾备份+通信与指控"
+    },
+    {
+      "code": "301231",
+      "name": "荣信文化",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 20.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 104946.0,
+        "avg_volume_prev20": 72235.0,
+        "volume_ratio": 1.45,
+        "month_avg_price_max": 32.78,
+        "month_avg_price_min": 23.373,
+        "month_avg_price_fluctuation_pct": 40.25,
+        "month_avg_price": 27.852,
+        "latest_avg_price": 29.85,
+        "five_year_high": 60.83,
+        "five_year_low": 11.45,
+        "five_year_high_multiple": 2.18,
+        "five_year_position_pct": 40.2,
+        "daily_return_std_pct": 5.59,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1045,
+      "latest_date": "2026-12-31",
+      "primary_board": "人工智能",
+      "reason": "AI漫剧+余禾文化+AI动画"
+    },
+    {
+      "code": "002178",
+      "name": "延华智能",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-26"
+        ],
+        "day_volume": 366487.0,
+        "avg_volume_prev20": 261282.0,
+        "volume_ratio": 1.4,
+        "month_avg_price_max": 5.377,
+        "month_avg_price_min": 3.813,
+        "month_avg_price_fluctuation_pct": 41.0,
+        "month_avg_price": 4.459,
+        "latest_avg_price": 4.143,
+        "five_year_high": 10.65,
+        "five_year_low": 2.99,
+        "five_year_high_multiple": 2.39,
+        "five_year_position_pct": 16.71,
+        "daily_return_std_pct": 3.56,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "人工智能",
+      "reason": "智慧医疗+合同能源托管+智慧城市"
     },
     {
       "code": "000938",
@@ -471,14 +2230,14 @@
         "prior_limit_up_dates_in_month": [
           "2026-11-27"
         ],
-        "day_volume": 1422269.0,
-        "avg_volume_prev20": 1085357.0,
-        "volume_ratio": 1.31,
-        "month_avg_price_max": 30.614,
-        "month_avg_price_min": 21.367,
-        "month_avg_price_fluctuation_pct": 43.28,
-        "month_avg_price": 24.937,
-        "latest_avg_price": 27.376,
+        "day_volume": 1489028.0,
+        "avg_volume_prev20": 1084673.0,
+        "volume_ratio": 1.37,
+        "month_avg_price_max": 30.547,
+        "month_avg_price_min": 21.35,
+        "month_avg_price_fluctuation_pct": 43.08,
+        "month_avg_price": 24.929,
+        "latest_avg_price": 27.133,
         "five_year_high": 45.8,
         "five_year_low": 13.84,
         "five_year_high_multiple": 1.84,
@@ -486,11 +2245,66 @@
         "daily_return_std_pct": 3.54,
         "five_year_start": "2021-12-31"
       },
-      "data_source": "eastmoney",
+      "data_source": "tencent",
       "bars_count": 1222,
       "latest_date": "2026-12-31",
       "primary_board": "数据安全",
       "reason": "超节点+智算中心+Wi-Fi 7"
+    },
+    {
+      "code": "003033",
+      "name": "征和工业",
+      "high_days": "6天3板",
+      "boards": 3,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 8,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-23",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-09",
+          "2026-12-24",
+          "2026-12-29"
+        ],
+        "day_volume": 48557.0,
+        "avg_volume_prev20": 35719.0,
+        "volume_ratio": 1.36,
+        "month_avg_price_max": 92.051,
+        "month_avg_price_min": 53.96,
+        "month_avg_price_fluctuation_pct": 70.59,
+        "month_avg_price": 77.403,
+        "latest_avg_price": 89.907,
+        "five_year_high": 97.88,
+        "five_year_low": 17.03,
+        "five_year_high_multiple": 1.26,
+        "five_year_position_pct": 94.46,
+        "daily_return_std_pct": 5.84,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "eastmoney",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "机器人概念",
+      "reason": "链式灵巧手+收购酷尔芯+液冷散热"
     },
     {
       "code": "603063",
@@ -517,26 +2331,176 @@
         "prior_limit_up_dates_in_month": [
           "2026-11-27"
         ],
-        "day_volume": 183194.0,
-        "avg_volume_prev20": 146939.0,
-        "volume_ratio": 1.25,
-        "month_avg_price_max": 27.062,
-        "month_avg_price_min": 16.309,
-        "month_avg_price_fluctuation_pct": 65.93,
-        "month_avg_price": 20.345,
-        "latest_avg_price": 17.582,
+        "day_volume": 196560.0,
+        "avg_volume_prev20": 146904.0,
+        "volume_ratio": 1.34,
+        "month_avg_price_max": 27.05,
+        "month_avg_price_min": 16.327,
+        "month_avg_price_fluctuation_pct": 65.68,
+        "month_avg_price": 20.33,
+        "latest_avg_price": 17.36,
         "five_year_high": 67.0,
         "five_year_low": 10.83,
-        "five_year_high_multiple": 3.29,
+        "five_year_high_multiple": 3.3,
         "five_year_position_pct": 12.57,
         "daily_return_std_pct": 3.62,
         "five_year_start": "2021-12-31"
       },
-      "data_source": "eastmoney",
+      "data_source": "tencent",
       "bars_count": 1222,
       "latest_date": "2026-12-31",
       "primary_board": "风电设备",
       "reason": "中压UPS+数据中心电源+海外测试"
+    },
+    {
+      "code": "603912",
+      "name": "佳力图",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-27"
+        ],
+        "day_volume": 165779.0,
+        "avg_volume_prev20": 124031.0,
+        "volume_ratio": 1.34,
+        "month_avg_price_max": 8.65,
+        "month_avg_price_min": 5.647,
+        "month_avg_price_fluctuation_pct": 53.19,
+        "month_avg_price": 6.614,
+        "latest_avg_price": 6.01,
+        "five_year_high": 13.998,
+        "five_year_low": 4.76,
+        "five_year_high_multiple": 2.12,
+        "five_year_position_pct": 15.59,
+        "daily_return_std_pct": 3.13,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "DeepSeek概念",
+      "reason": "液冷+数据中心+精密空调"
+    },
+    {
+      "code": "605398",
+      "name": "新炬网络",
+      "high_days": "3天2板",
+      "boards": 2,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 5,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-10",
+          "2026-11-23",
+          "2026-11-27",
+          "2026-12-21",
+          "2026-12-29"
+        ],
+        "day_volume": 79935.0,
+        "avg_volume_prev20": 59900.0,
+        "volume_ratio": 1.33,
+        "month_avg_price_max": 26.863,
+        "month_avg_price_min": 18.927,
+        "month_avg_price_fluctuation_pct": 41.93,
+        "month_avg_price": 22.366,
+        "latest_avg_price": 22.253,
+        "five_year_high": 54.375,
+        "five_year_low": 9.556,
+        "five_year_high_multiple": 2.43,
+        "five_year_position_pct": 29.97,
+        "daily_return_std_pct": 5.11,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "信创",
+      "reason": "AI运维+行业标准参编+短剧营销"
+    },
+    {
+      "code": "603373",
+      "name": "安邦护卫",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 4,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01"
+        ],
+        "day_volume": 30204.0,
+        "avg_volume_prev20": 23114.0,
+        "volume_ratio": 1.31,
+        "month_avg_price_max": 52.093,
+        "month_avg_price_min": 30.637,
+        "month_avg_price_fluctuation_pct": 70.04,
+        "month_avg_price": 38.868,
+        "latest_avg_price": 36.337,
+        "five_year_high": 55.7,
+        "five_year_low": 15.571,
+        "five_year_high_multiple": 1.43,
+        "five_year_position_pct": 54.72,
+        "daily_return_std_pct": 4.83,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 735,
+      "latest_date": "2026-12-31",
+      "primary_board": "其他社会服务",
+      "reason": "金融安全服务+低空安全+国企改革"
     },
     {
       "code": "003029",
@@ -575,14 +2539,14 @@
           "2026-12-29",
           "2026-12-30"
         ],
-        "day_volume": 296538.0,
+        "day_volume": 301506.0,
         "avg_volume_prev20": 256426.0,
-        "volume_ratio": 1.16,
+        "volume_ratio": 1.18,
         "month_avg_price_max": 28.369,
         "month_avg_price_min": 13.951,
         "month_avg_price_fluctuation_pct": 103.36,
         "month_avg_price": 19.813,
-        "latest_avg_price": 30.966,
+        "latest_avg_price": 30.973,
         "five_year_high": 44.3,
         "five_year_low": 11.76,
         "five_year_high_multiple": 2.24,
@@ -595,6 +2559,207 @@
       "latest_date": "2026-12-31",
       "primary_board": "数据安全",
       "reason": "抗量子密码研发+暂未形成相关收入+商用密码"
+    },
+    {
+      "code": "605133",
+      "name": "嵘泰股份",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 1,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-30"
+        ],
+        "day_volume": 118275.0,
+        "avg_volume_prev20": 102029.0,
+        "volume_ratio": 1.16,
+        "month_avg_price_max": 28.52,
+        "month_avg_price_min": 19.64,
+        "month_avg_price_fluctuation_pct": 45.21,
+        "month_avg_price": 25.054,
+        "latest_avg_price": 24.323,
+        "five_year_high": 51.79,
+        "five_year_low": 9.683,
+        "five_year_high_multiple": 2.07,
+        "five_year_position_pct": 36.4,
+        "daily_return_std_pct": 4.13,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "机器人概念",
+      "reason": "前期回调+机器人结构件+行星滚柱丝杠"
+    },
+    {
+      "code": "002869",
+      "name": "金溢科技",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 3,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-08",
+          "2026-10-16",
+          "2026-10-26"
+        ],
+        "day_volume": 66946.0,
+        "avg_volume_prev20": 61167.0,
+        "volume_ratio": 1.09,
+        "month_avg_price_max": 21.3,
+        "month_avg_price_min": 12.583,
+        "month_avg_price_fluctuation_pct": 69.27,
+        "month_avg_price": 15.552,
+        "latest_avg_price": 14.203,
+        "five_year_high": 38.73,
+        "five_year_low": 9.872,
+        "five_year_high_multiple": 2.49,
+        "five_year_position_pct": 16.49,
+        "daily_return_std_pct": 4.73,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "人工智能",
+      "reason": "车路协同+交通具身智能+智慧交通"
+    },
+    {
+      "code": "603956",
+      "name": "威派格",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 6,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-13",
+          "2026-11-05",
+          "2026-11-24",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-21"
+        ],
+        "day_volume": 317636.0,
+        "avg_volume_prev20": 303814.0,
+        "volume_ratio": 1.05,
+        "month_avg_price_max": 7.923,
+        "month_avg_price_min": 5.533,
+        "month_avg_price_fluctuation_pct": 43.19,
+        "month_avg_price": 6.993,
+        "latest_avg_price": 7.097,
+        "five_year_high": 18.927,
+        "five_year_low": 4.23,
+        "five_year_high_multiple": 2.71,
+        "five_year_position_pct": 21.02,
+        "daily_return_std_pct": 5.12,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "信创",
+      "reason": "拟收购臻璟新材+PCB钻针+智慧水务"
+    },
+    {
+      "code": "003040",
+      "name": "楚天龙",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 4,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-26",
+          "2026-11-27",
+          "2026-12-03",
+          "2026-12-24"
+        ],
+        "day_volume": 450481.0,
+        "avg_volume_prev20": 436509.0,
+        "volume_ratio": 1.03,
+        "month_avg_price_max": 14.903,
+        "month_avg_price_min": 10.253,
+        "month_avg_price_fluctuation_pct": 45.35,
+        "month_avg_price": 12.889,
+        "latest_avg_price": 14.297,
+        "five_year_high": 34.268,
+        "five_year_low": 9.09,
+        "five_year_high_multiple": 2.66,
+        "five_year_position_pct": 22.36,
+        "daily_return_std_pct": 4.94,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "数据安全+数字人民币+量子加密"
     },
     {
       "code": "601068",
@@ -621,9 +2786,9 @@
         "prior_limit_up_dates_in_month": [
           "2026-12-30"
         ],
-        "day_volume": 89517.0,
+        "day_volume": 102662.0,
         "avg_volume_prev20": 101795.0,
-        "volume_ratio": 0.88,
+        "volume_ratio": 1.01,
         "month_avg_price_max": 4.576,
         "month_avg_price_min": 3.586,
         "month_avg_price_fluctuation_pct": 27.59,
@@ -641,6 +2806,266 @@
       "latest_date": "2026-12-31",
       "primary_board": "建筑装饰",
       "reason": "央企稳市+股东增持计划+拟收购九冶股权"
+    },
+    {
+      "code": "603979",
+      "name": "金诚信",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": true,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 0,
+        "prior_limit_up_dates_in_month": [],
+        "day_volume": 81666.0,
+        "avg_volume_prev20": 81773.0,
+        "volume_ratio": 1.0,
+        "month_avg_price_max": 73.93,
+        "month_avg_price_min": 43.81,
+        "month_avg_price_fluctuation_pct": 68.75,
+        "month_avg_price": 53.189,
+        "latest_avg_price": 48.24,
+        "five_year_high": 89.11,
+        "five_year_low": 16.69,
+        "five_year_high_multiple": 1.68,
+        "five_year_position_pct": 45.87,
+        "daily_return_std_pct": 3.03,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "工业金属",
+      "reason": "铜矿资源+矿山服务+铜价上涨"
+    },
+    {
+      "code": "000017",
+      "name": "深中华A",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 3,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-04",
+          "2026-11-05",
+          "2026-12-08"
+        ],
+        "day_volume": 288007.0,
+        "avg_volume_prev20": 295967.0,
+        "volume_ratio": 0.97,
+        "month_avg_price_max": 7.64,
+        "month_avg_price_min": 4.75,
+        "month_avg_price_fluctuation_pct": 60.84,
+        "month_avg_price": 5.873,
+        "latest_avg_price": 5.22,
+        "five_year_high": 14.88,
+        "five_year_low": 2.56,
+        "five_year_high_multiple": 2.53,
+        "five_year_position_pct": 22.81,
+        "daily_return_std_pct": 4.22,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "服装家纺",
+      "reason": "深圳本地股+黄金珠宝+珠宝加工"
+    },
+    {
+      "code": "603859",
+      "name": "能科科技",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 3,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-19",
+          "2026-10-23",
+          "2026-11-27"
+        ],
+        "day_volume": 103426.0,
+        "avg_volume_prev20": 107086.0,
+        "volume_ratio": 0.97,
+        "month_avg_price_max": 45.793,
+        "month_avg_price_min": 30.467,
+        "month_avg_price_fluctuation_pct": 50.31,
+        "month_avg_price": 36.102,
+        "latest_avg_price": 33.107,
+        "five_year_high": 59.77,
+        "five_year_low": 13.17,
+        "five_year_high_multiple": 1.66,
+        "five_year_position_pct": 45.06,
+        "daily_return_std_pct": 4.63,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "信创",
+      "reason": "具身智能+AI收入增长"
+    },
+    {
+      "code": "002164",
+      "name": "宁波东力",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 12,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-28",
+          "2026-11-11",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-24"
+        ],
+        "day_volume": 638379.0,
+        "avg_volume_prev20": 682814.0,
+        "volume_ratio": 0.93,
+        "month_avg_price_max": 27.03,
+        "month_avg_price_min": 12.903,
+        "month_avg_price_fluctuation_pct": 109.48,
+        "month_avg_price": 20.613,
+        "latest_avg_price": 27.343,
+        "five_year_high": 28.7,
+        "five_year_low": 3.27,
+        "five_year_high_multiple": 1.39,
+        "five_year_position_pct": 99.53,
+        "daily_return_std_pct": 6.21,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "机器人概念",
+      "reason": "精密减速器+尼得科合作+机器人"
+    },
+    {
+      "code": "603626",
+      "name": "科森科技",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 9,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-23",
+          "2026-10-28",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-24"
+        ],
+        "day_volume": 370995.0,
+        "avg_volume_prev20": 443597.0,
+        "volume_ratio": 0.84,
+        "month_avg_price_max": 32.267,
+        "month_avg_price_min": 20.63,
+        "month_avg_price_fluctuation_pct": 56.41,
+        "month_avg_price": 27.235,
+        "latest_avg_price": 31.68,
+        "five_year_high": 34.01,
+        "five_year_low": 4.07,
+        "five_year_high_multiple": 1.25,
+        "five_year_position_pct": 96.26,
+        "daily_return_std_pct": 5.87,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "华为概念",
+      "reason": "机器人结构件+承接订单+小批量试产"
     },
     {
       "code": "002987",
@@ -670,26 +3095,78 @@
           "2026-11-27",
           "2026-12-21"
         ],
-        "day_volume": 157063.0,
-        "avg_volume_prev20": 212703.0,
-        "volume_ratio": 0.74,
-        "month_avg_price_max": 12.936,
-        "month_avg_price_min": 8.755,
-        "month_avg_price_fluctuation_pct": 47.76,
-        "month_avg_price": 10.594,
+        "day_volume": 176290.0,
+        "avg_volume_prev20": 212622.0,
+        "volume_ratio": 0.83,
+        "month_avg_price_max": 12.74,
+        "month_avg_price_min": 8.77,
+        "month_avg_price_fluctuation_pct": 45.27,
+        "month_avg_price": 10.592,
         "latest_avg_price": 13.99,
-        "five_year_high": 23.49,
-        "five_year_low": 4.12,
+        "five_year_high": 23.492,
+        "five_year_low": 4.116,
         "five_year_high_multiple": 2.22,
         "five_year_position_pct": 50.96,
         "daily_return_std_pct": 3.16,
         "five_year_start": "2021-12-31"
       },
-      "data_source": "eastmoney",
+      "data_source": "tencent",
       "bars_count": 1222,
       "latest_date": "2026-12-31",
       "primary_board": "数据安全",
       "reason": "银企直联安全+银行系统改造+AI安全测试"
+    },
+    {
+      "code": "002827",
+      "name": "高争民爆",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 5,
+        "prior_limit_up_dates_in_month": [
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-24",
+          "2026-12-03"
+        ],
+        "day_volume": 86096.0,
+        "avg_volume_prev20": 122825.0,
+        "volume_ratio": 0.7,
+        "month_avg_price_max": 77.263,
+        "month_avg_price_min": 42.53,
+        "month_avg_price_fluctuation_pct": 81.67,
+        "month_avg_price": 53.453,
+        "latest_avg_price": 49.39,
+        "five_year_high": 79.693,
+        "five_year_low": 7.033,
+        "five_year_high_multiple": 1.49,
+        "five_year_position_pct": 60.52,
+        "daily_return_std_pct": 5.65,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1217,
+      "latest_date": "2026-12-31",
+      "primary_board": "化学制品",
+      "reason": "资产重组+铜矿+民爆概念+西藏国资"
     },
     {
       "code": "000890",
@@ -718,14 +3195,14 @@
           "2026-12-15",
           "2026-12-28"
         ],
-        "day_volume": 166931.0,
+        "day_volume": 179856.0,
         "avg_volume_prev20": 262631.0,
-        "volume_ratio": 0.64,
-        "month_avg_price_max": 7.026,
-        "month_avg_price_min": 3.519,
-        "month_avg_price_fluctuation_pct": 99.67,
-        "month_avg_price": 5.496,
-        "latest_avg_price": 3.835,
+        "volume_ratio": 0.68,
+        "month_avg_price_max": 6.997,
+        "month_avg_price_min": 3.53,
+        "month_avg_price_fluctuation_pct": 98.21,
+        "month_avg_price": 5.503,
+        "latest_avg_price": 3.823,
         "five_year_high": 17.61,
         "five_year_low": 2.28,
         "five_year_high_multiple": 3.2,
@@ -733,11 +3210,64 @@
         "daily_return_std_pct": 4.58,
         "five_year_start": "2021-12-31"
       },
-      "data_source": "eastmoney",
+      "data_source": "tencent",
       "bars_count": 1222,
       "latest_date": "2026-12-31",
       "primary_board": "环保设备",
       "reason": "捐赠到账+净资产为负+或被实施退市风险警示"
+    },
+    {
+      "code": "603138",
+      "name": "海量数据",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 6,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-21",
+          "2026-10-22",
+          "2026-10-26",
+          "2026-11-02",
+          "2026-11-27",
+          "2026-12-25"
+        ],
+        "day_volume": 132661.0,
+        "avg_volume_prev20": 217586.0,
+        "volume_ratio": 0.61,
+        "month_avg_price_max": 17.15,
+        "month_avg_price_min": 11.703,
+        "month_avg_price_fluctuation_pct": 46.54,
+        "month_avg_price": 14.183,
+        "latest_avg_price": 17.41,
+        "five_year_high": 32.024,
+        "five_year_low": 9.04,
+        "five_year_high_multiple": 2.26,
+        "five_year_position_pct": 36.42,
+        "daily_return_std_pct": 5.25,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "数据安全",
+      "reason": "数据安全+数据库+定增募投"
     },
     {
       "code": "002197",
@@ -775,14 +3305,14 @@
           "2026-12-23",
           "2026-12-29"
         ],
-        "day_volume": 418175.0,
-        "avg_volume_prev20": 831184.0,
-        "volume_ratio": 0.5,
-        "month_avg_price_max": 11.316,
+        "day_volume": 449784.0,
+        "avg_volume_prev20": 830474.0,
+        "volume_ratio": 0.54,
+        "month_avg_price_max": 11.317,
         "month_avg_price_min": 5.372,
-        "month_avg_price_fluctuation_pct": 110.66,
+        "month_avg_price_fluctuation_pct": 110.69,
         "month_avg_price": 7.266,
-        "latest_avg_price": 8.531,
+        "latest_avg_price": 8.538,
         "five_year_high": 17.02,
         "five_year_low": 2.93,
         "five_year_high_multiple": 2.34,
@@ -795,6 +3325,63 @@
       "latest_date": "2026-12-31",
       "primary_board": "数据安全",
       "reason": "金融支付安全+加密键盘+开源鸿蒙"
+    },
+    {
+      "code": "002343",
+      "name": "慈文传媒",
+      "high_days": "首板",
+      "boards": 1,
+      "passed": false,
+      "checks": {
+        "first_limit_up_in_month": false,
+        "volume_ratio_2x": false,
+        "price_fluctuation_within_10pct": false,
+        "five_year_high_3x": false,
+        "bottoming": false
+      },
+      "failed_checks": [
+        "近60个交易日内已有涨停（非首次）",
+        "涨停日成交量未达前60日均量2倍",
+        "涨停日前60日成交均价波动超过10%",
+        "5年最高价未达60日均价3倍",
+        "股价不在近5年底部区域（5年价格位置>20%）",
+        "近60日波动偏大（日涨跌幅标准差>2.5%）"
+      ],
+      "metrics": {
+        "limit_up_threshold_pct": 10.0,
+        "prior_limit_up_count_in_month": 10,
+        "prior_limit_up_dates_in_month": [
+          "2026-10-09",
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15",
+          "2026-10-19",
+          "2026-10-23",
+          "2026-11-05",
+          "2026-11-10",
+          "2026-11-23"
+        ],
+        "day_volume": 522020.0,
+        "avg_volume_prev20": 1055083.0,
+        "volume_ratio": 0.49,
+        "month_avg_price_max": 10.557,
+        "month_avg_price_min": 4.977,
+        "month_avg_price_fluctuation_pct": 112.12,
+        "month_avg_price": 7.526,
+        "latest_avg_price": 5.28,
+        "five_year_high": 11.68,
+        "five_year_low": 3.62,
+        "five_year_high_multiple": 1.55,
+        "five_year_position_pct": 22.33,
+        "daily_return_std_pct": 6.42,
+        "five_year_start": "2021-12-31"
+      },
+      "data_source": "tencent",
+      "bars_count": 1222,
+      "latest_date": "2026-12-31",
+      "primary_board": "AI应用",
+      "reason": "AI影视+央视片单+委托理财"
     },
     {
       "code": "002912",
@@ -827,9 +3414,9 @@
           "2026-12-29",
           "2026-12-30"
         ],
-        "day_volume": 42501.0,
-        "avg_volume_prev20": 124444.0,
-        "volume_ratio": 0.34,
+        "day_volume": 45997.0,
+        "avg_volume_prev20": 124367.0,
+        "volume_ratio": 0.37,
         "month_avg_price_max": 29.442,
         "month_avg_price_min": 18.04,
         "month_avg_price_fluctuation_pct": 63.21,
@@ -849,8 +3436,8 @@
       "reason": "网络安全+AI安全+AI-WorkForce+深圳国资"
     },
     {
-      "code": "000017",
-      "name": "深中华A",
+      "code": "000700",
+      "name": "模塑科技",
       "high_days": "首板",
       "boards": 1,
       "passed": false,
@@ -868,12 +3455,12 @@
       "data_source": "tencent",
       "bars_count": 1221,
       "latest_date": "2026-12-30",
-      "primary_board": "服装家纺",
-      "reason": "深圳本地股+黄金珠宝+珠宝加工"
+      "primary_board": "机器人概念",
+      "reason": "人形机器人+机器人外覆盖件+汽车外饰件"
     },
     {
-      "code": "000158",
-      "name": "常山北明",
+      "code": "000737",
+      "name": "北方铜业",
       "high_days": "首板",
       "boards": 1,
       "passed": false,
@@ -891,146 +3478,8 @@
       "data_source": "tencent",
       "bars_count": 1221,
       "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "新能源电力+算力合作+词元工厂"
-    },
-    {
-      "code": "000408",
-      "name": "藏格矿业",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1216,
-      "latest_date": "2026-12-30",
-      "primary_board": "农化制品",
-      "reason": "铜价上涨+巨龙铜业+盐湖提锂"
-    },
-    {
-      "code": "000547",
-      "name": "航天发展",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "数据安全+容灾备份+通信与指控"
-    },
-    {
-      "code": "000948",
-      "name": "南天信息",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "金融AI风控+智能体安全+智能办公"
-    },
-    {
-      "code": "001208",
-      "name": "华菱线缆",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "电网设备",
-      "reason": "项目中标+可转债收购获批+特种线缆"
-    },
-    {
-      "code": "002178",
-      "name": "延华智能",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "智慧城市",
-      "reason": "智慧医疗+合同能源托管+智慧城市"
-    },
-    {
-      "code": "002212",
-      "name": "天融信",
-      "high_days": "12天7板",
-      "boards": 7,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "抗量子密评+银企直联防护+AI安全"
+      "primary_board": "工业金属",
+      "reason": "精炼铜关税+沪铜触及涨停+铜精矿采购"
     },
     {
       "code": "002292",
@@ -1056,52 +3505,6 @@
       "reason": "喜羊羊大电影+羊年IP+潮玩"
     },
     {
-      "code": "002338",
-      "name": "奥普光电",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "军工电子",
-      "reason": "高端装备智能制造+光栅传感器+长春光机所"
-    },
-    {
-      "code": "002343",
-      "name": "慈文传媒",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "AI应用",
-      "reason": "AI影视+央视片单+委托理财"
-    },
-    {
       "code": "002380",
       "name": "科远智慧",
       "high_days": "首板",
@@ -1123,121 +3526,6 @@
       "latest_date": "2026-12-30",
       "primary_board": "信创",
       "reason": "燃机TCS+自主可控PLC+工业AI"
-    },
-    {
-      "code": "002827",
-      "name": "高争民爆",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1216,
-      "latest_date": "2026-12-30",
-      "primary_board": "化学制品",
-      "reason": "资产重组+铜矿+民爆概念+西藏国资"
-    },
-    {
-      "code": "002869",
-      "name": "金溢科技",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "人工智能",
-      "reason": "车路协同+交通具身智能+智慧交通"
-    },
-    {
-      "code": "003040",
-      "name": "楚天龙",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "数据安全+数字人民币+量子加密"
-    },
-    {
-      "code": "300302",
-      "name": "同有科技",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "AI存储+企业级SSD+定增注册获批"
-    },
-    {
-      "code": "301231",
-      "name": "荣信文化",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1044,
-      "latest_date": "2026-12-30",
-      "primary_board": "DeepSeek概念",
-      "reason": "AI漫剧+余禾文化+AI动画"
     },
     {
       "code": "600571",
@@ -1263,52 +3551,6 @@
       "reason": "后量子密码机验证+智能体安全+金融AI"
     },
     {
-      "code": "600588",
-      "name": "用友网络",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "网络安全",
-      "reason": "网络安全+AI应用+ERP+国产替代"
-    },
-    {
-      "code": "600850",
-      "name": "电科数字",
-      "high_days": "2天2板",
-      "boards": 2,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1220,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "智能体安全+开源软件安全+数字新基建"
-    },
-    {
       "code": "600857",
       "name": "宁波中百",
       "high_days": "首板",
@@ -1330,282 +3572,6 @@
       "latest_date": "2026-12-30",
       "primary_board": "零售",
       "reason": "债权转让+非经常性收益+百货零售"
-    },
-    {
-      "code": "601168",
-      "name": "西部矿业",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "工业金属",
-      "reason": "铜价上涨+茶亭采矿权+玉龙三期"
-    },
-    {
-      "code": "601360",
-      "name": "三六零",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "金蝶战略合作+金融安全+AI安全"
-    },
-    {
-      "code": "603138",
-      "name": "海量数据",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "数据安全+数据库+定增募投"
-    },
-    {
-      "code": "603232",
-      "name": "格尔软件",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "抗量子密码+AI安全+网络安全"
-    },
-    {
-      "code": "603373",
-      "name": "安邦护卫",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 734,
-      "latest_date": "2026-12-30",
-      "primary_board": "其他社会服务",
-      "reason": "金融安全服务+低空安全+国企改革"
-    },
-    {
-      "code": "603626",
-      "name": "科森科技",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "华为概念",
-      "reason": "机器人结构件+承接订单+小批量试产"
-    },
-    {
-      "code": "603803",
-      "name": "瑞斯康达",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "数据安全+光网络+算力网络"
-    },
-    {
-      "code": "603912",
-      "name": "佳力图",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "DeepSeek概念",
-      "reason": "液冷+数据中心+精密空调"
-    },
-    {
-      "code": "603979",
-      "name": "金诚信",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "工业金属",
-      "reason": "铜矿资源+矿山服务+铜价上涨"
-    },
-    {
-      "code": "603993",
-      "name": "洛阳钼业",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "工业金属",
-      "reason": "铜价上涨+铜钴矿扩产+回购进展"
-    },
-    {
-      "code": "605133",
-      "name": "嵘泰股份",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1221,
-      "latest_date": "2026-12-30",
-      "primary_board": "汽车零部件",
-      "reason": "前期回调+机器人结构件+行星滚柱丝杠"
-    },
-    {
-      "code": "688262",
-      "name": "国芯科技",
-      "high_days": "首板",
-      "boards": 1,
-      "passed": false,
-      "checks": {
-        "first_limit_up_in_month": false,
-        "volume_ratio_2x": false,
-        "price_fluctuation_within_10pct": false,
-        "five_year_high_3x": false,
-        "bottoming": false
-      },
-      "failed_checks": [
-        "日线最新日期 2026-12-30 与交易日 2026-12-31 不一致"
-      ],
-      "metrics": {},
-      "data_source": "tencent",
-      "bars_count": 1208,
-      "latest_date": "2026-12-30",
-      "primary_board": "数据安全",
-      "reason": "抗量子密码+金融POS芯片+RAID卡"
     }
   ]
 }
