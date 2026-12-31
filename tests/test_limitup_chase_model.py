@@ -1021,6 +1021,12 @@ def test_simple_rule_rows_dianke_shape():
     assert mine[0]["push_date"] == days[32]
     assert mine[0]["label_return_pct"] is not None
     assert all(r["entry_date"] != days[40] for r in rows)  # 巨量不入池
+    # 不要形态：规则行不含形态特征，三天量均大于前10天均量
+    assert "ma_convergence_width" not in mine[0]
+    assert "ma_convergence_days" not in mine[0]
+    assert mine[0]["volume_baseline_prior10"] == 1000
+    assert mine[0]["entry_volume_vs_baseline"] > 1
+    assert all(c["volume_vs_baseline"] > 1 for c in mine[0]["confirm_days"])
     ev = chase.evaluate_simple_rule(rows)
     assert ev["confirmed_pushes"] >= 1
 

@@ -1632,7 +1632,7 @@ def simple_rule_confirm_day(gain_pct: float | None,
         return {"confirmed": True, "kind": "one_word_limit_up",
                 "volume_exempt": True}
     volume_ok = (volume_vs_baseline is not None
-                 and volume_vs_baseline >= SIMPLE_RULE_VOLUME_RATIO_MIN)
+                 and volume_vs_baseline > SIMPLE_RULE_VOLUME_RATIO_MIN)
     if gain_pct > 0:
         kind = "volume_up" if volume_ok else "up_without_volume"
     elif gain_pct >= SIMPLE_RULE_PULLBACK_MIN_PCT:
@@ -1652,10 +1652,11 @@ def build_simple_rule_rows(
 ) -> list[dict[str, Any]]:
     """简化规则版逐入池行（用户2027-01-01定版）。
 
-    第一天大涨>=8%放量入池（量比粘合/前20日均量>=1倍、巨量>=5倍
-    不入池、一字板不看量）；第二天第三天持续放量大涨或者微跌确认，
-    两天都确认才推送（push_date=T+2）；不设粘合门槛，粘合宽度/天数
-    与各日量比作连续特征记录。推送去重：入池后观察期2天内不重复
+    第一天大涨>=8%放量入池，第二天第三天持续放量大涨或者微跌确认，
+    两天都确认才推送（push_date=T+2）。三天量均须大于入池前10天均量，
+    任一天量比前10天均量>=5倍巨量直接放弃，一字板不看量。
+    不要形态（用户2027-01-01定版）：均线粘合等形态特征不计算、
+    不记录、不进推送决策。推送去重：入池后观察期2天内不重复
     入池，期满重新评估（与形态版推送标签同口径）。
     标签=T+3开盘买、T+4开盘卖净收益（一字涨停买不进无标签，
     一字跌停卖出顺延），与形态模型确认标签同口径可直接对比。
@@ -1680,18 +1681,18 @@ def build_simple_rule_rows(
                 continue
             if i - last_entry_idx <= 2:
                 continue  # 观察期不重复入池
-            wp = ma_convergence_features(closes[:i], vols[:i],
-                                         closes[i], vols[i])
-            vol_vs = wp["volume_vs_convergence"]
+            prior10 = [v for v in vols[max(0, i - 10):i] if v]
+            baseline_vol = (sum(prior10) / len(prior10)) if prior10 else None
+            vol_vs = (vols[i] / baseline_vol
+                      if vols[i] and baseline_vol else None)
             one_word = is_one_word_limit_up(day_t, closes[i - 1], limit_pct)
             if vol_vs is not None and vol_vs >= GIANT_VOLUME_RATIO \
                     and not one_word:
                 continue  # 巨量不入池
             if not one_word and (vol_vs is None
-                                 or vol_vs < SIMPLE_RULE_VOLUME_RATIO_MIN):
-                continue  # 第一天须放量（一字板不看量）
+                                 or vol_vs <= SIMPLE_RULE_VOLUME_RATIO_MIN):
+                continue  # 第一天量须大于前10天均量（一字板不看量）
             last_entry_idx = i
-            baseline_vol = wp["convergence_avg_volume"]
             confirm_days = []
             for k in (1, 2):
                 j = i + k
@@ -1705,6 +1706,10 @@ def build_simple_rule_rows(
                 verdict = simple_rule_confirm_day(
                     gain_k, vol_vs_k,
                     is_one_word_limit_up(day_k, closes[j - 1], limit_pct))
+                if (vol_vs_k is not None and vol_vs_k >= GIANT_VOLUME_RATIO
+                        and not verdict["volume_exempt"]):
+                    verdict = {"confirmed": False, "kind": "giant_volume_abandon",
+                               "volume_exempt": False}
                 confirm_days.append({
                     "date": d_k, "gain_pct": round(gain_k, 4),
                     "volume_vs_baseline": (round(vol_vs_k, 4)
@@ -1739,8 +1744,7 @@ def build_simple_rule_rows(
                 "entry_gain_pct": round(gain, 4),
                 "entry_volume_vs_baseline": vol_vs,
                 "entry_one_word": one_word,
-                "ma_convergence_width": wp["ma_convergence_width"],
-                "ma_convergence_days": wp["ma_convergence_days"],
+                "volume_baseline_prior10": baseline_vol,
                 "confirm_days": confirm_days,
                 "confirmed": confirmed,
                 "push_date": push_date,
@@ -1818,11 +1822,12 @@ def evaluate_simple_rule(rows: list[dict[str, Any]]) -> dict[str, Any]:
                     sum(1 for r in rs if r["label_return_pct"] > 0)
                     / len(rs) * 100, 2)}
     return {
-        "definition": "第一天大涨>=8%放量入池(量比粘合/前20日均量>=1倍、"
-                      "巨量>=5倍不入池、一字板不看量、不设粘合门槛);"
-                      "第二天第三天持续放量大涨(涨幅>0)或者微跌"
-                      "(-3%<=涨幅<=0)确认,一字板不看量;两天都确认"
-                      "T+2收盘推送,标签T+3开盘买T+4开盘卖净收益",
+        "definition": "不要形态:第一天大涨>=8%放量入池,第二天第三天"
+                      "持续放量大涨(涨幅>0)或者微跌(-3%<=涨幅<=0)确认;"
+                      "三天量均大于入池前10天均量,任一天量比>=5倍巨量"
+                      "直接放弃,一字板不看量;两天都确认T+2收盘推送,"
+                      "叠加新闻发酵板块核心校准后才推,"
+                      "标签T+3开盘买T+4开盘卖净收益",
         "entries": len(rows),
         "confirmed_pushes": len(pushed),
         "confirm_rate_pct": (round(len(pushed) / len(rows) * 100, 2)
@@ -3714,12 +3719,18 @@ def predict_latest(pool_days: dict[str, Any], prices: dict[str, Any], top_n: int
         "stage1_feature_weights": stage1_feature_weights(train, feature_names),
         "watchpool_confirm_model": confirm_model,
         "watchpool_confirmations": watchpool_confirmations,
-        "watchpool_recommendations": watchpool_recommendations,
+        "push_basis": "simple_rule_only_no_morphology",
+        "push_note": "不要形态(用户2027-01-01定版):推送只用简化规则版"
+                     "(大涨>=8%放量入池/观察2天确认/三天量>前10天均量/"
+                     "5倍量放弃/一字板不看量)叠加新闻发酵板块核心校准;"
+                     "形态特征与形态模型分数不进推送决策,相关字段仅研究留存",
         "simple_rule_pushes": _simple_pushes,
         "simple_rule_entries_latest": _simple_entries_latest,
         "simple_rule_backtest": evaluate_simple_rule(_simple_rows),
-        "watchpool_recommendation_model": watchpool_recommendation_model,
-        "watchpool_big_gain_pool": watchpool_big_gain_pool,
+        "legacy_morphology_research_only": {
+            "watchpool_recommendation_model": watchpool_recommendation_model,
+            "watchpool_big_gain_pool": watchpool_big_gain_pool,
+            "note": "形态研究留存,不进推送决策"},
         "llm_analyzed": len(llm_results),
         "llm_from_history": llm_from_history,
         "llm_from_external": llm_from_external,
