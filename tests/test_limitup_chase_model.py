@@ -777,3 +777,52 @@ def test_confirm_in_samples_no_leakage_into_stage1():
     ev = chase.evaluate_watchpool_confirm(samples)
     assert ev["in_watchpool_labeled_samples"] == 1
     assert ev["rows"][0]["method"] == "formula"
+
+
+def test_big_gain_pool_not_only_limit_up():
+    # 用户2027-01-01：第一天大涨8个点以上进观察池，不是涨停首板；
+    # 粘合只看30/60/120日均线（去掉5日线）
+    from datetime import date, timedelta
+    days = [(date(2026, 6, 1) + timedelta(days=i)).isoformat() for i in range(175)]
+    entry_day = days[160]
+    prices = {"002268": {d: {"open": 10.0, "close": 10.0, "high": 10.0,
+                             "low": 10.0, "volume": 1000} for d in days}}
+    # 大涨8.5%未涨停、量2.6倍粘合均量 -> 入池
+    prices["002268"][entry_day] = {"open": 10.2, "close": 10.85, "high": 10.9,
+                                   "low": 10.1, "volume": 2600}
+    prices["002268"][days[161]] = {"open": 10.9, "close": 11.2, "high": 11.3,
+                                   "low": 10.8, "volume": 2400}
+    prices["002268"][days[162]] = {"open": 11.2, "close": 11.0, "high": 11.3,
+                                   "low": 10.9, "volume": 2200}
+    prices["002268"][days[163]] = {"open": 11.1, "close": 11.4, "high": 11.5,
+                                   "low": 11.0, "volume": 2000}
+    prices["002268"][days[164]] = {"open": 11.6, "close": 11.7, "high": 11.8,
+                                   "low": 11.5, "volume": 2000}
+    samples = chase.build_big_gain_samples(prices, names={"002268": "电科网安"})
+    row = next(s for s in samples if s["date"] == entry_day)
+    assert row["features"]["breakout_gain_pct"] == 8.5
+    assert row["features"]["in_watchpool"] == 1.0
+    assert row["watchpool"]["confirm"]["features"] is not None
+    assert row["watchpool"]["confirm"]["label_return_pct"] is not None
+    entries = chase.scan_watchpool_entries(prices, names={"002268": "电科网安"})
+    assert [e["date"] for e in entries] == [entry_day]
+    assert entries[0]["ma_periods"] == [30, 60, 120]
+    # 治理黑名单硬排除：大涨池同样不进
+    assert chase.build_big_gain_samples(
+        prices, governance_blacklist={"002268": {"reason": "立案"}}) == []
+    assert chase.scan_watchpool_entries(
+        prices, governance_blacklist={"002268": {"reason": "立案"}}) == []
+
+
+def test_convergence_excludes_ma5_dianke_shape():
+    # 电科网安形态：长均线粘合满月后破位洗盘，MA5已发散；
+    # 三线口径(30/60/120)入池，含5日线口径不入池（用户修正去掉5日线）
+    closes = [13.9] * 135 + [13.8 - (13.8 - 11.24) * i / 15 for i in range(1, 16)]
+    vols = [147000.0] * 150
+    wp = chase.ma_convergence_features(closes, vols, 12.37, 303553.0)
+    assert wp["is_converged"] == 1.0 and wp["is_breakout"] == 1.0
+    assert wp["ma_convergence_days"] >= 20
+    assert wp["volume_vs_convergence"] >= 2.0
+    wp5 = chase.ma_convergence_features(
+        closes, vols, 12.37, 303553.0, ma_periods=(5, 30, 60, 120))
+    assert wp5["is_converged"] == 0.0
