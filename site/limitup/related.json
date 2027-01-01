@@ -1,7 +1,7 @@
 {
   "meta": {
     "trade_date": "2026-12-31",
-    "generated_at": "2027-01-01T03:40:05+08:00",
+    "generated_at": "2027-01-01T12:21:27+08:00",
     "source": "同花顺涨停池 + 同花顺板块目录/成分股/估值快照/板块详情页",
     "live_status": "live",
     "live_note": "全部强相关板块行情来自同花顺板块详情页（当日实时行情，按涨跌幅排序）",
@@ -353,8 +353,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -397,8 +398,9 @@
             "down_days": 0,
             "max_daily_pct": 10.02,
             "min_daily_pct": 3.3,
-            "name": "中新赛克",
-            "code": "002912"
+            "code": "002912",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -441,8 +443,9 @@
             "down_days": 0,
             "max_daily_pct": 20.01,
             "min_daily_pct": 0.19,
-            "name": "奇安信-U",
-            "code": "688561"
+            "code": "688561",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -530,8 +533,9 @@
             "down_days": 2,
             "max_daily_pct": 19.04,
             "min_daily_pct": -3.71,
-            "name": "安恒信息",
-            "code": "688023"
+            "code": "688023",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -835,8 +839,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -879,8 +884,9 @@
             "down_days": 0,
             "max_daily_pct": 10.02,
             "min_daily_pct": 3.3,
-            "name": "中新赛克",
-            "code": "002912"
+            "code": "002912",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -923,8 +929,9 @@
             "down_days": 0,
             "max_daily_pct": 20.01,
             "min_daily_pct": 0.19,
-            "name": "奇安信-U",
-            "code": "688561"
+            "code": "688561",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1012,8 +1019,9 @@
             "down_days": 2,
             "max_daily_pct": 19.04,
             "min_daily_pct": -3.71,
-            "name": "安恒信息",
-            "code": "688023"
+            "code": "688023",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -1340,8 +1348,9 @@
             "down_days": 2,
             "max_daily_pct": 20.0,
             "min_daily_pct": -1.49,
-            "name": "星环科技-U",
-            "code": "688031"
+            "code": "688031",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1384,8 +1393,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1428,8 +1438,9 @@
             "down_days": 0,
             "max_daily_pct": 10.02,
             "min_daily_pct": 3.3,
-            "name": "中新赛克",
-            "code": "002912"
+            "code": "002912",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1517,8 +1528,9 @@
             "down_days": 2,
             "max_daily_pct": 19.04,
             "min_daily_pct": -3.71,
-            "name": "安恒信息",
-            "code": "688023"
+            "code": "688023",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -1843,8 +1855,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1887,8 +1900,9 @@
             "down_days": 0,
             "max_daily_pct": 10.02,
             "min_daily_pct": 3.3,
-            "name": "中新赛克",
-            "code": "002912"
+            "code": "002912",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -1931,8 +1945,9 @@
             "down_days": 3,
             "max_daily_pct": 10.06,
             "min_daily_pct": -10.03,
-            "name": "证通电子",
-            "code": "002197"
+            "code": "002197",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2020,8 +2035,9 @@
             "down_days": 3,
             "max_daily_pct": 20.01,
             "min_daily_pct": -5.21,
-            "name": "康众科技",
-            "code": "688607"
+            "code": "688607",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -2327,8 +2343,9 @@
             "down_days": 2,
             "max_daily_pct": 10.03,
             "min_daily_pct": -3.43,
-            "name": "恒为科技",
-            "code": "603496"
+            "code": "603496",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2371,8 +2388,9 @@
             "down_days": 3,
             "max_daily_pct": 10.0,
             "min_daily_pct": -4.02,
-            "name": "泛微网络",
-            "code": "603039"
+            "code": "603039",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2415,8 +2433,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2504,8 +2523,9 @@
             "down_days": 3,
             "max_daily_pct": 20.01,
             "min_daily_pct": -5.21,
-            "name": "康众科技",
-            "code": "688607"
+            "code": "688607",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -2820,8 +2840,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2864,8 +2885,9 @@
             "down_days": 0,
             "max_daily_pct": 10.02,
             "min_daily_pct": 3.3,
-            "name": "中新赛克",
-            "code": "002912"
+            "code": "002912",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2908,8 +2930,9 @@
             "down_days": 1,
             "max_daily_pct": 10.02,
             "min_daily_pct": -6.01,
-            "name": "吉大正元",
-            "code": "003029"
+            "code": "003029",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -2997,8 +3020,9 @@
             "down_days": 2,
             "max_daily_pct": 19.04,
             "min_daily_pct": -3.71,
-            "name": "安恒信息",
-            "code": "688023"
+            "code": "688023",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -3308,8 +3332,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3352,8 +3377,9 @@
             "down_days": 0,
             "max_daily_pct": 10.02,
             "min_daily_pct": 3.3,
-            "name": "中新赛克",
-            "code": "002912"
+            "code": "002912",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3396,8 +3422,9 @@
             "down_days": 1,
             "max_daily_pct": 10.02,
             "min_daily_pct": -6.01,
-            "name": "吉大正元",
-            "code": "003029"
+            "code": "003029",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3485,8 +3512,9 @@
             "down_days": 2,
             "max_daily_pct": 19.04,
             "min_daily_pct": -3.71,
-            "name": "安恒信息",
-            "code": "688023"
+            "code": "688023",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -3776,8 +3804,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3820,8 +3849,9 @@
             "down_days": 0,
             "max_daily_pct": 10.02,
             "min_daily_pct": 3.3,
-            "name": "中新赛克",
-            "code": "002912"
+            "code": "002912",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3864,8 +3894,9 @@
             "down_days": 1,
             "max_daily_pct": 10.02,
             "min_daily_pct": -6.01,
-            "name": "吉大正元",
-            "code": "003029"
+            "code": "003029",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -3953,8 +3984,9 @@
             "down_days": 2,
             "max_daily_pct": 19.04,
             "min_daily_pct": -3.71,
-            "name": "安恒信息",
-            "code": "688023"
+            "code": "688023",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
@@ -4231,8 +4263,9 @@
             "down_days": 1,
             "max_daily_pct": 10.01,
             "min_daily_pct": -5.37,
-            "name": "宁波东力",
-            "code": "002164"
+            "code": "002164",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -4275,8 +4308,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -4319,8 +4353,9 @@
             "down_days": 3,
             "max_daily_pct": 10.0,
             "min_daily_pct": -7.75,
-            "name": "征和工业",
-            "code": "003033"
+            "code": "003033",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -4329,23 +4364,7 @@
           "role": "涨幅居前未涨停",
           "high_days": "",
           "today_change": 330.57,
-          "five_day": {
-            "days": 1,
-            "daily": [
-              {
-                "date": "2026-12-31",
-                "close": 31.13,
-                "change_pct": 330.57
-              }
-            ],
-            "total_pct": 330.57,
-            "up_days": 1,
-            "down_days": 0,
-            "max_daily_pct": 330.57,
-            "min_daily_pct": 330.57,
-            "name": "N宇隆",
-            "code": "301698"
-          }
+          "five_day": null
         },
         {
           "code": "920207",
@@ -4664,8 +4683,9 @@
             "down_days": 0,
             "max_daily_pct": 10.04,
             "min_daily_pct": 1.76,
-            "name": "天融信",
-            "code": "002212"
+            "code": "002212",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -4708,8 +4728,9 @@
             "down_days": 0,
             "max_daily_pct": 10.02,
             "min_daily_pct": 3.3,
-            "name": "中新赛克",
-            "code": "002912"
+            "code": "002912",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -4752,8 +4773,9 @@
             "down_days": 1,
             "max_daily_pct": 10.02,
             "min_daily_pct": -6.01,
-            "name": "吉大正元",
-            "code": "003029"
+            "code": "003029",
+            "source": "tencent",
+            "name": ""
           }
         },
         {
@@ -4841,8 +4863,9 @@
             "down_days": 2,
             "max_daily_pct": 16.05,
             "min_daily_pct": -3.99,
-            "name": "三未信安",
-            "code": "688489"
+            "code": "688489",
+            "source": "tencent",
+            "name": ""
           }
         }
       ]
